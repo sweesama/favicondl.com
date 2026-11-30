@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API de favicon para extensiones de Chrome: obtén iconos de sitios</title>
+    <meta name="description" content="Aprende a usar la API de favicon en extensiones de Chrome para obtener iconos de sitios web. Guía paso a paso con código, permisos y errores comunes.">
+    <meta name="keywords" content="chrome extension favicon api, favicon api, chrome extension, favicon, site icons">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/chrome-extension-favicon-api.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/chrome-extension-favicon-api.html">
+    <meta property="og:title" content="API de favicon para extensiones de Chrome: obtén iconos de sitios">
+    <meta property="og:description" content="Aprende a usar la API de favicon en extensiones de Chrome para obtener iconos de sitios web. Guía paso a paso con código, permisos y errores comunes.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="API de favicon para extensiones de Chrome: obtén iconos de sitios">
+    <meta name="twitter:description" content="Aprende a usar la API de favicon en extensiones de Chrome para obtener iconos de sitios web. Guía paso a paso con código, permisos y errores comunes.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "API de favicon para extensiones de Chrome: obtén iconos de sitios",
+  "description": "Aprende a usar la API de favicon en extensiones de Chrome para obtener iconos de sitios web. Guía paso a paso con código, permisos y errores comunes.",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/chrome-extension-favicon-api.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/chrome-extension-favicon-api.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">API de favicon para extensiones de Chrome: obtén iconos de sitios</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">developer</span><time class="text-sm text-gray-400">2026-11-30</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">API de favicon para extensiones de Chrome: obtén iconos de sitios</h1>
+        </header>
+
+        <div class="article-body"><p>Si alguna vez has creado una extensión de Chrome que muestre marcadores, pestañas abiertas o una lista de lectura, seguramente quieras mostrar el icono del sitio junto a cada elemento. La <strong>chrome extension favicon API</strong> (parte de los esquemas <code>chrome://favicon</code> y <code>chrome-extension://</code>) te permite hacerlo exactamente así, sin hacer scraping del HTML ni consultar servicios de terceros. En este tutorial te explicaremos paso a paso cómo obtener y mostrar favicons dentro de tu extensión.</p><p>Esta guía presupone que ya tienes configurada una extensión de Chrome básica (Manifest V3) y que te manejas con JavaScript y HTML. Si acabas de empezar en el desarrollo de extensiones, consulta la <a href="https://developer.chrome.com/docs/extensions/get-started" target="_blank" rel="noopener">guía oficial para empezar a crear extensiones de Chrome</a>.</p><h2>Requisitos previos</h2><ul><li>Un proyecto de extensión de Chrome con un <code>manifest.json</code> (Manifest V3).</li><li>Conocimientos básicos de HTML, CSS y JavaScript.</li><li>El navegador Chrome para realizar pruebas.</li></ul><h2>Paso 1: Familiarízate con el endpoint de la favicon API</h2><p>Chrome ofrece un formato de URL especial para los favicons: <code>chrome-extension://[EXTENSION_ID]/_favicon/?pageUrl=[URL]&amp;size=[SIZE]</code>. No se trata de una API de JavaScript a la que invoques directamente; en su lugar, la utilizas como atributo <code>src</code> de una etiqueta <code>&lt;img&gt;</code>. El navegador resuelve el favicon correspondiente a la URL de página indicada y devuelve una imagen.</p><p>Para usarla, tu extensión debe declarar el permiso <code>favicon</code> en el manifest. Ten en cuenta que este permiso solo está disponible en Manifest V3 y versiones posteriores.</p><h2>Paso 2: Añade el permiso favicon al manifest.json</h2><p>Abre tu <code>manifest.json</code> y añade <code>"favicon"</code> al array <code>permissions</code>. Asegúrate también de tener el permiso <code>tabs</code> si planeas leer las URL de las pestañas.</p><pre><code>{
+  "manifest_version": 3,
+  "name": "My Favicon Extension",
+  "version": "1.0",
+  "permissions": ["favicon", "tabs"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}</code></pre><p>Después de actualizar el manifest, recarga la extensión en <code>chrome://extensions</code>.</p><h2>Paso 3: Construye la URL del favicon en el código de tu extensión</h2><p>Necesitas el ID de la extensión para construir la URL. Puedes obtenerlo en tiempo de ejecución con <code>chrome.runtime.id</code>. Después, construye la URL con la URL de la página y el tamaño deseado (por ejemplo, 16, 32 o 64 píxeles).</p><pre><code>function getFaviconUrl(pageUrl, size = 32) {
+  const extensionId = chrome.runtime.id;
+  return `chrome-extension://${extensionId}/_favicon/?pageUrl=${encodeURIComponent(pageUrl)}&amp;size=${size}`;
+}</code></pre><p>Utiliza esta función allí donde necesites el origen de un icono.</p><h2>Paso 4: Muestra el favicon en tu popup o en la página de opciones</h2><p>En tu HTML, crea un elemento <code>&lt;img&gt;</code> y asigna dinámicamente su <code>src</code>. Por ejemplo, en un popup que muestra las pestañas abiertas:</p><pre><code>&lt;ul id="tab-list"&gt;&lt;/ul&gt;
+&lt;script src="popup.js"&gt;&lt;/script&gt;</code></pre><p>En <code>popup.js</code>:</p><pre><code>chrome.tabs.query({}, (tabs) =&gt; {
+  const list = document.getElementById('tab-list');
+  tabs.forEach(tab =&gt; {
+    const li = document.createElement('li');
+    const img = document.createElement('img');
+    img.src = getFaviconUrl(tab.url, 16);
+    img.alt = '';
+    img.width = 16;
+    img.height = 16;
+    li.appendChild(img);
+    li.appendChild(document.createTextNode(tab.title));
+    list.appendChild(li);
+  });
+});</code></pre><p>Esto mostrará el favicon de cada pestaña junto a su título.</p><h2>Paso 5: Gestiona de forma elegante los favicons que no están disponibles</h2><p>No todas las páginas tienen un favicon, o el favicon puede fallar al cargarse. Añade un handler <code>onerror</code> para recurrir a un icono predeterminado u ocultar la imagen.</p><pre><code>img.onerror = () =&gt; {
+  img.src = 'default-icon.png'; // o un data URI
+};</code></pre><p>También puedes utilizar un icono genérico de globo como alternativa.</p><h2>Problemas habituales</h2><ul><li><strong>Errores de permisos:</strong> Si olvidas el permiso <code>favicon</code>, la imagen no se cargará. Comprueba siempre el manifest.</li><li><strong>Codificación de URL:</strong> Usa siempre <code>encodeURIComponent</code> en el parámetro <code>pageUrl</code> para evitar URLs rotas.</li><li><strong>Límites de tamaño:</strong> El parámetro <code>size</code> acepta valores de hasta 64. Los tamaños mayores pueden ignorarse o reducirse.</li><li><strong>Restricciones de origen cruzado:</strong> La API de favicon funciona con cualquier URL, pero si muestras iconos en un content script, asegúrate de que la CSP de la página permita las imágenes de la extensión.</li><li><strong>Manifest V2:</strong> El permiso <code>favicon</code> no está disponible en Manifest V2. Si todavía usas V2, considera migrar.</li></ul><p>Para obtener más detalles sobre los formatos de favicon y las mejores prácticas, consulta nuestra guía sobre <a href="/es/blog/favicon-best-practices.html">mejores prácticas de favicon</a>.</p><h2>Conclusión</h2><p>La API de favicon para extensiones de Chrome es una forma sencilla de añadir contexto visual a la interfaz de tu extensión. Siguiendo estos pasos, puedes obtener y mostrar iconos de sitios sin dependencias externas. Recuerda que debes probarla con distintas URLs y gestionar los errores de forma adecuada. Si necesitas generar o convertir favicons para tus propios proyectos, prueba <a href="/es/">Mzu favicondl</a> para obtener resultados rápidos y fiables.</p><h2>Comprueba los requisitos documentados</h2><p>El estándar HTML define <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> como la relación de enlace para un icono que representa la página actual.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>¿Necesitas favicons para tu extensión?</h3>
+            <p>Genera y convierte favicons en todos los tamaños con Mzu favicondl. Gratis y rápido.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

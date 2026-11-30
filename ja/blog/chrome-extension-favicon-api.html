@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome拡張機能のFavicon API：アドオンでサイトアイコンを取得する</title>
+    <meta name="description" content="Chrome拡張機能でfavicon APIを使い、ウェブサイトのアイコンを取得する方法を学びます。コード、権限、落とし穴を含むステップバイステップガイド。">
+    <meta name="keywords" content="chrome extension favicon api, favicon api, chrome extension, favicon, site icons">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/chrome-extension-favicon-api.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/chrome-extension-favicon-api.html">
+    <meta property="og:title" content="Chrome拡張機能のFavicon API：アドオンでサイトアイコンを取得する">
+    <meta property="og:description" content="Chrome拡張機能でfavicon APIを使い、ウェブサイトのアイコンを取得する方法を学びます。コード、権限、落とし穴を含むステップバイステップガイド。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Chrome拡張機能のFavicon API：アドオンでサイトアイコンを取得する">
+    <meta name="twitter:description" content="Chrome拡張機能でfavicon APIを使い、ウェブサイトのアイコンを取得する方法を学びます。コード、権限、落とし穴を含むステップバイステップガイド。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Chrome拡張機能のFavicon API：アドオンでサイトアイコンを取得する",
+  "description": "Chrome拡張機能でfavicon APIを使い、ウェブサイトのアイコンを取得する方法を学びます。コード、権限、落とし穴を含むステップバイステップガイド。",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/chrome-extension-favicon-api.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/chrome-extension-favicon-api.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Chrome拡張機能のFavicon API：アドオンでサイトアイコンを取得する</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">developer</span><time class="text-sm text-gray-400">2026-11-30</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Chrome拡張機能のFavicon API：アドオンでサイトアイコンを取得する</h1>
+        </header>
+
+        <div class="article-body"><p>ブックマーク、開いているタブ、読み取りリストなどを表示する Chrome extension を開発したことがあるなら、各項目の横にサイトのアイコンを表示したい Courtesy だった 것입니다。<strong>chrome extension favicon API</strong>（<code>chrome://favicon</code> と <code>chrome-extension://</code> scheme の一部）を使えば、HTML を scraping したり、third-party services にリクエストしたりせずに、favicon を取得して表示できます。この tutorial では、extension 内で favicon を取得して表示する手順を説明します。</p><p>このガイドは、基本的な Chrome extension 環境（Manifest V3）が準備済みで、JavaScript と HTML に慣れている方を対象とします。Chrome extension 開発が初めての方は、公式の <a href="https://developer.chrome.com/docs/extensions/get-started" target="_blank" rel="noopener">Chrome extension 入門ガイド</a> から始めてください。</p><h2>前提条件</h2><ul><li><code>manifest.json</code>（Manifest V3）を含む Chrome extension project。</li><li>HTML、CSS、JavaScript の基礎知識。</li><li>テスト用の Chrome browser。</li></ul><h2>Step 1: favicon API endpoint の仕組みを理解する</h2><p>Chrome は favicon 用の特別な URL format を公開しています: <code>chrome-extension://[EXTENSION_ID]/_favicon/?pageUrl=[URL]&amp;size=[SIZE]</code>。これは JavaScript API として直接呼び出すのではなく、<code>&lt;img&gt;</code> タグの <code>src</code> attribute に指定して使用します。browser が指定された page URL の favicon を解決し、image を返します。</p><p>この機能を使うには、manifest で <code>favicon</code> permission を宣言する必要があります。なお、この permission は Manifest V3 以降でのみ利用できます。</p><h2>Step 2: manifest.json に favicon permission を追加する</h2><p><code>manifest.json</code> を開き、<code>permissions</code> array に <code>"favicon"</code> を追加します。また、tab の URL を読み取る予定がある場合は、<code>tabs</code> permission を設定してください。</p><pre><code>{
+  "manifest_version": 3,
+  "name": "My Favicon Extension",
+  "version": "1.0",
+  "permissions": ["favicon", "tabs"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}</code></pre><p>manifest を更新したら、<code>chrome://extensions</code> で extension を reload してください。</p><h2>Step 3: extension code で favicon URL を組み立てる</h2><p>拡張機能の ID を取得して、favicon の URL を組み立てます。実行時には <code>chrome.runtime.id</code> で ID を取得できます。次に、ページの URL と表示したいサイズ（例：16、32、64 ピクセル）を使って URL を構築します。</p><pre><code>function getFaviconUrl(pageUrl, size = 32) {
+  const extensionId = chrome.runtime.id;
+  return `chrome-extension://${extensionId}/_favicon/?pageUrl=${encodeURIComponent(pageUrl)}&amp;size=${size}`;
+}</code></pre><p>アイコンのソースが必要な場所では、この関数を使用します。</p><h2>Step 4: popup または options ページに favicon を表示する</h2><p>HTML に <code>&lt;img&gt;</code> 要素を作成し、<code>src</code> を動的に設定します。例えば、開いているタブを一覧表示する popup では次のようになります。</p><pre><code>&lt;ul id="tab-list"&gt;&lt;/ul&gt;
+&lt;script src="popup.js"&gt;&lt;/script&gt;</code></pre><p><code>popup.js</code> では次のとおりです。</p><pre><code>chrome.tabs.query({}, (tabs) =&gt; {
+  const list = document.getElementById('tab-list');
+  tabs.forEach(tab =&gt; {
+    const li = document.createElement('li');
+    const img = document.createElement('img');
+    img.src = getFaviconUrl(tab.url, 16);
+    img.alt = '';
+    img.width = 16;
+    img.height = 16;
+    li.appendChild(img);
+    li.appendChild(document.createTextNode(tab.title));
+    list.appendChild(li);
+  });
+});</code></pre><p>これにより、各タブの favicon がタイトルの横に表示されます。</p><h2>Step 5: favicon がない場合を適切に処理する</h2><p>すべてのページに favicon が存在するわけではなく、favicon の読み込みに失敗することもあります。デフォルトのアイコンにフォールバックするか、画像を非表示にするために <code>onerror</code> ハンドラーを追加します。</p><pre><code>img.onerror = () =&gt; {
+  img.src = 'default-icon.png'; // or a data URI
+};</code></pre><p>フォールバックとして、汎用の globe icon を使うこともできます。</p><h2>よくある落とし穴</h2><ul><li><strong>権限エラー:</strong> <code>favicon</code>権限を忘れると、画像は読み込めません。必ずmanifestを確認してください。</li><li><strong>URL encoding:</strong> URLが破損しないよう、<code>pageUrl</code>パラメータには必ず<code>encodeURIComponent</code>を使用してください。</li><li><strong>サイズ制限:</strong> <code>size</code>パラメータには64までの値を指定できます。それより大きいサイズは無視されるか縮小されます。</li><li><strong>Cross-originの制限:</strong> favicon APIは任意のURLで動作しますが、content scriptでアイコンを表示する場合は、そのページのCSPが拡張機能の画像を許可していることを確認してください。</li><li><strong>Manifest V2:</strong> <code>favicon</code>権限はManifest V2では利用できません。引き続きV2を使っている場合は、移行を検討してください。</li></ul><p>faviconの形式とベストプラクティスについては、<a href="/ja/blog/favicon-best-practices.html">favicon best practices</a>に関するガイドを参照してください。</p><h2>まとめ</h2><p>Chrome拡張機能のfavicon APIは、拡張機能のUIに視覚的なコンテキストを追加するシンプルな方法です。手順に従って操作すれば、外部依存関係なしでサイトのアイコンを取得して表示できます。さまざまなURLでテストし、エラーは適切に処理してください。自身のプロジェクト向けにfaviconを生成または変換する必要がある場合は、迅速で信頼できる結果を得られる<a href="/ja/">Mzu favicondl</a>试试してください。</p><h2>-documented requirementsを確認する</h2><p>HTML Standardでは、<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a>が、現在のページを表すアイコンのlink relationshipとして定義されています。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>拡張機能用のfaviconが必要ですか？</h3>
+            <p>Mzu favicondlで様々なサイズのfaviconを無料で迅速に生成・変換できます。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

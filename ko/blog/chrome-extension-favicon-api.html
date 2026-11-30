@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="ko"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome 확장 프로그램 Favicon API: 애드온에서 사이트 아이콘 가져오기</title>
+    <meta name="description" content="Chrome 확장 프로그램에서 favicon API를 사용하여 웹사이트 아이콘을 가져오는 방법을 알아보세요. 코드, 권한 및 주의사항이 포함된 단계별 가이드.">
+    <meta name="keywords" content="chrome extension favicon api, favicon api, chrome extension, favicon, site icons">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ko/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/chrome-extension-favicon-api.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/chrome-extension-favicon-api.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ko/blog/chrome-extension-favicon-api.html">
+    <meta property="og:title" content="Chrome 확장 프로그램 Favicon API: 애드온에서 사이트 아이콘 가져오기">
+    <meta property="og:description" content="Chrome 확장 프로그램에서 favicon API를 사용하여 웹사이트 아이콘을 가져오는 방법을 알아보세요. 코드, 권한 및 주의사항이 포함된 단계별 가이드.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Chrome 확장 프로그램 Favicon API: 애드온에서 사이트 아이콘 가져오기">
+    <meta name="twitter:description" content="Chrome 확장 프로그램에서 favicon API를 사용하여 웹사이트 아이콘을 가져오는 방법을 알아보세요. 코드, 권한 및 주의사항이 포함된 단계별 가이드.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Chrome 확장 프로그램 Favicon API: 애드온에서 사이트 아이콘 가져오기",
+  "description": "Chrome 확장 프로그램에서 favicon API를 사용하여 웹사이트 아이콘을 가져오는 방법을 알아보세요. 코드, 권한 및 주의사항이 포함된 단계별 가이드.",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ko/blog/chrome-extension-favicon-api.html",
+  "inLanguage": "ko"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ko/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ko/documentation.html" class="nav-link">문서</a>
+                <a href="/ko/tools.html" class="nav-link">도구</a>
+                <a href="/ko/blog/" class="nav-link">블로그</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/chrome-extension-favicon-api.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/chrome-extension-favicon-api.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ko/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ko/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Chrome 확장 프로그램 Favicon API: 애드온에서 사이트 아이콘 가져오기</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">developer</span><time class="text-sm text-gray-400">2026-11-30</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Chrome 확장 프로그램 Favicon API: 애드온에서 사이트 아이콘 가져오기</h1>
+        </header>
+
+        <div class="article-body"><p>Chrome Extension에서 bookmark, open tab, reading list를 보여주는 UI를 만든 적이 있다면 각 항목 옆에 사이트 아이콘을 표시하고 싶었을 것입니다. <strong>chrome extension favicon API</strong>(<code>chrome://favicon</code> 및 <code>chrome-extension://</code> scheme의 일부)를 사용하면 HTML을 scraping하거나 third-party service에 요청하지 않고 favicon을 가져올 수 있습니다. 이 튜토리얼에서는 Extension 내부에서 favicon을 가져와 표시하는 과정을 살펴봅니다.</p><p>이 가이드는 Chrome Extension 프로젝트가 Manifest V3로 기본 설정되어 있고 JavaScript와 HTML에 익숙한 사용자를 전제로 합니다. Extension 개발이 처음이라면 공식 <a href="https://developer.chrome.com/docs/extensions/get-started" target="_blank" rel="noopener">Chrome Extension 시작 가이드</a>부터 살펴보세요.</p><h2>사전 준비 사항</h2><ul><li><code>manifest.json</code>(Manifest V3)이 포함된 Chrome Extension 프로젝트</li><li>HTML, CSS, JavaScript에 대한 기본 지식</li><li>테스트용 Chrome browser</li></ul><h2>Step 1: favicon API endpoint 이해하기</h2><p>Chrome은 favicon을 위해 다음과 같은 특수 URL 형식을 제공합니다: <code>chrome-extension://[EXTENSION_ID]/_favicon/?pageUrl=[URL]&amp;size=[SIZE]</code>. 직접 호출하는 JavaScript API는 아닙니다. 대신 이 URL을 <code>&lt;img&gt;</code> tag의 <code>src</code> attribute로 사용합니다. Browser가 지정된 page URL의 favicon을 resolve한 뒤 image를 반환합니다.</p><p>이 기능을 사용하려면 manifest에 <code>favicon</code> permission을 선언해야 합니다. 이 permission은 Manifest V3 이상에서만 사용할 수 있습니다.</p><h2>Step 2: manifest.json에 favicon permission 추가하기</h2><p><code>manifest.json</code>을 열고 <code>permissions</code> array에 <code>"favicon"</code>을 추가하세요. Tab URL을 읽으려면 <code>tabs</code> permission도 필요합니다.</p><pre><code>{
+  "manifest_version": 3,
+  "name": "My Favicon Extension",
+  "version": "1.0",
+  "permissions": ["favicon", "tabs"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}</code></pre><p>Manifest를 업데이트한 후 <code>chrome://extensions</code>에서 Extension을 reload하세요.</p><h2>Step 3: Extension 코드에서 favicon URL 만들기</h2><p>확장 프로그램의 ID를 알아야 URL을 구성할 수 있습니다. <code>chrome.runtime.id</code>를 사용하면 런타임에 ID를 가져올 수 있습니다. 그런 다음 페이지 URL과 원하는 크기(예: 16, 32 또는 64픽셀)를 이용해 URL을 만듭니다.</p><pre><code>function getFaviconUrl(pageUrl, size = 32) {
+  const extensionId = chrome.runtime.id;
+  return `chrome-extension://${extensionId}/_favicon/?pageUrl=${encodeURIComponent(pageUrl)}&amp;size=${size}`;
+}</code></pre><p>아이콘 source가 필요한 위치에서 이 함수를 사용하면 됩니다.</p><h2>4단계: popup 또는 options 페이지에 favicon 표시</h2><p>HTML에서 <code>&lt;img&gt;</code> element를 만들고 <code>src</code>를 동적으로 설정합니다. 예를 들어 열린 탭을 목록으로 표시하는 popup을 만들 때 다음과 같이 작성할 수 있습니다.</p><pre><code>&lt;ul id="tab-list"&gt;&lt;/ul&gt;
+&lt;script src="popup.js"&gt;&lt;/script&gt;</code></pre><p><code>popup.js</code>에서는 다음과 같이 처리합니다.</p><pre><code>chrome.tabs.query({}, (tabs) =&gt; {
+  const list = document.getElementById('tab-list');
+  tabs.forEach(tab =&gt; {
+    const li = document.createElement('li');
+    const img = document.createElement('img');
+    img.src = getFaviconUrl(tab.url, 16);
+    img.alt = '';
+    img.width = 16;
+    img.height = 16;
+    li.appendChild(img);
+    li.appendChild(document.createTextNode(tab.title));
+    list.appendChild(li);
+  });
+});</code></pre><p>그러면 각 탭의 favicon이 제목 옆에 표시됩니다.</p><h2>5단계: favicon이 없는 경우 처리</h2><p>모든 페이지에 favicon이 있는 것은 아니며, favicon을 불러오지 못할 수도 있습니다. 기본 아이콘으로 대체하거나 이미지를 숨기도록 <code>onerror</code> 핸들러를 추가합니다.</p><pre><code>img.onerror = () =&gt; {
+  img.src = 'default-icon.png'; // or a data URI
+};</code></pre><p>범용 globe 아이콘을 fallback으로 사용할 수도 있습니다.</p><h2>자주 발생하는 함정</h2><ul><li><strong>권한 오류:</strong> <code>favicon</code> 권한을 추가하지 않으면 이미지가 로드되지 않습니다. 항상 manifest를 확인하세요.</li><li><strong>URL 인코딩:</strong> URL이 깨지는 것을 방지하려면 <code>pageUrl</code> 파라미터에 항상 <code>encodeURIComponent</code>를 사용하세요.</li><li><strong>크기 제한:</strong> <code>size</code> 파라미터는 최대 64까지의 값을 허용합니다. 더 큰 크기는 무시되거나 축소될 수 있습니다.</li><li><strong>교차 출처 제한:</strong> favicon API는 어떤 URL에서도 작동하지만, content script에서 아이콘을 표시하는 경우 페이지의 CSP가 extension의 이미지를 허용하는지 확인하세요.</li><li><strong>Manifest V2:</strong> Manifest V2에서는 <code>favicon</code> 권한을 사용할 수 없습니다. 아직 V2를 사용 중이라면 마이그레이션을 고려하세요.</li></ul><p>favicon 형식과 모범 사례에 대한 자세한 내용은 <a href="/ko/blog/favicon-best-practices.html">favicon best practices</a> 가이드에서 확인하세요.</p><h2>결론</h2><p>Chrome extension favicon API는 extension UI에 시각적 맥락을 더하는 간단한 방법입니다. 이 단계를 따르면 외부 의존성 없이 사이트 아이콘을 가져와 표시할 수 있습니다. 다양한 URL에서 테스트하고 오류를 적절히 처리하는 것을 잊지 마세요. 자체 프로젝트용 favicon을 생성하거나 변환해야 한다면 빠르고 안정적인 결과를 위해 <a href="/ko/">Mzu favicondl</a>을 사용해 보세요.</p><h2>문서화된 요구 사항 확인</h2><p>HTML Standard는 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a>을 현재 페이지를 나타내는 아이콘의 link relationship로 정의합니다.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>확장 프로그램에 필요한 파비콘을 찾고 계신가요?</h3>
+            <p>Mzu favicondl로 모든 크기의 파비콘을 무료로 빠르게 생성하고 변환하세요.</p>
+            <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
+                <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
+                <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
