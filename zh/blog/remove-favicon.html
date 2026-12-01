@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>如何从网站移除 favicon</title>
+    <meta name="description" content="一步步移除网站 favicon 的 HTML 标签、图标文件与框架配置，并检查部署结果、服务器路径和缓存问题。">
+    <meta name="keywords" content="how to remove favicon, delete favicon.ico, remove website icon, favicon HTML">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/remove-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/remove-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/remove-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/remove-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/remove-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/remove-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/remove-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/remove-favicon.html">
+    <meta property="og:title" content="如何从网站移除 favicon">
+    <meta property="og:description" content="一步步移除网站 favicon 的 HTML 标签、图标文件与框架配置，并检查部署结果、服务器路径和缓存问题。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="如何从网站移除 favicon">
+    <meta name="twitter:description" content="一步步移除网站 favicon 的 HTML 标签、图标文件与框架配置，并检查部署结果、服务器路径和缓存问题。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "如何从网站移除 favicon",
+  "description": "一步步移除网站 favicon 的 HTML 标签、图标文件与框架配置，并检查部署结果、服务器路径和缓存问题。",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/remove-favicon.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/remove-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/remove-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/remove-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/remove-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/remove-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">如何从网站移除 favicon</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-01</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">如何从网站移除 favicon</h1>
+        </header>
+
+        <div class="article-body"><p>如果网站改版后，浏览器标签页里仍然显示旧 logo，页面中可能还保留着 favicon link，或者服务器仍在提供 <code>/favicon.ico</code>。下面介绍如何移除 favicon 相关的 markup、文件以及 framework 自动生成的引用，同时避免留下失效的 fallback。</p>
+<p>HTML 可以通过一个 <code>link</code> 元素将图标与文档关联起来，该元素的 <code>rel</code> 中包含 <code>icon</code>。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 标准定义了这一 link relation</a>，因此要从源代码层面移除它，应先从文档 head 入手，而不是直接处理浏览器标签页。</p>
+<h2>开始之前</h2>
+<ul>
+<li><strong>获取编辑权限。</strong> 你需要能够控制 HTML 模板、网站设置，或生成线上页面的代码仓库。</li>
+<li><strong>确认来源。</strong> 判断图标来自模板、CMS 字段、framework 文件、static asset，还是服务器配置。</li>
+<li><strong>保留回滚点。</strong> 提交现有更改，或复制准备编辑的文件，以便快速恢复 icon。</li>
+</ul>
+<h2>如何从静态网站移除 favicon</h2><ol>
+<li>
+<h3>1. 查找所有图标声明</h3>
+<p>搜索模板和 public 资源目录，不要只检查你注意到的那个页面。可以先用以下命令查找：</p>
+<pre><code>grep -RniE --include='*.html' 'rel=.icon.|apple-touch-icon|mask-icon' .
+grep -RniE --exclude='*.ico' --exclude='*.png' 'favicon|apple-touch-icon|mask-icon' ./src ./public</code></pre>
+<p>还要在源码目录和 public 目录中搜索 <code>favicon</code>、<code>apple-touch-icon</code> 和 <code>mask-icon</code>。常见声明如下：</p>
+<pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;
+&lt;link rel='icon' type='image/svg+xml' href='/icon.svg'&gt;
+&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre>
+</li>
+<li>
+<h3>2. 删除 link 元素</h3>
+<p>删除所有指向图标的完整 <code>link</code> 元素，包括旧式的 <code>rel='shortcut icon'</code> 声明。不要留下空的 <code>rel</code> 或 <code>href</code> 属性。这样也会一并清除 SVG、Apple touch 和 pinned-tab 变体。</p>
+<p>修改后，head 可能如下所示：</p>
+<pre><code>&lt;head&gt;
+  &lt;meta charset='utf-8'&gt;
+  &lt;title&gt;Example&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+</li>
+<li>
+<h3>3. 删除被引用的图标文件</h3>
+<p>链接删除后，从项目中移除 <code>favicon.ico</code>、<code>icon.svg</code>，以及所有 Apple touch 或 mask 图标文件。检查 public 根目录，因为托管平台通常会直接发布该目录中的内容：</p>
+<pre><code>find . -type f -iname '*favicon*' -print
+find . -type f -iname '*apple-touch-icon*' -print
+find . -type f -iname 'icon.svg' -print</code></pre>
+<p>如果 CMS 将图标存放在媒体库中，也要把对应的媒体项目删除。否则，CMS 可能在下次更新时再次发布它。</p>
+</li>
+<li>
+<h3>4. 重新构建并部署网站</h3>
+<p>要删除源文件，而不只是删掉生成产物。然后执行常规构建，预览结果，并搜索构建目录：</p>
+<pre><code>npm run build
+npm run preview
+grep -RniE --include='*.html' 'rel=.icon.|apple-touch-icon' dist
+find dist -type f -iname '*favicon*' -print</code></pre>
+<p>将 <code>dist</code> 替换为项目的输出目录，例如 <code>build</code> 或 <code>public</code>。如果仍有匹配结果，就追踪其来源，确认是否来自某个 layout、plugin 或复制的 asset。部署重新生成的输出；如果托管服务会缓存 HTML，还要清除 CDN 缓存。</p>
+</li>
+</ol><h2>处理 CMS 和框架生成的图标</h2>
+<ol start="5">
+<li>
+<h3>5. 移除设置项或生成逻辑</h3>
+<p>在 CMS 中，打开控制 logo 或站点图标的站点设置或主题面板。清空 favicon 或 Site Icon 字段，保存并发布。接着检查生成的 HTML，因为主题或插件可能又会追加一条图标链接。</p>
+<p>在组件或框架的配置里，从共享的 head 配置中移除图标条目，并删除导入进来的图标文件。例如，如果 <code>iconLinks</code> 数组中只有 favicon 条目，就把这个数组删掉：</p>
+<pre><code>const iconLinks = [
+  { rel: 'icon', href: '/favicon.ico' },
+  { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+];</code></pre>
+<p>如果站点仍然需要 web app 安装元数据，就保留 <code>rel='manifest'</code>；其中的 app 图标属于另一件事，属于部署层面的问题。</p>
+</li>
+<li>
+<h3>6. 检查线上服务器响应</h3>
+<p>部署完成后，检查对外公开的 URL 以及常见的根路径：</p>
+<pre><code>curl -sS https://example.com | grep -iE 'rel=.icon.|apple-touch-icon'
+curl -I https://example.com/favicon.ico</code></pre>
+<p>第一条命令不应该打印任何图标声明。如果第二条命令返回 <code>200 OK</code>，说明仍然存在图标文件或兜底路由。把已发布的文件删掉，或者在 catch-all 路由之前配置服务器对这个确切路径返回 <code>404</code>。</p>
+</li>
+</ol>
+<h2>确认移除结果</h2>
+<ul>
+<li><strong>查看源代码。</strong> 在页面源代码中搜索 <code>rel='icon'</code>、<code>apple-touch-icon</code> 和 <code>mask-icon</code>，三者都不应该再出现。</li>
+<li><strong>检查请求。</strong> 在浏览器开发者工具中打开 Network 面板，按 <code>favicon</code> 或 <code>icon</code> 过滤，然后重新加载页面。站点不应该收到成功的图标文件响应。</li>
+<li><strong>试一下直接路径。</strong> 在新标签页中打开 <code>/favicon.ico</code>。返回 <code>404</code> 就说明旧的那个根目录文件已经不再被提供。</li>
+<li><strong>排除缓存因素。</strong> 如果源代码和网络请求检查都干净，但标签页里还是显示旧图标，就按 <a href="/zh/blog/favicon-cache-clear.html">favicon 缓存清理指南</a>清掉浏览器的 favicon 缓存。</li>
+</ul>
+<h2>常见误区</h2><ul>
+<li><strong>根目录文件仍然存在。</strong> 删除 HTML 链接并不会删掉 <code>/favicon.ico</code>。请检查已部署站点的 public 目录和对应的直接 URL。</li>
+<li><strong>你修改的是生成产物。</strong> 后续重新构建时，图标就会恢复。应该改为修改模板、CMS 字段或 framework 配置。</li>
+<li><strong>还有一处声明残留。</strong> 即使清除了主要设置项，主题、插件和硬编码布局仍可能输出图标。请搜索渲染后的源码。</li>
+<li><strong>你删错了资源。</strong> 产品图片、manifest 图标或 app 图标可能共用同一个 word icon。只删除与 favicon 声明相关联的文件。</li>
+<li><strong>你指望缓存自动重置。</strong> 一次干净的部署并不保证视觉效果会立即改变。先验证响应，再按需清除缓存中的图标数据。</li>
+</ul>
+<h2>结论</h2>
+<p>先移除声明，再删除资源，最后验证部署后的响应。按这个顺序操作，可以清除那些可能让 favicon 悄悄回归的引用。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>创建新的 favicon</h3>
+            <p>使用 Mzu favicondl 将图片转换为 ICO、PNG 或 SVG，再为网站准备合适的 favicon 文件。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
