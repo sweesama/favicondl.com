@@ -243,7 +243,10 @@ function applyAndMask(data, maskOff, width, height, rgba) {
 
 function loadSharp() {
   try {
-    return require('sharp');
+    // Node: sharp's CommonJS export is the function itself. The Cloudflare
+    // Worker aliases `sharp` to an ES module (worker/src/sharp-shim.js).
+    const mod = require('sharp');
+    return typeof mod === 'function' ? mod : mod.default;
   } catch (error) {
     const err = new Error('Image resizing is unavailable');
     err.cause = error;

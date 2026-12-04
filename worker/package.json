@@ -1,0 +1,19 @@
+{
+  "name": "favicondl-worker",
+  "private": true,
+  "description": "Cloudflare Workers deployment of favicondl.com (static assets + /api/*). Reuses ../api/_lib unchanged; sharp is replaced by WASM.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@cf-wasm/photon": "0.4.0",
+    "@cf-wasm/resvg": "0.4.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.171.0"
+  }
+}

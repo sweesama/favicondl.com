@@ -1,0 +1,46 @@
+# Files that must NOT be uploaded as public static assets by the Cloudflare
+# Worker (worker/wrangler.jsonc uses the repo root as the assets directory).
+# Mirrors .vercelignore plus server-side code, tooling and tests.
+
+# VCS, CI and editor
+.git
+.github
+.devin
+.vscode
+.gitignore
+.vercelignore
+.assetsignore
+.dockerignore
+
+# Dependencies and build caches anywhere
+node_modules
+.wrangler
+
+# Server code and tooling (not public on Vercel either)
+/worker
+/api
+/mcp
+/i18n
+/scripts
+/blog/scripts
+/middleware.js
+/vercel.json
+/package.json
+/package-lock.json
+*.test.js
+
+# Same as .vercelignore
+/Dockerfile
+/glama.json
+/server.json
+/cloudflare-worker.js
+/AUTO_BLOG_SOP.md
+/project.md
+/design.md
+/interaction.md
+/SKILL.md
+/README.md
+
+# Local logs
+*.log
+.env

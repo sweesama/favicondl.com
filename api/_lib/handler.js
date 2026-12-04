@@ -14,10 +14,16 @@ const RANK_SIZE = 128;
 const DISCOVERY_TIMEOUT_MS = 7000;
 
 // proxyUrl points at the deployment that answered (production, Vercel
-// preview, or local dev); unknown hosts fall back to production.
+// preview, Cloudflare workers.dev, or local dev); unknown hosts fall back to
+// production.
 function proxyBaseFor(req) {
   const host = String((req.headers && (req.headers['x-forwarded-host'] || req.headers.host)) || '').toLowerCase();
-  if (host === 'favicondl.com' || host === 'www.favicondl.com' || /^[a-z0-9-]+\.vercel\.app$/.test(host)) {
+  if (
+    host === 'favicondl.com'
+    || host === 'www.favicondl.com'
+    || /^[a-z0-9-]+\.vercel\.app$/.test(host)
+    || /^[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(host)
+  ) {
     return `https://${host}/api/proxy`;
   }
   if (/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) return `http://${host}/api/proxy`;
