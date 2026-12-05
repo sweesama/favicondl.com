@@ -300,6 +300,7 @@
                 <a href="documentation.html" class="nav-link" style="color:#0071e3;" data-en="Docs" data-zh="文档">Docs</a>
                 <a href="tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
                 <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/pricing" class="nav-link" data-en="Pricing" data-zh="定价" data-ja="料金" data-ko="요금" data-es="Precios">Pricing</a>
                 <div class="lang-dropdown">
                     <button id="lang-toggle" class="lang-btn">
                         <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:20px;height:20px;">
@@ -330,6 +331,7 @@
                 <a href="documentation.html" class="nav-link block px-3 py-2 rounded-md text-base" style="color:#0071e3;" data-en="Docs" data-zh="文档">Docs</a>
                 <a href="tools.html" class="nav-link block px-3 py-2 rounded-md text-base" data-en="Tools" data-zh="工具">Tools</a>
                 <a href="/blog/" class="nav-link block px-3 py-2 rounded-md text-base" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/pricing" class="nav-link block px-3 py-2 rounded-md text-base" data-en="Pricing" data-zh="定价" data-ja="料金" data-ko="요금" data-es="Precios">Pricing</a>
                 <div class="lang-mobile-group"><a href="/documentation.html" class="lang-mobile-btn active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
                     <a href="/zh/documentation.html" class="lang-mobile-btn" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
                     <a href="/ja/documentation.html" class="lang-mobile-btn" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
@@ -368,6 +370,15 @@
                             </li>
                             <li>
                                 <a href="#endpoints" class="text-gray-600 hover:text-blue-600 text-sm block py-1" data-en="Endpoints" data-zh="接口端点">Endpoints</a>
+                            </li>
+                            <li>
+                                <a href="#brand-api" class="text-gray-600 hover:text-blue-600 text-sm block py-1" data-en="Brand Kit API" data-zh="Brand Kit 接口" data-ja="Brand Kit API" data-ko="Brand Kit API" data-es="API Brand Kit">Brand Kit API</a>
+                            </li>
+                            <li>
+                                <a href="#batch-api" class="text-gray-600 hover:text-blue-600 text-sm block py-1" data-en="Batch API" data-zh="批量提取接口" data-ja="一括取得 API" data-ko="일괄 추출 API" data-es="API por lotes">Batch API</a>
+                            </li>
+                            <li>
+                                <a href="#openapi-mcp" class="text-gray-600 hover:text-blue-600 text-sm block py-1" data-en="Hosted MCP &amp; OpenAPI" data-zh="云端 MCP 与 OpenAPI" data-ja="ホスト型 MCP と OpenAPI" data-ko="호스팅 MCP 및 OpenAPI" data-es="MCP alojado y OpenAPI">Hosted MCP &amp; OpenAPI</a>
                             </li>
                             <li>
                                 <a href="#parameters" class="text-gray-600 hover:text-blue-600 text-sm block py-1" data-en="Parameters" data-zh="参数说明">Parameters</a>
@@ -858,57 +869,67 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
                     </div>
                 </section>
 
+                <!-- Brand Kit API Section -->
+                <section id="brand-api" class="mb-12">
+                    <div class="bg-white rounded-lg shadow-sm p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4" data-en="Website Brand Kit API (GET /api/brand)" data-zh="网站品牌信息接口（GET /api/brand）" data-ja="ブランドキット API (GET /api/brand)" data-ko="웹사이트 브랜드 키트 API (GET /api/brand)" data-es="API Brand Kit (GET /api/brand)">Website Brand Kit API (GET /api/brand)</h2>
+                        <p class="text-gray-600 mb-4" data-en="Returns a site's highest-resolution favicon plus title, siteName, description, themeColor, ogImage, canonicalUrl, language, and web app manifest metadata in one cached JSON call." data-zh="一次 GET 请求同时返回高精度图标以及站点 title、siteName、description、themeColor、ogImage、canonicalUrl、language 与 Web Manifest 信息。" data-ja="1 回の GET で高解像度アイコンと title、siteName、description、themeColor、ogImage、canonicalUrl、language、Web Manifest を返します。" data-ko="한 번의 GET 호출로 고해상도 파비콘과 title, siteName, description, themeColor, ogImage, canonicalUrl, language, 웹 매니페스트를 반환합니다." data-es="Devuelve en una sola llamada JSON el favicon de mayor resolución junto con title, siteName, description, themeColor, ogImage, canonicalUrl, language y web manifest.">Returns a site's highest-resolution favicon plus title, siteName, description, themeColor, ogImage, canonicalUrl, language, and web app manifest metadata in one cached JSON call.</p>
+                        <div class="code-block mb-4">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl "https://favicondl.com/api/brand?url=github.com&amp;size=128"</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Batch API Section -->
+                <section id="batch-api" class="mb-12">
+                    <div class="bg-white rounded-lg shadow-sm p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4" data-en="Batch Extraction API (POST /api/batch)" data-zh="批量提取接口（POST /api/batch）" data-ja="一括抽出 API (POST /api/batch)" data-ko="일괄 추출 API (POST /api/batch)" data-es="API por lotes (POST /api/batch)">Batch Extraction API (POST /api/batch)</h2>
+                        <p class="text-gray-600 mb-4" data-en="Extract favicons or full brand kits for multiple domains in one POST request (up to 10/call on Free, 25/call on Pro, 50/call on Scale). Pass your key via X-Api-Key." data-zh="单次 POST 请求批量提取多个域名（免费版每次 10 个，Pro 每次 25 个，Scale 每次 50 个），可通过 X-Api-Key 请求头传入密钥。" data-ja="1 回の POST で複数ドメインを一括抽出（無料 10 件、Pro 25 件、Scale 50 件）。X-Api-Key ヘッダー対応。" data-ko="단일 POST 요청으로 여러 도메인을 일괄 추출합니다(무료 10개, Pro 25개, Scale 50개). X-Api-Key 헤더 지원." data-es="Extrae varios dominios en una petición POST (10 gratis, 25 Pro, 50 Scale). Envía tu clave con X-Api-Key.">Extract favicons or full brand kits for multiple domains in one POST request (up to 10/call on Free, 25/call on Pro, 50/call on Scale). Pass your key via X-Api-Key.</p>
+                        <div class="code-block mb-4">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl -X POST "https://favicondl.com/api/batch" \
+  -H "Content-Type: application/json" \
+  -H "X-Api-Key: YOUR_API_KEY" \
+  -d '{"urls":["github.com","stripe.com"],"mode":"brand","size":128}'</code></pre>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- Rate Limits Section -->
                 <section id="openapi-mcp" class="mb-12">
                     <div class="bg-white rounded-lg shadow-sm p-8">
-                        <h2 class="text-2xl font-bold text-gray-900 mb-6">OpenAPI spec and MCP server</h2>
-                        <ul class="text-gray-700 space-y-3">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6" data-en="Hosted Remote MCP &amp; OpenAPI" data-zh="云端远端 MCP 与 OpenAPI" data-ja="ホスト型 MCP と OpenAPI" data-ko="호스팅 원격 MCP 및 OpenAPI" data-es="MCP remoto alojado y OpenAPI">Hosted Remote MCP &amp; OpenAPI</h2>
+                        <ul class="text-gray-700 space-y-3 mb-4">
+                            <li><strong>Hosted Remote MCP (Streamable HTTP):</strong> <code>https://favicondl.com/mcp</code> — zero npm install; exposes <code>extract_favicon</code> and <code>extract_brand</code> for Claude, Cursor, and Windsurf.</li>
                             <li><strong>OpenAPI 3 spec:</strong> <a href="/openapi.yaml" class="text-blue-600 hover:underline">https://favicondl.com/openapi.yaml</a> — import it into Postman, Insomnia or a client generator.</li>
-                            <li><strong>MCP server:</strong> <a href="https://github.com/sweesama/favicondl.com/tree/main/mcp" class="text-blue-600 hover:underline" rel="noopener">favicondl MCP</a> (registry name <code>io.github.sweesama/favicondl</code>) exposes an <code>extract_favicon</code> tool so Claude, Cursor and other MCP clients can fetch icons.</li>
+                            <li><strong>Local MCP package:</strong> <a href="https://github.com/sweesama/favicondl.com/tree/main/mcp" class="text-blue-600 hover:underline" rel="noopener">favicondl MCP</a> (<code>io.github.sweesama/favicondl</code>).</li>
                         </ul>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-json">{
+  "mcpServers": {
+    "favicondl": {
+      "type": "streamable-http",
+      "url": "https://favicondl.com/mcp",
+      "headers": { "X-Api-Key": "YOUR_FREE_OR_PRO_KEY" }
+    }
+  }
+}</code></pre>
+                        </div>
                     </div>
                 </section>
 
                 <section id="rate-limits" class="mb-12">
                     <div class="bg-white rounded-lg shadow-sm p-8">
-                        <h2 class="text-2xl font-bold text-gray-900 mb-6" data-en="Rate Limits" data-zh="使用限制">Rate
-                            Limits</h2>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6" data-en="Rate Limits &amp; Plans" data-zh="限流与套餐配额" data-ja="レート制限とプラン" data-ko="요청 제한 및 요금제" data-es="Límites de tasa y planes">Rate Limits &amp; Plans</h2>
 
-                        <div class="space-y-6">
+                        <div class="space-y-4 text-sm text-gray-700">
                             <div class="bg-green-50 border border-green-200 rounded-lg p-4">
-                                <div class="flex items-center mb-2">
-                                    <svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                    </svg>
-                                    <h3 class="font-semibold text-green-900" data-en="Free" data-zh="免费使用">Free</h3>
-                                </div>
-                                <p class="text-green-700 text-sm" data-en="No registration required, completely free to use all features" data-zh="无需注册，完全免费使用所有功能">No registration required, completely free to use all
-                                    features</p>
-                            </div>
-
-                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                                <div class="flex items-center mb-2">
-                                    <svg class="w-5 h-5 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                    </svg>
-                                    <h3 class="font-semibold text-yellow-900" data-en="Fair use" data-zh="合理使用" data-ja="フェアユース" data-ko="공정 사용" data-es="Uso razonable">Fair use</h3>
-                                </div>
-                                <ul class="text-yellow-700 text-sm space-y-1">
-                                    <li>• <span data-en="There is no API key and no fixed published quota" data-zh="没有 API key，也没有公布固定配额" data-ja="API キーはなく、公開された固定の上限もありません" data-ko="API 키가 없으며 공개된 고정 할당량도 없습니다" data-es="No hay API key ni una cuota fija publicada">There is no API key and no fixed published quota</span></li>
-                                    <li>• <span data-en="Icons found on the site are cached at the edge for 24 hours; Google/DuckDuckGo fallbacks for 10 minutes" data-zh="从网站本身找到的图标在边缘节点缓存 24 小时；回退到 Google/DuckDuckGo 的结果缓存 10 分钟" data-ja="サイトで見つかったアイコンはエッジで 24 時間、Google/DuckDuckGo へのフォールバックは 10 分間キャッシュされます" data-ko="사이트에서 찾은 아이콘은 엣지에서 24시간, Google/DuckDuckGo 대체 결과는 10분간 캐시됩니다" data-es="Los iconos encontrados en el sitio se guardan en caché en el edge 24 horas; los resultados de Google/DuckDuckGo, 10 minutos">Icons found on the site are cached at the edge for 24 hours; Google/DuckDuckGo fallbacks for 10 minutes</span></li>
-                                    <li>• <span data-en="Please cache icons on your side and avoid bulk crawling" data-zh="请在你自己的系统中缓存图标，避免批量抓取" data-ja="アイコンはご自身の側でキャッシュし、大量のクロールは避けてください" data-ko="아이콘은 직접 캐시하고 대량 크롤링은 피해 주세요" data-es="Guarda en caché los iconos por tu cuenta y evita el rastreo masivo">Please cache icons on your side and avoid bulk crawling</span></li>
-                                </ul>
+                                <h3 class="font-semibold text-green-900 mb-1" data-en="Anonymous &amp; Free Key" data-zh="匿名与免费 API Key" data-ja="匿名 / 無料 API キー" data-ko="익명 및 무료 API 키" data-es="Anónimo y clave gratuita">Anonymous &amp; Free Key</h3>
+                                <p class="text-green-800" data-en="Anonymous external callers get 60 uncached req/min. Claim a Free Developer Key for 300 uncached req/min (and up to 10 domains per /api/batch). Edge cache hits (24h for site icons, 10m for fallbacks) are unlimited." data-zh="匿名外部调用限流 60 次/分钟（未命中缓存）；免费领取 API Key 可提升至 300 次/分钟（及 /api/batch 每次 10 个域名）。边缘缓存命中（站点图标 24 小时、兜底 10 分钟）不计入配额。" data-ja="匿名リクエストは未キャッシュ 60回/分。無料キー取得で 300回/分（/api/batch 最大10件）に拡張。CDN キャッシュヒットは無制限です。" data-ko="익명 호출은 캐시 미적중 기준 분당 60회, 무료 API 키 발급 시 분당 300회(/api/batch 최대 10개)까지 허용되며 CDN 캐시 히트는 무제한입니다." data-es="Las llamadas anónimas tienen 60 req/min sin caché; con clave gratuita subes a 300 req/min (10 dominios por /api/batch). Los aciertos de caché CDN son ilimitados.">Anonymous external callers get 60 uncached req/min. Claim a Free Developer Key for 300 uncached req/min (and up to 10 domains per /api/batch). Edge cache hits (24h for site icons, 10m for fallbacks) are unlimited.</p>
                             </div>
 
                             <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                                <div class="flex items-center mb-2">
-                                    <svg class="w-5 h-5 text-blue-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
-                                    </svg>
-                                    <h3 class="font-semibold text-blue-900" data-en="Commercial Use" data-zh="商业使用">
-                                        Commercial Use</h3>
-                                </div>
-                                <p class="text-blue-700 text-sm" data-en="There is no paid tier or SLA. For high-volume or business-critical use, store the icons you need in your own storage." data-zh="没有付费套餐，也没有 SLA。如果是高频或关键业务使用，请把需要的图标保存到你自己的存储中。" data-ja="有料プランや SLA はありません。大量利用や業務上重要な用途では、必要なアイコンをご自身のストレージに保存してください。" data-ko="유료 요금제나 SLA는 없습니다. 대량 사용이나 중요한 업무 용도라면 필요한 아이콘을 자체 저장소에 보관하세요." data-es="No hay plan de pago ni SLA. Para un uso intensivo o crítico, guarda los iconos que necesites en tu propio almacenamiento.">There is no paid tier or SLA. For high-volume or business-critical use, store the icons you need in your own storage.</p>
+                                <h3 class="font-semibold text-blue-900 mb-1" data-en="Pro ($19/mo) &amp; Scale ($49/mo)" data-zh="Pro（$19/月）与 Scale（$49/月）" data-ja="Pro（$19/月）と Scale（$49/月）" data-ko="Pro($19/월) 및 Scale($49/월)" data-es="Pro ($19/mes) y Scale ($49/mes)">Pro ($19/mo) &amp; Scale ($49/mo)</h3>
+                                <p class="text-blue-800"><span data-en="Pro unlocks 2,000 uncached req/min (25/call batch) and Scale unlocks 10,000 uncached req/min (50/call batch) with instant automated Stripe provisioning." data-zh="Pro 提供 2,000 次/分钟（单批 25 个域名），Scale 提供 10,000 次/分钟（单批 50 个域名），Stripe 付款后秒级自动签发升级密钥。" data-ja="Pro は 2,000回/分（バッチ25件）、Scale は 10,000回/分（バッチ50件）を Stripe 決済後に自動付与します。" data-ko="Pro는 분당 2,000회(배치 25개), Scale은 분당 10,000회(배치 50개)를 제공하며 Stripe 결제 즉시 자동 발급됩니다." data-es="Pro ofrece 2.000 req/min (25 por lote) y Scale 10.000 req/min (50 por lote) con emisión automática tras pagar con Stripe.">Pro unlocks 2,000 uncached req/min (25/call batch) and Scale unlocks 10,000 uncached req/min (50/call batch) with instant automated Stripe provisioning.</span> <a href="/pricing" class="font-semibold underline text-blue-900" data-en="View Pricing &amp; Claim Key →" data-zh="查看定价与领取 Key →" data-ja="料金とキー発行へ →" data-ko="요금제 및 키 발급 보기 →" data-es="Ver precios y clave →">View Pricing &amp; Claim Key →</a></p>
                             </div>
                         </div>
                     </div>

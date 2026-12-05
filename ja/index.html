@@ -529,6 +529,7 @@
                 <a href="/favicon-checker" class="nav-link">チェック</a>
                 <a href="/ja/blog/favicon-best-size-2026.html" class="nav-link">サイズ</a>
                 <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <a href="/pricing" class="nav-link">料金</a>
                 <div class="lang-dropdown">
                     <button id="lang-toggle" class="lang-btn">
                         <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:20px;height:20px;">
@@ -1063,6 +1064,117 @@ with open("icon.png", "wb") as f:
         </div>
     </section>
 
+    <!-- Interactive Brand Kit API Preview & Sponsor Slot -->
+    <section id="brand-kit-demo" class="py-14 px-6 border-t border-gray-100 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">新機能 · BRAND KIT API &amp; MCP</span>
+                    <h2 class="text-2xl font-semibold text-gray-900">Brand Kit 抽出をライブで試す</h2>
+                    <p class="text-sm text-gray-500 mt-1">1 回の GET リクエストで高解像度アイコン、サイト名、テーマカラー、OG 画像、マニフェストをまとめて取得。</p>
+                </div>
+                <div class="flex items-center gap-3 text-sm shrink-0">
+                    <a href="/documentation.html#brand-api" class="text-blue-600 hover:underline font-medium">API ドキュメント →</a>
+                    <a href="/pricing" class="px-3.5 py-1.5 rounded-full bg-gray-900 text-white font-medium hover:bg-gray-800 transition-colors">無料キーを取得</a>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5">
+                <form id="brand-demo-form" class="flex flex-col sm:flex-row gap-3 mb-4">
+                    <input id="brand-demo-input" type="text" value="github.com" placeholder="github.com" class="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button id="brand-demo-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">/api/brand を試す</button>
+                </form>
+
+                <div id="brand-demo-card" class="hidden bg-white border border-gray-200 rounded-xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+                        <img id="brand-demo-icon" src="" alt="Brand icon" width="48" height="48" class="w-12 h-12 rounded-xl border border-gray-100 bg-gray-50 object-contain p-1">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 id="brand-demo-title" class="text-base font-semibold text-gray-900 truncate"></h3>
+                                <span id="brand-demo-color-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gray-100 text-xs font-mono text-gray-700">
+                                    <span id="brand-demo-color-dot" class="w-2.5 h-2.5 rounded-full border border-black/10"></span>
+                                    <span id="brand-demo-color-text"></span>
+                                </span>
+                            </div>
+                            <p id="brand-demo-desc" class="text-xs text-gray-500 mt-1 line-clamp-2"></p>
+                        </div>
+                    </div>
+                    <pre id="brand-demo-json" class="p-3.5 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto font-mono max-h-52"></pre>
+                </div>
+            </div>
+
+            <!-- Subtle Native Sponsor Slot -->
+            <div id="sponsor-slot" class="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 py-3.5 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 text-sm">
+                <div class="flex items-center gap-2.5 text-gray-600">
+                    <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700 text-xs font-semibold uppercase tracking-wide">スポンサー</span>
+                    <span>FaviconDL トップページで開発者や AI ビルダーに直接アプローチ（月額 $149）。</span>
+                </div>
+                <a href="/sponsor" class="text-blue-600 hover:underline font-medium shrink-0">詳細を見る →</a>
+            </div>
+        </div>
+        <script>
+            (function () {
+                const form = document.getElementById('brand-demo-form');
+                const input = document.getElementById('brand-demo-input');
+                const btn = document.getElementById('brand-demo-btn');
+                const card = document.getElementById('brand-demo-card');
+                const iconEl = document.getElementById('brand-demo-icon');
+                const titleEl = document.getElementById('brand-demo-title');
+                const descEl = document.getElementById('brand-demo-desc');
+                const colorPill = document.getElementById('brand-demo-color-pill');
+                const colorDot = document.getElementById('brand-demo-color-dot');
+                const colorText = document.getElementById('brand-demo-color-text');
+                const jsonEl = document.getElementById('brand-demo-json');
+                if (!form) return;
+
+                async function runDemo(domain) {
+                    const clean = (domain || '').trim();
+                    if (!clean) return;
+                    btn.disabled = true;
+                    try {
+                        const res = await fetch('/api/brand?url=' + encodeURIComponent(clean) + '&size=128');
+                        const data = await res.json();
+                        card.classList.remove('hidden');
+                        if (data.ok && data.favicon) {
+                            iconEl.src = data.favicon.proxyUrl || data.favicon.iconUrl || '';
+                            titleEl.textContent = data.siteName || data.title || data.domain || clean;
+                            descEl.textContent = data.description || data.pageUrl || '';
+                            if (data.themeColor) {
+                                colorDot.style.backgroundColor = data.themeColor;
+                                colorText.textContent = data.themeColor;
+                                colorPill.classList.remove('hidden');
+                            } else {
+                                colorPill.classList.add('hidden');
+                            }
+                        } else {
+                            titleEl.textContent = clean;
+                            descEl.textContent = data.error || 'Request failed';
+                            colorPill.classList.add('hidden');
+                        }
+                        jsonEl.textContent = JSON.stringify({
+                            domain: data.domain,
+                            siteName: data.siteName,
+                            title: data.title,
+                            themeColor: data.themeColor,
+                            ogImage: data.ogImage,
+                            favicon: data.favicon ? { iconUrl: data.favicon.iconUrl, proxyUrl: data.favicon.proxyUrl, format: data.favicon.format } : null,
+                        }, null, 2);
+                    } catch {
+                        card.classList.remove('hidden');
+                        jsonEl.textContent = 'Network error fetching /api/brand';
+                    } finally {
+                        btn.disabled = false;
+                    }
+                }
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    runDemo(input.value);
+                });
+            })();
+        </script>
+    </section>
+
     <!-- CTA -->
     <section class="py-16 px-6 bg-gray-50">
         <div class="max-w-3xl mx-auto text-center">
@@ -1091,6 +1203,8 @@ with open("icon.png", "wb") as f:
                 <a href="/ja/blog/favicon-best-size-2026.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Dimensions</a>
                 <a href="/ja/favicon/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Site icons</a>
                 <a href="/ja/blog/png-to-favicon.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">PNG to favicon</a>
+                <a href="/pricing" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Pricing</a>
+                <a href="/sponsor" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Sponsor</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
             </div>
             <a href="https://fazier.com/launches/favicondl" target="_blank" rel="noopener" class="inline-flex opacity-80 hover:opacity-100 transition-opacity"><img src="https://fazier.com/api/v1/public/badges/launch_badges.svg?badge_type=featured&amp;theme=neutral" alt="favicondl featured on Fazier" width="135" height="32" style="height:32px;width:auto" loading="lazy" decoding="async"></a>

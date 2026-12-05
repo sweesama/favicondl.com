@@ -300,6 +300,7 @@
                 <a href="/es/documentation.html" class="nav-link" style="color:#0071e3;">Documentación</a>
                 <a href="/es/tools.html" class="nav-link">Herramientas</a>
                 <a href="/es/blog/" class="nav-link">Blog</a>
+                <a href="/pricing" class="nav-link">Precios</a>
                 <div class="lang-dropdown">
                     <button id="lang-toggle" class="lang-btn">
                         <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:20px;height:20px;">
@@ -330,6 +331,7 @@
                 <a href="/es/documentation.html" class="nav-link block px-3 py-2 rounded-md text-base" style="color:#0071e3;">Documentación</a>
                 <a href="/es/tools.html" class="nav-link block px-3 py-2 rounded-md text-base">Herramientas</a>
                 <a href="/es/blog/" class="nav-link block px-3 py-2 rounded-md text-base">Blog</a>
+                <a href="/pricing" class="nav-link block px-3 py-2 rounded-md text-base">Precios</a>
                 <div class="lang-mobile-group"><a href="/documentation.html" class="lang-mobile-btn" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
                     <a href="/zh/documentation.html" class="lang-mobile-btn" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
                     <a href="/ja/documentation.html" class="lang-mobile-btn" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
@@ -367,6 +369,15 @@
                             </li>
                             <li>
                                 <a href="#endpoints" class="text-gray-600 hover:text-blue-600 text-sm block py-1">Endpoints</a>
+                            </li>
+                            <li>
+                                <a href="#brand-api" class="text-gray-600 hover:text-blue-600 text-sm block py-1">API Brand Kit</a>
+                            </li>
+                            <li>
+                                <a href="#batch-api" class="text-gray-600 hover:text-blue-600 text-sm block py-1">API por lotes</a>
+                            </li>
+                            <li>
+                                <a href="#openapi-mcp" class="text-gray-600 hover:text-blue-600 text-sm block py-1">MCP alojado y OpenAPI</a>
                             </li>
                             <li>
                                 <a href="#parameters" class="text-gray-600 hover:text-blue-600 text-sm block py-1">Parámetros</a>
@@ -838,54 +849,67 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
                     </div>
                 </section>
 
+                <!-- Brand Kit API Section -->
+                <section id="brand-api" class="mb-12">
+                    <div class="bg-white rounded-lg shadow-sm p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">API Brand Kit (GET /api/brand)</h2>
+                        <p class="text-gray-600 mb-4">Devuelve en una sola llamada JSON el favicon de mayor resolución junto con title, siteName, description, themeColor, ogImage, canonicalUrl, language y web manifest.</p>
+                        <div class="code-block mb-4">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl "https://favicondl.com/api/brand?url=github.com&amp;size=128"</code></pre>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Batch API Section -->
+                <section id="batch-api" class="mb-12">
+                    <div class="bg-white rounded-lg shadow-sm p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">API por lotes (POST /api/batch)</h2>
+                        <p class="text-gray-600 mb-4">Extrae varios dominios en una petición POST (10 gratis, 25 Pro, 50 Scale). Envía tu clave con X-Api-Key.</p>
+                        <div class="code-block mb-4">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl -X POST "https://favicondl.com/api/batch" \
+  -H "Content-Type: application/json" \
+  -H "X-Api-Key: YOUR_API_KEY" \
+  -d '{"urls":["github.com","stripe.com"],"mode":"brand","size":128}'</code></pre>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- Rate Limits Section -->
                 <section id="openapi-mcp" class="mb-12">
                     <div class="bg-white rounded-lg shadow-sm p-8">
-                        <h2 class="text-2xl font-bold text-gray-900 mb-6">OpenAPI spec and MCP server</h2>
-                        <ul class="text-gray-700 space-y-3">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">MCP remoto alojado y OpenAPI</h2>
+                        <ul class="text-gray-700 space-y-3 mb-4">
+                            <li><strong>Hosted Remote MCP (Streamable HTTP):</strong> <code>https://favicondl.com/mcp</code> — zero npm install; exposes <code>extract_favicon</code> and <code>extract_brand</code> for Claude, Cursor, and Windsurf.</li>
                             <li><strong>OpenAPI 3 spec:</strong> <a href="/openapi.yaml" class="text-blue-600 hover:underline">https://favicondl.com/openapi.yaml</a> — import it into Postman, Insomnia or a client generator.</li>
-                            <li><strong>MCP server:</strong> <a href="https://github.com/sweesama/favicondl.com/tree/main/mcp" class="text-blue-600 hover:underline" rel="noopener">favicondl MCP</a> (registry name <code>io.github.sweesama/favicondl</code>) exposes an <code>extract_favicon</code> tool so Claude, Cursor and other MCP clients can fetch icons.</li>
+                            <li><strong>Local MCP package:</strong> <a href="https://github.com/sweesama/favicondl.com/tree/main/mcp" class="text-blue-600 hover:underline" rel="noopener">favicondl MCP</a> (<code>io.github.sweesama/favicondl</code>).</li>
                         </ul>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-json">{
+  "mcpServers": {
+    "favicondl": {
+      "type": "streamable-http",
+      "url": "https://favicondl.com/mcp",
+      "headers": { "X-Api-Key": "YOUR_FREE_OR_PRO_KEY" }
+    }
+  }
+}</code></pre>
+                        </div>
                     </div>
                 </section>
 
                 <section id="rate-limits" class="mb-12">
                     <div class="bg-white rounded-lg shadow-sm p-8">
-                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Límites de uso</h2>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Límites de tasa y planes</h2>
 
-                        <div class="space-y-6">
+                        <div class="space-y-4 text-sm text-gray-700">
                             <div class="bg-green-50 border border-green-200 rounded-lg p-4">
-                                <div class="flex items-center mb-2">
-                                    <svg class="w-5 h-5 text-green-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                                    </svg>
-                                    <h3 class="font-semibold text-green-900">Gratis</h3>
-                                </div>
-                                <p class="text-green-700 text-sm">Sin registro necesario, completamente gratis para usar todas las funciones</p>
-                            </div>
-
-                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                                <div class="flex items-center mb-2">
-                                    <svg class="w-5 h-5 text-yellow-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                                    </svg>
-                                    <h3 class="font-semibold text-yellow-900">Uso razonable</h3>
-                                </div>
-                                <ul class="text-yellow-700 text-sm space-y-1">
-                                    <li>• <span>No hay API key ni una cuota fija publicada</span></li>
-                                    <li>• <span>Los iconos encontrados en el sitio se guardan en caché en el edge 24 horas; los resultados de Google/DuckDuckGo, 10 minutos</span></li>
-                                    <li>• <span>Guarda en caché los iconos por tu cuenta y evita el rastreo masivo</span></li>
-                                </ul>
+                                <h3 class="font-semibold text-green-900 mb-1">Anónimo y clave gratuita</h3>
+                                <p class="text-green-800">Las llamadas anónimas tienen 60 req/min sin caché; con clave gratuita subes a 300 req/min (10 dominios por /api/batch). Los aciertos de caché CDN son ilimitados.</p>
                             </div>
 
                             <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                                <div class="flex items-center mb-2">
-                                    <svg class="w-5 h-5 text-blue-400 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
-                                    </svg>
-                                    <h3 class="font-semibold text-blue-900">Uso comercial</h3>
-                                </div>
-                                <p class="text-blue-700 text-sm">No hay plan de pago ni SLA. Para un uso intensivo o crítico, guarda los iconos que necesites en tu propio almacenamiento.</p>
+                                <h3 class="font-semibold text-blue-900 mb-1">Pro ($19/mes) y Scale ($49/mes)</h3>
+                                <p class="text-blue-800"><span>Pro ofrece 2.000 req/min (25 por lote) y Scale 10.000 req/min (50 por lote) con emisión automática tras pagar con Stripe.</span> <a href="/pricing" class="font-semibold underline text-blue-900">Ver precios y clave →</a></p>
                             </div>
                         </div>
                     </div>
@@ -906,6 +930,8 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
                 <a href="/es/tools.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Herramientas</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/bulk-favicon-downloader.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Descarga masiva</a>
+                <a href="/pricing" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Pricing</a>
+                <a href="/sponsor" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Sponsor</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
             </div>
         </div>

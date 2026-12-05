@@ -552,6 +552,7 @@
                 <a href="/favicon-checker" class="nav-link" data-en="Checker" data-zh="检查" data-ja="チェック" data-ko="검사" data-es="Comprobar">Checker</a>
                 <a href="/blog/favicon-best-size-2026.html" class="nav-link" data-en="Dimensions" data-zh="尺寸" data-ja="サイズ" data-ko="크기" data-es="Tamaño">Dimensions</a>
                 <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/pricing" class="nav-link" data-en="Pricing" data-zh="定价" data-ja="料金" data-ko="요금" data-es="Precios">Pricing</a>
                 <div class="lang-dropdown">
                     <button id="lang-toggle" class="lang-btn">
                         <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:20px;height:20px;">
@@ -1131,6 +1132,117 @@ with open("icon.png", "wb") as f:
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- Interactive Brand Kit API Preview & Sponsor Slot -->
+    <section id="brand-kit-demo" class="py-14 px-6 border-t border-gray-100 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1" data-en="NEW · BRAND KIT API &amp; MCP" data-zh="新能力 · BRAND KIT API 与 MCP" data-ja="新機能 · BRAND KIT API &amp; MCP" data-ko="신규 · BRAND KIT API 및 MCP" data-es="NUEVO · BRAND KIT API y MCP">NEW · BRAND KIT API &amp; MCP</span>
+                    <h2 class="text-2xl font-semibold text-gray-900" data-en="Try Brand Kit Extraction Live" data-zh="在线体验网站 Brand Kit 提取" data-ja="Brand Kit 抽出をライブで試す" data-ko="Brand Kit 추출 실시간 체험" data-es="Prueba la extracción de Brand Kit en vivo">Try Brand Kit Extraction Live</h2>
+                    <p class="text-sm text-gray-500 mt-1" data-en="Fetch the sharpest icon alongside siteName, themeColor, title, description, ogImage, and web manifest in one GET call." data-zh="一次 GET 请求同时获取高清图标与站点名称、主题色、标题、描述、OG 图及 Web Manifest。" data-ja="1 回の GET リクエストで高解像度アイコン、サイト名、テーマカラー、OG 画像、マニフェストをまとめて取得。" data-ko="한 번의 GET 요청으로 고해상도 아이콘, 사이트 이름, 테마 색상, OG 이미지, 웹 매니페스트를 가져옵니다." data-es="Obtén el icono de mayor resolución junto con siteName, themeColor, título, descripción, ogImage y manifest en una sola llamada.">Fetch the sharpest icon alongside siteName, themeColor, title, description, ogImage, and web manifest in one GET call.</p>
+                </div>
+                <div class="flex items-center gap-3 text-sm shrink-0">
+                    <a href="/documentation.html#brand-api" class="text-blue-600 hover:underline font-medium" data-en="API Docs →" data-zh="API 文档 →" data-ja="API ドキュメント →" data-ko="API 문서 →" data-es="Docs de API →">API Docs →</a>
+                    <a href="/pricing" class="px-3.5 py-1.5 rounded-full bg-gray-900 text-white font-medium hover:bg-gray-800 transition-colors" data-en="Get Free Key" data-zh="免费领 Key" data-ja="無料キーを取得" data-ko="무료 키 발급" data-es="Obtener clave gratis">Get Free Key</a>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5">
+                <form id="brand-demo-form" class="flex flex-col sm:flex-row gap-3 mb-4">
+                    <input id="brand-demo-input" type="text" value="github.com" placeholder="github.com" class="flex-1 px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button id="brand-demo-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors" data-en="Inspect /api/brand" data-zh="请求 /api/brand" data-ja="/api/brand を試す" data-ko="/api/brand 테스트" data-es="Probar /api/brand">Inspect /api/brand</button>
+                </form>
+
+                <div id="brand-demo-card" class="hidden bg-white border border-gray-200 rounded-xl p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+                        <img id="brand-demo-icon" src="" alt="Brand icon" width="48" height="48" class="w-12 h-12 rounded-xl border border-gray-100 bg-gray-50 object-contain p-1">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 id="brand-demo-title" class="text-base font-semibold text-gray-900 truncate"></h3>
+                                <span id="brand-demo-color-pill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gray-100 text-xs font-mono text-gray-700">
+                                    <span id="brand-demo-color-dot" class="w-2.5 h-2.5 rounded-full border border-black/10"></span>
+                                    <span id="brand-demo-color-text"></span>
+                                </span>
+                            </div>
+                            <p id="brand-demo-desc" class="text-xs text-gray-500 mt-1 line-clamp-2"></p>
+                        </div>
+                    </div>
+                    <pre id="brand-demo-json" class="p-3.5 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto font-mono max-h-52"></pre>
+                </div>
+            </div>
+
+            <!-- Subtle Native Sponsor Slot -->
+            <div id="sponsor-slot" class="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 px-5 py-3.5 rounded-xl border border-dashed border-gray-300 bg-gray-50/70 text-sm">
+                <div class="flex items-center gap-2.5 text-gray-600">
+                    <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-700 text-xs font-semibold uppercase tracking-wide" data-en="Sponsor" data-zh="赞助席位" data-ja="スポンサー" data-ko="스폰서" data-es="Patrocinio">Sponsor</span>
+                    <span data-en="Reach engineers and AI builders directly on the FaviconDL homepage ($149/mo)." data-zh="在 FaviconDL 首页直接触达全球开发者与 AI 构建者（$149/月）。" data-ja="FaviconDL トップページで開発者や AI ビルダーに直接アプローチ（月額 $149）。" data-ko="FaviconDL 홈페이지에서 개발자와 AI 빌더에게 직접 노출하세요(월 $149)." data-es="Llega a desarrolladores y creadores de IA en la portada de FaviconDL ($149/mes).">Reach engineers and AI builders directly on the FaviconDL homepage ($149/mo).</span>
+                </div>
+                <a href="/sponsor" class="text-blue-600 hover:underline font-medium shrink-0" data-en="Reserve slot →" data-zh="了解赞助 →" data-ja="詳細を見る →" data-ko="자세히 보기 →" data-es="Ver detalles →">Reserve slot →</a>
+            </div>
+        </div>
+        <script>
+            (function () {
+                const form = document.getElementById('brand-demo-form');
+                const input = document.getElementById('brand-demo-input');
+                const btn = document.getElementById('brand-demo-btn');
+                const card = document.getElementById('brand-demo-card');
+                const iconEl = document.getElementById('brand-demo-icon');
+                const titleEl = document.getElementById('brand-demo-title');
+                const descEl = document.getElementById('brand-demo-desc');
+                const colorPill = document.getElementById('brand-demo-color-pill');
+                const colorDot = document.getElementById('brand-demo-color-dot');
+                const colorText = document.getElementById('brand-demo-color-text');
+                const jsonEl = document.getElementById('brand-demo-json');
+                if (!form) return;
+
+                async function runDemo(domain) {
+                    const clean = (domain || '').trim();
+                    if (!clean) return;
+                    btn.disabled = true;
+                    try {
+                        const res = await fetch('/api/brand?url=' + encodeURIComponent(clean) + '&size=128');
+                        const data = await res.json();
+                        card.classList.remove('hidden');
+                        if (data.ok && data.favicon) {
+                            iconEl.src = data.favicon.proxyUrl || data.favicon.iconUrl || '';
+                            titleEl.textContent = data.siteName || data.title || data.domain || clean;
+                            descEl.textContent = data.description || data.pageUrl || '';
+                            if (data.themeColor) {
+                                colorDot.style.backgroundColor = data.themeColor;
+                                colorText.textContent = data.themeColor;
+                                colorPill.classList.remove('hidden');
+                            } else {
+                                colorPill.classList.add('hidden');
+                            }
+                        } else {
+                            titleEl.textContent = clean;
+                            descEl.textContent = data.error || 'Request failed';
+                            colorPill.classList.add('hidden');
+                        }
+                        jsonEl.textContent = JSON.stringify({
+                            domain: data.domain,
+                            siteName: data.siteName,
+                            title: data.title,
+                            themeColor: data.themeColor,
+                            ogImage: data.ogImage,
+                            favicon: data.favicon ? { iconUrl: data.favicon.iconUrl, proxyUrl: data.favicon.proxyUrl, format: data.favicon.format } : null,
+                        }, null, 2);
+                    } catch {
+                        card.classList.remove('hidden');
+                        jsonEl.textContent = 'Network error fetching /api/brand';
+                    } finally {
+                        btn.disabled = false;
+                    }
+                }
+
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    runDemo(input.value);
+                });
+            })();
+        </script>
     </section>
 
     <!-- CTA -->
