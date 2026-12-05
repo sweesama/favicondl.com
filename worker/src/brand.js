@@ -161,10 +161,10 @@ async function fetchManifestDetails(manifestUrl, pageUrl, timeoutMs) {
 }
 
 export async function extractBrand(targetInput, options = {}) {
-  const { size, timeoutMs = 8000, proxyBase = 'https://favicondl.com' } = options;
+  const { size, timeoutMs = 8000, proxyBase = 'https://favicondl.com/api/proxy', deps = {} } = options;
   const target = parseTarget(targetInput);
-  if (!target || !target.ok) {
-    return { ok: false, status: 400, error: (target && target.error) || 'Invalid URL' };
+  if (!target) {
+    return { ok: false, status: 400, error: 'Invalid URL or domain' };
   }
 
   let requestedSize;
@@ -175,10 +175,18 @@ export async function extractBrand(targetInput, options = {}) {
     }
   }
 
+  const trimmed = String(targetInput || '').trim();
+  const initialPageUrl = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)
+    ? trimmed
+    : `${target.protocol}//${trimmed.replace(/^\/+/, '')}`;
+
+  const runExtractFavicon = deps.extractFavicon || extractFavicon;
+  const runSafeFetch = deps.safeFetch || safeFetch;
+
   const started = Date.now();
   const [faviconRaw, pageRes] = await Promise.all([
-    extractFavicon(targetInput, { size: requestedSize, timeoutMs, proxyBase }),
-    safeFetch(target.url, {
+    runExtractFavicon(targetInput, { size: requestedSize, timeoutMs, proxyBase }),
+    runSafeFetch(initialPageUrl, {
       accept: ACCEPT_HTML,
       timeoutMs: Math.min(timeoutMs, 5500),
       maxBytes: MAX_HTML_BYTES,
@@ -195,7 +203,7 @@ export async function extractBrand(targetInput, options = {}) {
   }
 
   const favicon = attachSize(faviconRaw, requestedSize);
-  const finalPageUrl = (pageRes && pageRes.ok && pageRes.url) || favicon.pageUrl || target.url;
+  const finalPageUrl = (pageRes && pageRes.ok && pageRes.url) || favicon.pageUrl || initialPageUrl;
   const htmlText = pageRes && pageRes.ok && pageRes.body ? pageRes.body.toString('utf8') : '';
   const meta = htmlText ? parseBrandMeta(htmlText, finalPageUrl) : parseBrandMeta('', finalPageUrl);
 
@@ -271,7 +279,7 @@ export async function handleBrandRequest(request, url) {
   const result = await extractBrand(target, {
     size,
     timeoutMs: 8500,
-    proxyBase: url.origin,
+    proxyBase: `${url.origin}/api/proxy`,
   });
 
   if (!result || !result.ok) {

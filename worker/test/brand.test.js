@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { decodeHtmlEntities, parseBrandMeta } from '../src/brand.js';
+import { decodeHtmlEntities, parseBrandMeta, extractBrand } from '../src/brand.js';
 
 test('decodeHtmlEntities decodes named, decimal, and hex entities cleanly', () => {
   assert.equal(decodeHtmlEntities('Acme &amp; Co. &mdash; &#39;Fast&#39; &#x2764;'), 'Acme & Co. &mdash; \'Fast\' ❤');
@@ -51,4 +51,43 @@ test('parseBrandMeta handles reversed attribute order and og/twitter fallbacks',
   assert.equal(meta.ogImage, 'https://cdn.acme.test/social.jpg');
   assert.equal(meta.canonicalUrl, null);
   assert.equal(meta.manifestUrl, null);
+});
+
+test('extractBrand integrates parseTarget, favicon, and HTML metadata', async () => {
+  const bad = await extractBrand('localhost');
+  assert.equal(bad.ok, false);
+  assert.equal(bad.status, 400);
+
+  const good = await extractBrand('github.com', {
+    size: 128,
+    proxyBase: 'https://favicondl.com/api/proxy',
+    deps: {
+      extractFavicon: async (_input, opts) => ({
+        ok: true,
+        domain: 'github.com',
+        iconUrl: 'https://github.githubassets.com/favicons/favicon.svg',
+        proxyUrl: `${opts.proxyBase}?url=https%3A%2F%2Fgithub.githubassets.com%2Ffavicons%2Ffavicon.svg`,
+        source: 'html',
+        rel: 'icon',
+        format: 'svg',
+        width: null,
+        height: null,
+        vector: true,
+        pageUrl: 'https://github.com/',
+        candidates: [],
+      }),
+      safeFetch: async (fetchUrl) => ({
+        ok: true,
+        status: 200,
+        url: fetchUrl,
+        body: Buffer.from('<html lang="en"><head><title>GitHub</title><meta name="theme-color" content="#1e2327"></head></html>'),
+      }),
+    },
+  });
+
+  assert.equal(good.ok, true);
+  assert.equal(good.domain, 'github.com');
+  assert.equal(good.title, 'GitHub');
+  assert.equal(good.themeColor, '#1e2327');
+  assert.equal(good.favicon.proxyUrl, 'https://favicondl.com/api/proxy?url=https%3A%2F%2Fgithub.githubassets.com%2Ffavicons%2Ffavicon.svg&size=128');
 });

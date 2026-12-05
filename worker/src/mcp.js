@@ -163,7 +163,7 @@ export async function handleMcpRequest(request, _env, url, deps = {}) {
       });
     }
 
-    const proxyBase = `${url.origin}`;
+    const proxyBase = `${url.origin}/api/proxy`;
     const size = args.size;
 
     try {
