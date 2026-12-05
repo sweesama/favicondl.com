@@ -15,12 +15,18 @@ import extractHandler from '../../api/extract.js';
 import faviconHandler from '../../api/favicon.js';
 import proxyHandler from '../../api/proxy.js';
 import { runVercelHandler } from './vercel-adapter.js';
+import { handleBrandRequest } from './brand.js';
+import { handleMcpRequest } from './mcp.js';
+import { handleKeySignup, extractApiKeyFromRequest, lookupApiKey } from './keys.js';
 
 const API_ROUTES = {
   '/api/extract': extractHandler,
   '/api/favicon': faviconHandler,
   '/api/proxy': proxyHandler,
+  '/api/brand': { native: handleBrandRequest },
 };
+
+const SITE_HOSTS = new Set(['favicondl.com', 'www.favicondl.com']);
 
 // Statuses Vercel's CDN stored for function responses.
 const CACHEABLE_STATUS = new Set([200, 301, 302, 307, 308, 404, 410]);
@@ -211,11 +217,71 @@ function logApi(request, url, fields) {
   });
 }
 
+function isSiteRequest(request, url) {
+  const refererHost = hostOf(request.headers.get('referer'));
+  const originHost = hostOf(request.headers.get('origin'));
+  return (
+    (refererHost && (SITE_HOSTS.has(refererHost) || refererHost === url.host)) ||
+    (originHost && (SITE_HOSTS.has(originHost) || originHost === url.host))
+  );
+}
+
+async function resolveCallerTier(request, env, url, { allowKvLookup = true } = {}) {
+  if (isSiteRequest(request, url)) return 'site';
+  const rawKey = extractApiKeyFromRequest(request, url);
+  if (rawKey) {
+    if (!allowKvLookup) return 'keyed';
+    const record = await lookupApiKey(env, rawKey);
+    if (record) return record.tier || 'free';
+  }
+  return 'anon';
+}
+
+function buildCacheKey(url) {
+  const cacheUrl = new URL(url.toString());
+  cacheUrl.searchParams.delete('key');
+  return new Request(cacheUrl.toString(), { method: 'GET' });
+}
+
+function rateLimitResponse(tier) {
+  const isAnon = tier === 'anon';
+  const limitLabel = isAnon ? '60 uncached requests/min for anonymous callers' : '300 uncached requests/min';
+  return new Response(
+    JSON.stringify({
+      ok: false,
+      error: `Rate limit exceeded (${limitLabel}).`,
+      tier,
+      upgrade: 'Get a free API key (300 req/min) or Pro plan at https://favicondl.com/pricing',
+      pricingUrl: 'https://favicondl.com/pricing',
+    }),
+    {
+      status: 429,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'retry-after': '60',
+        'access-control-allow-origin': '*',
+        'cache-control': 'no-store',
+      },
+    },
+  );
+}
+
+async function enforceTieredRateLimit(request, env, _url, tier) {
+  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+  const useStandardLimiter = tier !== 'anon';
+  const limiter = useStandardLimiter ? env.API_LIMITER : (env.ANON_API_LIMITER || env.API_LIMITER);
+  if (!limiter) return null;
+  const { success } = await limiter.limit({ key: `${tier}:${ip}` });
+  if (!success) return rateLimitResponse(tier);
+  return null;
+}
+
 async function handleApi(request, env, ctx, url, handler) {
   const started = Date.now();
   const isGet = request.method === 'GET';
   const cache = caches.default;
-  const cacheKey = new Request(url.toString(), { method: 'GET' });
+  const cacheKey = buildCacheKey(url);
+  let callerTier = null;
 
   if (isGet) {
     const hit = await cache.match(cacheKey);
@@ -225,31 +291,24 @@ async function handleApi(request, env, ctx, url, handler) {
       if (original) res.headers.set('cache-control', original);
       res.headers.delete('x-origin-cache-control');
       res.headers.set('x-cache', 'HIT');
-      logApi(request, url, { status: res.status, cache: 'HIT', ms: Date.now() - started });
+      const hitTier = await resolveCallerTier(request, env, url, { allowKvLookup: false });
+      logApi(request, url, { status: res.status, cache: 'HIT', tier: hitTier, ms: Date.now() - started });
       return res;
     }
 
-    if (env.API_LIMITER) {
-      const key = request.headers.get('cf-connecting-ip') || 'unknown';
-      const { success } = await env.API_LIMITER.limit({ key });
-      if (!success) {
-        logApi(request, url, { status: 429, cache: 'MISS', ms: Date.now() - started });
-        return new Response(JSON.stringify({ ok: false, error: 'Too many requests' }), {
-          status: 429,
-          headers: {
-            'content-type': 'application/json; charset=utf-8',
-            'retry-after': '60',
-            'access-control-allow-origin': '*',
-            'cache-control': 'no-store',
-          },
-        });
-      }
+    callerTier = await resolveCallerTier(request, env, url, { allowKvLookup: true });
+    const limited = await enforceTieredRateLimit(request, env, url, callerTier);
+    if (limited) {
+      logApi(request, url, { status: 429, cache: 'MISS', tier: callerTier, ms: Date.now() - started });
+      return limited;
     }
   }
 
   let response;
   try {
-    response = await runVercelHandler(handler, request);
+    response = handler && handler.native
+      ? await handler.native(request, url)
+      : await runVercelHandler(handler, request);
   } catch (error) {
     console.error({ evt: 'api_error', route: url.pathname, message: String(error && error.message) });
     response = new Response(JSON.stringify({ ok: false, error: 'Internal error' }), {
@@ -269,7 +328,8 @@ async function handleApi(request, env, ctx, url, handler) {
 
   const res = new Response(response.body, response);
   res.headers.set('x-cache', 'MISS');
-  logApi(request, url, { status: res.status, cache: 'MISS', ms: Date.now() - started });
+  const missTier = callerTier || (await resolveCallerTier(request, env, url, { allowKvLookup: false }));
+  logApi(request, url, { status: res.status, cache: 'MISS', tier: missTier, ms: Date.now() - started });
   return res;
 }
 
@@ -282,6 +342,26 @@ export default {
     // www used to be redirected by Vercel; keep the same 301 once DNS points here.
     if (url.hostname === 'www.favicondl.com') {
       return Response.redirect(`https://favicondl.com${url.pathname}${url.search}`, 301);
+    }
+
+    if (url.pathname === '/api/keys') {
+      return applySiteHeaders(await handleKeySignup(request, env, url), url);
+    }
+
+    if (url.pathname === '/mcp') {
+      const started = Date.now();
+      let tier = 'anon';
+      if (request.method === 'POST') {
+        tier = await resolveCallerTier(request, env, url, { allowKvLookup: true });
+        const limited = await enforceTieredRateLimit(request, env, url, tier);
+        if (limited) {
+          logApi(request, url, { status: 429, cache: 'BYPASS', tier, ms: Date.now() - started });
+          return applySiteHeaders(limited, url);
+        }
+      }
+      const res = await handleMcpRequest(request, env, url);
+      logApi(request, url, { status: res.status, cache: 'BYPASS', tier, ms: Date.now() - started });
+      return applySiteHeaders(res, url);
     }
 
     const handler = API_ROUTES[url.pathname];

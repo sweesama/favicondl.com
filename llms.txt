@@ -72,3 +72,23 @@ async function fetchFavicon(url, size = 128) {
   return await response.blob();
 }
 ```
+
+## Website Brand & Metadata API (`/api/brand`)
+
+Fetch a domain's best favicon alongside its Open Graph / brand metadata in a single JSON call:
+
+- **URL**: `GET https://favicondl.com/api/brand?url={url}&size={size}`
+- **Returns**: `ok`, `domain`, `pageUrl`, `title`, `siteName`, `description`, `themeColor`, `ogImage`, `canonicalUrl`, `language`, `favicon` (same metadata object as `/api/extract`), `candidates`, and `manifest` (`url`, `name`, `shortName`, `themeColor`, `backgroundColor`, `iconCount`).
+
+## Hosted Remote MCP Server (`/mcp`)
+
+FaviconDL runs a zero-install Streamable HTTP MCP server at `https://favicondl.com/mcp`:
+
+- `GET https://favicondl.com/mcp` returns discovery metadata.
+- `POST https://favicondl.com/mcp` accepts MCP JSON-RPC 2.0 (`initialize`, `tools/list`, `tools/call`) exposing `extract_favicon` and `extract_brand`.
+
+## API Keys & Rate Limits (`/pricing`, `POST /api/keys`)
+
+- **Anonymous**: 60 uncached requests/minute; CDN cache hits are unlimited.
+- **Free Developer API Key** (`300 uncached requests/minute`): Claim instantly at https://favicondl.com/pricing or `POST https://favicondl.com/api/keys` with `{"email": "you@company.com", "project": "app"}`. Pass via `X-Api-Key: <key>` or `Authorization: Bearer <key>`.
+- **Pro & Scale Tiers**: Commercial plans and sponsorships are listed at https://favicondl.com/pricing and https://favicondl.com/sponsor.

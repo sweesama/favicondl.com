@@ -145,7 +145,101 @@ paths:
                         bytes: { type: integer }
         '400':
           description: Missing URL or invalid format
+        '429':
+          description: Rate limit exceeded (60 req/min anonymous; 300 req/min with free API key at /pricing)
         '502':
           description: Favicon discovery failed
         '504':
           description: Favicon discovery timed out
+
+  /api/brand:
+    get:
+      summary: Extract website brand kit (favicon + metadata + manifest)
+      description: >
+        Returns the domain's best verified favicon alongside title, siteName,
+        description, themeColor, ogImage, canonicalUrl, language, and web app manifest fields.
+        Supports optional X-Api-Key or Authorization Bearer key for 300 req/min limit.
+      operationId: extractBrand
+      parameters:
+        - name: url
+          in: query
+          required: true
+          description: Target domain or URL (e.g. github.com)
+          schema:
+            type: string
+        - name: size
+          in: query
+          required: false
+          description: Optional square PNG output side for the primary favicon proxyUrl (16..512).
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Brand kit metadata and favicon payload.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, domain, favicon]
+                properties:
+                  ok: { type: boolean }
+                  domain: { type: string }
+                  pageUrl: { type: string, nullable: true }
+                  title: { type: string, nullable: true }
+                  siteName: { type: string, nullable: true }
+                  description: { type: string, nullable: true }
+                  themeColor: { type: string, nullable: true }
+                  ogImage: { type: string, nullable: true }
+                  canonicalUrl: { type: string, nullable: true }
+                  language: { type: string, nullable: true }
+                  favicon: { type: object }
+                  candidates: { type: array }
+                  manifest: { type: object, nullable: true }
+        '400':
+          description: Missing or invalid url parameter
+        '429':
+          description: Rate limit exceeded
+        '502':
+          description: Extraction failed
+
+  /api/keys:
+    post:
+      summary: Issue a free FaviconDL developer API key
+      description: >
+        Self-serve signup returning a free API key (300 uncached req/min).
+        Also available interactively at https://favicondl.com/pricing.
+      operationId: createApiKey
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+                project: { type: string }
+      responses:
+        '201':
+          description: Free API key created
+        '400':
+          description: Invalid email or JSON payload
+        '409':
+          description: Email already has an issued API key
+        '429':
+          description: Too many signup attempts
+
+  /mcp:
+    get:
+      summary: Hosted Remote MCP discovery metadata
+      operationId: getMcpInfo
+      responses:
+        '200':
+          description: Streamable HTTP MCP endpoint metadata
+    post:
+      summary: Hosted Remote MCP JSON-RPC 2.0 endpoint
+      description: Exposes extract_favicon and extract_brand tools over Streamable HTTP MCP.
+      operationId: callMcp
+      responses:
+        '200':
+          description: JSON-RPC 2.0 response

@@ -1,0 +1,44 @@
+{
+  "title": "FaviconDL Batch Brand & Favicon Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target Domains or URLs",
+      "type": "array",
+      "description": "List of domains or URLs to extract favicons and brand kits from (e.g. github.com, stripe.com).",
+      "editor": "stringList",
+      "prefill": ["github.com", "stripe.com", "linear.app"]
+    },
+    "mode": {
+      "title": "Extraction Mode",
+      "type": "string",
+      "description": "Choose full brand kit (/api/brand) or favicon-only (/api/extract).",
+      "enum": ["brand", "favicon"],
+      "default": "brand",
+      "editor": "select"
+    },
+    "size": {
+      "title": "Target PNG Size",
+      "type": "integer",
+      "description": "Optional square PNG size (16, 32, 48, 64, 128, 180, 192, 256, 512). Leave empty for native size.",
+      "enum": [16, 32, 48, 64, 128, 180, 192, 256, 512]
+    },
+    "apiKey": {
+      "title": "FaviconDL API Key (Optional)",
+      "type": "string",
+      "description": "Free or Pro FaviconDL API key (300+ req/min) from https://favicondl.com/pricing.",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "concurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "description": "Parallel requests to FaviconDL API."
+    }
+  },
+  "required": ["urls"]
+}
