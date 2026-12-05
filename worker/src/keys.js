@@ -6,6 +6,8 @@
  *   - `email:<email>`  -> JSON `{ createdAt, tier }` (prevents re-issuing / leaking existing key)
  */
 
+import { sendKeyEmail } from './stripe.js';
+
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
   'access-control-allow-origin': '*',
@@ -50,7 +52,7 @@ export async function lookupApiKey(env, rawKey) {
   }
 }
 
-export async function handleKeySignup(request, env, _url) {
+export async function handleKeySignup(request, env, _url, deps = {}) {
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: JSON_HEADERS });
   }
@@ -133,12 +135,19 @@ export async function handleKeySignup(request, env, _url) {
     env.API_KEYS.put(`email:${email}`, JSON.stringify(emailRecord)),
   ]);
 
+  const mailRes = await sendKeyEmail(
+    env,
+    { to: email, apiKey, tier: 'free', rateLimit: '300 requests / minute' },
+    deps,
+  );
+
   return new Response(
     JSON.stringify({
       ok: true,
       apiKey,
       tier: 'free',
       rateLimit: '300 requests / minute',
+      emailed: Boolean(mailRes?.sent),
       usage: {
         header: 'X-Api-Key',
         exampleCurl: `curl -H "X-Api-Key: ${apiKey}" "https://favicondl.com/api/extract?url=github.com&format=json"`,
@@ -146,5 +155,127 @@ export async function handleKeySignup(request, env, _url) {
       },
     }),
     { status: 201, headers: JSON_HEADERS },
+  );
+}
+
+/**
+ * Recover a lost API key via Stripe session ID (7-day TTL) or email resend
+ * when RESEND_API_KEY is configured, without unauthenticated key disclosure.
+ */
+export async function handleKeyRecovery(request, env, _url, deps = {}) {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: JSON_HEADERS });
+  }
+
+  if (request.method !== 'POST') {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'Method not allowed. Use POST with JSON { email } or { sessionId }.' }),
+      { status: 405, headers: { ...JSON_HEADERS, allow: 'POST, OPTIONS' } },
+    );
+  }
+
+  if (!env || !env.API_KEYS) {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'API key storage is not configured on this environment.' }),
+      { status: 503, headers: JSON_HEADERS },
+    );
+  }
+
+  if (env.ANON_API_LIMITER) {
+    const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+    const { success } = await env.ANON_API_LIMITER.limit({ key: `recover:${ip}` });
+    if (!success) {
+      return new Response(
+        JSON.stringify({ ok: false, error: 'Too many recovery requests. Please wait a minute and try again.' }),
+        { status: 429, headers: { ...JSON_HEADERS, 'retry-after': '60' } },
+      );
+    }
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'Invalid JSON body.' }),
+      { status: 400, headers: JSON_HEADERS },
+    );
+  }
+
+  const sessionId = typeof body?.sessionId === 'string' ? body.sessionId.trim() : '';
+  const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+
+  if (sessionId) {
+    if (!sessionId.startsWith('cs_') || sessionId.length > 160) {
+      return new Response(
+        JSON.stringify({ ok: false, error: 'Invalid Stripe session ID. It should start with cs_.' }),
+        { status: 400, headers: JSON_HEADERS },
+      );
+    }
+
+    const record = await env.API_KEYS.get(`session:${sessionId}`, 'json');
+    if (record && record.apiKey) {
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          apiKey: record.apiKey,
+          tier: record.tier,
+          rateLimit: record.rateLimit,
+        }),
+        { status: 200, headers: JSON_HEADERS },
+      );
+    }
+
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        error: 'Session not found or expired (claims are kept for 7 days). Use email recovery below or contact sweeyeah@gmail.com.',
+      }),
+      { status: 404, headers: JSON_HEADERS },
+    );
+  }
+
+  if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+    return new Response(
+      JSON.stringify({ ok: false, error: 'Please provide a valid email address or Stripe session ID (cs_...).' }),
+      { status: 400, headers: JSON_HEADERS },
+    );
+  }
+
+  if (env.RESEND_API_KEY) {
+    const emailRecord = await env.API_KEYS.get(`email:${email}`, 'json');
+    if (emailRecord && emailRecord.key) {
+      const keyRecord = await env.API_KEYS.get(`key:${emailRecord.key}`, 'json');
+      const tier = keyRecord?.tier || emailRecord.tier || 'free';
+      const rateLimit = keyRecord?.rateLimitPerMinute
+        ? `${Number(keyRecord.rateLimitPerMinute).toLocaleString('en-US')} requests / minute`
+        : undefined;
+      await sendKeyEmail(
+        env,
+        { to: email, apiKey: emailRecord.key, tier, rateLimit, isRecovery: true },
+        deps,
+      );
+    }
+
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        emailed: true,
+        message: 'If an API key exists for that email, we have sent it to your inbox.',
+      }),
+      { status: 200, headers: JSON_HEADERS },
+    );
+  }
+
+  return new Response(
+    JSON.stringify({
+      ok: true,
+      emailed: false,
+      supportEmail: 'sweeyeah@gmail.com',
+      portalUrl: 'https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00',
+      mailtoUrl: `mailto:sweeyeah@gmail.com?subject=${encodeURIComponent('FaviconDL API Key Recovery')}&body=${encodeURIComponent(`Hi, please resend or rotate my FaviconDL API key for email: ${email}`)}`,
+      message: 'For security, keys are not displayed by email alone. Paste your Stripe session ID (cs_...) if you checked out within 7 days, or click below to email sweeyeah@gmail.com for a fast resend/rotation.',
+    }),
+    { status: 200, headers: JSON_HEADERS },
   );
 }

@@ -740,7 +740,7 @@ class FaviconTool {
         const normalized = this.cleanDomain(domain);
 
         const builtin = {
-            'chatgpt.com': 'https://chatgpt.com/cdn/assets/favicon-eex17e9e.ico',
+            'chatgpt.com': '/favicon/chatgpt/files/png-48x48-03.png',
         };
 
         if (normalized && builtin[normalized]) {

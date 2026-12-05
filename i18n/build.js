@@ -26,6 +26,8 @@ const PAGES = [
   'privacy.html',
   '404.html',
   'bulk-favicon-downloader.html',
+  'pricing.html',
+  'sponsor.html',
 ];
 
 // Long-form localized blocks: an element marked data-i18n-block="name" in an
@@ -161,7 +163,13 @@ function addContextualToolLink($) {
 }
 
 // ─── 语言切换器 HTML ──────────────────────────────
+const CLEAN_PAGE_PATHS = {
+  'pricing.html': '/pricing',
+  'sponsor.html': '/sponsor',
+};
+
 function pageToPath(page) {
+  if (CLEAN_PAGE_PATHS[page]) return CLEAN_PAGE_PATHS[page];
   if (page.endsWith('/index.html')) return '/' + page.replace('/index.html', '/');
   if (page === 'index.html') return '/';
   return '/' + page;
@@ -412,12 +420,12 @@ function switcherDropdown(currentLang, page) {
   const options = ALL_LANGS.map((lang) => {
     const href = languagePath(page, lang);
     const active = lang === currentLang ? ' active' : '';
-    return `<a href="${href}" class="lang-option${active}" style="text-decoration:none;"><img src="${flagUrl(lang)}" alt="${FLAGS[lang].name}" style="width:18px;height:18px;"><span>${FLAGS[lang].name}</span></a>`;
+    return `<a href="${href}" class="lang-option${active}" style="text-decoration:none;"><img src="${flagUrl(lang)}" alt="${FLAGS[lang].name}" decoding="async" style="width:18px;height:18px;"><span>${FLAGS[lang].name}</span></a>`;
   }).join('\n                        ');
 
   return `<div class="lang-dropdown">
                     <button id="lang-toggle" class="lang-btn">
-                        <img class="lang-flag" src="${flagUrl(currentLang)}" alt="${FLAGS[currentLang].name}" style="width:20px;height:20px;">
+                        <img class="lang-flag" src="${flagUrl(currentLang)}" alt="${FLAGS[currentLang].name}" decoding="async" style="width:20px;height:20px;">
                         <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                     </button>
                     <div id="lang-menu" class="lang-menu">
@@ -431,7 +439,7 @@ function switcherMobile(currentLang, page) {
   return ALL_LANGS.map((lang) => {
     const href = languagePath(page, lang);
     const active = lang === currentLang ? ' active' : '';
-    return `<a href="${href}" class="lang-mobile-btn${active}" style="text-decoration:none;"><img src="${flagUrl(lang)}" alt="${FLAGS[lang].name}" style="width:18px;height:18px;"><span>${FLAGS[lang].name}</span></a>`;
+    return `<a href="${href}" class="lang-mobile-btn${active}" style="text-decoration:none;"><img src="${flagUrl(lang)}" alt="${FLAGS[lang].name}" decoding="async" style="width:18px;height:18px;"><span>${FLAGS[lang].name}</span></a>`;
   }).join('\n                    ');
 }
 
@@ -462,8 +470,15 @@ function prefixLinks($, lang) {
     if (/^(https?:|mailto:|javascript:|#)/i.test(href)) return;
     // 构建可重复执行：先移除已有语言前缀，避免 /ja/zh/blog/... 这类路径。
     href = href.replace(/^\/(zh|ja|ko|es)(?=\/)/, '');
-    // 对 .html 链接和目录链接加语言前缀
-    if (href.endsWith('.html') || href === '/' || href.endsWith('/')) {
+    const baseHref = href.split(/[?#]/)[0];
+    // 对 .html 链接、目录链接以及 clean 路由 (/pricing, /sponsor) 加语言前缀
+    if (
+      baseHref.endsWith('.html') ||
+      baseHref === '/' ||
+      baseHref.endsWith('/') ||
+      baseHref === '/pricing' ||
+      baseHref === '/sponsor'
+    ) {
       const prefix = href.startsWith('/') ? `/${lang}` : `/${lang}/`;
       $(this).attr('href', prefix + href);
     }

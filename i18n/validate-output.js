@@ -28,7 +28,11 @@ const articles = JSON.parse(
 const errors = [];
 const titles = new Map();
 const descriptions = new Map();
-const CORE_PAGES = ['index.html', 'tools.html', 'documentation.html', 'privacy.html', 'blog/index.html'];
+const CORE_PAGES = ['index.html', 'tools.html', 'documentation.html', 'privacy.html', 'pricing.html', 'sponsor.html', 'blog/index.html'];
+const CLEAN_CORE_PATHS = {
+  'pricing.html': '/pricing',
+  'sponsor.html': '/sponsor',
+};
 
 function fail(message) {
   errors.push(message);
@@ -210,11 +214,13 @@ for (const lang of LANGUAGES) {
       : path.join(ROOT, lang, page);
     const relativeFile = path.relative(ROOT, file).replaceAll('\\', '/');
     const $ = load(fs.readFileSync(file, 'utf-8'), { decodeEntities: false });
-    const pagePath = page === 'index.html'
-      ? '/'
-      : page.endsWith('/index.html')
-        ? `/${page.replace('/index.html', '/')}`
-        : `/${page}`;
+    const pagePath = CLEAN_CORE_PATHS[page]
+      ? CLEAN_CORE_PATHS[page]
+      : page === 'index.html'
+        ? '/'
+        : page.endsWith('/index.html')
+          ? `/${page.replace('/index.html', '/')}`
+          : `/${page}`;
     const expectedCanonical = `${DOMAIN}${lang === 'en' ? '' : `/${lang}`}${pagePath}`;
     if ($('link[rel="canonical"]').attr('href') !== expectedCanonical) {
       fail(`${relativeFile}: canonical must be ${expectedCanonical}`);
@@ -266,6 +272,13 @@ for (const lang of ['en', 'zh', 'ja', 'ko']) {
   if (!sitemap.includes(loc)) fail(`sitemap.xml: missing ${loc}`);
   const sizes = expectedUrl('favicon-sizes-guide', lang);
   if (!sitemap.includes(sizes)) fail(`sitemap.xml: missing ${sizes}`);
+}
+for (const cleanPath of ['/pricing', '/sponsor']) {
+  for (const lang of LANGUAGES) {
+    const prefix = lang === 'en' ? '' : `/${lang}`;
+    const loc = `${DOMAIN}${prefix}${cleanPath}`;
+    if (!sitemap.includes(loc)) fail(`sitemap.xml: missing ${loc}`);
+  }
 }
 
 if (errors.length) {

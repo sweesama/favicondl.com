@@ -1,18 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { verifyStripeSignature, handleStripeWebhook, handleKeyClaim } from '../src/stripe.js';
+import { handleKeyRecovery } from '../src/keys.js';
 
 function createMemoryKv() {
   const map = new Map();
+  const options = new Map();
   return {
     map,
+    options,
     async get(key, type) {
       const val = map.get(key);
       if (val === undefined) return null;
       return type === 'json' ? JSON.parse(val) : val;
     },
-    async put(key, value) {
+    async put(key, value, opts) {
       map.set(key, String(value));
+      if (opts) options.set(key, opts);
     },
   };
 }
@@ -111,4 +115,126 @@ test('Stripe webhook upgrades existing free key, creates session claim, and down
   const downgradedKey = await kv.get('key:fdl_free_existing123', 'json');
   assert.equal(downgradedKey.tier, 'free');
   assert.equal(downgradedKey.rateLimitPerMinute, 300);
+  assert.equal(kv.options.get('session:cs_live_test123')?.expirationTtl, 604800);
+  assert.equal(body1.emailed, false);
+});
+
+test('Stripe webhook sends key email via Resend when RESEND_API_KEY is configured', async () => {
+  const kv = createMemoryKv();
+  const secret = 'whsec_test_resend';
+  const env = { API_KEYS: kv, STRIPE_WEBHOOK_SECRET: secret, RESEND_API_KEY: 're_test_123' };
+  const nowSec = 1796460000;
+  const sentEmails = [];
+
+  const checkoutPayload = JSON.stringify({
+    type: 'checkout.session.completed',
+    data: {
+      object: {
+        id: 'cs_live_resend123',
+        payment_link: 'plink_1UjEVo4dJ86lxlLd14j0GuQo',
+        customer: 'cus_resend',
+        customer_details: { email: 'buyer@example.com' },
+        amount_total: 1900,
+      },
+    },
+  });
+
+  const sig = await signPayload(checkoutPayload, secret, nowSec);
+  const res = await handleStripeWebhook(
+    new Request('https://favicondl.com/api/stripe-webhook', {
+      method: 'POST',
+      headers: { 'stripe-signature': sig },
+      body: checkoutPayload,
+    }),
+    env,
+    {
+      nowSec,
+      fetch: async (url, init) => {
+        sentEmails.push({ url, headers: init.headers, body: JSON.parse(init.body) });
+        return new Response(JSON.stringify({ id: 'email_123' }), { status: 200 });
+      },
+    },
+  );
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.emailed, true);
+  assert.equal(sentEmails.length, 1);
+  assert.equal(sentEmails[0].url, 'https://api.resend.com/emails');
+  assert.deepEqual(sentEmails[0].body.to, ['buyer@example.com']);
+  assert.match(sentEmails[0].body.text, /fdl_live_/);
+});
+
+test('handleKeyRecovery returns key for valid sessionId and never leaks key by email alone', async () => {
+  const kv = createMemoryKv();
+  await kv.put('email:lost@example.com', JSON.stringify({ key: 'fdl_live_secretkey', tier: 'pro' }));
+  await kv.put('key:fdl_live_secretkey', JSON.stringify({
+    key: 'fdl_live_secretkey',
+    email: 'lost@example.com',
+    tier: 'pro',
+    rateLimitPerMinute: 2000,
+  }));
+  await kv.put('session:cs_live_recover123', JSON.stringify({
+    apiKey: 'fdl_live_secretkey',
+    tier: 'pro',
+    rateLimit: '2,000 requests / minute',
+  }));
+
+  const sessionHit = await handleKeyRecovery(
+    new Request('https://favicondl.com/api/keys/recover', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ sessionId: 'cs_live_recover123' }),
+    }),
+    { API_KEYS: kv },
+  );
+  assert.equal(sessionHit.status, 200);
+  const sessionBody = await sessionHit.json();
+  assert.equal(sessionBody.apiKey, 'fdl_live_secretkey');
+
+  const sessionMiss = await handleKeyRecovery(
+    new Request('https://favicondl.com/api/keys/recover', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ sessionId: 'cs_missing' }),
+    }),
+    { API_KEYS: kv },
+  );
+  assert.equal(sessionMiss.status, 404);
+
+  const emailedCalls = [];
+  const emailWithResend = await handleKeyRecovery(
+    new Request('https://favicondl.com/api/keys/recover', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'lost@example.com' }),
+    }),
+    { API_KEYS: kv, RESEND_API_KEY: 're_test_123' },
+    null,
+    {
+      fetch: async (url, init) => {
+        emailedCalls.push(JSON.parse(init.body));
+        return new Response(JSON.stringify({ id: 'email_recover' }), { status: 200 });
+      },
+    },
+  );
+  assert.equal(emailWithResend.status, 200);
+  const resendBody = await emailWithResend.json();
+  assert.equal(resendBody.emailed, true);
+  assert.equal(resendBody.apiKey, undefined);
+  assert.equal(emailedCalls.length, 1);
+  assert.match(emailedCalls[0].text, /fdl_live_secretkey/);
+
+  const emailNoResend = await handleKeyRecovery(
+    new Request('https://favicondl.com/api/keys/recover', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'lost@example.com' }),
+    }),
+    { API_KEYS: kv },
+  );
+  assert.equal(emailNoResend.status, 200);
+  const noResendBody = await emailNoResend.json();
+  assert.equal(noResendBody.emailed, false);
+  assert.equal(noResendBody.apiKey, undefined);
+  assert.match(noResendBody.mailtoUrl, /mailto:sweeyeah%40gmail\.com|mailto:sweeyeah@gmail\.com/);
 });

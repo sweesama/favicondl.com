@@ -17,12 +17,66 @@ const JSON_HEADERS = {
 const PRO_PAYMENT_LINK_ID = 'plink_1UjEVo4dJ86lxlLd14j0GuQo';
 const SCALE_PAYMENT_LINK_ID = 'plink_1UjEZC4dJ86lxlLdZAzXDOAs';
 const SPONSOR_PAYMENT_LINK_ID = 'plink_1UjEXN4dJ86lxlLdVAHi02DK';
+const CUSTOMER_PORTAL_URL = 'https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00';
 
 const TIER_RATE_LIMITS = {
   free: { rateLimitPerMinute: 300, label: '300 requests / minute' },
   pro: { rateLimitPerMinute: 2000, label: '2,000 requests / minute' },
   scale: { rateLimitPerMinute: 10000, label: '10,000 requests / minute' },
 };
+
+/**
+ * Send API key provisioning or recovery details via Resend when RESEND_API_KEY
+ * is configured on the Worker. Never throws so billing webhooks stay resilient.
+ */
+export async function sendKeyEmail(env, { to, apiKey, tier = 'free', rateLimit = '', isRecovery = false }, deps = {}) {
+  if (!env?.RESEND_API_KEY || !to || !apiKey) {
+    return { sent: false, skipped: true };
+  }
+
+  const tierLabel = String(tier || 'free').toUpperCase();
+  const limitText = rateLimit || TIER_RATE_LIMITS[tier]?.label || '300 requests / minute';
+  const from = env.EMAIL_FROM || 'FaviconDL <hello@favicondl.com>';
+  const subject = isRecovery
+    ? `Your FaviconDL ${tierLabel} API Key (Recovery)`
+    : `Your FaviconDL ${tierLabel} API Key is Ready`;
+  const text = [
+    isRecovery
+      ? `Here is your recovered FaviconDL ${tierLabel} API key:`
+      : `Thanks for using FaviconDL! Here is your ${tierLabel} API key:`,
+    '',
+    `API Key: ${apiKey}`,
+    `Tier: ${tierLabel} (${limitText})`,
+    '',
+    'Quick test (cURL):',
+    `curl -H "X-Api-Key: ${apiKey}" "https://favicondl.com/api/extract?url=github.com&format=json"`,
+    '',
+    'Hosted Remote MCP endpoint:',
+    'https://favicondl.com/mcp',
+    '',
+    `Manage billing, cancel, or download invoices: ${CUSTOMER_PORTAL_URL}`,
+    'Need help? Reply to sweeyeah@gmail.com',
+  ].join('\n');
+
+  const fetchImpl = deps.fetch || fetch;
+  try {
+    const res = await fetchImpl('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ from, to: [to], subject, text }),
+    });
+    if (!res.ok) {
+      console.error({ evt: 'key_email_error', status: res.status, tier: tierLabel });
+    }
+    return { sent: res.ok, status: res.status };
+  } catch (error) {
+    console.error({ evt: 'key_email_exception', message: String(error && error.message) });
+    return { sent: false, error: true };
+  }
+}
 
 function generateLiveApiKey() {
   const bytes = new Uint8Array(12);
@@ -208,13 +262,16 @@ export async function handleStripeWebhook(request, env, deps = {}) {
             email: email || null,
             createdAt: nowIso,
           }),
-          { expirationTtl: 86400 },
+          { expirationTtl: 604800 },
         ),
       );
     }
 
     await Promise.all(writes);
-    return new Response(JSON.stringify({ ok: true, provisioned: true, tier }), {
+    const mailRes = email
+      ? await sendKeyEmail(env, { to: email, apiKey, tier, rateLimit: limits.label }, deps)
+      : { sent: false, skipped: true };
+    return new Response(JSON.stringify({ ok: true, provisioned: true, tier, emailed: Boolean(mailRes?.sent) }), {
       status: 200,
       headers: JSON_HEADERS,
     });

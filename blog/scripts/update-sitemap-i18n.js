@@ -45,6 +45,8 @@ const mainPages = [
   { path: '/', priority: '0.9', freq: 'monthly' },
   { path: '/tools.html', priority: '0.7', freq: 'monthly' },
   { path: '/documentation.html', priority: '0.5', freq: 'monthly' },
+  { path: '/pricing', priority: '0.7', freq: 'monthly' },
+  { path: '/sponsor', priority: '0.5', freq: 'monthly' },
   { path: '/privacy.html', priority: '0.2', freq: 'yearly' },
   { path: '/blog/', priority: '0.6', freq: 'daily' },
 ];

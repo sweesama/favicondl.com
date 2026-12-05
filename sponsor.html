@@ -1,101 +1,139 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sponsor FaviconDL — Reach Developers &amp; SaaS Builders</title>
-  <meta name="description" content="Sponsor FaviconDL and put your devtool, API, or SaaS in front of thousands of engineers and designers using FaviconDL daily." />
-  <link rel="canonical" href="https://favicondl.com/sponsor" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+  <meta name="description" content="Sponsor FaviconDL and put your devtool, API, or SaaS in front of thousands of engineers and designers using FaviconDL daily.">
+  <link rel="canonical" href="https://favicondl.com/sponsor">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/sponsor">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/sponsor">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/sponsor">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/sponsor">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/sponsor">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/sponsor">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://favicondl.com/sponsor">
+  <meta property="og:title" content="Sponsor FaviconDL — Reach Developers &amp; SaaS Builders">
+  <meta property="og:description" content="Sponsor FaviconDL and put your devtool, API, or SaaS in front of thousands of engineers and designers using FaviconDL daily.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sponsor FaviconDL — Reach Developers &amp; SaaS Builders">
+  <meta name="twitter:description" content="Sponsor FaviconDL and put your devtool, API, or SaaS in front of thousands of engineers and designers using FaviconDL daily.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-7QLC8QV609');
   </script>
+  <style>
+    .lang-dropdown { position: relative; }
+    .lang-btn {
+      display: flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 8px; border: none; background: transparent; cursor: pointer;
+      transition: background 0.2s; font-size: 14px; font-weight: 500; color: #1d1d1f;
+    }
+    .lang-btn:hover { background: #f5f5f7; }
+    .lang-menu {
+      position: absolute; right: 0; top: calc(100% + 6px); min-width: 140px;
+      background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.06); padding: 4px; z-index: 60;
+      opacity: 0; transform: translateY(-4px) scale(0.98);
+      transition: opacity 0.15s ease, transform 0.15s ease; pointer-events: none;
+    }
+    .lang-menu.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .lang-option {
+      display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px;
+      border: none; background: none; font-size: 14px; color: #1d1d1f;
+      cursor: pointer; border-radius: 8px; transition: background 0.15s;
+    }
+    .lang-option:hover { background: #f5f5f7; }
+    .lang-option.active { color: #0071e3; font-weight: 600; }
+  </style>
 </head>
 <body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col">
   <nav class="border-b border-gray-100 bg-white/90 backdrop-blur sticky top-0 z-40">
     <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="/" class="flex items-center gap-2.5 font-semibold text-gray-900">
-        <img src="/favicons/favicon-32x32.png" alt="FaviconDL" width="24" height="24" class="rounded" />
+        <img src="/favicons/favicon-32x32.png" alt="FaviconDL" width="24" height="24" class="rounded">
         <span>FaviconDL</span>
       </a>
-      <div class="flex items-center gap-6 text-sm text-gray-600">
-        <a href="/documentation.html" class="hover:text-gray-900 transition-colors">Docs</a>
-        <a href="/tools.html" class="hover:text-gray-900 transition-colors">Tools</a>
-        <a href="/blog/" class="hover:text-gray-900 transition-colors">Blog</a>
-        <a href="/pricing" class="hover:text-gray-900 transition-colors">Pricing</a>
-        <a href="/sponsor" class="text-gray-900 font-medium">Sponsor</a>
+      <div class="flex items-center gap-5 sm:gap-6 text-sm text-gray-600">
+        <a href="/documentation.html" class="hover:text-gray-900 transition-colors" data-en="Docs" data-zh="文档" data-ja="ドキュメント" data-ko="문서" data-es="Docs">Docs</a>
+        <a href="/tools.html" class="hover:text-gray-900 transition-colors" data-en="Tools" data-zh="工具" data-ja="ツール" data-ko="도구" data-es="Herramientas">Tools</a>
+        <a href="/blog/" class="hover:text-gray-900 transition-colors" data-en="Blog" data-zh="博客" data-ja="ブログ" data-ko="블로그" data-es="Blog">Blog</a>
+        <a href="/pricing" class="hover:text-gray-900 transition-colors" data-en="Pricing" data-zh="定价" data-ja="料金" data-ko="요금" data-es="Precios">Pricing</a>
+        <a href="/sponsor" class="text-gray-900 font-medium" data-en="Sponsor" data-zh="赞助" data-ja="スポンサー" data-ko="스폰서" data-es="Patrocinar">Sponsor</a>
+        <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/sponsor" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/sponsor" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/sponsor" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/sponsor" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/sponsor" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
       </div>
     </div>
   </nav>
 
   <main class="flex-1 max-w-4xl mx-auto w-full px-6 pt-14 pb-24">
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <span class="inline-block px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-medium mb-4">
-        Sponsorships
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">
-        Sponsor FaviconDL
-      </h1>
-      <p class="text-gray-600 text-base leading-relaxed">
-        Help keep FaviconDL's core favicon &amp; brand extraction infrastructure free and fast for developers worldwide,
-        while featuring your developer product, SaaS, or API to high-intent builders.
-      </p>
+      <span class="inline-block px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-medium mb-4" data-en="Sponsorships" data-zh="官方赞助" data-ja="スポンサーシップ" data-ko="스폰서십" data-es="Patrocinios">Sponsorships</span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4" data-en="Sponsor FaviconDL" data-zh="赞助 FaviconDL" data-ja="FaviconDL をスポンサーする" data-ko="FaviconDL 후원하기" data-es="Patrocina FaviconDL">Sponsor FaviconDL</h1>
+      <p class="text-gray-600 text-base leading-relaxed" data-en="Help keep FaviconDL's core favicon &amp; brand extraction infrastructure free and fast for developers worldwide, while featuring your developer product, SaaS, or API to high-intent builders." data-zh="支持 FaviconDL 持续为全球开发者提供快速免费的图标与品牌资产提取服务，同时把您的开发工具、SaaS 或 API 精准展示给高意向的构建者。" data-ja="FaviconDL の高速・無料のファビコン＆ブランド情報抽出基盤の維持をご支援いただきながら、開発者・SaaS ビルダーへ貴社プロダクトや API を直接アピールできます。" data-ko="전 세계 개발자들에게 빠르고 무료로 파비콘 및 브랜드 추출 인프라를 제공하는 데 동참하고, 개발자 도구·SaaS·API를 고관여 빌더에게 소개하세요." data-es="Ayuda a mantener rápida y gratuita la infraestructura de extracción de FaviconDL y muestra tu producto devtool, SaaS o API a miles de desarrolladores.">Help keep FaviconDL's core favicon &amp; brand extraction infrastructure free and fast for developers worldwide, while featuring your developer product, SaaS, or API to high-intent builders.</p>
     </div>
 
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
       <div class="border border-gray-200 rounded-2xl p-8 flex flex-col justify-between bg-white">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">Homepage Featured Slot</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-500" data-en="Homepage Featured Slot" data-zh="首页原生赞助席位" data-ja="トップページ注目枠" data-ko="홈페이지 추천 슬롯" data-es="Espacio destacado en portada">Homepage Featured Slot</span>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$149</span>
-            <span class="text-sm text-gray-500">/ month</span>
+            <span class="text-sm text-gray-500" data-en="/ month" data-zh="/ 月" data-ja="/ 月" data-ko="/ 월" data-es="/ mes">/ month</span>
           </div>
-          <p class="mt-3 text-sm text-gray-600">Clean, native sponsor placement above the fold on the FaviconDL homepage &amp; extractor results.</p>
+          <p class="mt-3 text-sm text-gray-600" data-en="Clean, native sponsor placement above the fold on the FaviconDL homepage &amp; extractor results." data-zh="在 FaviconDL 首页与提取结果区域展示干净无打扰的原生文字品牌赞助位。" data-ja="FaviconDL トップページと抽出結果エリアに、自然で視認性の高いスポンサー枠を掲載します。" data-ko="FaviconDL 홈페이지와 추출 결과 화면에 깔끔한 네이티브 스폰서 영역을 배치합니다." data-es="Ubicación nativa y limpia en la portada de FaviconDL y en los resultados de extracción.">Clean, native sponsor placement above the fold on the FaviconDL homepage &amp; extractor results.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• Your logo + 1-line tagline + direct link</li>
-            <li>• Zero intrusive ad trackers (first-party HTML)</li>
-            <li>• Limited to 2 homepage sponsor slots</li>
-            <li>• Cancel or swap creatives any month</li>
+            <li>• <span data-en="Your logo + 1-line tagline + direct link" data-zh="您的品牌 Logo + 一句话介绍 + 官网直链" data-ja="ロゴ + 1 行タグライン + 直接リンク" data-ko="로고 + 한 줄 소개 + 직접 링크" data-es="Tu logo + eslogan de 1 línea + enlace directo">Your logo + 1-line tagline + direct link</span></li>
+            <li>• <span data-en="Zero intrusive ad trackers (first-party HTML)" data-zh="纯原生 HTML 渲染，无第三方广告追踪脚本" data-ja="サードパーティ広告トラッカーなし（ネイティブ HTML）" data-ko="광고 추적 스크립트 없는 퍼스트파티 HTML" data-es="Sin rastreadores invasivos (HTML propio)">Zero intrusive ad trackers (first-party HTML)</span></li>
+            <li>• <span data-en="Limited to 2 homepage sponsor slots" data-zh="全站首页严格限量 2 个赞助席位" data-ja="トップページ掲載は最大 2 社限定" data-ko="홈페이지 스폰서 슬롯 최대 2개로 제한" data-es="Limitado a 2 espacios en portada">Limited to 2 homepage sponsor slots</span></li>
+            <li>• <span data-en="Cancel or swap creatives any month" data-zh="按月续订，随时更新文案或取消" data-ja="月単位でいつでも素材変更・解約可能" data-ko="언제든 해지 및 광고 문구 교체 가능" data-es="Cancela o cambia creatividades cada mes">Cancel or swap creatives any month</span></li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/00wbIU4Jn5ktaqz0Eddwc01" target="_blank" rel="noopener" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">
-          Reserve Homepage Slot
-        </a>
+        <a href="https://buy.stripe.com/00wbIU4Jn5ktaqz0Eddwc01" target="_blank" rel="noopener" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors" data-en="Reserve Homepage Slot" data-zh="立即预订首页赞助位" data-ja="トップページ枠を予約する" data-ko="홈페이지 슬롯 예약하기" data-es="Reservar espacio en portada">Reserve Homepage Slot</a>
       </div>
 
       <div class="border-2 border-gray-900 rounded-2xl p-8 flex flex-col justify-between bg-gray-50/60">
         <div>
-          <span class="text-xs font-semibold uppercase tracking-wider text-gray-900">Sitewide Docs + Blog Partner</span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-900" data-en="Sitewide Docs + Blog Partner" data-zh="全站文档 + 博客联合赞助" data-ja="サイト全体（Docs + ブログ）パートナー" data-ko="문서 + 블로그 통합 파트너" data-es="Socio global en Docs + Blog">Sitewide Docs + Blog Partner</span>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$299</span>
-            <span class="text-sm text-gray-500">/ month</span>
+            <span class="text-sm text-gray-500" data-en="/ month" data-zh="/ 月" data-ja="/ 月" data-ko="/ 월" data-es="/ mes">/ month</span>
           </div>
-          <p class="mt-3 text-sm text-gray-600">Maximum visibility across the homepage, API documentation, tools, and 200+ technical guides.</p>
+          <p class="mt-3 text-sm text-gray-600" data-en="Maximum visibility across the homepage, API documentation, tools, and 200+ technical guides." data-zh="覆盖首页、API 文档、工具页以及 200+ 篇多语言技术指南，全站最大化曝光。" data-ja="トップページ、API ドキュメント、ツール、200 以上の技術ガイド全体で最大限の露出を獲得できます。" data-ko="홈페이지, API 문서, 도구 및 200개 이상의 기술 가이드 전반에 최대 노출을 제공합니다." data-es="Máxima visibilidad en la portada, documentación API, herramientas y más de 200 guías técnicas.">Maximum visibility across the homepage, API documentation, tools, and 200+ technical guides.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• Everything in Homepage Featured Slot</li>
-            <li>• Featured card inside <code class="text-xs bg-white px-1 rounded">/documentation.html</code> &amp; <code class="text-xs bg-white px-1 rounded">/pricing</code></li>
-            <li>• Mention in <code class="text-xs bg-white px-1 rounded">/blog/</code> technical articles</li>
-            <li>• Exclusivity inside your category</li>
+            <li>• <span data-en="Everything in Homepage Featured Slot" data-zh="包含首页赞助席位全部权益" data-ja="トップページ注目枠の特典すべて" data-ko="홈페이지 추천 슬롯의 모든 혜택 포함" data-es="Todo lo incluido en el espacio de portada">Everything in Homepage Featured Slot</span></li>
+            <li>• <span data-en="Featured card inside" data-zh="重点展示于" data-ja="特集カード掲載：" data-ko="추천 카드 노출:" data-es="Tarjeta destacada en">Featured card inside</span> <code class="text-xs bg-white px-1 rounded">/documentation.html</code> &amp; <code class="text-xs bg-white px-1 rounded">/pricing</code></li>
+            <li>• <span data-en="Mention in" data-zh="技术推荐展示于" data-ja="技術ブログ記事内で紹介：" data-ko="블로그 기술 가이드 내 소개:" data-es="Mención en guías técnicas de">Mention in</span> <code class="text-xs bg-white px-1 rounded">/blog/</code> <span data-en="technical articles" data-zh="专栏技术文章" data-ja="記事ページ" data-ko="문서" data-es="técnicas">technical articles</span></li>
+            <li>• <span data-en="Exclusivity inside your category" data-zh="同品类独家排他权益" data-ja="同カテゴリー内での独占掲載" data-ko="동일 카테고리 독점 노출" data-es="Exclusividad dentro de tu categoría">Exclusivity inside your category</span></li>
           </ul>
         </div>
-        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Sitewide%20Partner%20(%24299%2Fmo)" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">
-          Book Sitewide Partnership
-        </a>
+        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Sitewide%20Partner%20(%24299%2Fmo)" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors" data-en="Book Sitewide Partnership" data-zh="邮件预约全站合作" data-ja="全サイトパートナーを申し込む" data-ko="통합 파트너십 문의하기" data-es="Reservar patrocinio global">Book Sitewide Partnership</a>
       </div>
     </section>
 
     <section class="border border-gray-200 rounded-2xl p-8 bg-white">
-      <h2 class="text-lg font-bold text-gray-900 mb-2">Individual Supporters</h2>
+      <h2 class="text-lg font-bold text-gray-900 mb-2" data-en="Individual Supporters" data-zh="个人开发者支持" data-ja="個人サポーターの方へ" data-ko="개인 후원자" data-es="Patrocinadores individuales">Individual Supporters</h2>
       <p class="text-sm text-gray-600 mb-4">
-        Building with FaviconDL in production? You can also upgrade to a
-        <a href="/pricing" class="underline font-medium text-gray-900">Pro API plan</a> or reach out directly at
+        <span data-en="Building with FaviconDL in production? You can also upgrade to a" data-zh="在生产环境使用 FaviconDL？您也可以升级到" data-ja="本番環境で FaviconDL をご利用中ですか？" data-ko="프로덕션에서 FaviconDL을 사용 중이신가요?" data-es="¿Usas FaviconDL en producción? También puedes pasar a un">Building with FaviconDL in production? You can also upgrade to a</span>
+        <a href="/pricing" class="underline font-medium text-gray-900" data-en="Pro API plan" data-zh="Pro API 套餐" data-ja="Pro API プラン" data-ko="Pro API 요금제" data-es="plan Pro API">Pro API plan</a>
+        <span data-en="or reach out directly at" data-zh="或直接发送邮件联系：" data-ja="へのアップグレードや直接のご連絡も可能です：" data-ko="로 업그레이드하거나 직접 연락할 수 있습니다:" data-es="o escribir directamente a">or reach out directly at</span>
         <a href="mailto:sweeyeah@gmail.com" class="underline font-medium text-gray-900">sweeyeah@gmail.com</a>.
       </p>
     </section>
@@ -105,15 +143,28 @@
     <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
       <p class="text-gray-400 text-sm">© <script>document.write(new Date().getFullYear())</script> Mzu favicondl</p>
       <div class="flex flex-wrap gap-6 text-sm text-gray-500">
-        <a href="/" class="hover:text-gray-900 transition-colors">Home</a>
-        <a href="/documentation.html" class="hover:text-gray-900 transition-colors">Docs</a>
-        <a href="/tools.html" class="hover:text-gray-900 transition-colors">Tools</a>
-        <a href="/pricing" class="hover:text-gray-900 transition-colors">Pricing</a>
-        <a href="/sponsor" class="hover:text-gray-900 transition-colors">Sponsor</a>
-        <a href="/privacy.html" class="hover:text-gray-900 transition-colors">Privacy</a>
+        <a href="/" class="hover:text-gray-900 transition-colors" data-en="Home" data-zh="首页" data-ja="ホーム" data-ko="홈" data-es="Inicio">Home</a>
+        <a href="/documentation.html" class="hover:text-gray-900 transition-colors" data-en="Docs" data-zh="文档" data-ja="ドキュメント" data-ko="문서" data-es="Docs">Docs</a>
+        <a href="/tools.html" class="hover:text-gray-900 transition-colors" data-en="Tools" data-zh="工具" data-ja="ツール" data-ko="도구" data-es="Herramientas">Tools</a>
+        <a href="/pricing" class="hover:text-gray-900 transition-colors" data-en="Pricing" data-zh="定价" data-ja="料金" data-ko="요금" data-es="Precios">Pricing</a>
+        <a href="/sponsor" class="hover:text-gray-900 transition-colors" data-en="Sponsor" data-zh="赞助" data-ja="スポンサー" data-ko="스폰서" data-es="Patrocinar">Sponsor</a>
+        <a href="/privacy.html" class="hover:text-gray-900 transition-colors" data-en="Privacy" data-zh="隐私政策" data-ja="プライバシー" data-ko="개인정보" data-es="Privacidad">Privacy</a>
       </div>
     </div>
   </footer>
   <script src="/analytics.js?v=20261021a"></script>
-</body>
-</html>
+  <script>
+    (function () {
+      const langToggle = document.getElementById('lang-toggle');
+      const langMenu = document.getElementById('lang-menu');
+      if (langToggle && langMenu) {
+        langToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          langMenu.classList.toggle('show');
+        });
+        document.addEventListener('click', () => langMenu.classList.remove('show'));
+      }
+    })();
+  </script>
+
+</body></html>

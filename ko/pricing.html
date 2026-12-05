@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>요금제 및 API 키 발급 - 무료 키 및 Pro/Scale | favicondl</title>
+  <meta name="description" content="무료 FaviconDL API 키(분당 300회)와 호스팅 MCP 연결을 바로 발급받거나, 대량 추출과 브랜드 메타데이터를 위한 Pro/Scale 요금제로 업그레이드하세요.">
+  <link rel="canonical" href="https://favicondl.com/ko/pricing">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/pricing">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/pricing">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/pricing">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/pricing">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/pricing">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/pricing">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://favicondl.com/ko/pricing">
+  <meta property="og:title" content="요금제 및 API 키 발급 - 무료 키 및 Pro/Scale | favicondl">
+  <meta property="og:description" content="분당 300회 무료 API 키, Pro/Scale 대량 추출 및 키 복구 지원.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="요금제 및 API 키 발급 - 무료 키 및 Pro/Scale | favicondl">
+  <meta name="twitter:description" content="분당 300회 무료 API 키, Pro/Scale 대량 추출 및 키 복구 지원.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7QLC8QV609');
+  </script>
+  <style>
+    .lang-dropdown { position: relative; }
+    .lang-btn {
+      display: flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 8px; border: none; background: transparent; cursor: pointer;
+      transition: background 0.2s; font-size: 14px; font-weight: 500; color: #1d1d1f;
+    }
+    .lang-btn:hover { background: #f5f5f7; }
+    .lang-menu {
+      position: absolute; right: 0; top: calc(100% + 6px); min-width: 140px;
+      background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.06); padding: 4px; z-index: 60;
+      opacity: 0; transform: translateY(-4px) scale(0.98);
+      transition: opacity 0.15s ease, transform 0.15s ease; pointer-events: none;
+    }
+    .lang-menu.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .lang-option {
+      display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px;
+      border: none; background: none; font-size: 14px; color: #1d1d1f;
+      cursor: pointer; border-radius: 8px; transition: background 0.15s;
+    }
+    .lang-option:hover { background: #f5f5f7; }
+    .lang-option.active { color: #0071e3; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased min-h-screen flex flex-col">
+  <!-- Nav -->
+  <nav class="border-b border-gray-100 bg-white/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/ko/" class="flex items-center gap-2.5 font-semibold text-gray-900">
+        <img src="/favicons/favicon-32x32.png" alt="FaviconDL" width="24" height="24" class="rounded">
+        <span>FaviconDL</span>
+      </a>
+      <div class="flex items-center gap-5 sm:gap-6 text-sm text-gray-600">
+        <a href="/ko/documentation.html" class="hover:text-gray-900 transition-colors">문서</a>
+        <a href="/ko/tools.html" class="hover:text-gray-900 transition-colors">도구</a>
+        <a href="/ko/blog/" class="hover:text-gray-900 transition-colors">블로그</a>
+        <a href="/ko/pricing" class="text-gray-900 font-medium">요금</a>
+        <a href="/ko/sponsor" class="hover:text-gray-900 transition-colors">스폰서</a>
+        <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/pricing" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/pricing" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/pricing" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/pricing" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/pricing" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-5xl mx-auto w-full px-6 pt-14 pb-24">
+    <!-- Auto-claim banner after Stripe Checkout -->
+    <section id="checkout-claim-banner" class="hidden mb-10 border-2 border-green-600 rounded-2xl p-6 bg-green-50/70">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-green-800">결제 확인됨</span>
+          <h2 id="claim-title" class="text-lg font-bold text-gray-900">API 키를 발급하는 중...</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="claim-copy-btn" type="button" class="hidden px-3.5 py-1.5 rounded-lg bg-gray-900 text-white text-xs font-medium hover:bg-gray-800">API 키 복사</button>
+          <button id="claim-download-btn" type="button" class="hidden px-3.5 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs font-medium hover:bg-gray-50">키 저장 (.txt)</button>
+        </div>
+      </div>
+      <p id="claim-status" class="text-sm text-gray-700 mb-3">FaviconDL에서 업그레이드된 키를 가져오는 중...</p>
+      <pre id="claim-key-pre" class="hidden p-3 rounded-lg bg-gray-900 text-green-400 text-sm overflow-x-auto font-mono"></pre>
+      <p id="claim-save-note" class="hidden mt-3 text-xs text-gray-600">지금 키를 복사하거나 파일로 저장해 두세요. 탭을 닫은 경우에도 7일 이내에는 아래 키 복구 섹션에서 다시 확인하거나 sweeyeah@gmail.com으로 문의할 수 있습니다.</p>
+    </section>
+
+    <!-- Hero -->
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="inline-block px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-xs font-medium mb-4">Favicon + Brand Kit API 및 호스팅 MCP</span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-4">간단하고 투명한 요금제</h1>
+      <p class="text-gray-600 text-base leading-relaxed">
+        <span>엣지 캐시에 적중하는</span>
+        <code class="px-1.5 py-0.5 rounded bg-gray-100 text-sm">/api/extract</code>
+        <span>및</span>
+        <code class="px-1.5 py-0.5 rounded bg-gray-100 text-sm">/api/brand</code>
+        <span>요청은 빠르고 무제한입니다. 몇 초 만에 무료 API 키를 발급받아 5배 높은 처리량을 사용하거나 호스팅 MCP 서버에 바로 연결하세요.</span>
+      </p>
+    </div>
+
+    <!-- Pricing Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+      <!-- Anonymous -->
+      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">비회원</h2>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-bold text-gray-900">$0</span>
+            <span class="text-sm text-gray-500">/ 영구 무료</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600">가입 없이 빠른 스크립트, 프로토타입, 개인 도구에 적합합니다.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+            <li>• <strong>60 req / min</strong> <span>미캐시 요청</span></li>
+            <li>• <span>CDN 캐시 적중 무제한</span></li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">/api/extract</code> &amp; <code class="text-xs bg-gray-100 px-1 rounded">/api/brand</code></li>
+            <li>• <span>호스팅</span> <code class="text-xs bg-gray-100 px-1 rounded">/mcp</code> <span>연결</span></li>
+          </ul>
+        </div>
+        <a href="/ko/documentation.html" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">API 문서 보기</a>
+      </div>
+
+      <!-- Free API Key -->
+      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
+        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium">추천</span>
+        <div>
+          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">무료 개발자 키</h2>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-bold text-gray-900">$0</span>
+            <span class="text-sm text-gray-500">/ 월</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600">프로덕션 앱과 MCP 에이전트를 위한 즉시 키 발급.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+            <li>• <strong>300 req / min</strong> <span>미캐시 요청</span></li>
+            <li>• <span>CDN 캐시 적중 무제한</span></li>
+            <li>• <span>SVG + 16–512px PNG 리사이즈</span></li>
+            <li>• <span>브랜드 메타데이터 + manifest</span></li>
+          </ul>
+        </div>
+        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">무료 키 즉시 발급</a>
+      </div>
+
+      <!-- Pro API -->
+      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Pro API</h2>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-bold text-gray-900">$19</span>
+            <span class="text-sm text-gray-500">/ 월</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600">SaaS 제품, CRM 보강 및 북마크 앱에 적합합니다.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+            <li>• <strong>2,000 req / min</strong> <span>우선 할당량</span></li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(호출당 25개 도메인)</span></li>
+            <li>• <span>상용 SLA 및 다중 크기 PNG</span></li>
+            <li>• <span>결제 즉시 자동 발급 및 이메일 지원</span></li>
+          </ul>
+        </div>
+        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">Pro 구독하기</a>
+      </div>
+
+      <!-- Scale / Dedicated -->
+      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Scale</h2>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-bold text-gray-900">$49</span>
+            <span class="text-sm text-gray-500">/ 월</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600">고동시성 크롤러, AI 검색 엔진 및 디렉토리 사이트용.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+            <li>• <strong>10,000 req / min</strong> <span>전용 할당량</span></li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(호출당 50개 도메인)</span></li>
+            <li>• <span>맞춤 속도 제한 및 허용 목록</span></li>
+            <li>• <span>창립자 직접 이메일 지원</span></li>
+          </ul>
+        </div>
+        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Scale 구독하기</a>
+      </div>
+    </section>
+
+    <div class="text-center -mt-10 mb-14 text-sm text-gray-500">
+      <span>이미 Pro 또는 Scale을 구독 중이신가요?</span>
+      <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" class="text-gray-900 font-medium underline hover:text-blue-600">결제 관리, 해지 또는 영수증 다운로드 →</a>
+    </div>
+
+    <!-- Instant Free Key Signup -->
+    <section id="free-key-form" class="border border-gray-200 rounded-2xl p-8 bg-gray-50 mb-8">
+      <div class="max-w-xl">
+        <h2 class="text-xl font-bold text-gray-900 mb-2">무료 API 키 발급받기</h2>
+        <p class="text-sm text-gray-600 mb-6">
+          <span>다음 할당량이 열립니다:</span>
+          <strong>분당 300회 미캐시 요청</strong>
+          <span>—</span>
+          <code class="bg-white px-1.5 py-0.5 rounded border border-gray-200 text-xs">X-Api-Key</code>,
+          <code class="bg-white px-1.5 py-0.5 rounded border border-gray-200 text-xs">Authorization: Bearer</code>,
+          <span>또는</span>
+          <code class="bg-white px-1.5 py-0.5 rounded border border-gray-200 text-xs">?key=</code>.
+        </p>
+
+        <form id="key-signup-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="signup-email" class="block text-xs font-medium text-gray-700 mb-1">업무 또는 개발자 이메일</label>
+              <input id="signup-email" name="email" type="email" required="" placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+            </div>
+            <div>
+              <label for="signup-project" class="block text-xs font-medium text-gray-700 mb-1">프로젝트 또는 앱 이름 (선택)</label>
+              <input id="signup-project" name="project" type="text" maxlength="120" placeholder="Bookmark Manager" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+            </div>
+          </div>
+          <button id="signup-submit" type="submit" class="px-5 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">무료 API 키 발급</button>
+        </form>
+
+        <div id="signup-error" class="hidden mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+
+        <div id="signup-result" class="hidden mt-5 p-4 rounded-xl bg-white border border-gray-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-green-700">API 키 발급됨 (분당 300회)</span>
+            <div class="flex items-center gap-2">
+              <button id="copy-key-btn" type="button" class="text-xs px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 font-medium text-gray-800">키 복사</button>
+              <button id="download-key-btn" type="button" class="text-xs px-3 py-1 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 font-medium text-gray-800">키 저장 (.txt)</button>
+            </div>
+          </div>
+          <pre id="issued-key-text" class="p-3 rounded-lg bg-gray-900 text-green-400 text-sm overflow-x-auto font-mono"></pre>
+          <p class="text-xs text-gray-500">지금 키를 복사하거나 저장해 두세요. 분실 시 아래 키 복구 섹션을 이용하거나 sweeyeah@gmail.com으로 문의해 주세요.</p>
+          <pre id="issued-curl-text" class="p-3 rounded-lg bg-gray-100 text-gray-800 text-xs overflow-x-auto font-mono"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Recovery & Resend Section -->
+    <section id="key-recovery-section" class="border border-gray-200 rounded-2xl p-8 bg-white mb-14">
+      <div class="max-w-xl">
+        <h2 class="text-lg font-bold text-gray-900 mb-2">API 키를 분실하셨나요? 복구 및 재발송</h2>
+        <p class="text-sm text-gray-600 mb-4">결제 후 키를 복사하지 않고 창을 닫았다면, 7일 이내에 Stripe 세션 ID(cs_...)를 입력해 바로 확인하거나 구매 이메일로 재발송을 요청할 수 있습니다.</p>
+
+        <form id="key-recovery-form" class="flex flex-col sm:flex-row gap-3">
+          <input id="recover-input" type="text" required="" placeholder="you@company.com or cs_live_..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-gray-900">
+          <button id="recover-submit" type="submit" class="px-5 py-2.5 rounded-xl border border-gray-900 bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors shrink-0">키 복구하기</button>
+        </form>
+
+        <div id="recover-error" class="hidden mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+
+        <div id="recover-result" class="hidden mt-4 p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3">
+          <p id="recover-message" class="text-sm text-gray-700"></p>
+          <div id="recover-key-actions" class="hidden flex items-center gap-2">
+            <button id="recover-copy-btn" type="button" class="text-xs px-3 py-1 rounded-lg bg-gray-900 text-white hover:bg-gray-800 font-medium">API 키 복사</button>
+            <button id="recover-download-btn" type="button" class="text-xs px-3 py-1 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 font-medium text-gray-800">키 저장 (.txt)</button>
+          </div>
+          <pre id="recover-key-pre" class="hidden p-3 rounded-lg bg-gray-900 text-green-400 text-sm overflow-x-auto font-mono"></pre>
+          <div id="recover-support-links" class="hidden flex flex-wrap gap-3 text-xs">
+            <a id="recover-mailto-link" href="mailto:sweeyeah@gmail.com" class="px-3.5 py-2 rounded-lg bg-gray-900 text-white font-medium hover:bg-gray-800">sweeyeah@gmail.com으로 재발송 문의 →</a>
+            <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-gray-800 font-medium hover:bg-gray-50">Stripe 결제 포털 열기 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hosted MCP & Brand API Quick Connect -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="border border-gray-200 rounded-2xl p-6">
+        <h3 class="text-base font-bold text-gray-900 mb-2">호스팅 Remote MCP</h3>
+        <p class="text-sm text-gray-600 mb-4">npm 설치 없이 Claude, Cursor, Windsurf 등 MCP 클라이언트에 바로 연결하세요:</p>
+        <pre class="p-3.5 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto font-mono">{
+  "mcpServers": {
+    "favicondl": {
+      "type": "streamable-http",
+      "url": "https://favicondl.com/mcp",
+      "headers": {
+        "X-Api-Key": "YOUR_FREE_API_KEY"
+      }
+    }
+  }
+}</pre>
+      </div>
+
+      <div class="border border-gray-200 rounded-2xl p-6">
+        <h3 class="text-base font-bold text-gray-900 mb-2">새로운 Brand Kit 엔드포인트</h3>
+        <p class="text-sm text-gray-600 mb-4">
+          <span>고해상도 파비콘과 함께</span>
+          <code class="text-xs bg-gray-100 px-1 rounded">title</code>, <code class="text-xs bg-gray-100 px-1 rounded">siteName</code>, <code class="text-xs bg-gray-100 px-1 rounded">themeColor</code>, <code class="text-xs bg-gray-100 px-1 rounded">ogImage</code>,
+          <span>및 manifest 메타데이터를 함께 조회하세요:</span>
+        </p>
+        <pre class="p-3.5 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto font-mono">curl -H "X-Api-Key: YOUR_FREE_API_KEY" \
+  "https://favicondl.com/api/brand?url=github.com&amp;size=128"</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 px-6 border-t border-gray-200">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-400 text-sm">© <script>document.write(new Date().getFullYear())</script> Mzu favicondl</p>
+      <div class="flex flex-wrap gap-6 text-sm text-gray-500">
+        <a href="/ko/" class="hover:text-gray-900 transition-colors">홈</a>
+        <a href="/ko/documentation.html" class="hover:text-gray-900 transition-colors">문서</a>
+        <a href="/ko/tools.html" class="hover:text-gray-900 transition-colors">도구</a>
+        <a href="/ko/pricing" class="hover:text-gray-900 transition-colors">요금</a>
+        <a href="/ko/sponsor" class="hover:text-gray-900 transition-colors">스폰서</a>
+        <a href="/ko/privacy.html" class="hover:text-gray-900 transition-colors">개인정보</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/analytics.js?v=20261021a"></script>
+  <script>
+    (function () {
+      const langToggle = document.getElementById('lang-toggle');
+      const langMenu = document.getElementById('lang-menu');
+      if (langToggle && langMenu) {
+        langToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          langMenu.classList.toggle('show');
+        });
+        document.addEventListener('click', () => langMenu.classList.remove('show'));
+      }
+    })();
+
+    const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2);
+    const UI_MSG = {
+      en: {
+        generating: 'Generating...',
+        issueBtn: 'Issue Free API Key',
+        copied: 'Copied!',
+        copyKey: 'Copy Key',
+        copyApiKey: 'Copy API Key',
+        issueErr: 'Could not issue API key.',
+        networkErr: 'Network error. Please try again.',
+        claimTitle: (t, rl) => `Your ${t} API Key is Ready${rl ? ` (${rl})` : ''}`,
+        claimStatus: 'Pass this key via the X-Api-Key header on /api/extract, /api/brand, /api/batch, and /mcp.',
+        claimPendingTitle: 'Payment Received — Key Processing',
+        claimPendingStatus: 'Your subscription is active. If your key does not appear after refreshing in 10 seconds, email sweeyeah@gmail.com with your receipt.',
+        recoverBtn: 'Recover Key',
+        recovering: 'Checking...',
+        recoverSessionMsg: (t, rl) => `Recovered ${t} API key${rl ? ` (${rl})` : ''}. Save it safely below.`,
+      },
+      zh: {
+        generating: '生成中...',
+        issueBtn: '生成免费 API Key',
+        copied: '已复制！',
+        copyKey: '复制 Key',
+        copyApiKey: '复制 API Key',
+        issueErr: '暂时无法生成 API Key。',
+        networkErr: '网络错误，请稍后重试。',
+        claimTitle: (t, rl) => `您的 ${t} API Key 已就绪${rl ? `（${rl}）` : ''}`,
+        claimStatus: '在 /api/extract、/api/brand、/api/batch 与 /mcp 请求头中传入 X-Api-Key 即可使用。',
+        claimPendingTitle: '已收到付款 — 密钥正在生成中',
+        claimPendingStatus: '订阅已生效。若 10 秒后刷新仍未显示密钥，请凭收据邮件联系 sweeyeah@gmail.com。',
+        recoverBtn: '找回 / 重发密钥',
+        recovering: '查询中...',
+        recoverSessionMsg: (t, rl) => `已找回 ${t} 档位密钥${rl ? `（${rl}）` : ''}，请立即复制或下载保存。`,
+      },
+      ja: {
+        generating: '発行中...',
+        issueBtn: '無料 API キーを発行する',
+        copied: 'コピーしました！',
+        copyKey: 'キーをコピー',
+        copyApiKey: 'API キーをコピー',
+        issueErr: 'API キーを発行できませんでした。',
+        networkErr: 'ネットワークエラーが発生しました。再試行してください。',
+        claimTitle: (t, rl) => `${t} API キーの準備ができました${rl ? `（${rl}）` : ''}`,
+        claimStatus: '/api/extract、/api/brand、/api/batch、/mcp の X-Api-Key ヘッダーでご利用ください。',
+        claimPendingTitle: 'お支払い完了 — キー処理中',
+        claimPendingStatus: 'サブスクリプションは有効です。10 秒後に再読み込みしても表示されない場合は、領収書を添えて sweeyeah@gmail.com までご連絡ください。',
+        recoverBtn: 'キーを復元',
+        recovering: '確認中...',
+        recoverSessionMsg: (t, rl) => `${t} キーを復元しました${rl ? `（${rl}）` : ''}。以下から保存してください。`,
+      },
+      ko: {
+        generating: '발급 중...',
+        issueBtn: '무료 API 키 발급',
+        copied: '복사됨!',
+        copyKey: '키 복사',
+        copyApiKey: 'API 키 복사',
+        issueErr: 'API 키를 발급할 수 없습니다.',
+        networkErr: '네트워크 오류입니다. 다시 시도해 주세요.',
+        claimTitle: (t, rl) => `${t} API 키가 준비되었습니다${rl ? ` (${rl})` : ''}`,
+        claimStatus: '/api/extract, /api/brand, /api/batch, /mcp 요청의 X-Api-Key 헤더에 전달하세요.',
+        claimPendingTitle: '결제 확인됨 — 키 처리 중',
+        claimPendingStatus: '구독이 활성화되었습니다. 10초 후 새로고침해도 키가 보이지 않으면 영수증과 함께 sweeyeah@gmail.com으로 문의하세요.',
+        recoverBtn: '키 복구하기',
+        recovering: '확인 중...',
+        recoverSessionMsg: (t, rl) => `${t} API 키를 복구했습니다${rl ? ` (${rl})` : ''}. 아래에서 안전하게 저장하세요.`,
+      },
+      es: {
+        generating: 'Generando...',
+        issueBtn: 'Emitir clave API gratuita',
+        copied: '¡Copiado!',
+        copyKey: 'Copiar clave',
+        copyApiKey: 'Copiar clave API',
+        issueErr: 'No se pudo emitir la clave API.',
+        networkErr: 'Error de red. Inténtalo de nuevo.',
+        claimTitle: (t, rl) => `Tu clave API ${t} está lista${rl ? ` (${rl})` : ''}`,
+        claimStatus: 'Envía esta clave mediante la cabecera X-Api-Key en /api/extract, /api/brand, /api/batch y /mcp.',
+        claimPendingTitle: 'Pago recibido — Procesando clave',
+        claimPendingStatus: 'Tu suscripción está activa. Si no ves tu clave tras recargar en 10 segundos, escribe a sweeyeah@gmail.com con tu recibo.',
+        recoverBtn: 'Recuperar clave',
+        recovering: 'Comprobando...',
+        recoverSessionMsg: (t, rl) => `Clave API ${t} recuperada${rl ? ` (${rl})` : ''}. Guárdala abajo.`,
+      },
+    };
+    const T = UI_MSG[PAGE_LANG] || UI_MSG.en;
+
+    function downloadKeyFile(apiKey, tier = 'free') {
+      if (!apiKey) return;
+      const lines = [
+        '# FaviconDL API Key Backup',
+        `FAVICONDL_API_KEY=${apiKey}`,
+        `TIER=${String(tier).toUpperCase()}`,
+        '',
+        '# cURL example:',
+        `curl -H "X-Api-Key: ${apiKey}" "https://favicondl.com/api/extract?url=github.com&format=json"`,
+        '',
+        '# Hosted Remote MCP endpoint:',
+        'https://favicondl.com/mcp',
+        '',
+        '# Billing portal: https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00',
+        '# Support: sweeyeah@gmail.com',
+      ].join('\n');
+      const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'favicondl-api-key.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    const form = document.getElementById('key-signup-form');
+    const submitBtn = document.getElementById('signup-submit');
+    const errBox = document.getElementById('signup-error');
+    const resBox = document.getElementById('signup-result');
+    const keyPre = document.getElementById('issued-key-text');
+    const curlPre = document.getElementById('issued-curl-text');
+    const copyBtn = document.getElementById('copy-key-btn');
+    const downloadBtn = document.getElementById('download-key-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.classList.add('hidden');
+      resBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = T.generating;
+
+      const email = document.getElementById('signup-email').value.trim();
+      const project = document.getElementById('signup-project').value.trim();
+
+      try {
+        const res = await fetch('/api/keys', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, project }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          errBox.textContent = data.error || T.issueErr;
+          errBox.classList.remove('hidden');
+          return;
+        }
+        keyPre.textContent = data.apiKey;
+        curlPre.textContent = data.usage?.exampleCurl || `curl -H "X-Api-Key: ${data.apiKey}" "https://favicondl.com/api/extract?url=github.com&format=json"`;
+        resBox.classList.remove('hidden');
+        downloadBtn.onclick = () => downloadKeyFile(data.apiKey, data.tier || 'free');
+      } catch {
+        errBox.textContent = T.networkErr;
+        errBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = T.issueBtn;
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const key = keyPre.textContent.trim();
+      if (!key) return;
+      await navigator.clipboard.writeText(key);
+      copyBtn.textContent = T.copied;
+      setTimeout(() => { copyBtn.textContent = T.copyKey; }, 1800);
+    });
+
+    const recoverForm = document.getElementById('key-recovery-form');
+    const recoverInput = document.getElementById('recover-input');
+    const recoverBtn = document.getElementById('recover-submit');
+    const recoverErr = document.getElementById('recover-error');
+    const recoverRes = document.getElementById('recover-result');
+    const recoverMsg = document.getElementById('recover-message');
+    const recoverKeyActions = document.getElementById('recover-key-actions');
+    const recoverKeyPre = document.getElementById('recover-key-pre');
+    const recoverCopyBtn = document.getElementById('recover-copy-btn');
+    const recoverDownloadBtn = document.getElementById('recover-download-btn');
+    const recoverSupportLinks = document.getElementById('recover-support-links');
+    const recoverMailto = document.getElementById('recover-mailto-link');
+
+    recoverForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      recoverErr.classList.add('hidden');
+      recoverRes.classList.add('hidden');
+      recoverKeyActions.classList.add('hidden');
+      recoverKeyPre.classList.add('hidden');
+      recoverSupportLinks.classList.add('hidden');
+
+      const val = recoverInput.value.trim();
+      if (!val) return;
+
+      const payload = val.startsWith('cs_') ? { sessionId: val } : { email: val };
+      recoverBtn.disabled = true;
+      recoverBtn.textContent = T.recovering;
+
+      try {
+        const res = await fetch('/api/keys/recover', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          recoverErr.textContent = data.error || T.issueErr;
+          recoverErr.classList.remove('hidden');
+          return;
+        }
+        recoverRes.classList.remove('hidden');
+        if (data.apiKey) {
+          recoverMsg.textContent = T.recoverSessionMsg(String(data.tier || 'pro').toUpperCase(), data.rateLimit || '');
+          recoverKeyPre.textContent = data.apiKey;
+          recoverKeyPre.classList.remove('hidden');
+          recoverKeyActions.classList.remove('hidden');
+          recoverCopyBtn.onclick = async () => {
+            await navigator.clipboard.writeText(data.apiKey);
+            recoverCopyBtn.textContent = T.copied;
+            setTimeout(() => { recoverCopyBtn.textContent = T.copyApiKey; }, 1800);
+          };
+          recoverDownloadBtn.onclick = () => downloadKeyFile(data.apiKey, data.tier || 'pro');
+        } else {
+          recoverMsg.textContent = data.message || '';
+          if (data.mailtoUrl) recoverMailto.href = data.mailtoUrl;
+          recoverSupportLinks.classList.remove('hidden');
+        }
+      } catch {
+        recoverErr.textContent = T.networkErr;
+        recoverErr.classList.remove('hidden');
+      } finally {
+        recoverBtn.disabled = false;
+        recoverBtn.textContent = T.recoverBtn;
+      }
+    });
+
+    (async function checkStripeReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session_id');
+      if (params.get('checkout') !== 'success' || !sessionId) return;
+
+      const banner = document.getElementById('checkout-claim-banner');
+      const title = document.getElementById('claim-title');
+      const status = document.getElementById('claim-status');
+      const keyOut = document.getElementById('claim-key-pre');
+      const claimCopy = document.getElementById('claim-copy-btn');
+      const claimDownload = document.getElementById('claim-download-btn');
+      const claimSaveNote = document.getElementById('claim-save-note');
+      banner.classList.remove('hidden');
+
+      for (let attempt = 0; attempt < 6; attempt++) {
+        try {
+          const r = await fetch(`/api/keys/claim?session_id=${encodeURIComponent(sessionId)}`);
+          const d = await r.json();
+          if (r.ok && d.ok && d.apiKey) {
+            title.textContent = T.claimTitle(String(d.tier || 'pro').toUpperCase(), d.rateLimit || '');
+            status.textContent = T.claimStatus;
+            keyOut.textContent = d.apiKey;
+            keyOut.classList.remove('hidden');
+            claimCopy.classList.remove('hidden');
+            claimDownload.classList.remove('hidden');
+            claimSaveNote.classList.remove('hidden');
+            claimCopy.onclick = async () => {
+              await navigator.clipboard.writeText(d.apiKey);
+              claimCopy.textContent = T.copied;
+              setTimeout(() => { claimCopy.textContent = T.copyApiKey; }, 1800);
+            };
+            claimDownload.onclick = () => downloadKeyFile(d.apiKey, d.tier || 'pro');
+            return;
+          }
+        } catch {}
+        await new Promise((res) => setTimeout(res, 1500));
+      }
+
+      title.textContent = T.claimPendingTitle;
+      status.textContent = T.claimPendingStatus;
+    })();
+  </script>
+
+</body></html>

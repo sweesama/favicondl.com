@@ -17,7 +17,7 @@ import proxyHandler from '../../api/proxy.js';
 import { runVercelHandler } from './vercel-adapter.js';
 import { handleBrandRequest } from './brand.js';
 import { handleMcpRequest } from './mcp.js';
-import { handleKeySignup, extractApiKeyFromRequest, lookupApiKey } from './keys.js';
+import { handleKeySignup, handleKeyRecovery, extractApiKeyFromRequest, lookupApiKey } from './keys.js';
 import { handleBatchRequest } from './batch.js';
 import { handleStripeWebhook, handleKeyClaim } from './stripe.js';
 
@@ -366,6 +366,10 @@ export default {
 
     if (url.pathname === '/api/keys/claim') {
       return applySiteHeaders(await handleKeyClaim(request, env, url), url);
+    }
+
+    if (url.pathname === '/api/keys/recover') {
+      return applySiteHeaders(await handleKeyRecovery(request, env, url), url);
     }
 
     if (url.pathname === '/api/stripe-webhook') {
