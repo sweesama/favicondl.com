@@ -69,22 +69,24 @@ function parseModelList(value, fallback) {
 }
 
 // 路由格式为 provider:model。旧的纯 NVIDIA model id 仍兼容并自动归入 nvidia。
-// M3 使用已订阅的 Token Plan，V4 Flash 是正式 API 备用。NVIDIA 路由仍兼容，
-// 但免费端点不稳定，只在 BLOG_MODEL_LIST / BLOG_TRANSLATION_MODEL_LIST 中显式启用。
+// 每日默认：MiniMax-M4 主用（官方 ID，reasoning_effort=medium），
+// deepseek-flash 备用（DeepSeek-V4.1-Flash-1017 的官方 ID）。
+// deepseek-v4-flash 是已退役别名，不要再作为默认。
+// NVIDIA 路由仍兼容，但免费端点不稳定，只在 BLOG_MODEL_LIST / BLOG_TRANSLATION_MODEL_LIST 中显式启用。
 const ARTICLE_MODELS = parseModelList(process.env.BLOG_MODEL_LIST, [
-  'minimax:MiniMax-M3',
-  'deepseek:deepseek-v4-flash',
+  'minimax:MiniMax-M4',
+  'deepseek:deepseek-flash',
 ]);
 const TRANSLATION_MODELS = parseModelList(process.env.BLOG_TRANSLATION_MODEL_LIST, [
-  'minimax:MiniMax-M3',
-  'deepseek:deepseek-v4-flash',
+  'minimax:MiniMax-M4',
+  'deepseek:deepseek-flash',
 ]);
 const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = 12000;
 const API_TIMEOUT_MS = Number(process.env.BLOG_API_TIMEOUT_MS || 180000);
-// 2026-10-15 run 38680160513：日语整篇在 MiniMax-M3 与 deepseek-v4-flash 上都于 180s
-// 被客户端中止（Request was aborted / The user aborted a request），英文和中文已成功。
-// 翻译单独给 8 分钟，避免把仍在生成的长响应掐断；真正超长的正文还会再分段。
+// 2026-10-15 run 38680160513：当时的默认模型 MiniMax-M3 与 deepseek-v4-flash
+// 在日语整篇上都于 180s 被客户端中止（Request was aborted / The user aborted a request），
+// 英文和中文已成功。翻译单独给 8 分钟，避免把仍在生成的长响应掐断；真正超长的正文还会再分段。
 const TRANSLATION_API_TIMEOUT_MS = Number(process.env.BLOG_TRANSLATION_API_TIMEOUT_MS || 480000);
 // 一段大约能在数分钟内译完的 HTML。短于该长度的正文仍一次翻译，校验规则不变。
 const TRANSLATION_CHUNK_CHAR_BUDGET = Number(process.env.BLOG_TRANSLATION_CHUNK_CHARS || 2400);
@@ -177,6 +179,12 @@ async function main() {
     throw new Error('没有可用的模型密钥；请配置 MINIMAX_API_KEY 或 DEEPSEEK_API_KEY');
   }
   console.log('🚀 开始自动生成博客文章...\n');
+  console.log(`🤖 文章模型: ${ARTICLE_MODELS.join(' → ')}`);
+  console.log(`🤖 翻译模型: ${TRANSLATION_MODELS.join(' → ')}`);
+  if ([...ARTICLE_MODELS, ...TRANSLATION_MODELS].some(routeName => parseModelRoute(routeName).model === 'MiniMax-M4')) {
+    console.log('🤖 MiniMax-M4 reasoning_effort=medium');
+  }
+  console.log('');
 
   // --- 前置检查 ---
   const queue = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf-8'));
@@ -694,6 +702,39 @@ function requireStringFields(data, fields, label = '模型输出') {
   return data;
 }
 
+function providerRequestFields(route) {
+  if (route.provider === 'minimax') {
+    // reasoning_split 把思考留在 reasoning_content，避免混进 JSON 正文。
+    // MiniMax-M4 不能关闭思考：thinking.type=disabled 或 reasoning_effort=none 会 400
+    // （requires adaptive thinking）。省略 effort 时官方默认 max，英文 180s / 翻译 480s 不够。
+    return {
+      reasoning_split: true,
+      ...(route.model === 'MiniMax-M4' ? { reasoning_effort: 'medium' } : {}),
+    };
+  }
+  if (route.provider === 'deepseek') {
+    // deepseek-flash（V4.1 Flash）仍接受非思考模式。不要改成 enabled。
+    return { thinking: { type: 'disabled' } };
+  }
+  return {};
+}
+
+function buildModelRequestPayload(modelName, prompt, temperature, useJsonMode = true) {
+  const route = parseModelRoute(modelName);
+  return {
+    model: route.model,
+    messages: [
+      { role: 'system', content: 'You are a professional multilingual technical editor. Return valid JSON only when asked.' },
+      { role: 'user', content: prompt },
+    ],
+    temperature,
+    top_p: 0.95,
+    max_tokens: route.provider === 'minimax' ? 24576 : 16384,
+    ...(useJsonMode ? { response_format: { type: 'json_object' } } : {}),
+    ...providerRequestFields(route),
+  };
+}
+
 async function requestModel(modelName, prompt, temperature, useJsonMode = true, timeoutMs = API_TIMEOUT_MS) {
   const route = parseModelRoute(modelName);
   const client = getProviderClient(route.provider);
@@ -704,19 +745,7 @@ async function requestModel(modelName, prompt, temperature, useJsonMode = true, 
   }
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(new Error(`API 调用超时(${Math.round(timeoutMs / 1000)}s)`)), timeoutMs);
-  const payload = {
-    model: route.model,
-    messages: [
-      { role: 'system', content: 'You are a professional multilingual technical editor. Return valid JSON only when asked.' },
-      { role: 'user', content: prompt },
-    ],
-    temperature,
-    top_p: 0.95,
-    max_tokens: route.provider === 'minimax' ? 24576 : 16384,
-    ...(useJsonMode ? { response_format: { type: 'json_object' } } : {}),
-    ...(route.provider === 'minimax' ? { reasoning_split: true } : {}),
-    ...(route.provider === 'deepseek' ? { thinking: { type: 'disabled' } } : {}),
-  };
+  const payload = buildModelRequestPayload(modelName, prompt, temperature, useJsonMode);
   try {
     return await client.chat.completions.create(payload, { signal: controller.signal });
   } catch (error) {
@@ -1916,6 +1945,7 @@ export {
   ensureFirstPartyEvidence,
   isModelDisabled,
   normalizeDescription,
+  buildModelRequestPayload,
   parseModelList,
   parseModelRoute,
   requireStringFields,

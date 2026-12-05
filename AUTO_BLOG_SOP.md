@@ -18,7 +18,7 @@
 │   ├── articles.json            # 数据库：记录已生成的文章元数据 (初始为 [])
 │   ├── queue.json               # 任务队列：等待生成的关键词及意图 (包含多篇带 pending 状态文章的 JSON)
 │   └── scripts/
-│       ├── generate-article.js  # 核心生成引擎，调用 NVIDIA NIM API
+│       ├── generate-article.js  # 核心生成引擎。每日默认 MiniMax-M4，备用 deepseek-flash
 │       ├── ping-indexnow.js     # IndexNow 搜索引擎主动推送脚本
 │       └── package.json         # 博客脚本依赖
 ├── i18n/
@@ -60,6 +60,12 @@ npm install cheerio
 - 替换 `favicondl.com` 为你的**新项目域名**。
 - 修改 `buildHTML` 函数：这里面写死了生成的博客网页 HTML 骨架。你需要把头部的 Meta 标签、导航栏菜单、CSS 链接、Google Analytics ID、Favicon 图标全换成新站点的代码。
 
+**favicondl 每日默认模型（Daily Blog 不读模型 secret，也不需要 `BLOG_MODEL_LIST`）：**
+- 文章和翻译都是 `minimax:MiniMax-M4` 优先，`deepseek:deepseek-flash` 备用。`deepseek-flash` 是 DeepSeek-V4.1-Flash-1017 的官方 ID；`deepseek-v4-flash` 是已退役别名，不要再当默认。
+- `MiniMax-M4` 不能关闭思考。请求带 OpenAI 兼容字段 `reasoning_effort: "medium"`，并保留 `reasoning_split: true`。不要传 `thinking.type=disabled` 或 `reasoning_effort=none`（官方返回 400：requires adaptive thinking）。省略 effort 时 MiniMax 默认 `max`，会超过英文 180 秒、翻译 480 秒的现有超时。
+- DeepSeek 继续发送 `thinking: { type: "disabled" }`。V4.1 Flash 仍接受这个非思考模式。
+- 供应商、密钥和 base URL 不变：`MINIMAX_API_KEY` + `https://api.minimaxi.com/v1`，`DEEPSEEK_API_KEY` + `https://api.deepseek.com`。`BLOG_MODEL_LIST` / `BLOG_TRANSLATION_MODEL_LIST` 仍可覆盖默认列表。NVIDIA 只在这两个变量里显式写出时启用。
+
 **核心：修改“黄金 Prompt (提示词)”**
 找到 `buildPrompt` 函数。未来的新项目，你只需要替换 prompt 顶部的**第一句话**：
 ```javascript
@@ -83,8 +89,10 @@ npm install cheerio
 ### 3. Git 自动化工作流 `.github/workflows/daily-blog.yml`
 新项目复制此 YAML 文件后，检查以下步骤：
 1. **触发条件**：可以保留 `cron` 定时任务（如每天运行一次）和 `workflow_dispatch`（支持在 GitHub 网页端手动点击一键运行）。
-2. **Secrets 设置**：务必在 GitHub 新仓库的 Settings -> Secrets and variables -> Actions 中添加：
-   - `NVIDIA_API_KEY`: 填入你的 NVIDIA NIM API 密钥。
+2. **Secrets 设置**：Daily Blog 使用仓库里已经配置的密钥。换成 `MiniMax-M4` / `deepseek-flash` 不需要新增或修改 secret：
+   - `MINIMAX_API_KEY`
+   - `DEEPSEEK_API_KEY`
+   `NVIDIA_API_KEY` 只给单独的 NVIDIA 批处理（`translate-old-articles.yml`）。`daily-blog.yml` 不会读取它。
 
 工作流的逻辑应该是这样串联的：
 1. 检出（Checkout）最新代码
@@ -138,9 +146,12 @@ npm install cheerio
 在把完全配好的代码推上 GitHub 托管全自动运行前，务必在本地环境完整模拟执行一次：
 
 ```bash
-# 1. 本地设置环境变量
-export NVIDIA_API_KEY="你的真实API_KEY" # ⚠️ macOS/Linux
-# Windows (PowerShell) 用户请用: $env:NVIDIA_API_KEY="你的真实API_KEY"
+# 1. 本地设置环境变量（macOS/Linux）
+export MINIMAX_API_KEY="你的真实API_KEY"
+export DEEPSEEK_API_KEY="你的真实API_KEY"
+# Windows (PowerShell):
+# $env:MINIMAX_API_KEY="你的真实API_KEY"
+# $env:DEEPSEEK_API_KEY="你的真实API_KEY"
 
 # 2. 预设排期
 # 在 queue.json 中预留至少 1 篇 pending 状态的测试文章。
@@ -149,6 +160,8 @@ export NVIDIA_API_KEY="你的真实API_KEY" # ⚠️ macOS/Linux
 cd blog/scripts
 node generate-article.js
 # 观察终端控制台打点：
+# - 是否打印「文章模型: minimax:MiniMax-M4 → deepseek:deepseek-flash」和「MiniMax-M4 reasoning_effort=medium」？
+# - 成功调用是否写着「模型 minimax:MiniMax-M4」以及「响应成功」？超时降级才应出现 deepseek:deepseek-flash。
 # - 是否成功拦截了 AI 套话？
 # - 中文/外语翻译质量是否达标？
 # - 是否在 /blog 目录下成功生成了 .html 文件？
