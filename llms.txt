@@ -91,4 +91,5 @@ FaviconDL runs a zero-install Streamable HTTP MCP server at `https://favicondl.c
 
 - **Anonymous**: 60 uncached requests/minute; CDN cache hits are unlimited.
 - **Free Developer API Key** (`300 uncached requests/minute`): Claim instantly at https://favicondl.com/pricing or `POST https://favicondl.com/api/keys` with `{"email": "you@company.com", "project": "app"}`. Pass via `X-Api-Key: <key>` or `Authorization: Bearer <key>`.
-- **Pro & Scale Tiers**: Commercial plans and sponsorships are listed at https://favicondl.com/pricing and https://favicondl.com/sponsor.
+- **Batch Extraction (`POST /api/batch`)**: Send `{"urls": ["github.com", "stripe.com"], "mode": "brand", "size": 128}` to extract up to 10 domains/call (Free), 25/call (Pro, 2,000 req/min), or 50/call (Scale, 10,000 req/min).
+- **Pro & Scale Tiers**: Automated Stripe subscriptions with instant key provisioning at https://favicondl.com/pricing and sponsorships at https://favicondl.com/sponsor.

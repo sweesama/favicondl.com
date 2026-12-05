@@ -229,6 +229,38 @@ paths:
         '429':
           description: Too many signup attempts
 
+  /api/batch:
+    post:
+      summary: Batch extract favicons or brand kits for multiple domains
+      description: >
+        Extracts up to 10 domains per request (Anonymous/Free), 25 (Pro, 2,000 req/min),
+        or 50 (Scale, 10,000 req/min).
+      operationId: batchExtract
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [urls]
+              properties:
+                urls:
+                  type: array
+                  items: { type: string }
+                mode:
+                  type: string
+                  enum: [brand, favicon]
+                  default: brand
+                size:
+                  type: integer
+      responses:
+        '200':
+          description: Batch extraction results
+        '400':
+          description: Invalid payload or empty urls list
+        '403':
+          description: Batch size exceeds tier limit
+
   /mcp:
     get:
       summary: Hosted Remote MCP discovery metadata

@@ -123,6 +123,7 @@ export async function handleKeySignup(request, env, _url) {
     createdAt,
   };
   const emailRecord = {
+    key: apiKey,
     createdAt,
     tier: 'free',
   };

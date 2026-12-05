@@ -18,6 +18,8 @@ import { runVercelHandler } from './vercel-adapter.js';
 import { handleBrandRequest } from './brand.js';
 import { handleMcpRequest } from './mcp.js';
 import { handleKeySignup, extractApiKeyFromRequest, lookupApiKey } from './keys.js';
+import { handleBatchRequest } from './batch.js';
+import { handleStripeWebhook, handleKeyClaim } from './stripe.js';
 
 const API_ROUTES = {
   '/api/extract': extractHandler,
@@ -243,15 +245,23 @@ function buildCacheKey(url) {
   return new Request(cacheUrl.toString(), { method: 'GET' });
 }
 
+const TIER_RATE_LABELS = {
+  anon: '60 uncached requests/min for anonymous callers',
+  free: '300 uncached requests/min',
+  keyed: '300 uncached requests/min',
+  site: '300 uncached requests/min',
+  pro: '2,000 uncached requests/min',
+  scale: '10,000 uncached requests/min',
+};
+
 function rateLimitResponse(tier) {
-  const isAnon = tier === 'anon';
-  const limitLabel = isAnon ? '60 uncached requests/min for anonymous callers' : '300 uncached requests/min';
+  const limitLabel = TIER_RATE_LABELS[tier] || TIER_RATE_LABELS.anon;
   return new Response(
     JSON.stringify({
       ok: false,
       error: `Rate limit exceeded (${limitLabel}).`,
       tier,
-      upgrade: 'Get a free API key (300 req/min) or Pro plan at https://favicondl.com/pricing',
+      upgrade: 'Get a free API key (300 req/min) or Pro/Scale plan at https://favicondl.com/pricing',
       pricingUrl: 'https://favicondl.com/pricing',
     }),
     {
@@ -268,8 +278,14 @@ function rateLimitResponse(tier) {
 
 async function enforceTieredRateLimit(request, env, _url, tier) {
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-  const useStandardLimiter = tier !== 'anon';
-  const limiter = useStandardLimiter ? env.API_LIMITER : (env.ANON_API_LIMITER || env.API_LIMITER);
+  let limiter = env.API_LIMITER;
+  if (tier === 'anon') {
+    limiter = env.ANON_API_LIMITER || env.API_LIMITER;
+  } else if (tier === 'pro') {
+    limiter = env.PRO_API_LIMITER || env.API_LIMITER;
+  } else if (tier === 'scale') {
+    limiter = env.SCALE_API_LIMITER || env.PRO_API_LIMITER || env.API_LIMITER;
+  }
   if (!limiter) return null;
   const { success } = await limiter.limit({ key: `${tier}:${ip}` });
   if (!success) return rateLimitResponse(tier);
@@ -346,6 +362,30 @@ export default {
 
     if (url.pathname === '/api/keys') {
       return applySiteHeaders(await handleKeySignup(request, env, url), url);
+    }
+
+    if (url.pathname === '/api/keys/claim') {
+      return applySiteHeaders(await handleKeyClaim(request, env, url), url);
+    }
+
+    if (url.pathname === '/api/stripe-webhook') {
+      return applySiteHeaders(await handleStripeWebhook(request, env), url);
+    }
+
+    if (url.pathname === '/api/batch') {
+      const started = Date.now();
+      let tier = 'anon';
+      if (request.method === 'POST') {
+        tier = await resolveCallerTier(request, env, url, { allowKvLookup: true });
+        const limited = await enforceTieredRateLimit(request, env, url, tier);
+        if (limited) {
+          logApi(request, url, { status: 429, cache: 'BYPASS', tier, ms: Date.now() - started });
+          return applySiteHeaders(limited, url);
+        }
+      }
+      const res = await handleBatchRequest(request, env, url, tier);
+      logApi(request, url, { status: res.status, cache: 'BYPASS', tier, ms: Date.now() - started });
+      return applySiteHeaders(res, url);
     }
 
     if (url.pathname === '/mcp') {

@@ -1,0 +1,319 @@
+/**
+ * Stripe Webhook fulfillment (`POST /api/stripe-webhook`) and post-checkout
+ * API key claim (`GET /api/keys/claim?session_id=...`).
+ *
+ * Uses Web Crypto HMAC-SHA256 (`crypto.subtle`) so there are zero Node crypto
+ * compatibility issues in Cloudflare Workers.
+ */
+
+const JSON_HEADERS = {
+  'content-type': 'application/json; charset=utf-8',
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'GET, POST, OPTIONS',
+  'access-control-allow-headers': 'Content-Type, Stripe-Signature',
+  'cache-control': 'no-store',
+};
+
+const PRO_PAYMENT_LINK_ID = 'plink_1UjEVo4dJ86lxlLd14j0GuQo';
+const SCALE_PAYMENT_LINK_ID = 'plink_1UjEZC4dJ86lxlLdZAzXDOAs';
+const SPONSOR_PAYMENT_LINK_ID = 'plink_1UjEXN4dJ86lxlLdVAHi02DK';
+
+const TIER_RATE_LIMITS = {
+  free: { rateLimitPerMinute: 300, label: '300 requests / minute' },
+  pro: { rateLimitPerMinute: 2000, label: '2,000 requests / minute' },
+  scale: { rateLimitPerMinute: 10000, label: '10,000 requests / minute' },
+};
+
+function generateLiveApiKey() {
+  const bytes = new Uint8Array(12);
+  crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `fdl_live_${hex}`;
+}
+
+function timingSafeEqualHex(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+export async function verifyStripeSignature(rawBody, sigHeader, secret, nowSec = Math.floor(Date.now() / 1000)) {
+  if (!sigHeader || !secret) return false;
+
+  let timestamp = null;
+  const signatures = [];
+  for (const part of String(sigHeader).split(',')) {
+    const idx = part.indexOf('=');
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    if (k === 't') timestamp = Number(v);
+    else if (k === 'v1' && v) signatures.push(v.toLowerCase());
+  }
+
+  if (!Number.isFinite(timestamp) || signatures.length === 0) return false;
+  if (Math.abs(nowSec - timestamp) > 300) return false;
+
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const signedBuf = await crypto.subtle.sign('HMAC', key, enc.encode(`${timestamp}.${rawBody}`));
+  const expectedHex = Array.from(new Uint8Array(signedBuf), (b) => b.toString(16).padStart(2, '0')).join('');
+
+  return signatures.some((sig) => timingSafeEqualHex(sig, expectedHex));
+}
+
+function resolveTierFromCheckoutSession(session) {
+  const paymentLink = typeof session?.payment_link === 'string' ? session.payment_link : '';
+  if (paymentLink === SPONSOR_PAYMENT_LINK_ID) return { ignored: 'sponsor' };
+  if (paymentLink === SCALE_PAYMENT_LINK_ID) return { tier: 'scale' };
+  if (paymentLink === PRO_PAYMENT_LINK_ID) return { tier: 'pro' };
+
+  const metaTier = session?.metadata?.tier;
+  if (metaTier === 'pro' || metaTier === 'scale') return { tier: metaTier };
+
+  const amount = Number(session?.amount_total);
+  if (amount >= 14900) return { ignored: 'sponsor_amount' };
+  if (amount === 4900) return { tier: 'scale' };
+  if (amount === 1900) return { tier: 'pro' };
+
+  return { tier: 'pro' };
+}
+
+export async function handleStripeWebhook(request, env, deps = {}) {
+  if (request.method !== 'POST') {
+    return new Response(JSON.stringify({ ok: false, error: 'Method not allowed' }), {
+      status: 405,
+      headers: { ...JSON_HEADERS, allow: 'POST' },
+    });
+  }
+
+  const secret = env?.STRIPE_WEBHOOK_SECRET;
+  if (!secret) {
+    return new Response(JSON.stringify({ ok: false, error: 'STRIPE_WEBHOOK_SECRET not configured' }), {
+      status: 503,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  if (!env?.API_KEYS) {
+    return new Response(JSON.stringify({ ok: false, error: 'API_KEYS KV not configured' }), {
+      status: 503,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  const rawBody = await request.text();
+  const sigHeader = request.headers.get('stripe-signature') || '';
+  const valid = await verifyStripeSignature(rawBody, sigHeader, secret, deps.nowSec);
+  if (!valid) {
+    return new Response(JSON.stringify({ ok: false, error: 'Invalid Stripe webhook signature' }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  let event;
+  try {
+    event = JSON.parse(rawBody);
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: 'Invalid JSON payload' }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  const eventType = event?.type;
+  const obj = event?.data?.object;
+
+  if (eventType === 'checkout.session.completed' && obj) {
+    const resolved = resolveTierFromCheckoutSession(obj);
+    if (resolved.ignored) {
+      return new Response(JSON.stringify({ ok: true, ignored: resolved.ignored }), {
+        status: 200,
+        headers: JSON_HEADERS,
+      });
+    }
+
+    const tier = resolved.tier;
+    const limits = TIER_RATE_LIMITS[tier] || TIER_RATE_LIMITS.pro;
+    const email = String(obj.customer_details?.email || obj.customer_email || '').trim().toLowerCase();
+    const customerId = typeof obj.customer === 'string' ? obj.customer : '';
+    const sessionId = typeof obj.id === 'string' ? obj.id : '';
+    const nowIso = new Date().toISOString();
+
+    let apiKey = null;
+    let existingKeyRecord = null;
+
+    if (email) {
+      const existingEmail = await env.API_KEYS.get(`email:${email}`, 'json');
+      if (existingEmail && existingEmail.key) {
+        apiKey = existingEmail.key;
+        existingKeyRecord = await env.API_KEYS.get(`key:${apiKey}`, 'json');
+      }
+    }
+
+    if (!apiKey) {
+      apiKey = generateLiveApiKey();
+    }
+
+    const keyRecord = {
+      ...(existingKeyRecord || {}),
+      key: apiKey,
+      email: email || (existingKeyRecord && existingKeyRecord.email) || null,
+      tier,
+      rateLimitPerMinute: limits.rateLimitPerMinute,
+      stripeCustomerId: customerId || (existingKeyRecord && existingKeyRecord.stripeCustomerId) || null,
+      stripeSessionId: sessionId || null,
+      createdAt: (existingKeyRecord && existingKeyRecord.createdAt) || nowIso,
+      updatedAt: nowIso,
+    };
+
+    const writes = [env.API_KEYS.put(`key:${apiKey}`, JSON.stringify(keyRecord))];
+
+    if (email) {
+      writes.push(
+        env.API_KEYS.put(
+          `email:${email}`,
+          JSON.stringify({ key: apiKey, tier, updatedAt: nowIso }),
+        ),
+      );
+    }
+
+    if (customerId) {
+      writes.push(
+        env.API_KEYS.put(
+          `customer:${customerId}`,
+          JSON.stringify({ key: apiKey, email: email || null, tier, updatedAt: nowIso }),
+        ),
+      );
+    }
+
+    if (sessionId) {
+      writes.push(
+        env.API_KEYS.put(
+          `session:${sessionId}`,
+          JSON.stringify({
+            apiKey,
+            tier,
+            rateLimit: limits.label,
+            email: email || null,
+            createdAt: nowIso,
+          }),
+          { expirationTtl: 86400 },
+        ),
+      );
+    }
+
+    await Promise.all(writes);
+    return new Response(JSON.stringify({ ok: true, provisioned: true, tier }), {
+      status: 200,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  if (eventType === 'customer.subscription.deleted' && obj) {
+    const customerId = typeof obj.customer === 'string' ? obj.customer : '';
+    if (customerId) {
+      const custRecord = await env.API_KEYS.get(`customer:${customerId}`, 'json');
+      if (custRecord && custRecord.key) {
+        const nowIso = new Date().toISOString();
+        const freeLimit = TIER_RATE_LIMITS.free.rateLimitPerMinute;
+        const keyRecord = (await env.API_KEYS.get(`key:${custRecord.key}`, 'json')) || {
+          key: custRecord.key,
+        };
+        keyRecord.tier = 'free';
+        keyRecord.rateLimitPerMinute = freeLimit;
+        keyRecord.updatedAt = nowIso;
+
+        const writes = [
+          env.API_KEYS.put(`key:${custRecord.key}`, JSON.stringify(keyRecord)),
+          env.API_KEYS.put(
+            `customer:${customerId}`,
+            JSON.stringify({ ...custRecord, tier: 'free', updatedAt: nowIso }),
+          ),
+        ];
+        if (custRecord.email) {
+          writes.push(
+            env.API_KEYS.put(
+              `email:${custRecord.email}`,
+              JSON.stringify({ key: custRecord.key, tier: 'free', updatedAt: nowIso }),
+            ),
+          );
+        }
+        await Promise.all(writes);
+        return new Response(JSON.stringify({ ok: true, downgraded: true, tier: 'free' }), {
+          status: 200,
+          headers: JSON_HEADERS,
+        });
+      }
+    }
+    return new Response(JSON.stringify({ ok: true, ignored: 'unknown_customer' }), {
+      status: 200,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  return new Response(JSON.stringify({ ok: true, ignored: eventType || 'unknown' }), {
+    status: 200,
+    headers: JSON_HEADERS,
+  });
+}
+
+export async function handleKeyClaim(request, env, url) {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: JSON_HEADERS });
+  }
+
+  if (request.method !== 'GET') {
+    return new Response(JSON.stringify({ ok: false, error: 'Method not allowed. Use GET.' }), {
+      status: 405,
+      headers: { ...JSON_HEADERS, allow: 'GET, OPTIONS' },
+    });
+  }
+
+  if (!env?.API_KEYS) {
+    return new Response(JSON.stringify({ ok: false, error: 'API_KEYS KV not configured' }), {
+      status: 503,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  const sessionId = (url.searchParams.get('session_id') || '').trim();
+  if (!sessionId || !sessionId.startsWith('cs_') || sessionId.length > 160) {
+    return new Response(JSON.stringify({ ok: false, error: 'Invalid or missing session_id.' }), {
+      status: 400,
+      headers: JSON_HEADERS,
+    });
+  }
+
+  const record = await env.API_KEYS.get(`session:${sessionId}`, 'json');
+  if (!record || !record.apiKey) {
+    return new Response(
+      JSON.stringify({
+        ok: false,
+        pending: true,
+        error: 'Key provisioning is still processing or session_id expired.',
+      }),
+      { status: 404, headers: JSON_HEADERS },
+    );
+  }
+
+  return new Response(
+    JSON.stringify({
+      ok: true,
+      apiKey: record.apiKey,
+      tier: record.tier,
+      rateLimit: record.rateLimit,
+    }),
+    { status: 200, headers: JSON_HEADERS },
+  );
+}
