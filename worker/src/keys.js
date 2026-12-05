@@ -71,9 +71,10 @@ export async function handleKeySignup(request, env, _url, deps = {}) {
     );
   }
 
-  if (env.ANON_API_LIMITER) {
+  const signupLimiter = env.AUTH_LIMITER || env.ANON_API_LIMITER;
+  if (signupLimiter) {
     const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-    const { success } = await env.ANON_API_LIMITER.limit({ key: `signup:${ip}` });
+    const { success } = await signupLimiter.limit({ key: `signup:${ip}` });
     if (!success) {
       return new Response(
         JSON.stringify({ ok: false, error: 'Too many signup requests. Please wait a minute and try again.' }),
@@ -181,9 +182,10 @@ export async function handleKeyRecovery(request, env, _url, deps = {}) {
     );
   }
 
-  if (env.ANON_API_LIMITER) {
+  const recoverLimiter = env.AUTH_LIMITER || env.ANON_API_LIMITER;
+  if (recoverLimiter) {
     const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-    const { success } = await env.ANON_API_LIMITER.limit({ key: `recover:${ip}` });
+    const { success } = await recoverLimiter.limit({ key: `recover:${ip}` });
     if (!success) {
       return new Response(
         JSON.stringify({ ok: false, error: 'Too many recovery requests. Please wait a minute and try again.' }),
@@ -245,16 +247,23 @@ export async function handleKeyRecovery(request, env, _url, deps = {}) {
   if (env.EMAIL || env.RESEND_API_KEY) {
     const emailRecord = await env.API_KEYS.get(`email:${email}`, 'json');
     if (emailRecord && emailRecord.key) {
-      const keyRecord = await env.API_KEYS.get(`key:${emailRecord.key}`, 'json');
-      const tier = keyRecord?.tier || emailRecord.tier || 'free';
-      const rateLimit = keyRecord?.rateLimitPerMinute
-        ? `${Number(keyRecord.rateLimitPerMinute).toLocaleString('en-US')} requests / minute`
-        : undefined;
-      await sendKeyEmail(
-        env,
-        { to: email, apiKey: emailRecord.key, tier, rateLimit, isRecovery: true },
-        deps,
-      );
+      const cooldownKey = `recover_cd:${email}`;
+      const onCooldown = await env.API_KEYS.get(cooldownKey);
+      if (!onCooldown) {
+        const keyRecord = await env.API_KEYS.get(`key:${emailRecord.key}`, 'json');
+        const tier = keyRecord?.tier || emailRecord.tier || 'free';
+        const rateLimit = keyRecord?.rateLimitPerMinute
+          ? `${Number(keyRecord.rateLimitPerMinute).toLocaleString('en-US')} requests / minute`
+          : undefined;
+        const mailRes = await sendKeyEmail(
+          env,
+          { to: email, apiKey: emailRecord.key, tier, rateLimit, isRecovery: true },
+          deps,
+        );
+        if (mailRes?.sent) {
+          await env.API_KEYS.put(cooldownKey, '1', { expirationTtl: 600 });
+        }
+      }
     }
 
     return new Response(

@@ -131,19 +131,49 @@ export function buildKeyEmailContent({ apiKey, tier = 'free', rateLimit = '', is
 /**
  * Send API key provisioning or recovery details via native Cloudflare Email
  * Sending (`env.EMAIL`), falling back to Resend (`env.RESEND_API_KEY`) if present.
- * Never throws so billing webhooks remain resilient.
+ * Enforces a daily KV safety fuse so free/recovery abuse cannot exhaust monthly
+ * quota or block paid customer onboarding. Never throws so webhooks stay resilient.
  */
 export async function sendKeyEmail(env, { to, apiKey, tier = 'free', rateLimit = '', isRecovery = false }, deps = {}) {
   if (!to || !apiKey) {
     return { sent: false, skipped: true };
   }
 
+  const hasCloudflareEmail = Boolean(env?.EMAIL && typeof env.EMAIL.send === 'function');
+  const hasResend = Boolean(env?.RESEND_API_KEY);
+  if (!hasCloudflareEmail && !hasResend) {
+    return { sent: false, skipped: true };
+  }
+
   const tierLabel = String(tier || 'free').toUpperCase();
+  const isPaidCheckout = (tier === 'pro' || tier === 'scale') && !isRecovery;
+  const dailyCap = isPaidCheckout ? 500 : 100;
+  const day = new Date(deps.nowMs || Date.now()).toISOString().slice(0, 10);
+  const dailyKey = `email_daily:${day}`;
+  let dailyCount = 0;
+
+  if (env?.API_KEYS) {
+    try {
+      dailyCount = Number(await env.API_KEYS.get(dailyKey)) || 0;
+      if (dailyCount >= dailyCap) {
+        console.warn({ evt: 'email_daily_cap_reached', day, count: dailyCount, cap: dailyCap, tier: tierLabel, isRecovery });
+        return { sent: false, capped: true };
+      }
+    } catch {}
+  }
+
+  const recordSendSuccess = async () => {
+    if (!env?.API_KEYS) return;
+    try {
+      await env.API_KEYS.put(dailyKey, String(dailyCount + 1), { expirationTtl: 90000 });
+    } catch {}
+  };
+
   const { subject, html, text } = buildKeyEmailContent({ apiKey, tier, rateLimit, isRecovery });
   const fromAddress = env?.EMAIL_FROM_ADDRESS || 'hello@favicondl.com';
   const fromName = env?.EMAIL_FROM_NAME || 'FaviconDL';
 
-  if (env?.EMAIL && typeof env.EMAIL.send === 'function') {
+  if (hasCloudflareEmail) {
     try {
       const cfRes = await env.EMAIL.send({
         from: { email: fromAddress, name: fromName },
@@ -153,13 +183,14 @@ export async function sendKeyEmail(env, { to, apiKey, tier = 'free', rateLimit =
         html,
         text,
       });
+      await recordSendSuccess();
       return { sent: true, provider: 'cloudflare', messageId: cfRes?.messageId || null };
     } catch (error) {
       console.error({ evt: 'cf_email_error', message: String(error && error.message), tier: tierLabel });
     }
   }
 
-  if (!env?.RESEND_API_KEY) {
+  if (!hasResend) {
     return { sent: false, skipped: true };
   }
 
@@ -181,7 +212,9 @@ export async function sendKeyEmail(env, { to, apiKey, tier = 'free', rateLimit =
         text,
       }),
     });
-    if (!res.ok) {
+    if (res.ok) {
+      await recordSendSuccess();
+    } else {
       console.error({ evt: 'key_email_error', status: res.status, tier: tierLabel });
     }
     return { sent: res.ok, provider: 'resend', status: res.status };

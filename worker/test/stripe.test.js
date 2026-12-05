@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verifyStripeSignature, handleStripeWebhook, handleKeyClaim } from '../src/stripe.js';
-import { handleKeyRecovery } from '../src/keys.js';
+import { verifyStripeSignature, handleStripeWebhook, handleKeyClaim, sendKeyEmail } from '../src/stripe.js';
+import { handleKeySignup, handleKeyRecovery } from '../src/keys.js';
 
 function createMemoryKv() {
   const map = new Map();
@@ -303,4 +303,92 @@ test('Cloudflare Email Sending binding sends branded HTML + text email for check
   assert.equal(recBody.apiKey, undefined);
   assert.equal(sentMessages.length, 2);
   assert.match(sentMessages[1].subject, /Recovery/);
+});
+
+test('AUTH_LIMITER enforces 429 on signup and recovery endpoints', async () => {
+  const kv = createMemoryKv();
+  const blockedLimiter = { async limit() { return { success: false }; } };
+  const env = { API_KEYS: kv, AUTH_LIMITER: blockedLimiter };
+
+  const signupRes = await handleKeySignup(
+    new Request('https://favicondl.com/api/keys', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '1.2.3.4' },
+      body: JSON.stringify({ email: 'spam@example.com' }),
+    }),
+    env,
+  );
+  assert.equal(signupRes.status, 429);
+
+  const recRes = await handleKeyRecovery(
+    new Request('https://favicondl.com/api/keys/recover', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '1.2.3.4' },
+      body: JSON.stringify({ email: 'spam@example.com' }),
+    }),
+    env,
+  );
+  assert.equal(recRes.status, 429);
+});
+
+test('handleKeyRecovery skips duplicate emails during 10-minute cooldown and sendKeyEmail honors daily fuse', async () => {
+  const kv = createMemoryKv();
+  const sentMessages = [];
+  const env = {
+    API_KEYS: kv,
+    EMAIL: {
+      async send(msg) {
+        sentMessages.push(msg);
+        return { messageId: `msg_${sentMessages.length}` };
+      },
+    },
+  };
+
+  await kv.put('email:cool@example.com', JSON.stringify({ key: 'fdl_free_cool123', tier: 'free' }));
+  await kv.put('key:fdl_free_cool123', JSON.stringify({ key: 'fdl_free_cool123', tier: 'free', rateLimitPerMinute: 300 }));
+
+  const first = await handleKeyRecovery(
+    new Request('https://favicondl.com/api/keys/recover', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'cool@example.com' }),
+    }),
+    env,
+  );
+  assert.equal(first.status, 200);
+  assert.equal(sentMessages.length, 1);
+  assert.equal(kv.options.get('recover_cd:cool@example.com')?.expirationTtl, 600);
+
+  const second = await handleKeyRecovery(
+    new Request('https://favicondl.com/api/keys/recover', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'cool@example.com' }),
+    }),
+    env,
+  );
+  assert.equal(second.status, 200);
+  const secondBody = await second.json();
+  assert.equal(secondBody.emailed, true);
+  assert.equal(sentMessages.length, 1);
+
+  const day = new Date(1796460000000).toISOString().slice(0, 10);
+  await kv.put(`email_daily:${day}`, '100');
+
+  const freeCapped = await sendKeyEmail(
+    env,
+    { to: 'free@example.com', apiKey: 'fdl_free_cap', tier: 'free', isRecovery: false },
+    { nowMs: 1796460000000 },
+  );
+  assert.equal(freeCapped.sent, false);
+  assert.equal(freeCapped.capped, true);
+  assert.equal(sentMessages.length, 1);
+
+  const paidAllowed = await sendKeyEmail(
+    env,
+    { to: 'pro@example.com', apiKey: 'fdl_live_procap', tier: 'pro', isRecovery: false },
+    { nowMs: 1796460000000 },
+  );
+  assert.equal(paidAllowed.sent, true);
+  assert.equal(sentMessages.length, 2);
 });
