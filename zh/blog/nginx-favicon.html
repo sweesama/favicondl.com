@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx favicon 配置：生产环境完整指南</title>
+    <meta name="description" content="通过精确 location、MIME 类型、缓存响应头和 HTML 标签配置 Nginx favicon，避免 SPA 回退、错误内容及旧图标缓存。">
+    <meta name="keywords" content="nginx favicon configuration, favicon.ico nginx, nginx mime types, favicon caching">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/nginx-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/nginx-favicon.html">
+    <meta property="og:title" content="Nginx favicon 配置：生产环境完整指南">
+    <meta property="og:description" content="通过精确 location、MIME 类型、缓存响应头和 HTML 标签配置 Nginx favicon，避免 SPA 回退、错误内容及旧图标缓存。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Nginx favicon 配置：生产环境完整指南">
+    <meta name="twitter:description" content="通过精确 location、MIME 类型、缓存响应头和 HTML 标签配置 Nginx favicon，避免 SPA 回退、错误内容及旧图标缓存。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Nginx favicon 配置：生产环境完整指南",
+  "description": "通过精确 location、MIME 类型、缓存响应头和 HTML 标签配置 Nginx favicon，避免 SPA 回退、错误内容及旧图标缓存。",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/nginx-favicon.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/nginx-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Nginx favicon 配置：生产环境完整指南</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">server</span><time class="text-sm text-gray-400">2026-12-05</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Nginx favicon 配置：生产环境完整指南</h1>
+        </header>
+
+        <div class="article-body"><p>空白或损坏的标签页图标通常意味着 Nginx 对 <code>/favicon.ico</code> 的请求返回了应用程序的 <code>index.html</code>，而不是图标文件。可靠的 nginx favicon 配置应为静态图标请求设置独立路由，避免 SPA fallback 或 proxy handler 用 HTML 替换图标。</p><p>浏览器仍然需要 HTML 来选择图标。HTML 标准将 <code>rel='icon'</code> 定义为外部资源链接关系，因此由页面选择文件，而 Nginx 负责让这个 URL 稳定可用。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">阅读图标链接定义</a>。</p><h2>nginx favicon 配置的前置条件</h2><p>在编辑服务器配置前，请检查以下项目：</p><ul><li>能够访问 Nginx 配置，并且在 <code>nginx -t</code> 成功后有权限重新加载服务。</li><li>站点的 document root，例如 <code>/var/www/example</code>，以及 Nginx worker process 的读取权限。</li><li><code>favicon.ico</code>、可选的 <code>favicon.svg</code>，以及你计划声明的任何移动端或 app 图标文件。</li><li>能够访问用于生成站点页面的 HTML <code>&lt;head&gt;</code> 模板。</li></ul><p>如果需要包含多个尺寸的 ICO，请在部署前准备好；<a href="/zh/blog/favicon-ico-root-directory.html">Favicon ICO 根目录指南</a> 会介绍文件布局，而不会在此重复 Nginx 规则。</p><ol><li><h3>确定对外公开的图标 URL</h3><p>网站托管在域名根路径时，使用 <code>/favicon.ico</code>、<code>/favicon.svg</code> 和 <code>/apple-touch-icon.png</code> 这类根相对路径。名称只是约定俗成的；关键是 HTML 中引用的每个 URL，以及对应的 Nginx route，都解析到同一个文件。</p><p>如果多个域名共用 Nginx，应将每个站点的文件放在各自的 document root 下。可以把 location 配置块放在 <code>/etc/nginx/snippets/favicon.conf</code> 中，然后在每个相关的 <code>server</code> block 内 include 该文件；继承的 <code>root</code> 仍然决定 <code>try_files</code> 的查找位置。</p></li><li><h3>确定实际生效的 server block 和 document root</h3><p>应检查展开后的配置，而不是直接编辑一个可能未被加载的文件：</p><pre><code>sudo nginx -T | grep -nE 'server_name|root '</code></pre><p>找到 <code>server_name</code> 与你的域名匹配的 block，然后确认图标文件确实存在：</p><pre><code>sudo ls -l /var/www/example/favicon.ico</code></pre><p>将示例路径替换为实际路径。Nginx worker 必须能够遍历父目录并读取该文件。</p></li><li><h3>添加精确匹配的静态 location</h3><p>将以下指令放在相关的 <code>server</code> block 内：</p><pre><code>location = /favicon.ico {
+    try_files /favicon.ico =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /favicon.svg {
+    try_files /favicon.svg =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /apple-touch-icon.png {
+    try_files /apple-touch-icon.png =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}</code></pre><p>这里的 <code>=</code> 会创建精确的 URI 匹配，因此这些规则优先于 SPA 使用的宽泛 <code>location /</code>。<code>try_files</code> 检查还会防止这条 location 配置本身落入应用的 catch-all route。</p><p>大多数 Nginx 软件包会通过 <code>/etc/nginx/mime.types</code> 映射 <code>.ico</code> 和 <code>.svg</code>。确认 <code>http</code> block 中包含该文件；只有在缺失时，才添加 <code>include /etc/nginx/mime.types;</code>。</p></li><li><h3>在 HTML 中声明图标</h3><p>将选定的候选图标添加到生成页面的 <code>&lt;head&gt;</code> 中：</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;
+&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;
+&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>对于位于 <code>/portal/</code> 下的站点，使用 <code>/portal/favicon.ico</code>，并添加对应的 <code>location = /portal/favicon.ico</code> 规则。当 root 为 <code>/var/www/example</code> 时，该规则应使用 <code>try_files /portal/favicon.ico =404;</code>，这样它会查找 <code>/var/www/example/portal/favicon.ico</code>。</p></li><li><h3>验证、重载并核验</h3><p>在修改运行中的服务器之前，先测试配置：</p><pre><code>sudo nginx -t
+sudo systemctl reload nginx</code></pre><p>如果 <code>systemctl</code> 不适合当前环境，就使用 service manager 对应的 reload 命令。然后检查实时响应：</p><pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}' https://example.com/favicon.ico</code></pre><p>你应该收到 HTTP 200 状态码和图标 media type。逐一检查每个已声明的 URL，查看页面源代码中的 link 标签，并确认浏览器的 Network 面板请求了预期文件。</p></li></ol><h2>常见误区</h2><ul><li><strong>响应内容是 HTML。</strong> 检查全局 SPA 的 <code>error_page</code> 或 proxy fallback 配置；图标缺失时不要使用 <code>return 204</code>，否则只是隐藏了请求，标签页仍然没有图标。如果文件确实不存在，可参考<a href="/zh/blog/favicon-404-error.html">favicon 404 错误排查指南</a>，定位失败的请求。</li><li><strong>Media type 不正确。</strong> favicon 不应以 <code>text/html</code> 或 <code>application/octet-stream</code> 返回。对于 ICO 文件，响应类型应为 <code>image/x-icon</code> 或 <code>image/vnd.microsoft.icon</code>；SVG 则应为 <code>image/svg+xml</code>。</li><li><strong>旧图标一直未更新。</strong> 缓存有效期为一年且设置为 immutable，适合带版本号的静态资源，不适合后续需要覆盖、且文件名不带版本号的文件。可以把 HTML 中的引用改为 <code>href='/favicon.ico?v=2'</code>，或者改用新的文件名；Nginx 按路径匹配 location，查询字符串不会改变匹配结果，仍会命中同一个精确 location。</li><li><strong>路由或权限配置有误。</strong> 使用 <code>nginx -T</code> 查找重复的 server block，然后检查 document root 和文件权限。404 通常说明路径匹配有误；403 则通常需要检查文件系统访问权限。</li><li><strong>图标在其他位置正常，在这里却不显示。</strong> 浏览器缓存、service worker 和中间缓存都可能继续使用之前的响应。如果 Nginx 已返回正确的字节内容和类型，接下来应检查线上实际响应，以及浏览器 Network 面板中发出的请求。</li></ul><h2>结语</h2><p>可靠的配置方式并不复杂：使用精确的 Nginx location、正确的 MIME type、在 HTML 中明确引用图标，并在图标内容变更时使用带版本号的 URL。先用 <code>nginx -t</code> 验证配置，再检查线上实际响应，确认无误后才重新加载服务。</p><p>将 ICO、PNG 或 SVG 文件放到这些 Nginx 路由下之前，可以使用<a href="/zh/">Mzu favicondl</a> 准备相应资源。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>将一张图片转换为可部署的 favicon 文件集</h3>
+            <p>使用 Mzu favicondl 将源图转换为适合 Nginx 配置的 ICO、PNG 和 SVG 文件。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

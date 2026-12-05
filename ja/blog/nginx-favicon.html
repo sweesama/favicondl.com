@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx favicon 設定：本番環境ガイド</title>
+    <meta name="description" content="Nginx の location、MIME タイプ、キャッシュヘッダー、HTML リンクを設定し、SPAのフォールバックや古いfaviconキャッシュを避けます。">
+    <meta name="keywords" content="nginx favicon configuration, favicon.ico nginx, nginx mime types, favicon caching">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/nginx-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/nginx-favicon.html">
+    <meta property="og:title" content="Nginx favicon 設定：本番環境ガイド">
+    <meta property="og:description" content="Nginx の location、MIME タイプ、キャッシュヘッダー、HTML リンクを設定し、SPAのフォールバックや古いfaviconキャッシュを避けます。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Nginx favicon 設定：本番環境ガイド">
+    <meta name="twitter:description" content="Nginx の location、MIME タイプ、キャッシュヘッダー、HTML リンクを設定し、SPAのフォールバックや古いfaviconキャッシュを避けます。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Nginx favicon 設定：本番環境ガイド",
+  "description": "Nginx の location、MIME タイプ、キャッシュヘッダー、HTML リンクを設定し、SPAのフォールバックや古いfaviconキャッシュを避けます。",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/nginx-favicon.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/nginx-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Nginx favicon 設定：本番環境ガイド</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">server</span><time class="text-sm text-gray-400">2026-12-05</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Nginx favicon 設定：本番環境ガイド</h1>
+        </header>
+
+        <div class="article-body"><p>タブの icon が空白または壊れて表示される場合、Nginx が icon file ではなくアプリケーションの <code>index.html</code> を <code>/favicon.ico</code> として返していることがよくあります。堅牢な nginx favicon 設定によって静的な icon リクエストに専用の route を確保すれば、SPA の fallback や proxy handler によって icon が HTML に差し替わるのを防げます。</p><p>ブラウザが icon を選択するには、引き続き HTML が必要です。HTML 標準では <code>rel='icon'</code> は external-resource の link relation と定義されています。したがって、page 側で icon file を選ぶ一方、Nginx 側ではその URL に確実に応答できる構成にできます。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">icon link の定義を読む</a></p><h2>nginx favicon 設定の前提条件</h2><p>server を編集する前に、次の項目を確認してください。</p><ul><li>Nginx の configuration へのアクセス権、および <code>nginx -t</code> が成功した後に service を reload できる権限。</li><li>サイトの document root（例：<code>/var/www/example</code>）と、Nginx worker process にその directory への read access があること。</li><li><code>favicon.ico</code>、任意の <code>favicon.svg</code>、および、page で指定する予定の mobile または app icon ファイル。</li><li>サイトを生成する HTML の <code>&amp;lt;head&amp;gt;</code> template へのアクセス権。</li></ul><p>複数のサイズを収録した ICO が必要な場合は、deploy 前に用意してください。<a href="/ja/blog/favicon-ico-root-directory.html">Favicon ICO Root Directory guide</a> は file layout を解説していますが、Nginx のルールはここでは重複して記載しません。</p><ol><li><h3>公開するアイコンのURLを選ぶ</h3><p>siteをdomainのrootでホストしている場合は、<code>/favicon.ico</code>、<code>/favicon.svg</code>、<code>/apple-touch-icon.png</code>のようなroot-relative pathを使用します。ファイル名は慣習的なものです。重要なのは、各HTML URLとNginxのrouteが同じファイルを指すことです。</p><p>複数のdomainでNginxを共有している場合は、各siteのファイルをそれぞれのdocument root配下に配置してください。<code>server</code> blockごとにlocation blockを記述eax Judicialできる<code>/etc/nginx/snippets/favicon.conf</code>にまとめ、そのファイルを該当する各<code>server</code> block内でincludeできます。継承された<code>root</code>が、<code>try_files</code>の参照先を引き続き決定します。</p></li><li><h3>有効なserver blockとdocument rootを特定する</h3><p>読み込まれない可能性のあるファイルを編集するのではなく、展開された設定を調べます。</p><pre><code>sudo nginx -T | grep -nE 'server_name|root '</code></pre><p><code>server_name</code>が対象domainに一致するblockを見つけ、iconが実際に存在することを確認します。</p><pre><code>sudo ls -l /var/www/example/favicon.ico</code></pre><p>exampleのpathは自分の環境に合わせて変更してください。Nginx workerは親ディレクトリをたどってファイルを読み取れる必要があります。</p></li><li><h3>完全一致の静的locationを追加する</h3><p>次のdirectiveを、該当する<code>server</code> block内に配置します。</p><pre><code>location = /favicon.ico {
+    try_files /favicon.ico =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /favicon.svg {
+    try_files /favicon.svg =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /apple-touch-icon.png {
+    try_files /apple-touch-icon.png =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}</code></pre><p><code>=</code>によってexact URI matchが指定されるため、これらのruleはSPAが使う広範な<code>location /</code>より優先されます。また、<code>try_files</code>による確認によって、directive自体がapplicationのcatch-all routeへfall through_actことを防げます。</p><p>Nginx packageの多くは、<code>/etc/nginx/mime.types</code>を通じて<code>.ico</code>と<code>.svg</code>をmappingしています。<code>http</code> blockがこのfileをincludeしていることを確認し、欠落している場合だけ<code>include /etc/nginx/mime.types;</code>を追加してください。</p></li><li><h3>HTMLでiconを宣言する</h3><p>選択したcandidateを、生成されるpageの<code>&lt;head&gt;</code>に追加します。</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;
+&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;
+&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p><code>/portal/</code>配下のsiteでは<code>/portal/favicon.ico</code>を使用し、一致する<code>location = /portal/favicon.ico</code>のruleも追加します。rootが<code>/var/www/example</code>の場合、そのruleでは<code>try_files /portal/favicon.ico =404;</code>を使用して、<code>/var/www/example/portal/favicon.ico</code>を参照するようにします。</p></li><li><h3>検証してreloadし、動作を確認する</h3><p>稼働中のserverを変更する前に、configurationをtestします。</p><pre><code>sudo nginx -t
+sudo systemctl reload nginx</code></pre><p><code>systemctl</code>が適していない場合は、service managerのreload commandを使用してください。その後、live responseを調べます。</p><pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}' https://example.com/favicon.ico</code></pre><p>HTTP 200 statusとicon用のmedia typeが返ることを確認します。HTMLで宣言した各URLを検査し、page sourceでlink tagsを確認し、browserのNetwork panelで想定したfileがrequestされていることも確認してください。</p></li></ol><h2>よくある落とし穴</h2><ul><li><strong>レスポンスが HTML になっています。</strong> グローバルな SPA の <code>error_page</code> や proxy fallback を確認してください。missing icon に <code>return 204</code> を使うのは避けてください。リクエストは隠せますが、タブにはアイコンが表示されません。ファイルが実際に存在しない場合は、失敗したリクエストを切り分けるため、<a href="/ja/blog/favicon-404-error.html">favicon 404 error guide</a> を参照してください。</li><li><strong>media type が間違っています。</strong> favicon を <code>text/html</code> や <code>application/octet-stream</code> で配信しないでください。ICO ファイルでは <code>image/x-icon</code> または <code>image/vnd.microsoft.icon</code>、SVG では <code>image/svg+xml</code> が返る必要があります。</li><li><strong>古いアイコンが残ります。</strong> 1 年間の immutable cache は、バージョン付きで管理する asset には適していますが、上書きする予定のバージョンなしファイルには適しません。HTML を <code>href='/favicon.ico?v=2'</code> に変更するか、新しいファイル名を使用してください。Nginx は path で location を照合するため、query string が付いても同じ location に到達します。</li><li><strong>route または permissions が間違っています。</strong> <code>nginx -T</code> で重複する server block を探し、document root と file permissions を確認してください。404 は path の選択出了问题ことを、403 は通常 filesystem へのアクセスを確認する必要があることを示します。</li><li><strong>他の環境では動くのに、ここでは表示されません。</strong> browser cache、service worker、intermediary cache が以前のレスポンスを保持している可能性があります。Nginx が正しい bytes と type を返している場合は、live response と、browser の Network panel で実際に行われた request を確認してください。</li></ul><h2>まとめ</h2><p>信頼できる構成は単純です。正確な Nginx locations、正しい MIME types、明示的な HTML links、そして artwork を変更compensation OUNTな場合は versioned URLs を用意します。<code>nginx -t</code> で検証し、live response を確認してから service を再読み込みしてください。</p><p>これらの Nginx routes の背後に配置する前に、ICO、PNG、SVG assets を準備するには <a href="/ja/">Mzu favicondl</a> を使用してください。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>1つの画像から配備可能なfaviconセットを作成</h3>
+            <p>Mzu favicondlでソース画像を、Nginx、Nginx設定-appropriateなICO、PNG、SVGアセットに変換できます。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

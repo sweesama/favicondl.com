@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Favicon Configuration: Production Setup Guide</title>
+    <meta name="description" content="Configure nginx favicon routing, MIME types, cache headers, and HTML links so browsers load the correct icon without SPA fallbacks or stale caches.">
+    <meta name="keywords" content="nginx favicon configuration, favicon.ico nginx, nginx mime types, favicon caching">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/nginx-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/nginx-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/nginx-favicon.html">
+    <meta property="og:title" content="Nginx Favicon Configuration: Production Setup Guide">
+    <meta property="og:description" content="Configure nginx favicon routing, MIME types, cache headers, and HTML links so browsers load the correct icon without SPA fallbacks or stale caches.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Nginx Favicon Configuration: Production Setup Guide">
+    <meta name="twitter:description" content="Configure nginx favicon routing, MIME types, cache headers, and HTML links so browsers load the correct icon without SPA fallbacks or stale caches.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Nginx Favicon Configuration: Production Setup Guide",
+  "description": "Configure nginx favicon routing, MIME types, cache headers, and HTML links so browsers load the correct icon without SPA fallbacks or stale caches.",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/nginx-favicon.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/nginx-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/nginx-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Nginx Favicon Configuration: Production Setup Guide" data-zh="Nginx favicon 配置：生产环境完整指南" data-ja="Nginx favicon 設定：本番環境ガイド" data-ko="Nginx favicon 설정: 프로덕션 가이드" data-es="Configuración de favicon en Nginx: guía de producción">Nginx Favicon Configuration: Production Setup Guide</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">server</span><time class="text-sm text-gray-400">2026-12-05</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Nginx Favicon Configuration: Production Setup Guide" data-zh="Nginx favicon 配置：生产环境完整指南" data-ja="Nginx favicon 設定：本番環境ガイド" data-ko="Nginx favicon 설정: 프로덕션 가이드" data-es="Configuración de favicon en Nginx: guía de producción">Nginx Favicon Configuration: Production Setup Guide</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>A blank or broken tab icon often means Nginx is answering <code>/favicon.ico</code> with an application's <code>index.html</code> instead of an icon file. A reliable nginx favicon configuration gives static icon requests their own route, keeping an SPA fallback or proxy handler from replacing the icon with HTML.</p><p>The browser still needs HTML to select the icon. The HTML standard defines <code>rel='icon'</code> as an external-resource link relation, so your page chooses the file while Nginx makes that URL reliable. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">Read the icon link definition</a>.</p><h2>Prerequisites for nginx favicon configuration</h2><p>Check these items before editing the server:</p><ul><li>Access to the Nginx configuration and permission to reload the service after <code>nginx -t</code> succeeds.</li><li>The document root for the site, such as <code>/var/www/example</code>, plus read access for the Nginx worker process.</li><li><code>favicon.ico</code>, an optional <code>favicon.svg</code>, and any mobile or app icon files you plan to advertise.</li><li>Access to the HTML <code>&lt;head&gt;</code> template that generates your site's pages.</li></ul><p>If you need a multi-size ICO, prepare it before deployment; the <a href="/blog/favicon-ico-root-directory.html">Favicon ICO Root Directory guide</a> covers the file layout without repeating the Nginx rules here.</p><ol><li><h3>Choose the public icon URLs</h3><p>Use root-relative paths such as <code>/favicon.ico</code>, <code>/favicon.svg</code>, and <code>/apple-touch-icon.png</code> when the site is hosted at the domain root. The names are conventional; the important part is that each HTML URL and Nginx route resolves to the same file.</p><p>If several domains share Nginx, keep each site's files under its own document root. You can put the location blocks in <code>/etc/nginx/snippets/favicon.conf</code>, then include that file inside each relevant <code>server</code> block; the inherited <code>root</code> still determines where <code>try_files</code> looks.</p></li><li><h3>Identify the active server block and document root</h3><p>Inspect the expanded configuration instead of editing a file that may not be loaded:</p><pre><code>sudo nginx -T | grep -nE 'server_name|root '</code></pre><p>Find the block whose <code>server_name</code> matches your domain, then confirm the icon is physically present:</p><pre><code>sudo ls -l /var/www/example/favicon.ico</code></pre><p>Replace the example path with yours. The Nginx worker must be able to traverse the parent directories and read the file.</p></li><li><h3>Add exact-match static locations</h3><p>Place these directives inside the relevant <code>server</code> block:</p><pre><code>location = /favicon.ico {
+    try_files /favicon.ico =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /favicon.svg {
+    try_files /favicon.svg =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /apple-touch-icon.png {
+    try_files /apple-touch-icon.png =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}</code></pre><p>The <code>=</code> creates an exact URI match, so these rules win over a broad <code>location /</code> used by an SPA. The <code>try_files</code> check also prevents the directive itself from falling through to the application's catch-all route.</p><p>Most Nginx packages map <code>.ico</code> and <code>.svg</code> through <code>/etc/nginx/mime.types</code>. Confirm the <code>http</code> block includes that file; add <code>include /etc/nginx/mime.types;</code> only if it is missing.</p></li><li><h3>Advertise the icons in HTML</h3><p>Add the selected candidates to the generated page's <code>&lt;head&gt;</code>:</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;
+&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;
+&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>For a site under <code>/portal/</code>, use <code>/portal/favicon.ico</code> and add a matching <code>location = /portal/favicon.ico</code> rule. With root <code>/var/www/example</code>, that rule should use <code>try_files /portal/favicon.ico =404;</code> so it looks in <code>/var/www/example/portal/favicon.ico</code>.</p></li><li><h3>Validate, reload, and verify</h3><p>Test the configuration before changing the running server:</p><pre><code>sudo nginx -t
+sudo systemctl reload nginx</code></pre><p>Use your service manager's reload command if <code>systemctl</code> is not appropriate. Then inspect the live response:</p><pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}' https://example.com/favicon.ico</code></pre><p>You should receive an HTTP 200 status and an icon media type. Check each advertised URL, view the page source for the link tags, and confirm the browser Network panel requests the files you expected.</p></li></ol><h2>Common pitfalls</h2><ul><li><strong>The response is HTML.</strong> Check for a global SPA <code>error_page</code> or proxy fallback, and do not use <code>return 204</code> for a missing icon; that hides the request but leaves the tab without an icon. If the file is genuinely absent, use the <a href="/blog/favicon-404-error.html">favicon 404 error guide</a> to isolate the failed request.</li><li><strong>The media type is wrong.</strong> A favicon should not be served as <code>text/html</code> or <code>application/octet-stream</code>. For ICO files, expect <code>image/x-icon</code> or <code>image/vnd.microsoft.icon</code>; SVG should report <code>image/svg+xml</code>.</li><li><strong>The old icon persists.</strong> A one-year immutable cache is appropriate for versioned assets, not for an unversioned file that you expect to overwrite. Change the HTML to <code>href='/favicon.ico?v=2'</code> or use a new filename; Nginx matches locations by path, so the query string still reaches the same exact location.</li><li><strong>The route or permissions are wrong.</strong> Use <code>nginx -T</code> to find duplicate server blocks, then verify the document root and file permissions. A 404 points to path selection; a 403 usually calls for filesystem access checks.</li><li><strong>The icon works elsewhere but not here.</strong> Browser caches, service workers, and intermediary caches can retain the previous response. If Nginx returns the correct bytes and type, continue by inspecting the live response and the request made in the browser Network panel.</li></ul><h2>Conclusion</h2><p>The dependable pattern is straightforward: exact Nginx locations, correct MIME types, explicit HTML links, and versioned URLs when artwork changes. Validate with <code>nginx -t</code>, inspect the live response, and only then reload the service.</p><p>Use <a href="/">Mzu favicondl</a> to prepare the ICO, PNG, or SVG assets before you place them behind these Nginx routes.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>空白或损坏的标签页图标通常意味着 Nginx 对 <code>/favicon.ico</code> 的请求返回了应用程序的 <code>index.html</code>，而不是图标文件。可靠的 nginx favicon 配置应为静态图标请求设置独立路由，避免 SPA fallback 或 proxy handler 用 HTML 替换图标。</p><p>浏览器仍然需要 HTML 来选择图标。HTML 标准将 <code>rel='icon'</code> 定义为外部资源链接关系，因此由页面选择文件，而 Nginx 负责让这个 URL 稳定可用。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">阅读图标链接定义</a>。</p><h2>nginx favicon 配置的前置条件</h2><p>在编辑服务器配置前，请检查以下项目：</p><ul><li>能够访问 Nginx 配置，并且在 <code>nginx -t</code> 成功后有权限重新加载服务。</li><li>站点的 document root，例如 <code>/var/www/example</code>，以及 Nginx worker process 的读取权限。</li><li><code>favicon.ico</code>、可选的 <code>favicon.svg</code>，以及你计划声明的任何移动端或 app 图标文件。</li><li>能够访问用于生成站点页面的 HTML <code>&lt;head&gt;</code> 模板。</li></ul><p>如果需要包含多个尺寸的 ICO，请在部署前准备好；<a href="/blog/favicon-ico-root-directory.html">Favicon ICO 根目录指南</a> 会介绍文件布局，而不会在此重复 Nginx 规则。</p><ol><li><h3>确定对外公开的图标 URL</h3><p>网站托管在域名根路径时，使用 <code>/favicon.ico</code>、<code>/favicon.svg</code> 和 <code>/apple-touch-icon.png</code> 这类根相对路径。名称只是约定俗成的；关键是 HTML 中引用的每个 URL，以及对应的 Nginx route，都解析到同一个文件。</p><p>如果多个域名共用 Nginx，应将每个站点的文件放在各自的 document root 下。可以把 location 配置块放在 <code>/etc/nginx/snippets/favicon.conf</code> 中，然后在每个相关的 <code>server</code> block 内 include 该文件；继承的 <code>root</code> 仍然决定 <code>try_files</code> 的查找位置。</p></li><li><h3>确定实际生效的 server block 和 document root</h3><p>应检查展开后的配置，而不是直接编辑一个可能未被加载的文件：</p><pre><code>sudo nginx -T | grep -nE 'server_name|root '</code></pre><p>找到 <code>server_name</code> 与你的域名匹配的 block，然后确认图标文件确实存在：</p><pre><code>sudo ls -l /var/www/example/favicon.ico</code></pre><p>将示例路径替换为实际路径。Nginx worker 必须能够遍历父目录并读取该文件。</p></li><li><h3>添加精确匹配的静态 location</h3><p>将以下指令放在相关的 <code>server</code> block 内：</p><pre><code>location = /favicon.ico {
+    try_files /favicon.ico =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /favicon.svg {
+    try_files /favicon.svg =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /apple-touch-icon.png {
+    try_files /apple-touch-icon.png =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}</code></pre><p>这里的 <code>=</code> 会创建精确的 URI 匹配，因此这些规则优先于 SPA 使用的宽泛 <code>location /</code>。<code>try_files</code> 检查还会防止这条 location 配置本身落入应用的 catch-all route。</p><p>大多数 Nginx 软件包会通过 <code>/etc/nginx/mime.types</code> 映射 <code>.ico</code> 和 <code>.svg</code>。确认 <code>http</code> block 中包含该文件；只有在缺失时，才添加 <code>include /etc/nginx/mime.types;</code>。</p></li><li><h3>在 HTML 中声明图标</h3><p>将选定的候选图标添加到生成页面的 <code>&lt;head&gt;</code> 中：</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;
+&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;
+&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>对于位于 <code>/portal/</code> 下的站点，使用 <code>/portal/favicon.ico</code>，并添加对应的 <code>location = /portal/favicon.ico</code> 规则。当 root 为 <code>/var/www/example</code> 时，该规则应使用 <code>try_files /portal/favicon.ico =404;</code>，这样它会查找 <code>/var/www/example/portal/favicon.ico</code>。</p></li><li><h3>验证、重载并核验</h3><p>在修改运行中的服务器之前，先测试配置：</p><pre><code>sudo nginx -t
+sudo systemctl reload nginx</code></pre><p>如果 <code>systemctl</code> 不适合当前环境，就使用 service manager 对应的 reload 命令。然后检查实时响应：</p><pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}' https://example.com/favicon.ico</code></pre><p>你应该收到 HTTP 200 状态码和图标 media type。逐一检查每个已声明的 URL，查看页面源代码中的 link 标签，并确认浏览器的 Network 面板请求了预期文件。</p></li></ol><h2>常见误区</h2><ul><li><strong>响应内容是 HTML。</strong> 检查全局 SPA 的 <code>error_page</code> 或 proxy fallback 配置；图标缺失时不要使用 <code>return 204</code>，否则只是隐藏了请求，标签页仍然没有图标。如果文件确实不存在，可参考<a href="/blog/favicon-404-error.html">favicon 404 错误排查指南</a>，定位失败的请求。</li><li><strong>Media type 不正确。</strong> favicon 不应以 <code>text/html</code> 或 <code>application/octet-stream</code> 返回。对于 ICO 文件，响应类型应为 <code>image/x-icon</code> 或 <code>image/vnd.microsoft.icon</code>；SVG 则应为 <code>image/svg+xml</code>。</li><li><strong>旧图标一直未更新。</strong> 缓存有效期为一年且设置为 immutable，适合带版本号的静态资源，不适合后续需要覆盖、且文件名不带版本号的文件。可以把 HTML 中的引用改为 <code>href='/favicon.ico?v=2'</code>，或者改用新的文件名；Nginx 按路径匹配 location，查询字符串不会改变匹配结果，仍会命中同一个精确 location。</li><li><strong>路由或权限配置有误。</strong> 使用 <code>nginx -T</code> 查找重复的 server block，然后检查 document root 和文件权限。404 通常说明路径匹配有误；403 则通常需要检查文件系统访问权限。</li><li><strong>图标在其他位置正常，在这里却不显示。</strong> 浏览器缓存、service worker 和中间缓存都可能继续使用之前的响应。如果 Nginx 已返回正确的字节内容和类型，接下来应检查线上实际响应，以及浏览器 Network 面板中发出的请求。</li></ul><h2>结语</h2><p>可靠的配置方式并不复杂：使用精确的 Nginx location、正确的 MIME type、在 HTML 中明确引用图标，并在图标内容变更时使用带版本号的 URL。先用 <code>nginx -t</code> 验证配置，再检查线上实际响应，确认无误后才重新加载服务。</p><p>将 ICO、PNG 或 SVG 文件放到这些 Nginx 路由下之前，可以使用<a href="/">Mzu favicondl</a> 准备相应资源。</p></template>
+        <template data-article-lang="ja"><p>タブの icon が空白または壊れて表示される場合、Nginx が icon file ではなくアプリケーションの <code>index.html</code> を <code>/favicon.ico</code> として返していることがよくあります。堅牢な nginx favicon 設定によって静的な icon リクエストに専用の route を確保すれば、SPA の fallback や proxy handler によって icon が HTML に差し替わるのを防げます。</p><p>ブラウザが icon を選択するには、引き続き HTML が必要です。HTML 標準では <code>rel='icon'</code> は external-resource の link relation と定義されています。したがって、page 側で icon file を選ぶ一方、Nginx 側ではその URL に確実に応答できる構成にできます。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">icon link の定義を読む</a></p><h2>nginx favicon 設定の前提条件</h2><p>server を編集する前に、次の項目を確認してください。</p><ul><li>Nginx の configuration へのアクセス権、および <code>nginx -t</code> が成功した後に service を reload できる権限。</li><li>サイトの document root（例：<code>/var/www/example</code>）と、Nginx worker process にその directory への read access があること。</li><li><code>favicon.ico</code>、任意の <code>favicon.svg</code>、および、page で指定する予定の mobile または app icon ファイル。</li><li>サイトを生成する HTML の <code>&amp;lt;head&amp;gt;</code> template へのアクセス権。</li></ul><p>複数のサイズを収録した ICO が必要な場合は、deploy 前に用意してください。<a href="/blog/favicon-ico-root-directory.html">Favicon ICO Root Directory guide</a> は file layout を解説していますが、Nginx のルールはここでは重複して記載しません。</p><ol><li><h3>公開するアイコンのURLを選ぶ</h3><p>siteをdomainのrootでホストしている場合は、<code>/favicon.ico</code>、<code>/favicon.svg</code>、<code>/apple-touch-icon.png</code>のようなroot-relative pathを使用します。ファイル名は慣習的なものです。重要なのは、各HTML URLとNginxのrouteが同じファイルを指すことです。</p><p>複数のdomainでNginxを共有している場合は、各siteのファイルをそれぞれのdocument root配下に配置してください。<code>server</code> blockごとにlocation blockを記述eax Judicialできる<code>/etc/nginx/snippets/favicon.conf</code>にまとめ、そのファイルを該当する各<code>server</code> block内でincludeできます。継承された<code>root</code>が、<code>try_files</code>の参照先を引き続き決定します。</p></li><li><h3>有効なserver blockとdocument rootを特定する</h3><p>読み込まれない可能性のあるファイルを編集するのではなく、展開された設定を調べます。</p><pre><code>sudo nginx -T | grep -nE 'server_name|root '</code></pre><p><code>server_name</code>が対象domainに一致するblockを見つけ、iconが実際に存在することを確認します。</p><pre><code>sudo ls -l /var/www/example/favicon.ico</code></pre><p>exampleのpathは自分の環境に合わせて変更してください。Nginx workerは親ディレクトリをたどってファイルを読み取れる必要があります。</p></li><li><h3>完全一致の静的locationを追加する</h3><p>次のdirectiveを、該当する<code>server</code> block内に配置します。</p><pre><code>location = /favicon.ico {
+    try_files /favicon.ico =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /favicon.svg {
+    try_files /favicon.svg =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /apple-touch-icon.png {
+    try_files /apple-touch-icon.png =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}</code></pre><p><code>=</code>によってexact URI matchが指定されるため、これらのruleはSPAが使う広範な<code>location /</code>より優先されます。また、<code>try_files</code>による確認によって、directive自体がapplicationのcatch-all routeへfall through_actことを防げます。</p><p>Nginx packageの多くは、<code>/etc/nginx/mime.types</code>を通じて<code>.ico</code>と<code>.svg</code>をmappingしています。<code>http</code> blockがこのfileをincludeしていることを確認し、欠落している場合だけ<code>include /etc/nginx/mime.types;</code>を追加してください。</p></li><li><h3>HTMLでiconを宣言する</h3><p>選択したcandidateを、生成されるpageの<code>&lt;head&gt;</code>に追加します。</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;
+&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;
+&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p><code>/portal/</code>配下のsiteでは<code>/portal/favicon.ico</code>を使用し、一致する<code>location = /portal/favicon.ico</code>のruleも追加します。rootが<code>/var/www/example</code>の場合、そのruleでは<code>try_files /portal/favicon.ico =404;</code>を使用して、<code>/var/www/example/portal/favicon.ico</code>を参照するようにします。</p></li><li><h3>検証してreloadし、動作を確認する</h3><p>稼働中のserverを変更する前に、configurationをtestします。</p><pre><code>sudo nginx -t
+sudo systemctl reload nginx</code></pre><p><code>systemctl</code>が適していない場合は、service managerのreload commandを使用してください。その後、live responseを調べます。</p><pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}' https://example.com/favicon.ico</code></pre><p>HTTP 200 statusとicon用のmedia typeが返ることを確認します。HTMLで宣言した各URLを検査し、page sourceでlink tagsを確認し、browserのNetwork panelで想定したfileがrequestされていることも確認してください。</p></li></ol><h2>よくある落とし穴</h2><ul><li><strong>レスポンスが HTML になっています。</strong> グローバルな SPA の <code>error_page</code> や proxy fallback を確認してください。missing icon に <code>return 204</code> を使うのは避けてください。リクエストは隠せますが、タブにはアイコンが表示されません。ファイルが実際に存在しない場合は、失敗したリクエストを切り分けるため、<a href="/blog/favicon-404-error.html">favicon 404 error guide</a> を参照してください。</li><li><strong>media type が間違っています。</strong> favicon を <code>text/html</code> や <code>application/octet-stream</code> で配信しないでください。ICO ファイルでは <code>image/x-icon</code> または <code>image/vnd.microsoft.icon</code>、SVG では <code>image/svg+xml</code> が返る必要があります。</li><li><strong>古いアイコンが残ります。</strong> 1 年間の immutable cache は、バージョン付きで管理する asset には適していますが、上書きする予定のバージョンなしファイルには適しません。HTML を <code>href='/favicon.ico?v=2'</code> に変更するか、新しいファイル名を使用してください。Nginx は path で location を照合するため、query string が付いても同じ location に到達します。</li><li><strong>route または permissions が間違っています。</strong> <code>nginx -T</code> で重複する server block を探し、document root と file permissions を確認してください。404 は path の選択出了问题ことを、403 は通常 filesystem へのアクセスを確認する必要があることを示します。</li><li><strong>他の環境では動くのに、ここでは表示されません。</strong> browser cache、service worker、intermediary cache が以前のレスポンスを保持している可能性があります。Nginx が正しい bytes と type を返している場合は、live response と、browser の Network panel で実際に行われた request を確認してください。</li></ul><h2>まとめ</h2><p>信頼できる構成は単純です。正確な Nginx locations、正しい MIME types、明示的な HTML links、そして artwork を変更compensation OUNTな場合は versioned URLs を用意します。<code>nginx -t</code> で検証し、live response を確認してから service を再読み込みしてください。</p><p>これらの Nginx routes の背後に配置する前に、ICO、PNG、SVG assets を準備するには <a href="/">Mzu favicondl</a> を使用してください。</p></template>
+        <template data-article-lang="ko"><p>브라우저 탭 아이콘이 비어 있거나 깨져 보이면 Nginx가 아이콘 파일 대신 애플리케이션의 <code>index.html</code>을 <code>/favicon.ico</code> 요청에 응답하고 있을 때가 많습니다. 안정적인 nginx favicon 설정은 정적 아이콘 요청에 전용 경로를 부여해 SPA fallback이나 proxy handler가 아이콘을 HTML로 대체하지 않도록 합니다.</p><p>브라우저가 아이콘을 선택하려면 여전히 HTML이 필요합니다. HTML 표준은 <code>rel='icon'</code>을 external-resource link relation으로 정의합니다. 따라서 페이지가 사용할 파일을 선택하고, Nginx는 해당 URL을 안정적으로 처리합니다. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">icon link 정의 읽기</a>.</p><h2>nginx favicon 설정 사전 준비</h2><p>서버를 수정하기 전에 다음 항목을 확인하세요.</p><ul><li>Nginx 설정에 대한 접근 권한과 <code>nginx -t</code>가 성공한 뒤 서비스를 reload할 수 있는 권한이 필요합니다.</li><li>사이트의 document root(예: <code>/var/www/example</code>)와 Nginx worker process의 read access가 필요합니다.</li><li><code>favicon.ico</code>, 선택적인 <code>favicon.svg</code>, 그리고 사이트에서 사용할 mobile 또는 app icon 파일이 준비되어 있어야 합니다.</li><li>사이트 페이지를 생성하는 HTML <code>&lt;head&gt;</code> 템플릿에 접근할 수 있어야 합니다.</li></ul><p>여러 크기의 ICO가 필요하다면 배포 전에 준비하세요. <a href="/blog/favicon-ico-root-directory.html">Favicon ICO Root Directory 가이드</a>는 이 문서에서 Nginx 규칙을 반복하지 않고 파일 구성을 설명합니다.</p><ol><li><h3>공개용 아이콘 URL 선택</h3><p>사이트가 도메인 루트에 호스팅된다면 <code>/favicon.ico</code>, <code>/favicon.svg</code>, <code>/apple-touch-icon.png</code>과 같은 root-relative path를 사용합니다. 파일 이름은 관례에 따른 것이며, 핵심은 각 HTML URL과 Nginx route가 동일한 파일로 resolve되어야 한다는 점입니다.</p><p>여러 도메인이 하나의 Nginx를 공유한다면 각 사이트의 파일을 각자의 document root 아래에 유지합니다. location block을 <code>/etc/nginx/snippets/favicon.conf</code>에 넣은 다음, 각 관련 <code>server</code> block 안에서 해당 파일을 include할 수 있습니다. 이때 상속된 <code>root</code>가 <code>try_files</code>의 파일 탐색 위치를 계속 결정합니다.</p></li><li><h3>적용 중인 server block과 document root 확인</h3><p>로드되지 않았을 수도 있는 파일을 직접 수정하는 대신, Nginx가 로드한 전체 설정을 확인합니다.</p><pre><code>sudo nginx -T | grep -nE 'server_name|root '</code></pre><p><code>server_name</code>이 도메인과 일치하는 <code>server</code> block을 찾은 다음, 아이콘 파일이 실제로 존재하는지 확인합니다.</p><pre><code>sudo ls -l /var/www/example/favicon.ico</code></pre><p>예시 경로를 실제 경로로 바꿔서 실행합니다. Nginx worker가 상위 디렉터리를 탐색할 수 있고 파일을 읽을 수 있어야 합니다.</p></li><li><h3>정확히 일치하는 static location 추가</h3><p>다음 지시문을 관련 <code>server</code> block 안에 넣습니다.</p><pre><code>location = /favicon.ico {
+    try_files /favicon.ico =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /favicon.svg {
+    try_files /favicon.svg =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /apple-touch-icon.png {
+    try_files /apple-touch-icon.png =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}</code></pre><p><code>=</code>는 정확한 URI match를 만들기 때문에 이 규칙은 SPA에서 사용하는 포괄적인 <code>location /</code>보다 우선합니다. <code>try_files</code> 검사는 이 규칙 자체가 애플리케이션의 catch-all route로 넘어가는 것도 막습니다.</p><p>대부분의 Nginx 패키지는 <code>/etc/nginx/mime.types</code>를 통해 <code>.ico</code>와 <code>.svg</code>의 MIME type을 매핑합니다. <code>http</code> block에 이 파일이 include되어 있는지 확인하고, 누락된 경우에만 <code>include /etc/nginx/mime.types;</code>를 추가합니다.</p></li><li><h3>HTML에 아이콘 참조 추가</h3><p>선택한 아이콘 후보를 생성된 페이지의 <code>&lt;head&gt;</code>에 추가합니다.</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;
+&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;
+&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>사이트가 <code>/portal/</code> 아래에 있다면 <code>/portal/favicon.ico</code>를 사용하고, 일치하는 <code>location = /portal/favicon.ico</code> 규칙도 추가합니다. root가 <code>/var/www/example</code>인 경우 이 규칙은 <code>try_files /portal/favicon.ico =404;</code>를 사용하여 <code>/var/www/example/portal/favicon.ico</code>에서 파일을 찾도록 해야 합니다.</p></li><li><h3>설정 검증, reload, 응답 확인</h3><p>동작 중인 서버를 변경하기 전에 설정을 테스트합니다.</p><pre><code>sudo nginx -t
+sudo systemctl reload nginx</code></pre><p><code>systemctl</code>이 환경에 적합하지 않으면 service manager의 reload command를 사용합니다. 그다음 실제 서버의 응답을 확인합니다.</p><pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}' https://example.com/favicon.ico</code></pre><p>HTTP 200 상태와 아이콘에 해당하는 media type이 반환되어야 합니다. 선언한 각 URL을 확인하고, 페이지 소스에서 link tags를 확인하며, 브라우저의 Network panel에서 예상한 파일들이 요청되는지 확인합니다.</p></li></ol><h2>흔한 함정</h2><ul><li><strong>응답이 HTML입니다.</strong> 전역 SPA <code>error_page</code> 또는 proxy fallback이 있는지 확인하세요. 누락된 아이콘에 <code>return 204</code>를 사용하지 마세요. 요청 문제는 숨겨진 채 탭에는 아이콘이 표시되지 않습니다. 파일이 실제로 없는 것이 확인됐다면 <a href="/blog/favicon-404-error.html">favicon 404 오류 가이드</a>를 사용해 실패한 요청을 분리해 진단하세요.</li><li><strong>media type이 잘못되었습니다.</strong> favicon을 <code>text/html</code>이나 <code>application/octet-stream</code>으로 제공하면 안 됩니다. ICO 파일은 <code>image/x-icon</code> 또는 <code>image/vnd.microsoft.icon</code>으로 응답되는 것이 정상이며, SVG는 <code>image/svg+xml</code>을 사용해야 합니다.</li><li><strong>기존 아이콘이 계속 남습니다.</strong> 1년짜리 immutable cache는 versioned asset에는 적절하지만, 덮어쓸 예정인 unversioned 파일에는 적합하지 않습니다. HTML의 <code>href</code>를 <code>href='/favicon.ico?v=2'</code>로 변경하거나 새 파일명을 사용하세요. Nginx는 path를 기준으로 location을 매칭하므로 query string이 포함되어도 동일한 location으로 처리됩니다.</li><li><strong>route 또는 권한 설정이 잘못되었습니다.</strong> <code>nginx -T</code>로 중복된 server block을 찾은 다음 document root와 파일 권한을 확인하세요. 404는 path 선택 문제이며, 403은 일반적으로 file system 접근 권한을 확인해야 합니다.</li><li><strong>다른 곳에서는 표시되는데 현재 환경에서는 표시되지 않습니다.</strong> browser cache, service worker, 중간 cache가 이전 응답을 유지하고 있을 수 있습니다. Nginx가 올바른 byte와 type을 반환한다면 live response와 browser Network panel에서 전송된 요청을 계속 확인하세요.</li></ul><h2>결론</h2><p>신뢰할 수 있는 방식은 간단합니다. 정확한 Nginx location, 올바른 MIME type, 명시적인 HTML link, 그리고 아이콘 디자인이 바뀔 때 사용하는 versioned URL을 구성하세요. <code>nginx -t</code>로 검증하고 live response를 확인한 뒤 서비스를 다시 로드하세요.</p><p>이 Nginx route를 통해 제공하기 전에 <a href="/">Mzu favicondl</a>로 ICO, PNG 또는 SVG asset을 준비하세요.</p></template>
+        <template data-article-lang="es"><p>Un icono de pestaña en blanco o roto suele indicar que Nginx está respondiendo a <code>/favicon.ico</code> con el <code>index.html</code> de una aplicación en vez de con un archivo de icono. Una configuración fiable del favicon en Nginx da a las solicitudes estáticas de iconos una ruta propia, para que un fallback de SPA o un proxy handler no reemplace el icono por HTML.</p>
+<p>El navegador todavía necesita HTML para seleccionar el icono. El estándar HTML define <code>rel='icon'</code> como una relación de enlace a un recurso externo, de modo que tu página elige el archivo mientras Nginx hace que esa URL sea fiable. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">Consulta la definición del enlace de icono</a>.</p>
+<h2>Requisitos previos para configurar el favicon en Nginx</h2>
+<p>Comprueba estos elementos antes de editar la configuración del servidor:</p>
+<ul><li>Acceso a la configuración de Nginx y permiso para recargar el servicio después de que <code>nginx -t</code> termine correctamente.</li><li>El document root del sitio, como <code>/var/www/example</code>, además de acceso de lectura para el proceso worker de Nginx.</li><li><code>favicon.ico</code>, un <code>favicon.svg</code> opcional y cualesquiera archivos de iconos para móvil o app que tengas previsto declarar.</li><li>Acceso a la plantilla HTML <code>&lt;head&gt;</code> que genera las páginas de tu sitio.</li></ul>
+<p>Si necesitas un ICO con varios tamaños, prepáralo antes del despliegue; la <a href="/blog/favicon-ico-root-directory.html">guía del directorio raíz de Favicon ICO</a> explica la estructura de archivos sin repetir aquí las reglas de Nginx.</p><ol><li><h3>Elige las URL públicas de los iconos</h3><p>Usa rutas relativas a la raíz, como <code>/favicon.ico</code>, <code>/favicon.svg</code> y <code>/apple-touch-icon.png</code>, cuando el sitio esté alojado en la raíz del dominio. Los nombres son convencionales; lo importante es que cada URL del HTML y cada ruta de Nginx resuelvan al mismo archivo.</p><p>Si varios comparten un mismo Nginx, mantén los archivos de cada sitio bajo su propio document root. Puedes colocar los bloques <code>location</code> en <code>/etc/nginx/snippets/favicon.conf</code> y, después, incluir ese archivo dentro de cada bloque <code>server</code> pertinente; el <code>root</code> heredado sigue determinando dónde busca <code>try_files</code>.</p></li><li><h3>Identifica el bloque server activo y el document root</h3><p>Consulta la configuración expandida en lugar de editar un archivo que podría no estar cargándose:</p><pre><code>sudo nginx -T | grep -nE 'server_name|root '</code></pre><p>Localiza el bloque cuyo <code>server_name</code> coincida con tu dominio y confirma que el icono existe físicamente:</p><pre><code>sudo ls -l /var/www/example/favicon.ico</code></pre><p>Sustituye la ruta de ejemplo por la tuya. El worker de Nginx debe poder recorrer los directorios superiores y leer el archivo.</p></li><li><h3>Añade ubicaciones estáticas de coincidencia exacta</h3><p>Coloca estas directivas dentro del bloque <code>server</code> pertinente:</p><pre><code>location = /favicon.ico {
+    try_files /favicon.ico =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /favicon.svg {
+    try_files /favicon.svg =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}
+
+location = /apple-touch-icon.png {
+    try_files /apple-touch-icon.png =404;
+    add_header Cache-Control 'public, max-age=31536000, immutable' always;
+}</code></pre><p>El <code>=</code> crea una coincidencia exacta de URI, por lo que estas reglas tienen prioridad sobre un <code>location /</code> amplio utilizado por una SPA. La comprobación <code>try_files</code> también evita que la propia directiva se transfiera a la ruta catch-all de la aplicación.</p><p>La mayoría de paquetes de Nginx asignan <code>.ico</code> y <code>.svg</code> mediante <code>/etc/nginx/mime.types</code>. Comprueba que el bloque <code>http</code> incluya ese archivo; añade <code>include /etc/nginx/mime.types;</code> solo si falta.</p></li><li><h3>Declara los iconos en el HTML</h3><p>Añade los candidatos elegidos al <code>&lt;head&gt;</code> de la página generada:</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;
+&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;
+&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>Para un sitio bajo <code>/portal/</code>, usa <code>/portal/favicon.ico</code> y añade una regla <code>location = /portal/favicon.ico</code> correspondiente. Con el root <code>/var/www/example</code>, esa regla debería usar <code>try_files /portal/favicon.ico =404;</code> para buscar el archivo en <code>/var/www/example/portal/favicon.ico</code>.</p></li><li><h3>Valida, recarga y comprueba</h3><p>Prueba la configuración antes de modificar el servidor en ejecución:</p><pre><code>sudo nginx -t
+sudo systemctl reload nginx</code></pre><p>Usa el comando de recarga del gestor de servicios si <code>systemctl</code> no es la opción adecuada. Después, inspecciona la respuesta en producción:</p><pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}' https://example.com/favicon.ico</code></pre><p>Deberías recibir un estado HTTP 200 y un media type de icono. Comprueba cada URL declarada, consulta el código fuente de la página para ver los link tags y confirma que el panel Network del navegador solicita los archivos esperados.</p></li></ol><h2>Problemas habituales</h2><ul><li><strong>La respuesta es HTML.</strong> Comprueba si existe un <code>error_page</code> global para una SPA o un <em>proxy fallback</em>, y no uses <code>return 204</code> para un icono ausente; eso oculta la petición, pero deja la pestaña sin icono. Si el archivo realmente no existe, usa la <a href="/blog/favicon-404-error.html">guía de errores 404 de favicon</a> para aislar la petición que está fallando.</li><li><strong>El tipo de medio es incorrecto.</strong> Un favicon no debe servirse como <code>text/html</code> ni como <code>application/octet-stream</code>. Para archivos ICO, espera <code>image/x-icon</code> o <code>image/vnd.microsoft.icon</code>; para SVG, debe ser <code>image/svg+xml</code>.</li><li><strong>El icono antiguo persiste.</strong> Una caché inmutable de un año es apropiada para recursos versionados, no para un archivo sin versión que quieras sobrescribir. Cambia el enlace del HTML a <code>href='/favicon.ico?v=2'</code> o usa un nombre de archivo nuevo; Nginx hace coincidir las ubicaciones por ruta, por lo que la cadena de consulta sigue llegando a la misma ubicación exacta.</li><li><strong>La ruta o los permisos son incorrectos.</strong> Usa <code>nginx -T</code> para encontrar bloques <code>server</code> duplicados y después verifica el <em>document root</em> y los permisos del archivo. Un 404 apunta a la selección de la ruta; un 403 suele indicar que debes revisar el acceso al sistema de archivos.</li><li><strong>El icono funciona en otros sitios, pero no aquí.</strong> Las cachés del navegador, los service workers y las cachés intermedias pueden conservar la respuesta anterior. Si Nginx devuelve los bytes y el tipo correctos, continúa inspeccionando la respuesta en vivo y la petición realizada en el panel Network del navegador.</li></ul><h2>Conclusión</h2><p>El patrón fiable es sencillo: ubicaciones exactas en Nginx, tipos MIME correctos, enlaces HTML explícitos y URLs versionadas cuando cambie el diseño del icono. Valida la configuración con <code>nginx -t</code>, inspecciona la respuesta en vivo y solo entonces recarga el servicio.</p><p>Usa <a href="/">Mzu favicondl</a> para preparar los recursos ICO, PNG o SVG antes de colocarlos detrás de estas rutas de Nginx.</p></template>
+
+        <div class="cta-box">
+            <h3 data-en="Turn one image into a deployable favicon set" data-zh="将一张图片转换为可部署的 favicon 文件集" data-ja="1つの画像から配備可能なfaviconセットを作成" data-ko="이미지 하나로 배포 가능한 favicon 세트 만들기" data-es="Convierte una imagen en un conjunto de favicon desplegable">Turn one image into a deployable favicon set</h3>
+            <p data-en="Use Mzu favicondl to convert a source image into ICO, PNG, and SVG assets for your Nginx configuration." data-zh="使用 Mzu favicondl 将源图转换为适合 Nginx 配置的 ICO、PNG 和 SVG 文件。" data-ja="Mzu favicondlでソース画像を、Nginx、Nginx設定-appropriateなICO、PNG、SVGアセットに変換できます。" data-ko="Mzu favicondl로 소스 이미지를 Nginx 설정에 맞는 ICO, PNG, SVG 파일로 변환합니다." data-es="Convierte una imagen fuente con Mzu favicondl en archivos ICO, PNG y SVG para tu configuración de Nginx.">Use Mzu favicondl to convert a source image into ICO, PNG, and SVG assets for your Nginx configuration.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
