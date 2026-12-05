@@ -1,0 +1,35 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "inputUrl": { "type": "string" },
+      "ok": { "type": "boolean" },
+      "domain": { "type": "string" },
+      "title": { "type": "string" },
+      "siteName": { "type": "string" },
+      "themeColor": { "type": "string" },
+      "favicon": { "type": "object" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["inputUrl", "domain", "title", "siteName", "themeColor", "ok"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "inputUrl": { "label": "Input URL", "format": "text" },
+          "domain": { "label": "Domain", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "siteName": { "label": "Site Name", "format": "text" },
+          "themeColor": { "label": "Theme Color", "format": "text" },
+          "ok": { "label": "OK", "format": "boolean" }
+        }
+      }
+    }
+  }
+}
