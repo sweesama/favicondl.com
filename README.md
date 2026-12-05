@@ -1,20 +1,20 @@
-# Mzu favicondl - 即时网站图标获取器
+# Mzu favicondl - Favicon Downloader, Brand Kit API & Hosted MCP
 
-> **https://favicondl.com** — 免费、快速、零成本的网站图标工具
+> **https://favicondl.com** — 快速提取任意网站图标与品牌资产（Favicon + Brand Kit API + 托管 Remote MCP）
 
 [![favicondl MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/sweesama/favicondl.com/badges/score.svg)](https://glama.ai/mcp/servers/sweesama/favicondl.com)
 
-输入网址/域名 → 抓取并下载 favicon，也可当作网站 logo 图标使用。附带图片转 favicon 工具、SEO 博客自动发布系统，支持 5 种语言。
+输入网址/域名 → 即时提取高清 favicon（ICO / PNG / SVG / Apple Touch Icon）与完整品牌元数据（Title、Description、Brand Color、OG Image、Web Manifest）。现已全面迁移至 Cloudflare Workers Paid，提供 Hosted Remote MCP（`https://favicondl.com/mcp`）、`/api/brand`、`/api/batch`、5 语言支持、API Key 体系与自助账单闭环。
 
 ## 🌟 功能特点
 
-### 主页 - Favicon Extractor / Downloader
-- ✅ 输入任意域名/网址，即时预览网站图标
-- ✅ 支持 16 到 512 像素的尺寸偏好
+### 主页 - Favicon Extractor & Brand Kit Preview
+- ✅ 输入任意域名/网址，即时预览网站图标（全部热门站点图标已本地化首屏极速直出）
+- ✅ 支持 `16` 到 `512` 像素精确输出，以及未放大/失真提示
+- ✅ 首页集成 `/api/brand` 品牌资产实时预览卡片与原生赞助展示位（`/sponsor`）
 - ✅ 一键复制 Direct URL 与 HTML 代码片段
 - ✅ 支持图片下载、JSON 元数据和 302 重定向模式
-- ✅ 对强保护站点支持安全的候选图标与代理兜底
-- ✅ 默认启用 Cloudflare Worker：HTML、SVG、manifest、Apple Touch Icon 多级发现
+- ✅ Cloudflare Worker 边缘计算：HTML、SVG、manifest、Apple Touch Icon 多级发现与 WASM 精确缩放（`@cf-wasm/photon` + `@cf-wasm/resvg`）
 
 ### 工具页面 - 图片转 Favicon
 - ✅ 拖拽上传图片（支持 PNG、JPG、SVG、GIF、WebP）
@@ -50,27 +50,26 @@
 | **前端** | HTML5 + CSS3 + JavaScript (ES6+) |
 | **样式** | Tailwind CSS (CDN) |
 | **动画** | Anime.js |
-| **图片处理** | Canvas API（纯前端） |
-| **ZIP 打包** | JSZip（按需加载） |
-| **图标发现/代理** | Cloudflare Worker 多级发现与安全图片代理 |
-| **Agent 接入** | REST API + OpenAPI + llms.txt + CLI |
-| **MCP** | 本地 stdio MCP Server（`mcp/server.mjs`） |
-| **i18n 构建** | Node.js + Cheerio |
+| **图标与图像处理** | Cloudflare Workers + WASM（`@cf-wasm/photon` + `@cf-wasm/resvg`） + 前端 Canvas |
+| **存储与限流** | Cloudflare KV（`API_KEYS`） + 四档原生 Rate Limit + 边缘 WAF Rate Limiting |
+| **Agent 接入** | REST API（`/api/extract` · `/api/brand` · `/api/batch`）+ OpenAPI + `llms.txt` + CLI |
+| **MCP** | 托管 Remote Streamable HTTP MCP（`https://favicondl.com/mcp`）+ 本地 stdio（`mcp/server.mjs`） |
+| **支付与发信** | Stripe Payment Links + Webhook 自动发 Key + Customer Portal + Cloudflare 原生 Email Sending |
+| **i18n 构建** | Node.js + Cheerio（950+ 多语言页面） |
 | **博客生成** | NVIDIA NIM（OpenAI 兼容 API） |
-| **CI/CD** | GitHub Actions |
-| **数据分析** | Google Analytics 4 |
+| **CI/CD** | GitHub Actions + Cloudflare Workers Builds |
+| **数据分析** | Google Analytics 4（G-7QLC8QV609） |
 
-## 💰 成本分析
+## 💰 运行成本架构
 
 | 项目 | 方案 | 成本 |
 |------|------|------|
-| 托管 | Vercel 静态部署 | **$0** |
-| Favicon API | Vercel Function + Cloudflare Worker | **$0** |
-| 图片处理 | 前端 Canvas | **$0** |
-| CDN/代理 | Cloudflare Worker 免费额度 | **$0** |
-| AI 文章 | NVIDIA NIM（按当前账户额度） | **按用量** |
+| 静态托管 + Edge API + 图片代理 | Cloudflare Workers Paid（`worker/`，含 1,000 万次请求/月） | **$5/月** |
+| 数据存储与限流 | Cloudflare KV + Workers Rate Limiting + Edge WAF | **包含在内** |
+| 官方域名发信（SPF/DKIM/DMARC） | Cloudflare Email Sending（`hello@favicondl.com`，含 3,000 封/月） | **$0 额外费用** |
+| 图片处理 | Workers WASM + 浏览器 Canvas | **$0** |
+| 支付收款（Pro/Scale/Sponsor） | Stripe（独立账户 + Customer Portal） | **按交易抽成** |
 | 数据分析 | Google Analytics 4 | **$0** |
-| **总计** | | **$0/月** |
 
 ## 📁 项目结构
 
@@ -123,18 +122,15 @@ favicon/
 
 ## 🚀 部署方式
 
-### 方式 1: Vercel（当前部署方式）
-1. 将项目连接到 GitHub
-2. 在 Vercel 导入仓库
-3. 之后每次 push 到 `main` 自动部署
+### 方式 1: Cloudflare Workers Paid（当前线上生产环境）
+- 入口位于 `worker/src/index.js`（配置见 `worker/wrangler.jsonc`），静态资源直接服务仓库根目录，API 全部运行在 Cloudflare 边缘节点上。
+- 推送到 `main` 后通过 Cloudflare Workers Builds 自动执行 `npm ci --include=dev && npx wrangler deploy`。
 
-Cloudflare Worker 需要在 Cloudflare 控制台单独发布 `cloudflare-worker.js`。
-
-### 方式 2: 本地运行
+### 方式 2: 本地开发调试
 ```bash
+cd worker && npm install && npm run dev
+# 或仅预览静态页面
 npx serve .
-# 或
-python -m http.server 8080
 ```
 
 ## 📖 使用说明
@@ -169,25 +165,40 @@ NVIDIA_API_KEY=your_key node generate-article.js
 
 GitHub Actions 每天 UTC 00:00 自动执行上述流程 + i18n 构建 + commit & push。
 
-## 🔧 API 说明
+## 🔧 API 与 Hosted MCP 说明
 
-### Agent 统一接口（推荐）
-```text
-GET https://favicondl.com/api/extract?url={域名或网址}&size={尺寸}
+### 1. Hosted Remote MCP（推荐 AI Agent 免安装直连）
+无需安装 npm 包，直接在 Claude、Cursor、Windsurf 等支持 Streamable HTTP 的客户端配置：
+
+```json
+{
+  "mcpServers": {
+    "favicondl": {
+      "type": "streamable-http",
+      "url": "https://favicondl.com/mcp",
+      "headers": {
+        "X-Api-Key": "OPTIONAL_API_KEY"
+      }
+    }
+  }
+}
 ```
+暴露工具：`extract_favicon`、`extract_brand`。本地 stdio 版本仍保留在 `mcp/server.mjs`。
 
-`size` 可选，只接受 16、32、48、64、128、180、192、256、512。其他数字会就近归到这个集合（距离相同取更小的），并用 308 重定向到规范地址。传入之后，跟随图片跳转得到的是恰好该边长的正方形 PNG。省略 `size` 则返回网站上的原始文件，已有调用不会被改成缩放图。
+### 2. 核心 REST 接口
+- **Favicon 提取**：`GET https://favicondl.com/api/extract?url={域名或网址}&size={尺寸}&format={redirect|json}`
+- **Brand Kit 元数据**：`GET https://favicondl.com/api/brand?url={域名或网址}&size={尺寸}`（返回图标 + `title`、`siteName`、`description`、`themeColor`、`ogImage`、`canonicalUrl`、`lang`、`manifestUrl`）
+- **批量提取**：`POST https://favicondl.com/api/batch`（JSON `{ "urls": [...], "size": 64 }`，按套餐支持每次 10 / 25 / 50 个域名）
 
-比原图更大的位图会用高质量重采样放大，可能发虚；SVG 会按请求尺寸栅格化。响应头 `X-Favicon-Native-Size`、`X-Favicon-Upscaled`，以及 JSON 里的 `nativeWidth`、`nativeHeight`、`upscaled`，用来说明原图尺寸。放大结果不会被说成清晰原图。
+`size` 可选，只接受 16、32、48、64、128、180、192、256、512（其他数字就近归位并 308 跳转），得到恰好该边长的正方形 PNG；省略 `size` 则返回网站原始图标。响应头与 JSON 会标明原始尺寸与是否放大（`upscaled`）。
 
-需要来源和候选地址时，增加 `format=json`。`iconUrl` 仍是网站上的原始文件；设置了 `size` 时，`proxyUrl` 才是那个精确尺寸的 PNG。
-
-```text
-GET https://favicondl.com/api/extract?url=github.com&size=32&format=json
-GET https://favicondl.com/api/extract?url=wikipedia.org&format=json
-```
-
-接口会按优先级发现 HTML 图标、SVG、Apple Touch Icon、Web Manifest 和其他安全候选，选出最大的可用源图，再按需缩放，并通过受保护的图片代理返回。部署在 Vercel Node Functions 上（`sharp` 做重采样）。项目提供 REST API、OpenAPI、`llms.txt`、CLI，以及一个调用该 API 的本地 stdio MCP Server。它不是需要单独部署的远程 MCP 服务。
+### 3. 定价、配额与第三方渠道
+- **Anonymous（$0）**：60 次/分 未命中缓存（CDN 缓存命中不限次数）
+- **Free Key（$0/月）**：300 次/分（在 [/pricing](https://favicondl.com/pricing) 即领即用，支持官网邮件找回与 7 天 Session 取回）
+- **Pro（$19/月）**：2,000 次/分 + 每次 25 域名批量提取
+- **Scale（$49/月）**：10,000 次/分 + 每次 50 域名批量提取
+- **原生赞助席位**：[/sponsor](https://favicondl.com/sponsor)（$149/月 首页赞助位 / $299/月 全站联合赞助）
+- **Apify Store Actor**：[sweesama/favicondl-com](https://apify.com/sweesama/favicondl-com)
 
 ### CLI 下载
 ```powershell
@@ -198,9 +209,17 @@ GET https://favicondl.com/api/extract?url=wikipedia.org&format=json
 ./favicondl.sh github.com 128
 ```
 
-完整 Agent 说明见 `SKILL.md`、`llms.txt` 和 `openapi.yaml`。支持 MCP 的客户端可参考 `mcp/README.md` 配置本地 `extract_favicon` 工具。CLI 默认会带上 `size=128`，因此得到的是 128×128 PNG；要 32 像素就传入 `32`。
+完整说明见 [documentation.html](https://favicondl.com/documentation.html)、`SKILL.md`、`llms.txt` 与 `openapi.yaml`。
 
 ## 📝 更新日志
+
+### v2.0.0 (2026-12-05)
+- ✅ **全量迁移至 Cloudflare Workers Paid**：使用 `@cf-wasm/photon` + `@cf-wasm/resvg` 边缘图像缩放，静态资产 + 边缘 API 统一部署，性能与稳定性大幅提升。
+- ✅ **上线 Brand Kit 与 Batch API**：新增 `GET /api/brand` 品牌元数据接口与 `POST /api/batch` 批量接口（10/25/50 域名）。
+- ✅ **Hosted Remote MCP 上线**：开放免安装 Streamable HTTP 端点 `https://favicondl.com/mcp`，同步更新 `server.json` 与 `SKILL.md`。
+- ✅ **商业化闭环 & 5 语言升级**：上线独立 Stripe Pro/Scale/Sponsor 收款、Webhook 自动发 Key、Customer Portal、Pricing/Sponsor 五语言页与 `sitemap.xml` 补全。
+- ✅ **首页性能优化 & 原生邮件找回**：将首页 36 个热门站点图标全部本地化解决外链卡顿；启用 Cloudflare 原生 Email Sending（`hello@favicondl.com` + HTML Logo 模板）及 4 层 Edge WAF / Worker 防刷限流加固。
+- ✅ **上架 Apify Store**：发布 [`sweesama/favicondl-com`](https://apify.com/sweesama/favicondl-com) Actor。
 
 ### v1.5.0 (2026-10-20)
 - ✅ **`size` 按请求返回精确尺寸**：`16`–`512`（含 `32`）得到恰好 N×N 的 PNG。缩小用 Lanczos，放大用高质量重采样，非正方形用透明边补齐，SVG 按目标尺寸栅格化。省略 `size` 仍返回原始文件。

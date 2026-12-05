@@ -2,13 +2,19 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sweesama/favicondl",
   "title": "FaviconDL",
-  "description": "Extract a website favicon via the free FaviconDL API. Pass size 16, 32, 48, 64, 128, 180, 192, 256 or 512 for an exact square PNG; other numbers snap to the nearest. Omit size for the original file. Small rasters are upscaled and may look soft. No API key.",
+  "description": "Extract website favicons (exact 16–512px PNG or original SVG/ICO) and complete brand kits (title, description, themeColor, ogImage, web manifest) via REST API or Hosted Remote Streamable HTTP MCP. Supports single and batch domain lookup (up to 50 domains/call) with optional X-Api-Key tiers.",
   "websiteUrl": "https://favicondl.com",
   "repository": {
     "url": "https://github.com/sweesama/favicondl.com",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://favicondl.com/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "mcpb",
