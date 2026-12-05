@@ -187,7 +187,7 @@ GitHub Actions 每天 UTC 00:00 自动执行上述流程 + i18n 构建 + commit 
 
 ### 2. 核心 REST 接口
 - **Favicon 提取**：`GET https://favicondl.com/api/extract?url={域名或网址}&size={尺寸}&format={redirect|json}`
-- **Brand Kit 元数据**：`GET https://favicondl.com/api/brand?url={域名或网址}&size={尺寸}`（返回图标 + `title`、`siteName`、`description`、`themeColor`、`ogImage`、`canonicalUrl`、`lang`、`manifestUrl`）
+- **Brand Kit 元数据**：`GET https://favicondl.com/api/brand?url={域名或网址}&size={尺寸}`（返回 `favicon` 对象 + `title`、`siteName`、`description`、`themeColor`、`ogImage`、`canonicalUrl`、`language`、`manifest` 对象含 `manifest.url`）
 - **批量提取**：`POST https://favicondl.com/api/batch`（JSON `{ "urls": [...], "size": 64 }`，按套餐支持每次 10 / 25 / 50 个域名）
 
 `size` 可选，只接受 16、32、48、64、128、180、192、256、512（其他数字就近归位并 308 跳转），得到恰好该边长的正方形 PNG；省略 `size` 则返回网站原始图标。响应头与 JSON 会标明原始尺寸与是否放大（`upscaled`）。
@@ -218,7 +218,7 @@ GitHub Actions 每天 UTC 00:00 自动执行上述流程 + i18n 构建 + commit 
 - ✅ **上线 Brand Kit 与 Batch API**：新增 `GET /api/brand` 品牌元数据接口与 `POST /api/batch` 批量接口（10/25/50 域名）。
 - ✅ **Hosted Remote MCP 上线**：开放免安装 Streamable HTTP 端点 `https://favicondl.com/mcp`，同步更新 `server.json` 与 `SKILL.md`。
 - ✅ **商业化闭环 & 5 语言升级**：上线独立 Stripe Pro/Scale/Sponsor 收款、Webhook 自动发 Key、Customer Portal、Pricing/Sponsor 五语言页与 `sitemap.xml` 补全。
-- ✅ **首页性能优化 & 原生邮件找回**：将首页 36 个热门站点图标全部本地化解决外链卡顿；启用 Cloudflare 原生 Email Sending（`hello@favicondl.com` + HTML Logo 模板）及 4 层 Edge WAF / Worker 防刷限流加固。
+- ✅ **首页性能优化 & 原生邮件找回**：将首页 36 个热门站点图标全部本地化解决外链卡顿；启用 Cloudflare 原生 Email Sending（`hello@favicondl.com` + HTML Logo 模板），并通过 Edge WAF 与 `AUTH_LIMITER`（仅限 `/api/keys` 与 `/api/keys/recover` 接口 `5 req/min`，不影响 60/300/2,000/10,000 业务 API 限额）加固防刷。
 - ✅ **上架 Apify Store**：发布 [`sweesama/favicondl-com`](https://apify.com/sweesama/favicondl-com) Actor。
 
 ### v1.5.0 (2026-10-20)

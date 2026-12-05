@@ -9,6 +9,7 @@ test('GET /mcp returns hosted Streamable HTTP server discovery document', async 
   const body = await res.json();
   assert.equal(body.ok, true);
   assert.equal(body.name, 'favicondl');
+  assert.equal(body.version, '2.0.0');
   assert.equal(body.transport, 'streamable-http');
   assert.deepEqual(
     body.tools.map((t) => t.name),
@@ -32,6 +33,7 @@ test('POST /mcp handles initialize, tools/list, and tools/call cleanly', async (
   const initJson = await initRes.json();
   assert.equal(initJson.id, 1);
   assert.equal(initJson.result.serverInfo.name, 'favicondl');
+  assert.equal(initJson.result.serverInfo.version, '2.0.0');
 
   const listReq = new Request('https://favicondl.com/mcp', {
     method: 'POST',

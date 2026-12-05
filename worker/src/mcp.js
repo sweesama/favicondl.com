@@ -13,7 +13,7 @@ import * as brandMod from './brand.js';
 const MCP_PROTOCOL_VERSION = '2025-03-26';
 const SERVER_INFO = {
   name: 'favicondl',
-  version: '1.0.0',
+  version: '2.0.0',
 };
 
 const MCP_TOOLS = [

@@ -12,7 +12,7 @@ FaviconDL provides a fast Cloudflare Workers REST API, Hosted Remote MCP server 
 ## What it supports
 
 - **Favicon extraction (`/api/extract`)**: Request `16`, `32`, `48`, `64`, `128`, `180`, `192`, `256`, or `512` for an exact square PNG (ties snap to the smaller size), or omit `size` for the site's original SVG/PNG/ICO/WebP file.
-- **Brand Kit extraction (`/api/brand`)**: Fetch the best favicon together with page `title`, `siteName`, `description`, `themeColor`, `ogImage`, `canonicalUrl`, `lang`, and web manifest metadata in one request.
+- **Brand Kit extraction (`/api/brand`)**: Fetch the `favicon` object together with `title`, `siteName`, `description`, `themeColor`, `ogImage`, `canonicalUrl`, `language`, and `manifest` metadata (`manifest.url`, `manifest.name`, etc.) in one request.
 - **Batch extraction (`POST /api/batch`)**: Query multiple domains in one JSON POST (`10` domains/call for Anonymous/Free Key, `25` for Pro, `50` for Scale).
 - **Hosted Remote MCP (`/mcp`)**: Zero-install Streamable HTTP MCP server exposing `extract_favicon` and `extract_brand` for Claude, Cursor, Windsurf, OpenClaw, and other MCP clients.
 - **Safe proxy & SSRF guards**: Rejects private-network targets, unsupported protocols, oversized responses, and non-image payloads.
@@ -65,7 +65,7 @@ curl "https://favicondl.com/api/extract?url=github.com&size=128&format=json"
 
 ### 2. Brand Kit (`/api/brand`)
 
-Returns the chosen favicon plus brand metadata (`title`, `siteName`, `description`, `themeColor`, `ogImage`, `canonicalUrl`, `lang`, `manifestUrl`):
+Returns the chosen `favicon` object plus brand metadata (`title`, `siteName`, `description`, `themeColor`, `ogImage`, `canonicalUrl`, `language`, `manifest` object including `manifest.url`):
 
 ```bash
 curl "https://favicondl.com/api/brand?url=github.com&size=128"
