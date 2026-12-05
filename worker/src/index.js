@@ -135,7 +135,7 @@ function languageRedirect(request, url) {
 function assetRequest(request, url, path) {
   const target = new URL(url);
   target.pathname = path;
-  return new Request(target.toString(), request);
+  return new Request(target.toString(), { method: request.method, headers: request.headers });
 }
 
 // vercel.json redirects run before middleware on Vercel (e.g. /index.html is
@@ -150,6 +150,9 @@ function configRedirect(url) {
 }
 
 async function serveStatic(request, env, url) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Method Not Allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+  }
   const direct = await env.ASSETS.fetch(request);
   if (direct.status !== 404) return direct;
 
@@ -296,7 +299,7 @@ export default {
       return applySiteHeaders(await serveStatic(request, env, url), url);
     } catch (error) {
       console.error({ evt: 'static_error', path: url.pathname, message: String(error && error.message) });
-      return env.ASSETS.fetch(request);
+      return new Response('Internal Error', { status: 500 });
     }
   },
 };

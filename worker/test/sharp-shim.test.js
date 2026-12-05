@@ -111,4 +111,22 @@ test('oversized inputs are refused before decoding', async () => {
     shim(Buffer.alloc(16), { raw: { width: side, height: side, channels: 4 } }).resize(32, 32).png().toBuffer(),
     /pixel limit/
   );
+  const bigPng = await sharp({
+    create: { width: 3000, height: 3000, channels: 4, background: { r: 30, g: 144, b: 255, alpha: 1 } },
+  })
+    .png()
+    .toBuffer();
+  await assert.rejects(shim(bigPng).resize(64, 64).png().toBuffer(), /pixel limit/);
+});
+
+test('2000x2000 PNG (e.g. nfl.com) resizes to 64x64', async () => {
+  const png2k = await sharp({
+    create: { width: 2000, height: 2000, channels: 4, background: { r: 20, g: 120, b: 220, alpha: 1 } },
+  })
+    .png()
+    .toBuffer();
+  const { data, info } = await shim(png2k).resize(64, 64).png().toBuffer({ resolveWithObject: true });
+  assert.equal(info.width, 64);
+  assert.equal(info.height, 64);
+  assert.deepEqual([...data.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47]);
 });

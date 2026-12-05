@@ -38,7 +38,59 @@ function checkPixels(width, height) {
   if (width * height > MAX_INPUT_PIXELS) throw new Error('Input image exceeds pixel limit');
 }
 
+function u16BE(b, i) { return (b[i] << 8) | b[i + 1]; }
+function u16LE(b, i) { return b[i] | (b[i + 1] << 8); }
+function u32BE(b, i) { return ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0; }
+
+/** Read pixel dimensions from PNG/GIF/JPEG/WebP headers without allocating WASM memory. */
+function sniffRasterDimensions(bytes) {
+  if (bytes.length >= 24 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
+    return { width: u32BE(bytes, 16), height: u32BE(bytes, 20) };
+  }
+  if (bytes.length >= 10 && bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x38) {
+    return { width: u16LE(bytes, 6), height: u16LE(bytes, 8) };
+  }
+  if (bytes.length >= 4 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+    let off = 2;
+    while (off + 9 < bytes.length) {
+      if (bytes[off] !== 0xff) { off++; continue; }
+      const marker = bytes[off + 1];
+      if (marker === 0x00 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd9)) { off += 2; continue; }
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        return { width: u16BE(bytes, off + 7), height: u16BE(bytes, off + 5) };
+      }
+      const segLen = u16BE(bytes, off + 2);
+      if (segLen < 2) break;
+      off += 2 + segLen;
+    }
+    return null;
+  }
+  if (
+    bytes.length >= 30 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) {
+    const c0 = bytes[12], c1 = bytes[13], c2 = bytes[14], c3 = bytes[15];
+    if (c0 === 0x56 && c1 === 0x50 && c2 === 0x38 && c3 === 0x58) {
+      return {
+        width: 1 + (bytes[24] | (bytes[25] << 8) | (bytes[26] << 16)),
+        height: 1 + (bytes[27] | (bytes[28] << 8) | (bytes[29] << 16)),
+      };
+    }
+    if (c0 === 0x56 && c1 === 0x50 && c2 === 0x38 && c3 === 0x20) {
+      return { width: u16LE(bytes, 26) & 0x3fff, height: u16LE(bytes, 28) & 0x3fff };
+    }
+    if (c0 === 0x56 && c1 === 0x50 && c2 === 0x38 && c3 === 0x4c) {
+      const b = bytes[21] | (bytes[22] << 8) | (bytes[23] << 16) | (bytes[24] << 24);
+      return { width: 1 + (b & 0x3fff), height: 1 + ((b >>> 14) & 0x3fff) };
+    }
+  }
+  return null;
+}
+
 function decodeRaster(bytes) {
+  const probed = sniffRasterDimensions(bytes);
+  if (probed) checkPixels(probed.width, probed.height);
   const img = PhotonImage.new_from_byteslice(bytes);
   try {
     const width = img.get_width();
@@ -57,31 +109,37 @@ async function decodeSvg(bytes, target) {
   const w = probe.width;
   const h = probe.height;
   probe.free();
+  const fitTo = w > 0 && h > 0
+    ? { mode: w >= h ? 'width' : 'height', value: target }
+    : { mode: 'width', value: target };
   const resvg = await Resvg.async(text, {
-    fitTo: { mode: w >= h ? 'width' : 'height', value: target },
+    fitTo,
     background: 'rgba(0,0,0,0)',
     font: { loadSystemFonts: false },
   });
   try {
     const rendered = resvg.render();
-    const png = rendered.asPng();
-    rendered.free();
-    return decodeRaster(png);
+    try {
+      const rw = rendered.width;
+      const rh = rendered.height;
+      checkPixels(rw, rh);
+      return { pixels: new Uint8Array(rendered.pixels), width: rw, height: rh };
+    } finally {
+      rendered.free();
+    }
   } finally {
     resvg.free();
   }
 }
 
-function premultiply(px) {
-  const out = new Uint8Array(px.length);
+function premultiplyInPlace(px) {
   for (let i = 0; i < px.length; i += 4) {
     const a = px[i + 3];
-    out[i] = (px[i] * a + 127) / 255;
-    out[i + 1] = (px[i + 1] * a + 127) / 255;
-    out[i + 2] = (px[i + 2] * a + 127) / 255;
-    out[i + 3] = a;
+    px[i] = (px[i] * a + 127) / 255;
+    px[i + 1] = (px[i + 1] * a + 127) / 255;
+    px[i + 2] = (px[i + 2] * a + 127) / 255;
   }
-  return out;
+  return px;
 }
 
 function unpremultiply(px) {
@@ -104,7 +162,7 @@ function unpremultiply(px) {
 
 function resample(pixels, width, height, nw, nh) {
   if (nw === width && nh === height) return pixels;
-  const src = new PhotonImage(premultiply(pixels), width, height);
+  const src = new PhotonImage(premultiplyInPlace(pixels), width, height);
   let dst;
   try {
     dst = photonResize(src, nw, nh, SamplingFilter.Lanczos3);
@@ -174,7 +232,7 @@ class Pipeline {
     const raw = this.options.raw;
     if (raw) {
       checkPixels(raw.width, raw.height);
-      decoded = { pixels: toBytes(this.input), width: raw.width, height: raw.height };
+      decoded = { pixels: new Uint8Array(toBytes(this.input)), width: raw.width, height: raw.height };
     } else {
       const bytes = toBytes(this.input);
       decoded = looksLikeSvg(bytes) ? await decodeSvg(bytes, Math.max(W, H)) : decodeRaster(bytes);
