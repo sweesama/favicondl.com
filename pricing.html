@@ -10,6 +10,7 @@
     <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/pricing">
     <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/pricing">
     <link rel="alternate" hreflang="es" href="https://favicondl.com/es/pricing">
+
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://favicondl.com/pricing">
   <meta property="og:title" content="Pricing &amp; API Keys — FaviconDL">
@@ -550,7 +551,12 @@
           recoverDownloadBtn.onclick = () => downloadKeyFile(data.apiKey, data.tier || 'pro');
         } else {
           recoverMsg.textContent = data.message || '';
-          if (data.mailtoUrl) recoverMailto.href = data.mailtoUrl;
+          if (data.emailed) {
+            recoverMailto.classList.add('hidden');
+          } else {
+            recoverMailto.classList.remove('hidden');
+            if (data.mailtoUrl) recoverMailto.href = data.mailtoUrl;
+          }
           recoverSupportLinks.classList.remove('hidden');
         }
       } catch {

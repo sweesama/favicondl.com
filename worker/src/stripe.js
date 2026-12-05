@@ -25,39 +25,145 @@ const TIER_RATE_LIMITS = {
   scale: { rateLimitPerMinute: 10000, label: '10,000 requests / minute' },
 };
 
-/**
- * Send API key provisioning or recovery details via Resend when RESEND_API_KEY
- * is configured on the Worker. Never throws so billing webhooks stay resilient.
- */
-export async function sendKeyEmail(env, { to, apiKey, tier = 'free', rateLimit = '', isRecovery = false }, deps = {}) {
-  if (!env?.RESEND_API_KEY || !to || !apiKey) {
-    return { sent: false, skipped: true };
-  }
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
+/**
+ * Build branded HTML + plain-text email content featuring the official FaviconDL
+ * logo and clean copyable key/curl/MCP snippets.
+ */
+export function buildKeyEmailContent({ apiKey, tier = 'free', rateLimit = '', isRecovery = false }) {
   const tierLabel = String(tier || 'free').toUpperCase();
   const limitText = rateLimit || TIER_RATE_LIMITS[tier]?.label || '300 requests / minute';
-  const from = env.EMAIL_FROM || 'FaviconDL <hello@favicondl.com>';
   const subject = isRecovery
     ? `Your FaviconDL ${tierLabel} API Key (Recovery)`
     : `Your FaviconDL ${tierLabel} API Key is Ready`;
+  const intro = isRecovery
+    ? `Here is your recovered FaviconDL ${tierLabel} API key:`
+    : `Thanks for choosing FaviconDL! Here is your ${tierLabel} API key:`;
+  const curlExample = `curl -H "X-Api-Key: ${apiKey}" "https://favicondl.com/api/extract?url=github.com&format=json"`;
+
   const text = [
-    isRecovery
-      ? `Here is your recovered FaviconDL ${tierLabel} API key:`
-      : `Thanks for using FaviconDL! Here is your ${tierLabel} API key:`,
+    intro,
     '',
     `API Key: ${apiKey}`,
     `Tier: ${tierLabel} (${limitText})`,
     '',
     'Quick test (cURL):',
-    `curl -H "X-Api-Key: ${apiKey}" "https://favicondl.com/api/extract?url=github.com&format=json"`,
+    curlExample,
     '',
     'Hosted Remote MCP endpoint:',
     'https://favicondl.com/mcp',
     '',
+    'API Docs: https://favicondl.com/documentation.html',
     `Manage billing, cancel, or download invoices: ${CUSTOMER_PORTAL_URL}`,
-    'Need help? Reply to sweeyeah@gmail.com',
+    'Need help? Reply directly to this email or write sweeyeah@gmail.com',
   ].join('\n');
 
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
+<body style="margin:0;padding:0;background-color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:#111827;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f5f5f7;padding:32px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;">
+          <tr>
+            <td style="padding:24px 28px;border-bottom:1px solid #f3f4f6;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="vertical-align:middle;">
+                    <img src="https://favicondl.com/favicons/android-chrome-192x192.png" alt="FaviconDL" width="36" height="36" style="display:inline-block;vertical-align:middle;border-radius:8px;border:0;" />
+                    <span style="display:inline-block;vertical-align:middle;margin-left:10px;font-size:18px;font-weight:700;color:#111827;letter-spacing:-0.01em;">FaviconDL</span>
+                  </td>
+                  <td align="right" style="vertical-align:middle;">
+                    <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#eef2ff;color:#1d4ed8;font-size:12px;font-weight:600;">${escapeHtml(tierLabel)}</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <h1 style="margin:0 0 10px;font-size:20px;line-height:1.35;color:#111827;">${escapeHtml(subject)}</h1>
+              <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#4b5563;">${escapeHtml(intro)}</p>
+              <div style="margin:0 0 8px;font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;">Your API Key (${escapeHtml(limitText)})</div>
+              <pre style="margin:0 0 20px;padding:14px 16px;background-color:#111827;color:#4ade80;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all;">${escapeHtml(apiKey)}</pre>
+              <div style="margin:0 0 8px;font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;">Quick Test (cURL)</div>
+              <pre style="margin:0 0 20px;padding:12px 14px;background-color:#f9fafb;border:1px solid #e5e7eb;color:#1f2937;border-radius:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;word-break:break-all;">${escapeHtml(curlExample)}</pre>
+              <p style="margin:0 0 22px;font-size:13px;line-height:1.6;color:#4b5563;">
+                <strong>Hosted Remote MCP:</strong> <code style="background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:12px;">https://favicondl.com/mcp</code> (pass via <code style="background:#f3f4f6;padding:2px 6px;border-radius:4px;font-size:12px;">X-Api-Key</code> header)
+              </p>
+              <table role="presentation" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="padding-right:10px;padding-bottom:8px;">
+                    <a href="https://favicondl.com/documentation.html" style="display:inline-block;padding:10px 18px;background-color:#111827;color:#ffffff;text-decoration:none;border-radius:10px;font-size:13px;font-weight:600;">Read API Docs</a>
+                  </td>
+                  <td style="padding-bottom:8px;">
+                    <a href="${escapeHtml(CUSTOMER_PORTAL_URL)}" style="display:inline-block;padding:10px 18px;background-color:#ffffff;color:#111827;border:1px solid #d1d5db;text-decoration:none;border-radius:10px;font-size:13px;font-weight:600;">Manage Billing</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:18px 28px;background-color:#f9fafb;border-top:1px solid #f3f4f6;font-size:12px;line-height:1.5;color:#6b7280;">
+              Sent by <strong>FaviconDL</strong> · <a href="https://favicondl.com" style="color:#4b5563;text-decoration:underline;">favicondl.com</a><br />
+              Need help? Reply to this email or contact <a href="mailto:sweeyeah@gmail.com" style="color:#4b5563;text-decoration:underline;">sweeyeah@gmail.com</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+
+  return { subject, html, text };
+}
+
+/**
+ * Send API key provisioning or recovery details via native Cloudflare Email
+ * Sending (`env.EMAIL`), falling back to Resend (`env.RESEND_API_KEY`) if present.
+ * Never throws so billing webhooks remain resilient.
+ */
+export async function sendKeyEmail(env, { to, apiKey, tier = 'free', rateLimit = '', isRecovery = false }, deps = {}) {
+  if (!to || !apiKey) {
+    return { sent: false, skipped: true };
+  }
+
+  const tierLabel = String(tier || 'free').toUpperCase();
+  const { subject, html, text } = buildKeyEmailContent({ apiKey, tier, rateLimit, isRecovery });
+  const fromAddress = env?.EMAIL_FROM_ADDRESS || 'hello@favicondl.com';
+  const fromName = env?.EMAIL_FROM_NAME || 'FaviconDL';
+
+  if (env?.EMAIL && typeof env.EMAIL.send === 'function') {
+    try {
+      const cfRes = await env.EMAIL.send({
+        from: { email: fromAddress, name: fromName },
+        replyTo: { email: 'sweeyeah@gmail.com', name: 'FaviconDL Support' },
+        to,
+        subject,
+        html,
+        text,
+      });
+      return { sent: true, provider: 'cloudflare', messageId: cfRes?.messageId || null };
+    } catch (error) {
+      console.error({ evt: 'cf_email_error', message: String(error && error.message), tier: tierLabel });
+    }
+  }
+
+  if (!env?.RESEND_API_KEY) {
+    return { sent: false, skipped: true };
+  }
+
+  const from = env.EMAIL_FROM || `${fromName} <${fromAddress}>`;
   const fetchImpl = deps.fetch || fetch;
   try {
     const res = await fetchImpl('https://api.resend.com/emails', {
@@ -66,12 +172,19 @@ export async function sendKeyEmail(env, { to, apiKey, tier = 'free', rateLimit =
         authorization: `Bearer ${env.RESEND_API_KEY}`,
         'content-type': 'application/json',
       },
-      body: JSON.stringify({ from, to: [to], subject, text }),
+      body: JSON.stringify({
+        from,
+        reply_to: 'sweeyeah@gmail.com',
+        to: [to],
+        subject,
+        html,
+        text,
+      }),
     });
     if (!res.ok) {
       console.error({ evt: 'key_email_error', status: res.status, tier: tierLabel });
     }
-    return { sent: res.ok, status: res.status };
+    return { sent: res.ok, provider: 'resend', status: res.status };
   } catch (error) {
     console.error({ evt: 'key_email_exception', message: String(error && error.message) });
     return { sent: false, error: true };

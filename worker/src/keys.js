@@ -242,7 +242,7 @@ export async function handleKeyRecovery(request, env, _url, deps = {}) {
     );
   }
 
-  if (env.RESEND_API_KEY) {
+  if (env.EMAIL || env.RESEND_API_KEY) {
     const emailRecord = await env.API_KEYS.get(`email:${email}`, 'json');
     if (emailRecord && emailRecord.key) {
       const keyRecord = await env.API_KEYS.get(`key:${emailRecord.key}`, 'json');

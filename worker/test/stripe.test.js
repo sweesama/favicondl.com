@@ -238,3 +238,69 @@ test('handleKeyRecovery returns key for valid sessionId and never leaks key by e
   assert.equal(noResendBody.apiKey, undefined);
   assert.match(noResendBody.mailtoUrl, /mailto:sweeyeah%40gmail\.com|mailto:sweeyeah@gmail\.com/);
 });
+
+test('Cloudflare Email Sending binding sends branded HTML + text email for checkout and recovery', async () => {
+  const kv = createMemoryKv();
+  const secret = 'whsec_test_cf_email';
+  const sentMessages = [];
+  const env = {
+    API_KEYS: kv,
+    STRIPE_WEBHOOK_SECRET: secret,
+    EMAIL: {
+      async send(msg) {
+        sentMessages.push(msg);
+        return { messageId: 'cf_msg_123' };
+      },
+    },
+  };
+  const nowSec = 1796460000;
+
+  const checkoutPayload = JSON.stringify({
+    type: 'checkout.session.completed',
+    data: {
+      object: {
+        id: 'cs_live_cfemail123',
+        payment_link: 'plink_1UjEVo4dJ86lxlLd14j0GuQo',
+        customer: 'cus_cfemail',
+        customer_details: { email: 'cfbuyer@example.com' },
+        amount_total: 1900,
+      },
+    },
+  });
+
+  const sig = await signPayload(checkoutPayload, secret, nowSec);
+  const webhookRes = await handleStripeWebhook(
+    new Request('https://favicondl.com/api/stripe-webhook', {
+      method: 'POST',
+      headers: { 'stripe-signature': sig },
+      body: checkoutPayload,
+    }),
+    env,
+    { nowSec },
+  );
+  assert.equal(webhookRes.status, 200);
+  const webhookBody = await webhookRes.json();
+  assert.equal(webhookBody.emailed, true);
+  assert.equal(sentMessages.length, 1);
+  assert.equal(sentMessages[0].from.email, 'hello@favicondl.com');
+  assert.equal(sentMessages[0].from.name, 'FaviconDL');
+  assert.equal(sentMessages[0].replyTo.email, 'sweeyeah@gmail.com');
+  assert.equal(sentMessages[0].to, 'cfbuyer@example.com');
+  assert.match(sentMessages[0].html, /https:\/\/favicondl\.com\/favicons\/android-chrome-192x192\.png/);
+  assert.match(sentMessages[0].html, /fdl_live_/);
+
+  const recRes = await handleKeyRecovery(
+    new Request('https://favicondl.com/api/keys/recover', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'cfbuyer@example.com' }),
+    }),
+    env,
+  );
+  assert.equal(recRes.status, 200);
+  const recBody = await recRes.json();
+  assert.equal(recBody.emailed, true);
+  assert.equal(recBody.apiKey, undefined);
+  assert.equal(sentMessages.length, 2);
+  assert.match(sentMessages[1].subject, /Recovery/);
+});
