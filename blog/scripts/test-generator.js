@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   API_TIMEOUT_MS,
   ARTICLE_MODELS,
+  buildModelRequestPayload,
   TRANSLATION_API_TIMEOUT_MS,
   TRANSLATION_MODELS,
   callAI,
@@ -48,16 +49,50 @@ assert.equal(
 
 assert.equal(ARTICLE_MODELS.includes('stepfun-ai/step-3.7-flash'), false);
 assert.equal(TRANSLATION_MODELS.includes('stepfun-ai/step-3.7-flash'), false);
-assert.equal(TRANSLATION_MODELS[0], 'minimax:MiniMax-M3');
+assert.equal(TRANSLATION_MODELS[0], 'minimax:MiniMax-M4');
 assert.equal(ARTICLE_MODELS.length, 2);
 assert.equal(TRANSLATION_MODELS.length, 2);
-assert.equal(ARTICLE_MODELS[0], 'minimax:MiniMax-M3');
-assert.equal(ARTICLE_MODELS[1], 'deepseek:deepseek-v4-flash');
-assert.equal(TRANSLATION_MODELS[1], 'deepseek:deepseek-v4-flash');
+assert.equal(ARTICLE_MODELS[0], 'minimax:MiniMax-M4');
+assert.equal(ARTICLE_MODELS[1], 'deepseek:deepseek-flash');
+assert.equal(TRANSLATION_MODELS[1], 'deepseek:deepseek-flash');
 assert.deepEqual(parseModelList(' model/a, model/b,model/a ', ['fallback']), ['model/a', 'model/b']);
 assert.deepEqual(parseModelList('', ['fallback']), ['fallback']);
-assert.deepEqual(parseModelRoute('minimax:MiniMax-M3'), { provider: 'minimax', model: 'MiniMax-M3', routeName: 'minimax:MiniMax-M3' });
+assert.deepEqual(parseModelRoute('minimax:MiniMax-M4'), { provider: 'minimax', model: 'MiniMax-M4', routeName: 'minimax:MiniMax-M4' });
 assert.deepEqual(parseModelRoute('nvidia/nemotron-test'), { provider: 'nvidia', model: 'nvidia/nemotron-test', routeName: 'nvidia/nemotron-test' });
+
+const m4Payload = buildModelRequestPayload('minimax:MiniMax-M4', 'prompt', 0.55, true);
+assert.equal(m4Payload.model, 'MiniMax-M4');
+assert.equal(m4Payload.reasoning_effort, 'medium');
+assert.equal(m4Payload.reasoning_split, true);
+assert.equal(m4Payload.max_tokens, 24576);
+assert.equal(Object.hasOwn(m4Payload, 'thinking'), false);
+assert.notEqual(m4Payload.reasoning_effort, 'none');
+assert.notEqual(m4Payload.reasoning_effort, 'max');
+
+const m3Override = buildModelRequestPayload('minimax:MiniMax-M3', 'prompt', 0.55, true);
+assert.equal(m3Override.model, 'MiniMax-M3');
+assert.equal(m3Override.reasoning_split, true);
+assert.equal(Object.hasOwn(m3Override, 'reasoning_effort'), false);
+assert.equal(Object.hasOwn(m3Override, 'thinking'), false);
+
+const flashPayload = buildModelRequestPayload('deepseek:deepseek-flash', 'prompt', 0.55, true);
+assert.equal(flashPayload.model, 'deepseek-flash');
+assert.deepEqual(flashPayload.thinking, { type: 'disabled' });
+assert.equal(flashPayload.max_tokens, 16384);
+assert.equal(Object.hasOwn(flashPayload, 'reasoning_effort'), false);
+assert.equal(Object.hasOwn(flashPayload, 'reasoning_split'), false);
+
+const retiredDeepseekAlias = buildModelRequestPayload('deepseek:deepseek-v4-flash', 'prompt', 0.45, false);
+assert.equal(retiredDeepseekAlias.model, 'deepseek-v4-flash');
+assert.deepEqual(retiredDeepseekAlias.thinking, { type: 'disabled' });
+assert.equal(retiredDeepseekAlias.response_format, undefined);
+
+const nvidiaPayload = buildModelRequestPayload('nvidia/nemotron-test', 'prompt', 0.55, true);
+assert.equal(nvidiaPayload.model, 'nvidia/nemotron-test');
+assert.equal(nvidiaPayload.max_tokens, 16384);
+assert.equal(Object.hasOwn(nvidiaPayload, 'reasoning_effort'), false);
+assert.equal(Object.hasOwn(nvidiaPayload, 'reasoning_split'), false);
+assert.equal(Object.hasOwn(nvidiaPayload, 'thinking'), false);
 
 assert.equal(classifyModelError({ status: 410, message: 'Gone' }), 'permanent');
 assert.equal(classifyModelError({ status: 404, message: 'Not found' }), 'permanent');
@@ -152,7 +187,7 @@ function completion(content) {
   return { choices: [{ message: { content: JSON.stringify({ content }) } }] };
 }
 
-const incidentModels = ['minimax:MiniMax-M3', 'deepseek:deepseek-v4-flash'];
+const incidentModels = ['minimax:MiniMax-M4', 'deepseek:deepseek-flash'];
 
 resetRoutingStateForTests();
 const incidentCalls = [];
@@ -169,30 +204,30 @@ const incident = await callAI(
     requestModel: async (modelName, _prompt, _temperature, _jsonMode, timeoutMs) => {
       incidentCalls.push(modelName);
       incidentTimeouts.push(timeoutMs);
-      if (modelName === 'minimax:MiniMax-M3') throw new Error('Request was aborted');
-      if (modelName === 'deepseek:deepseek-v4-flash') return completion('<p>日本語の本文</p>');
+      if (modelName === 'minimax:MiniMax-M4') throw new Error('Request was aborted');
+      if (modelName === 'deepseek:deepseek-flash') return completion('<p>日本語の本文</p>');
       throw new Error(`unexpected model ${modelName}`);
     },
     sleep: async (ms) => { incidentSleeps.push(ms); },
   },
 );
 assert.equal(incident.content, '<p>日本語の本文</p>');
-assert.deepEqual(incidentCalls, ['minimax:MiniMax-M3', 'minimax:MiniMax-M3', 'deepseek:deepseek-v4-flash']);
+assert.deepEqual(incidentCalls, ['minimax:MiniMax-M4', 'minimax:MiniMax-M4', 'deepseek:deepseek-flash']);
 assert.deepEqual(incidentSleeps, [retryBackoffMs('timeout', 1)]);
 assert.deepEqual(incidentTimeouts, [TRANSLATION_API_TIMEOUT_MS, TRANSLATION_API_TIMEOUT_MS, TRANSLATION_API_TIMEOUT_MS]);
-assert.equal(isModelDisabled('minimax:MiniMax-M3'), false);
+assert.equal(isModelDisabled('minimax:MiniMax-M4'), false);
 
 const secondPassCalls = [];
 await callAI('Return JSON', 'translate-Ja', 0.45, incidentModels, 1000, null, {
   requestModel: async (modelName) => {
     secondPassCalls.push(modelName);
-    if (modelName === 'minimax:MiniMax-M3') throw new Error('Request was aborted');
+    if (modelName === 'minimax:MiniMax-M4') throw new Error('Request was aborted');
     return completion('<p>二回目</p>');
   },
   sleep: async () => {},
 });
-assert.equal(secondPassCalls[0], 'minimax:MiniMax-M3');
-assert.equal(isModelDisabled('minimax:MiniMax-M3'), true);
+assert.equal(secondPassCalls[0], 'minimax:MiniMax-M4');
+assert.equal(isModelDisabled('minimax:MiniMax-M4'), true);
 
 const thirdPassCalls = [];
 await callAI('Return JSON', 'translate-Ja', 0.45, incidentModels, 1000, null, {
@@ -202,7 +237,7 @@ await callAI('Return JSON', 'translate-Ja', 0.45, incidentModels, 1000, null, {
   },
   sleep: async () => {},
 });
-assert.deepEqual(thirdPassCalls, ['deepseek:deepseek-v4-flash']);
+assert.deepEqual(thirdPassCalls, ['deepseek:deepseek-flash']);
 
 resetRoutingStateForTests();
 await assert.rejects(
@@ -224,19 +259,19 @@ const translated = await translateArticleBody(longArticle, 'Why Is My Favicon Bl
   requestModel: async (modelName, prompt, _temperature, _jsonMode, timeoutMs) => {
     chunkCalls.push(modelName);
     chunkTimeouts.push(timeoutMs);
-    if (modelName === 'minimax:MiniMax-M3') throw new Error('Request was aborted');
+    if (modelName === 'minimax:MiniMax-M4') throw new Error('Request was aborted');
     const fragment = fragmentFromPrompt(prompt);
     assert.match(prompt, /FRAGMENT SCOPE/);
     return completion(fragment.replace('Section A', '節A').replace('Section B', '節B'));
   },
   sleep: async () => {},
 });
-assert.equal(chunkCalls.filter(model => model === 'minimax:MiniMax-M3').length, 4);
-assert.equal(chunkCalls.filter(model => model === 'deepseek:deepseek-v4-flash').length, 2);
+assert.equal(chunkCalls.filter(model => model === 'minimax:MiniMax-M4').length, 4);
+assert.equal(chunkCalls.filter(model => model === 'deepseek:deepseek-flash').length, 2);
 assert.ok(chunkTimeouts.every(timeoutMs => timeoutMs === TRANSLATION_API_TIMEOUT_MS));
-assert.equal(chunkCalls[0], 'minimax:MiniMax-M3');
-assert.equal(chunkCalls[1], 'minimax:MiniMax-M3');
-assert.equal(chunkCalls[2], 'deepseek:deepseek-v4-flash');
+assert.equal(chunkCalls[0], 'minimax:MiniMax-M4');
+assert.equal(chunkCalls[1], 'minimax:MiniMax-M4');
+assert.equal(chunkCalls[2], 'deepseek:deepseek-flash');
 validateTranslationContent(longArticle, translated, '日本語翻译');
 assert.ok(translated.includes('節A'));
 assert.ok(translated.includes('節B'));
@@ -249,7 +284,7 @@ await assert.rejects(
     chunkBudget: sectionA.length,
     models: incidentModels,
     requestModel: async (modelName, prompt) => {
-      if (modelName === 'minimax:MiniMax-M3') throw new Error('Request was aborted');
+      if (modelName === 'minimax:MiniMax-M4') throw new Error('Request was aborted');
       const fragment = fragmentFromPrompt(prompt);
       if (fragment.includes('Section B')) throw new Error('The user aborted a request');
       return completion(fragment.replace('Section A', '節A'));
@@ -265,7 +300,7 @@ await assert.rejects(
     chunkBudget: 100000,
     models: incidentModels,
     requestModel: async (modelName) => {
-      if (modelName === 'minimax:MiniMax-M3') throw new Error('Request was aborted');
+      if (modelName === 'minimax:MiniMax-M4') throw new Error('Request was aborted');
       return completion('<p>構造を落とした翻訳</p>');
     },
     sleep: async () => {},
@@ -372,7 +407,7 @@ const translatedArticle = await translateArticleBody(
   'fastapi favicon',
   {
     chunkBudget: 2400,
-    models: ['deepseek:deepseek-v4-flash'],
+    models: ['deepseek:deepseek-flash'],
     requestModel: async (_model, prompt) => completion(
       fragmentFromPrompt(prompt).replace('Return HTML from the index route.', '从首页路由返回 HTML。'),
     ),
@@ -387,7 +422,7 @@ resetRoutingStateForTests();
 await assert.rejects(
   () => translateArticleBody('<p>See the next section.</p>', 'FastAPI Favicon', { code: 'Zh', name: '中文' }, 'fastapi favicon', {
     chunkBudget: 100000,
-    models: ['deepseek:deepseek-v4-flash'],
+    models: ['deepseek:deepseek-flash'],
     requestModel: async () => completion('<p>参见 &lt;h2&gt;下一节&lt;/h2&gt; 与 &lt;p&gt;正文&lt;/p&gt;。</p>'),
     sleep: async () => {},
   }),
