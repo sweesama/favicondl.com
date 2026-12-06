@@ -251,18 +251,23 @@ class FaviconTool {
         document.querySelectorAll('input[name="size"]').forEach(radio => {
             radio.addEventListener('change', (e) => {
                 this.currentSize = Number(e.target.value) || 32;
+                const exportToggle = document.getElementById('export-size-toggle');
+                if (exportToggle) exportToggle.checked = true;
                 if (this.currentDomain && this.currentPreviewUrl) {
                     this.showPreview(this.currentPreviewUrl);
                     return;
                 }
                 if (this.currentDomain) {
                     this.fetchFavicon();
+                } else {
+                    this.updateDownloadUi();
                 }
             });
         });
 
         document.getElementById('export-size-toggle')?.addEventListener('change', () => {
             this.updateSizeNotes();
+            this.updateDownloadUi();
         });
 
         // 复制按钮
@@ -831,12 +836,59 @@ class FaviconTool {
         }
     }
 
+    getEffectiveExportDimensions() {
+        const selected = typeof this.currentSize === 'number' ? this.currentSize : 32;
+        if (this.isExportSizeEnabled()) {
+            return { width: selected, height: selected, vector: false, resized: true };
+        }
+        const meta = this.iconMeta;
+        if (meta && meta.width && meta.height) {
+            return { width: meta.width, height: meta.height, vector: !!meta.vector, resized: false };
+        }
+        return { width: null, height: null, vector: !!(meta && meta.vector), resized: false };
+    }
+
+    updateDownloadUi() {
+        const lang = this.currentLang || 'en';
+        const selected = typeof this.currentSize === 'number' ? this.currentSize : 32;
+        const effective = this.getEffectiveExportDimensions();
+
+        const htmlCode = document.getElementById('html-code');
+        if (htmlCode && this.currentPreviewUrl) {
+            const w = effective.width || selected;
+            const h = effective.height || selected;
+            htmlCode.textContent = `<img src="${this.currentPreviewUrl}" alt="${this.currentDomain} favicon" width="${w}" height="${h}" />`;
+        }
+
+        const downloadLabel = document.querySelector('#download-btn span');
+        if (downloadLabel) {
+            const sizeTag = effective.width && effective.height
+                ? `${effective.width}×${effective.height}`
+                : effective.vector
+                    ? 'SVG'
+                    : { en: 'Original', zh: '原图', ja: 'オリジナル', ko: '원본', es: 'Original' }[lang] || 'Original';
+            const verbs = { en: 'Download', zh: '下载', ja: 'ダウンロード', ko: '다운로드', es: 'Descargar' };
+            downloadLabel.textContent = `${verbs[lang] || verbs.en} (${sizeTag})`;
+        }
+
+        const toggleLabel = document.getElementById('export-size-toggle-label');
+        if (toggleLabel) {
+            const labels = {
+                en: `Export at selected size (${selected}×${selected})`,
+                zh: `按上方尺寸缩放导出 (${selected}×${selected})`,
+                ja: `選択サイズにリサイズして書き出す (${selected}×${selected})`,
+                ko: `선택한 크기로 변환해 내보내기 (${selected}×${selected})`,
+                es: `Exportar al tamaño elegido (${selected}×${selected})`,
+            };
+            toggleLabel.textContent = labels[lang] || labels.en;
+        }
+    }
+
     showPreview(faviconUrl) {
         const previewSection = document.getElementById('preview-section');
         const previewIcon = document.getElementById('preview-icon');
         const previewDomain = document.getElementById('preview-domain');
         const apiUrl = document.getElementById('api-url');
-        const htmlCode = document.getElementById('html-code');
 
         if (!previewSection) return;
 
@@ -845,24 +897,18 @@ class FaviconTool {
             previewIcon.src = faviconUrl;
             previewIcon.alt = `${this.currentDomain} favicon`;
         }
-        
+
         if (previewDomain) {
             previewDomain.textContent = this.currentDomain;
         }
 
-        // 生成显示用的URL（使用Google服务的直接链接）
+        // 生成显示用的URL
         const displayUrl = faviconUrl;
         if (apiUrl) apiUrl.textContent = displayUrl;
 
-        // 生成HTML代码
-        if (htmlCode) {
-            const targetSize = typeof this.currentSize === 'number' ? this.currentSize : 32;
-            const html = `<img src="${displayUrl}" alt="${this.currentDomain} favicon" width="${targetSize}" height="${targetSize}" />`;
-            htmlCode.textContent = html;
-        }
-
         this.currentPreviewUrl = faviconUrl;
         this.updateSizeNotes();
+        this.updateDownloadUi();
 
         // 显示预览区域
         previewSection.classList.remove('hidden');
@@ -878,10 +924,14 @@ class FaviconTool {
         const downloadMode = this.getDownloadMode();
         const forceExportSize = this.isExportSizeEnabled();
         const exportSize = forceExportSize ? requestedSize : null;
+        const nativeW = this.iconMeta?.width;
+        const nativeH = this.iconMeta?.height;
 
         const filename = forceExportSize
             ? `${this.currentDomain}-favicon-${requestedSize}x${requestedSize}.png`
-            : `${this.currentDomain}-favicon-original.png`;
+            : nativeW && nativeH
+                ? `${this.currentDomain}-favicon-${nativeW}x${nativeH}.png`
+                : `${this.currentDomain}-favicon-original.png`;
 
         const fetchSz = Math.min(512, Math.max(64, requestedSize * 4));
 
@@ -1355,6 +1405,8 @@ class FaviconTool {
             btn.appendChild(label);
             btn.addEventListener('click', () => {
                 this.selectedIconUrl = c.proxyUrl;
+                const exportToggle = document.getElementById('export-size-toggle');
+                if (exportToggle) exportToggle.checked = false;
                 this.rememberIconMeta(this.currentDomain, c);
                 this.showPreview(c.proxyUrl);
                 row.querySelectorAll('button').forEach((b) => {
@@ -1463,6 +1515,7 @@ class FaviconTool {
             if (text) el.textContent = text;
         });
         this.updateSizeNotes();
+        this.updateDownloadUi();
     }
 
     // 热门网站点击
