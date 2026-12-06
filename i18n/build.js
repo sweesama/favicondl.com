@@ -28,6 +28,9 @@ const PAGES = [
   'bulk-favicon-downloader.html',
   'pricing.html',
   'sponsor.html',
+  'brand-kit-api.html',
+  'clearbit-logo-alternative.html',
+  'brandfetch-alternative.html',
 ];
 
 // Long-form localized blocks: an element marked data-i18n-block="name" in an
@@ -166,6 +169,9 @@ function addContextualToolLink($) {
 const CLEAN_PAGE_PATHS = {
   'pricing.html': '/pricing',
   'sponsor.html': '/sponsor',
+  'brand-kit-api.html': '/brand-kit-api',
+  'clearbit-logo-alternative.html': '/clearbit-logo-alternative',
+  'brandfetch-alternative.html': '/brandfetch-alternative',
 };
 
 function pageToPath(page) {
@@ -471,13 +477,12 @@ function prefixLinks($, lang) {
     // 构建可重复执行：先移除已有语言前缀，避免 /ja/zh/blog/... 这类路径。
     href = href.replace(/^\/(zh|ja|ko|es)(?=\/)/, '');
     const baseHref = href.split(/[?#]/)[0];
-    // 对 .html 链接、目录链接以及 clean 路由 (/pricing, /sponsor) 加语言前缀
+    // 对 .html 链接、目录链接以及 clean 路由 (/pricing, /sponsor, /brand-kit-api 等) 加语言前缀
     if (
       baseHref.endsWith('.html') ||
       baseHref === '/' ||
       baseHref.endsWith('/') ||
-      baseHref === '/pricing' ||
-      baseHref === '/sponsor'
+      Object.values(CLEAN_PAGE_PATHS).includes(baseHref)
     ) {
       const prefix = href.startsWith('/') ? `/${lang}` : `/${lang}/`;
       $(this).attr('href', prefix + href);

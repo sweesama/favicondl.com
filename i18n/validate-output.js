@@ -28,10 +28,13 @@ const articles = JSON.parse(
 const errors = [];
 const titles = new Map();
 const descriptions = new Map();
-const CORE_PAGES = ['index.html', 'tools.html', 'documentation.html', 'privacy.html', 'pricing.html', 'sponsor.html', 'blog/index.html'];
+const CORE_PAGES = ['index.html', 'tools.html', 'documentation.html', 'privacy.html', 'pricing.html', 'sponsor.html', 'brand-kit-api.html', 'clearbit-logo-alternative.html', 'brandfetch-alternative.html', 'blog/index.html'];
 const CLEAN_CORE_PATHS = {
   'pricing.html': '/pricing',
   'sponsor.html': '/sponsor',
+  'brand-kit-api.html': '/brand-kit-api',
+  'clearbit-logo-alternative.html': '/clearbit-logo-alternative',
+  'brandfetch-alternative.html': '/brandfetch-alternative',
 };
 
 function fail(message) {
@@ -273,7 +276,7 @@ for (const lang of ['en', 'zh', 'ja', 'ko']) {
   const sizes = expectedUrl('favicon-sizes-guide', lang);
   if (!sitemap.includes(sizes)) fail(`sitemap.xml: missing ${sizes}`);
 }
-for (const cleanPath of ['/pricing', '/sponsor']) {
+for (const cleanPath of ['/pricing', '/sponsor', '/brand-kit-api', '/clearbit-logo-alternative', '/brandfetch-alternative']) {
   for (const lang of LANGUAGES) {
     const prefix = lang === 'en' ? '' : `/${lang}`;
     const loc = `${DOMAIN}${prefix}${cleanPath}`;

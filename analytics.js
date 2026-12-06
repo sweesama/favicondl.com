@@ -47,6 +47,9 @@
         else if (/\/documentation\.html$/.test(file)) pageType = 'docs';
         else if (/\/pricing(\.html)?$/.test(file)) pageType = 'pricing';
         else if (/\/sponsor(\.html)?$/.test(file)) pageType = 'sponsor';
+        else if (/\/brand-kit-api(\.html)?$/.test(file)) pageType = 'brand_kit_api';
+        else if (/\/clearbit-logo-alternative(\.html)?$/.test(file)) pageType = 'clearbit_alt';
+        else if (/\/brandfetch-alternative(\.html)?$/.test(file)) pageType = 'brandfetch_alt';
         else if (/\/favicon-checker(\.html)?$/.test(file)) pageType = 'checker';
         else if (/\/svg-to-favicon(\.html)?$/.test(file)) pageType = 'svg_to_favicon';
         else if (file === '/blog' || file.indexOf('/blog/') === 0) pageType = 'blog';

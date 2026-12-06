@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="ja"><head>
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7QLC8QV609');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Kit API - Web サイトのロゴ・テーマカラー・Manifest 抽出 | favicondl</title>
+  <meta name="description" content="1 回の GET リクエストで任意ドメインから高解像度アイコン、テーマカラー、Open Graph 画像、Web App Manifest を抽出。Cloudflare Edge とホスト型 Remote MCP に対応。">
+  <link rel="canonical" href="https://favicondl.com/ja/brand-kit-api">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/brand-kit-api">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/brand-kit-api">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/brand-kit-api">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/brand-kit-api">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/brand-kit-api">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/brand-kit-api">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brand Kit API - サイトのロゴ・カラー・Manifest API | favicondl">
+  <meta property="og:description" content="1 リクエストでブランド資産一式を JSON 取得。ゼロ依存 JS/TS SDK と無料キー（300 req/min）を用意。">
+  <meta property="og:url" content="https://favicondl.com/ja/brand-kit-api">
+  <meta property="og:image" content="https://favicondl.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    .lang-menu { position: relative; }
+    .lang-menu:hover .lang-dropdown,
+    .lang-menu:focus-within .lang-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .lang-dropdown { opacity: 0; visibility: hidden; transform: translateY(-4px); transition: all 0.15s ease; }
+    img.emoji { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0.2em; }
+  </style>
+</head>
+<body class="bg-[#fafafa] text-[#171717] min-h-screen flex flex-col">
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/ja/" class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-[#171717] rounded-lg flex items-center justify-center text-white font-semibold text-sm">F</div>
+        <span class="font-semibold text-lg tracking-tight">Mzu favicondl</span>
+      </a>
+      <div class="hidden md:flex items-center gap-7">
+        <a href="/ja/documentation.html" class="text-sm text-gray-500 hover:text-gray-900 transition-colors">ドキュメント</a>
+        <a href="/ja/brand-kit-api" class="text-sm font-medium text-gray-900">Brand Kit API</a>
+        <a href="/ja/pricing" class="text-sm text-gray-500 hover:text-gray-900 transition-colors">料金</a>
+        <a href="/ja/tools.html" class="text-sm text-gray-500 hover:text-gray-900 transition-colors">ツール</a>
+        <a href="/ja/blog/" class="text-sm text-gray-500 hover:text-gray-900 transition-colors">ブログ</a>
+        <div class="lang-menu">
+          <button type="button" class="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 transition-colors py-1" aria-label="Select language">
+            <span class="lang-flag">🇺🇸</span>
+            <span class="lang-name">English</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </button>
+          <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/brand-kit-api" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/brand-kit-api" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/brand-kit-api" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/brand-kit-api" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/brand-kit-api" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+        </div>
+      </div>
+      <div class="md:hidden flex items-center gap-4 text-sm">
+        <a href="/ja/pricing" class="text-gray-700 font-medium">料金</a>
+        <a href="/ja/documentation.html" class="text-gray-500">ドキュメント</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-1">
+    <section class="max-w-5xl mx-auto px-6 pt-16 pb-10">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium mb-4">エッジブランド抽出 API · JSON + Remote MCP</span>
+        <h1 class="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 mb-5">1 回の API コールで、あらゆる URL からブランドキットを取得。</h1>
+        <p class="text-lg text-gray-600 leading-relaxed mb-8">スクレイパーを自作する必要はありません。GET /api/brand を 1 回呼ぶだけで、高解像度アイコン、テーマカラー、OG 画像、説明文、Web Manifest を取得できます。</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="/ja/pricing" class="px-5 py-3 rounded-xl bg-[#171717] text-white text-sm font-medium hover:bg-gray-800 transition-colors">無料 API キーを取得 (300 req/min)</a>
+          <a href="/ja/documentation.html#brand-api" class="px-5 py-3 rounded-xl bg-white border border-gray-200 text-gray-800 text-sm font-medium hover:border-gray-300 transition-colors">API 仕様を読む</a>
+          <a href="/ja/clearbit-logo-alternative" class="px-5 py-3 rounded-xl bg-white border border-gray-200 text-gray-600 text-sm font-medium hover:text-gray-900 transition-colors">Clearbit からの移行</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Brand Kit Playground -->
+    <section class="max-w-5xl mx-auto px-6 py-8">
+      <div class="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl font-semibold text-gray-900">ライブ Brand Kit プレイグラウンド</h2>
+            <p class="text-sm text-gray-500 mt-1">本番の https://favicondl.com/api/brand エンドポイントを今すぐテスト</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-brand-sample="stripe.com" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-medium text-gray-700 transition-colors">stripe.com</button>
+            <button type="button" data-brand-sample="linear.app" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-medium text-gray-700 transition-colors">linear.app</button>
+            <button type="button" data-brand-sample="vercel.com" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-medium text-gray-700 transition-colors">vercel.com</button>
+            <button type="button" data-brand-sample="github.com" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-medium text-gray-700 transition-colors">github.com</button>
+          </div>
+        </div>
+
+        <form id="brand-playground-form" class="flex flex-col sm:flex-row gap-3">
+          <input id="brand-domain-input" type="text" value="stripe.com" placeholder="stripe.com" class="flex-1 px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900" aria-label="Website domain or URL">
+          <button id="brand-submit-btn" type="submit" class="px-6 py-3 rounded-xl bg-[#171717] text-white text-sm font-medium hover:bg-gray-800 transition-colors disabled:opacity-50">ブランド抽出</button>
+        </form>
+
+        <div id="brand-status" class="hidden"></div>
+
+        <div id="brand-result" class="hidden mt-6 grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-5 space-y-4">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 flex items-center gap-4">
+              <img id="brand-icon-img" src="/favicon.svg" alt="Extracted brand icon" class="w-14 h-14 rounded-xl bg-white border border-gray-200 object-contain p-1.5 shrink-0">
+              <div class="min-w-0">
+                <div id="brand-site-title" class="font-semibold text-gray-900 truncate">Stripe</div>
+                <div id="brand-site-domain" class="text-xs text-gray-500 truncate mt-0.5">https://stripe.com</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-3 text-sm">
+              <div>
+                <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">説明</div>
+                <p id="brand-site-desc" class="text-gray-700 text-xs leading-relaxed"></p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-gray-200">
+                <div>
+                  <div class="text-xs text-gray-400 mb-1">テーマカラー</div>
+                  <div class="flex items-center gap-2">
+                    <span id="brand-color-swatch" class="w-4 h-4 rounded border border-gray-300 inline-block"></span>
+                    <code id="brand-color-text" class="text-xs text-gray-800"></code>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-400 mb-1">検出アイコン数</div>
+                  <span id="brand-candidates-count" class="text-xs font-semibold text-gray-900">0</span>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-400 mb-1">Web Manifest</div>
+                  <span id="brand-manifest-text" class="text-xs text-gray-700"></span>
+                </div>
+                <div>
+                  <div class="text-xs text-gray-400 mb-1">言語</div>
+                  <span id="brand-lang-text" class="text-xs text-gray-700"></span>
+                </div>
+              </div>
+            </div>
+
+            <div id="brand-og-wrap" class="hidden rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
+              <div class="px-3 py-1.5 text-[11px] font-medium text-gray-500 border-b border-gray-200">Open Graph 画像</div>
+              <img id="brand-og-img" src="" alt="Open Graph preview" class="w-full h-32 object-cover">
+            </div>
+          </div>
+
+          <div class="md:col-span-7 flex flex-col gap-3">
+            <div class="rounded-xl bg-[#111827] text-gray-100 p-4">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs text-gray-400">cURL</span>
+                <button id="brand-copy-curl" type="button" class="text-xs px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors">cURL をコピー</button>
+              </div>
+              <code id="brand-curl-code" class="text-xs text-emerald-300 break-all"></code>
+            </div>
+
+            <div class="rounded-xl bg-[#111827] text-gray-100 p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs text-gray-400">JSON Response</span>
+                <button id="brand-copy-json" type="button" class="text-xs px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 transition-colors">JSON をコピー</button>
+              </div>
+              <pre id="brand-json-pre" class="text-xs text-gray-200 overflow-auto max-h-80 leading-relaxed"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's inside Brand Kit + SDK / MCP -->
+    <section class="max-w-5xl mx-auto px-6 py-10 grid md:grid-cols-3 gap-6">
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-gray-900 mb-2">最適アイコン選択とリサイズ</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">SVG、Apple Touch、Manifest PNG、ICO を自動スコアリングし、16x16 のぼやけた画像を避けます。</p>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-gray-900 mb-2">ゼロ依存 JS/TS SDK</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-3">Node 18+、Cloudflare Workers、Deno、Bun でそのまま動く軽量クライアント。</p>
+        <pre class="bg-gray-900 text-gray-100 text-xs rounded-xl p-3 overflow-x-auto"><code>import { FaviconDL } from 'favicondl';
+const client = new FaviconDL({ apiKey: process.env.FAVICONDL_API_KEY });
+const brand = await client.getBrandKit('stripe.com');</code></pre>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-gray-900 mb-2">バッチ API とホスト型 MCP</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-3">Pro/Scale では POST /api/batch で最大 50 ドメインを一括抽出。Cursor や VS Code からも https://favicondl.com/mcp に直結できます。</p>
+        <a href="/ja/pricing" class="text-sm font-medium text-blue-600 hover:underline">Free / Pro ($19) / Scale ($79) を比較 →</a>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="max-w-5xl mx-auto px-6 pb-16">
+      <div class="bg-[#171717] text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-bold mb-2">クレジットカード不要で 10 秒で開始。</h2>
+          <p class="text-sm text-gray-300">/api/brand をすぐ試すか、料金ページで無料キーを発行してください。</p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="/ja/pricing" class="px-5 py-3 rounded-xl bg-white text-gray-900 text-sm font-semibold hover:bg-gray-100 transition-colors">料金と API キー</a>
+          <a href="/ja/brandfetch-alternative" class="px-5 py-3 rounded-xl bg-gray-800 text-white text-sm font-medium hover:bg-gray-700 transition-colors">Brandfetch 比較</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 px-6 border-t border-gray-200 bg-white">
+    <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-500">
+        <a href="/ja/" class="hover:text-gray-900 transition-colors">ホーム</a>
+        <a href="/ja/documentation.html" class="hover:text-gray-900 transition-colors">ドキュメント</a>
+        <a href="/ja/brand-kit-api" class="hover:text-gray-900 transition-colors">Brand Kit API</a>
+        <a href="/ja/clearbit-logo-alternative" class="hover:text-gray-900 transition-colors">Clearbit 代替</a>
+        <a href="/ja/brandfetch-alternative" class="hover:text-gray-900 transition-colors">Brandfetch 代替</a>
+        <a href="/ja/pricing" class="hover:text-gray-900 transition-colors">料金</a>
+        <a href="/ja/privacy.html" class="hover:text-gray-900 transition-colors">プライバシー</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/analytics.js?v=20261206c"></script>
+  <script src="/js/brand-playground.js?v=20261206a"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.twemoji) twemoji.parse(document.body, { folder: 'svg', ext: '.svg' });
+    });
+  </script>
+
+</body></html>
