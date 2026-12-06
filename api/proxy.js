@@ -85,19 +85,27 @@ module.exports = async function handler(req, res) {
     return fail(res, key, 403, 'Target is not allowed');
   }
   if (upstream.error === 'timeout') {
-    return fail(res, key, 504, 'Proxy request timed out');
+    return fail(res, key, 504, 'The target website did not respond in time (upstream timeout).');
   }
   if (!upstream.body) {
-    return fail(res, key, 502, 'Could not fetch image');
+    return fail(res, key, 502, 'The target website could not be reached or refused the connection.');
   }
   if (!upstream.ok) {
     const status = upstream.status >= 400 ? upstream.status : 502;
-    return fail(res, key, status, `Upstream returned ${upstream.status}`);
+    const message = (upstream.status === 401 || upstream.status === 403 || upstream.status === 429)
+      ? `The target website blocked automated access (HTTP ${upstream.status}), likely due to anti-bot protection, WAF, or a login wall.`
+      : `The target website returned HTTP ${upstream.status} when fetching this icon.`;
+    return fail(res, key, status, message);
   }
 
   const img = sniffImage(upstream.body);
   if (!img) {
-    return fail(res, key, 415, 'Target is not an image');
+    return fail(
+      res,
+      key,
+      415,
+      'The target website returned a non-image response (often an anti-bot challenge page, login wall, or HTML error page) instead of an icon.'
+    );
   }
 
   res.setHeader('x-content-type-options', 'nosniff');

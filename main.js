@@ -670,11 +670,14 @@ class FaviconTool {
             if (seq !== this.fetchSeq) return;
 
             if (!faviconUrl) {
-                this.showError(
-                    this.currentLang === 'zh'
-                        ? '未能获取该网站的图标。可能原因：网站未提供 favicon、或被第三方服务缓存/屏蔽。你可以稍后再试，或尝试只输入主域名（如 example.com）。'
-                        : 'Unable to fetch this site\'s favicon. The site may not provide one, or it may be blocked/cached by third-party services. Try again later or use the root domain (e.g. example.com).'
-                );
+                const fetchErrMsgs = {
+                    zh: '无法抓取该网站的图标：目标网站可能开启了防爬虫/人机验证（WAF）、需要登录访问，或未公开提供 favicon。请检查网址是否正确，或直接输入主域名（如 example.com）重试。',
+                    en: 'Could not fetch this site\'s favicon: the target website may be blocking automated requests (anti-bot/WAF protection), require login, or not publish a favicon. Please check the URL or try the root domain (e.g. example.com).',
+                    ja: 'このサイトのファビコンを取得できませんでした。対象サイトがボット対策（WAF）で自動アクセスをブロックしているか、ログインが必要、またはファビコンを公開していない可能性があります。URLを確認するか、ルートドメイン（例: example.com）でお試しください。',
+                    ko: '이 사이트의 파비콘을 가져올 수 없습니다. 대상 웹사이트가 봇 차단(WAF)으로 자동 요청을 막고 있거나, 로그인이 필요하거나, 파비콘을 제공하지 않을 수 있습니다. URL을 확인하거나 루트 도메인(예: example.com)으로 다시 시도해 보세요.',
+                    es: 'No se pudo obtener el favicon de este sitio: es posible que el sitio web de destino bloquee solicitudes automáticas (protección antibots/WAF), requiera inicio de sesión o no publique un favicon. Comprueba la URL o prueba con el dominio raíz (p. ej., example.com).',
+                };
+                this.showError(fetchErrMsgs[this.currentLang] || fetchErrMsgs.en);
                 return;
             }
 
@@ -983,11 +986,14 @@ class FaviconTool {
                 }
             }
 
-            this.showToast(
-                this.currentLang === 'zh'
-                    ? '浏览器安全限制导致无法自动下载。请在预览图标上右键 -> “图片另存为”。'
-                    : 'Browser security blocked direct download. Please right-click the preview icon and choose “Save image as…”.'
-            );
+            const downloadBlockedMsgs = {
+                zh: '目标网站的防盗链/安全策略或浏览器限制阻止了自动下载。请在预览图标上右键选择“图片另存为”。',
+                en: 'The target website\'s protection or browser security blocked automatic download. Please right-click the preview icon and choose “Save image as…”.',
+                ja: '対象サイトの保護設定またはブラウザのセキュリティ制限により自動ダウンロードできませんでした。プレビューアイコンを右クリックして「名前を付けて画像を保存」を選んでください。',
+                ko: '대상 웹사이트의 보호 정책 또는 브라우저 보안 제한으로 자동 다운로드가 차단되었습니다. 미리보기 아이콘을 마우스 오른쪽 버튼으로 클릭하고 "다른 이름으로 이미지 저장"을 선택해 주세요.',
+                es: 'La protección del sitio de destino o la seguridad del navegador impidió la descarga automática. Haz clic derecho en el icono de vista previa y elige "Guardar imagen como…".',
+            };
+            this.showToast(downloadBlockedMsgs[this.currentLang] || downloadBlockedMsgs.en);
         } finally {
             this.setDownloadButtonLoading(false);
         }
