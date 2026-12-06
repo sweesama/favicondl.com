@@ -107,7 +107,7 @@
             <li>• <span>按月续订，随时更新文案或取消</span></li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/00wbIU4Jn5ktaqz0Eddwc01" target="_blank" rel="noopener" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">立即预订首页赞助位</a>
+        <a href="https://buy.stripe.com/00wbIU4Jn5ktaqz0Eddwc01" target="_blank" rel="noopener" data-track-checkout="sponsor_homepage" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">立即预订首页赞助位</a>
       </div>
 
       <div class="border-2 border-gray-900 rounded-2xl p-8 flex flex-col justify-between bg-gray-50/60">
@@ -125,7 +125,7 @@
             <li>• <span>同品类独家排他权益</span></li>
           </ul>
         </div>
-        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Sitewide%20Partner%20(%24299%2Fmo)" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">邮件预约全站合作</a>
+        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Sitewide%20Partner%20(%24299%2Fmo)" data-track-checkout="sponsor_sitewide" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">邮件预约全站合作</a>
       </div>
     </section>
 
@@ -153,7 +153,7 @@
       </div>
     </div>
   </footer>
-  <script src="/analytics.js?v=20261021a"></script>
+  <script src="/analytics.js?v=20261206b"></script>
   <script>
     (function () {
       const langToggle = document.getElementById('lang-toggle');
@@ -165,6 +165,11 @@
         });
         document.addEventListener('click', () => langMenu.classList.remove('show'));
       }
+      document.querySelectorAll('[data-track-checkout]').forEach((el) => {
+        el.addEventListener('click', () => {
+          window.favicondlTrack?.('checkout_click', { tier: el.dataset.trackCheckout });
+        });
+      });
     })();
   </script>
 

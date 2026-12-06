@@ -107,7 +107,7 @@
             <li>• <span data-en="Cancel or swap creatives any month" data-zh="按月续订，随时更新文案或取消" data-ja="月単位でいつでも素材変更・解約可能" data-ko="언제든 해지 및 광고 문구 교체 가능" data-es="Cancela o cambia creatividades cada mes">Cancel or swap creatives any month</span></li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/00wbIU4Jn5ktaqz0Eddwc01" target="_blank" rel="noopener" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors" data-en="Reserve Homepage Slot" data-zh="立即预订首页赞助位" data-ja="トップページ枠を予約する" data-ko="홈페이지 슬롯 예약하기" data-es="Reservar espacio en portada">Reserve Homepage Slot</a>
+        <a href="https://buy.stripe.com/00wbIU4Jn5ktaqz0Eddwc01" target="_blank" rel="noopener" data-track-checkout="sponsor_homepage" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors" data-en="Reserve Homepage Slot" data-zh="立即预订首页赞助位" data-ja="トップページ枠を予約する" data-ko="홈페이지 슬롯 예약하기" data-es="Reservar espacio en portada">Reserve Homepage Slot</a>
       </div>
 
       <div class="border-2 border-gray-900 rounded-2xl p-8 flex flex-col justify-between bg-gray-50/60">
@@ -125,7 +125,7 @@
             <li>• <span data-en="Exclusivity inside your category" data-zh="同品类独家排他权益" data-ja="同カテゴリー内での独占掲載" data-ko="동일 카테고리 독점 노출" data-es="Exclusividad dentro de tu categoría">Exclusivity inside your category</span></li>
           </ul>
         </div>
-        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Sitewide%20Partner%20(%24299%2Fmo)" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors" data-en="Book Sitewide Partnership" data-zh="邮件预约全站合作" data-ja="全サイトパートナーを申し込む" data-ko="통합 파트너십 문의하기" data-es="Reservar patrocinio global">Book Sitewide Partnership</a>
+        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Sitewide%20Partner%20(%24299%2Fmo)" data-track-checkout="sponsor_sitewide" class="mt-8 block w-full text-center py-3 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors" data-en="Book Sitewide Partnership" data-zh="邮件预约全站合作" data-ja="全サイトパートナーを申し込む" data-ko="통합 파트너십 문의하기" data-es="Reservar patrocinio global">Book Sitewide Partnership</a>
       </div>
     </section>
 
@@ -153,7 +153,7 @@
       </div>
     </div>
   </footer>
-  <script src="/analytics.js?v=20261021a"></script>
+  <script src="/analytics.js?v=20261206b"></script>
   <script>
     (function () {
       const langToggle = document.getElementById('lang-toggle');
@@ -165,6 +165,11 @@
         });
         document.addEventListener('click', () => langMenu.classList.remove('show'));
       }
+      document.querySelectorAll('[data-track-checkout]').forEach((el) => {
+        el.addEventListener('click', () => {
+          window.favicondlTrack?.('checkout_click', { tier: el.dataset.trackCheckout });
+        });
+      });
     })();
   </script>
 

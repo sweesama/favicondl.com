@@ -903,8 +903,14 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
                             <li><strong>OpenAPI 3 spec:</strong> <a href="/openapi.yaml" class="text-blue-600 hover:underline">https://favicondl.com/openapi.yaml</a> — import it into Postman, Insomnia or a client generator.</li>
                             <li><strong>Local MCP package:</strong> <a href="https://github.com/sweesama/favicondl.com/tree/main/mcp" class="text-blue-600 hover:underline" rel="noopener">favicondl MCP</a> (<code>io.github.sweesama/favicondl</code>).</li>
                         </ul>
-                        <div class="code-block">
-                            <pre class="p-4 text-sm text-gray-100"><code class="language-json">{
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=favicondl&amp;config=eyJ1cmwiOiJodHRwczovL2Zhdmljb25kbC5jb20vbWNwIn0%3D" data-mcp-client="cursor" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 transition-colors" data-en="Add to Cursor" data-zh="一键添加到 Cursor" data-ja="Cursor に追加" data-ko="Cursor에 추가" data-es="Añadir a Cursor">Add to Cursor</a>
+                            <a href="vscode:mcp/install?%7B%22name%22%3A%22favicondl%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffavicondl.com%2Fmcp%22%7D" data-mcp-client="vscode" class="inline-flex items-center px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs font-medium hover:bg-gray-50 transition-colors" data-en="Install in VS Code" data-zh="一键安装到 VS Code" data-ja="VS Code に追加" data-ko="VS Code에 설치" data-es="Instalar en VS Code">Install in VS Code</a>
+                            <button type="button" onclick="copyToClipboard('claude mcp add --transport http favicondl https://favicondl.com/mcp', { snippet_type: 'mcp_claude_cli', snippet_language: 'bash' }); window.favicondlTrack?.('mcp_install_click', { client: 'claude_code' });" class="inline-flex items-center px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs font-medium hover:bg-gray-50 transition-colors" data-en="Copy Claude Code CLI" data-zh="复制 Claude Code 命令" data-ja="Claude Code コマンドをコピー" data-ko="Claude Code 명령 복사" data-es="Copiar CLI de Claude Code">Copy Claude Code CLI</button>
+                        </div>
+                        <div class="code-block relative">
+                            <button onclick="copyCode('mcp-json-example')" class="copy-btn bg-gray-700 hover:bg-gray-600 text-white px-3 py-1 rounded text-xs" data-en="Copy" data-zh="复制">Copy</button>
+                            <pre class="p-4 text-sm text-gray-100"><code id="mcp-json-example" class="language-json">{
   "mcpServers": {
     "favicondl": {
       "type": "streamable-http",
@@ -965,7 +971,7 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
         <span id="toast-message" data-en="Copied!" data-zh="已复制！">Copied!</span>
     </div>
 
-    <script src="/analytics.js?v=20261021a"></script>
+    <script src="/analytics.js?v=20261206b"></script>
     <script>
         // Mobile menu functionality
         document.getElementById('mobile-menu-button').addEventListener('click', () => {
@@ -1169,6 +1175,11 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
             updateLangDropdown();
             setupLangInterceptor();
             Prism.highlightAll();
+            document.querySelectorAll('[data-mcp-client]').forEach((el) => {
+                el.addEventListener('click', () => {
+                    window.favicondlTrack?.('mcp_install_click', { client: el.dataset.mcpClient });
+                });
+            });
         });
     </script>
 

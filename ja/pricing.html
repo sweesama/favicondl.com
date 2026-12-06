@@ -175,7 +175,7 @@
             <li>• <span>決済後すぐ自動発行 &amp; メールサポート</span></li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">Pro を契約する</a>
+        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">Pro を契約する</a>
       </div>
 
       <!-- Scale / Dedicated -->
@@ -194,13 +194,13 @@
             <li>• <span>開発者への直接メールサポート</span></li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Scale を契約する</a>
+        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Scale を契約する</a>
       </div>
     </section>
 
     <div class="text-center -mt-10 mb-14 text-sm text-gray-500">
       <span>すでに Pro / Scale をご契約中ですか？</span>
-      <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" class="text-gray-900 font-medium underline hover:text-blue-600">請求管理・解約・領収書ダウンロード →</a>
+      <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-portal="1" class="text-gray-900 font-medium underline hover:text-blue-600">請求管理・解約・領収書ダウンロード →</a>
     </div>
 
     <!-- Instant Free Key Signup -->
@@ -270,7 +270,7 @@
           <pre id="recover-key-pre" class="hidden p-3 rounded-lg bg-gray-900 text-green-400 text-sm overflow-x-auto font-mono"></pre>
           <div id="recover-support-links" class="hidden flex flex-wrap gap-3 text-xs">
             <a id="recover-mailto-link" href="mailto:sweeyeah@gmail.com" class="px-3.5 py-2 rounded-lg bg-gray-900 text-white font-medium hover:bg-gray-800">sweeyeah@gmail.com へメールで再送依頼 →</a>
-            <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-gray-800 font-medium hover:bg-gray-50">Stripe 請求ポータルを開く →</a>
+            <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-portal="1" class="px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-gray-800 font-medium hover:bg-gray-50">Stripe 請求ポータルを開く →</a>
           </div>
         </div>
       </div>
@@ -280,7 +280,12 @@
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div class="border border-gray-200 rounded-2xl p-6">
         <h3 class="text-base font-bold text-gray-900 mb-2">ホスト型 Remote MCP</h3>
-        <p class="text-sm text-gray-600 mb-4">npm パッケージのインストール不要で Claude・Cursor・Windsurf などから接続できます：</p>
+        <p class="text-sm text-gray-600 mb-3">npm パッケージのインストール不要で Claude・Cursor・Windsurf などから接続できます：</p>
+        <div class="flex flex-wrap gap-2 mb-3">
+          <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=favicondl&amp;config=eyJ1cmwiOiJodHRwczovL2Zhdmljb25kbC5jb20vbWNwIn0%3D" data-mcp-client="cursor" class="inline-flex items-center px-3 py-1.5 rounded-lg bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 transition-colors">Cursor に追加</a>
+          <a href="vscode:mcp/install?%7B%22name%22%3A%22favicondl%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffavicondl.com%2Fmcp%22%7D" data-mcp-client="vscode" class="inline-flex items-center px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs font-medium hover:bg-gray-50 transition-colors">VS Code に追加</a>
+          <button id="copy-claude-cli-btn" type="button" class="inline-flex items-center px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-gray-800 text-xs font-medium hover:bg-gray-50 transition-colors">Claude Code CLI</button>
+        </div>
         <pre class="p-3.5 rounded-xl bg-gray-900 text-gray-100 text-xs overflow-x-auto font-mono">{
   "mcpServers": {
     "favicondl": {
@@ -321,7 +326,7 @@
     </div>
   </footer>
 
-  <script src="/analytics.js?v=20261021a"></script>
+  <script src="/analytics.js?v=20261206b"></script>
   <script>
     (function () {
       const langToggle = document.getElementById('lang-toggle');
@@ -445,6 +450,33 @@
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      window.favicondlTrack?.('api_key_download', { tier: tier || 'free' });
+    }
+
+    document.querySelectorAll('[data-track-checkout]').forEach((el) => {
+      el.addEventListener('click', () => {
+        window.favicondlTrack?.('checkout_click', { tier: el.dataset.trackCheckout });
+      });
+    });
+    document.querySelectorAll('[data-track-portal]').forEach((el) => {
+      el.addEventListener('click', () => {
+        window.favicondlTrack?.('billing_portal_click', {});
+      });
+    });
+    document.querySelectorAll('[data-mcp-client]').forEach((el) => {
+      el.addEventListener('click', () => {
+        window.favicondlTrack?.('mcp_install_click', { client: el.dataset.mcpClient });
+      });
+    });
+    const copyClaudeBtn = document.getElementById('copy-claude-cli-btn');
+    if (copyClaudeBtn) {
+      const origClaudeText = copyClaudeBtn.textContent;
+      copyClaudeBtn.addEventListener('click', async () => {
+        await navigator.clipboard.writeText('claude mcp add --transport http favicondl https://favicondl.com/mcp');
+        copyClaudeBtn.textContent = T.copied;
+        setTimeout(() => { copyClaudeBtn.textContent = origClaudeText; }, 1800);
+        window.favicondlTrack?.('mcp_install_click', { client: 'claude_code' });
+      });
     }
 
     const form = document.getElementById('key-signup-form');
@@ -482,6 +514,7 @@
         curlPre.textContent = data.usage?.exampleCurl || `curl -H "X-Api-Key: ${data.apiKey}" "https://favicondl.com/api/extract?url=github.com&format=json"`;
         resBox.classList.remove('hidden');
         downloadBtn.onclick = () => downloadKeyFile(data.apiKey, data.tier || 'free');
+        window.favicondlTrack?.('free_key_issued', { tier: data.tier || 'free', emailed: Boolean(data.emailed) });
       } catch {
         errBox.textContent = T.networkErr;
         errBox.classList.remove('hidden');
@@ -497,6 +530,7 @@
       await navigator.clipboard.writeText(key);
       copyBtn.textContent = T.copied;
       setTimeout(() => { copyBtn.textContent = T.copyKey; }, 1800);
+      window.favicondlTrack?.('api_key_copy', { source: 'free_signup' });
     });
 
     const recoverForm = document.getElementById('key-recovery-form');
@@ -540,6 +574,10 @@
           return;
         }
         recoverRes.classList.remove('hidden');
+        window.favicondlTrack?.('key_recovered', {
+          method: payload.sessionId ? 'session_id' : 'email',
+          emailed: Boolean(data.emailed),
+        });
         if (data.apiKey) {
           recoverMsg.textContent = T.recoverSessionMsg(String(data.tier || 'pro').toUpperCase(), data.rateLimit || '');
           recoverKeyPre.textContent = data.apiKey;
@@ -602,6 +640,7 @@
               setTimeout(() => { claimCopy.textContent = T.copyApiKey; }, 1800);
             };
             claimDownload.onclick = () => downloadKeyFile(d.apiKey, d.tier || 'pro');
+            window.favicondlTrack?.('paid_key_claimed', { tier: d.tier || 'pro' });
             return;
           }
         } catch {}

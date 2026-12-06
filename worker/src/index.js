@@ -20,6 +20,7 @@ import { handleMcpRequest } from './mcp.js';
 import { handleKeySignup, handleKeyRecovery, extractApiKeyFromRequest, lookupApiKey } from './keys.js';
 import { handleBatchRequest } from './batch.js';
 import { handleStripeWebhook, handleKeyClaim } from './stripe.js';
+import { hashKeyForRateLimit, enforceTieredRateLimit } from './ratelimit.js';
 
 const API_ROUTES = {
   '/api/extract': extractHandler,
@@ -228,68 +229,22 @@ function isSiteRequest(request, url) {
   );
 }
 
-async function resolveCallerTier(request, env, url, { allowKvLookup = true } = {}) {
-  if (isSiteRequest(request, url)) return 'site';
+async function resolveCaller(request, env, url, { allowKvLookup = true } = {}) {
+  if (isSiteRequest(request, url)) return { tier: 'site', keyHash: null };
   const rawKey = extractApiKeyFromRequest(request, url);
   if (rawKey) {
-    if (!allowKvLookup) return 'keyed';
+    const keyHash = await hashKeyForRateLimit(rawKey);
+    if (!allowKvLookup) return { tier: 'keyed', keyHash };
     const record = await lookupApiKey(env, rawKey);
-    if (record) return record.tier || 'free';
+    if (record) return { tier: record.tier || 'free', keyHash };
   }
-  return 'anon';
+  return { tier: 'anon', keyHash: null };
 }
 
 function buildCacheKey(url) {
   const cacheUrl = new URL(url.toString());
   cacheUrl.searchParams.delete('key');
   return new Request(cacheUrl.toString(), { method: 'GET' });
-}
-
-const TIER_RATE_LABELS = {
-  anon: '60 uncached requests/min for anonymous callers',
-  free: '300 uncached requests/min',
-  keyed: '300 uncached requests/min',
-  site: '300 uncached requests/min',
-  pro: '2,000 uncached requests/min',
-  scale: '10,000 uncached requests/min',
-};
-
-function rateLimitResponse(tier) {
-  const limitLabel = TIER_RATE_LABELS[tier] || TIER_RATE_LABELS.anon;
-  return new Response(
-    JSON.stringify({
-      ok: false,
-      error: `Rate limit exceeded (${limitLabel}).`,
-      tier,
-      upgrade: 'Get a free API key (300 req/min) or Pro/Scale plan at https://favicondl.com/pricing',
-      pricingUrl: 'https://favicondl.com/pricing',
-    }),
-    {
-      status: 429,
-      headers: {
-        'content-type': 'application/json; charset=utf-8',
-        'retry-after': '60',
-        'access-control-allow-origin': '*',
-        'cache-control': 'no-store',
-      },
-    },
-  );
-}
-
-async function enforceTieredRateLimit(request, env, _url, tier) {
-  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-  let limiter = env.API_LIMITER;
-  if (tier === 'anon') {
-    limiter = env.ANON_API_LIMITER || env.API_LIMITER;
-  } else if (tier === 'pro') {
-    limiter = env.PRO_API_LIMITER || env.API_LIMITER;
-  } else if (tier === 'scale') {
-    limiter = env.SCALE_API_LIMITER || env.PRO_API_LIMITER || env.API_LIMITER;
-  }
-  if (!limiter) return null;
-  const { success } = await limiter.limit({ key: `${tier}:${ip}` });
-  if (!success) return rateLimitResponse(tier);
-  return null;
 }
 
 async function handleApi(request, env, ctx, url, handler) {
@@ -307,13 +262,14 @@ async function handleApi(request, env, ctx, url, handler) {
       if (original) res.headers.set('cache-control', original);
       res.headers.delete('x-origin-cache-control');
       res.headers.set('x-cache', 'HIT');
-      const hitTier = await resolveCallerTier(request, env, url, { allowKvLookup: false });
-      logApi(request, url, { status: res.status, cache: 'HIT', tier: hitTier, ms: Date.now() - started });
+      const hitCaller = await resolveCaller(request, env, url, { allowKvLookup: false });
+      logApi(request, url, { status: res.status, cache: 'HIT', tier: hitCaller.tier, ms: Date.now() - started });
       return res;
     }
 
-    callerTier = await resolveCallerTier(request, env, url, { allowKvLookup: true });
-    const limited = await enforceTieredRateLimit(request, env, url, callerTier);
+    const caller = await resolveCaller(request, env, url, { allowKvLookup: true });
+    callerTier = caller.tier;
+    const limited = await enforceTieredRateLimit(request, env, url, caller.tier, caller.keyHash);
     if (limited) {
       logApi(request, url, { status: 429, cache: 'MISS', tier: callerTier, ms: Date.now() - started });
       return limited;
@@ -344,7 +300,7 @@ async function handleApi(request, env, ctx, url, handler) {
 
   const res = new Response(response.body, response);
   res.headers.set('x-cache', 'MISS');
-  const missTier = callerTier || (await resolveCallerTier(request, env, url, { allowKvLookup: false }));
+  const missTier = callerTier || (await resolveCaller(request, env, url, { allowKvLookup: false })).tier;
   logApi(request, url, { status: res.status, cache: 'MISS', tier: missTier, ms: Date.now() - started });
   return res;
 }
@@ -380,8 +336,9 @@ export default {
       const started = Date.now();
       let tier = 'anon';
       if (request.method === 'POST') {
-        tier = await resolveCallerTier(request, env, url, { allowKvLookup: true });
-        const limited = await enforceTieredRateLimit(request, env, url, tier);
+        const caller = await resolveCaller(request, env, url, { allowKvLookup: true });
+        tier = caller.tier;
+        const limited = await enforceTieredRateLimit(request, env, url, caller.tier, caller.keyHash);
         if (limited) {
           logApi(request, url, { status: 429, cache: 'BYPASS', tier, ms: Date.now() - started });
           return applySiteHeaders(limited, url);
@@ -396,8 +353,9 @@ export default {
       const started = Date.now();
       let tier = 'anon';
       if (request.method === 'POST') {
-        tier = await resolveCallerTier(request, env, url, { allowKvLookup: true });
-        const limited = await enforceTieredRateLimit(request, env, url, tier);
+        const caller = await resolveCaller(request, env, url, { allowKvLookup: true });
+        tier = caller.tier;
+        const limited = await enforceTieredRateLimit(request, env, url, caller.tier, caller.keyHash);
         if (limited) {
           logApi(request, url, { status: 429, cache: 'BYPASS', tier, ms: Date.now() - started });
           return applySiteHeaders(limited, url);

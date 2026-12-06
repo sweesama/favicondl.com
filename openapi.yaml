@@ -2,9 +2,11 @@ openapi: 3.0.3
 info:
   title: Mzu FaviconDL API
   description: >
-    The authoritative API for extracting high-quality, high-resolution favicons from any domain.
-    Supports SVG parsing, multi-size manifest.json extraction, Apple Touch Icons, and fallback aggregation.
-  version: "1.0.0"
+    The authoritative API for extracting high-quality, high-resolution favicons, complete brand kits
+    (/api/brand), and multi-domain batches (/api/batch), plus Hosted Remote MCP (/mcp).
+    Supports SVG parsing, multi-size manifest.json extraction, Apple Touch Icons, optional X-Api-Key
+    or Bearer authentication, and 16-512px PNG output.
+  version: "2.0.0"
   contact:
     name: Mzu FaviconDL
     url: https://favicondl.com
@@ -28,6 +30,10 @@ paths:
         A smaller raster is upscaled and may look soft. Native size is reported
         and is not described as sharp when the image was enlarged.
       operationId: extractFavicon
+      security:
+        - {}
+        - ApiKeyAuth: []
+        - BearerAuth: []
       parameters:
         - name: url
           in: query
@@ -160,6 +166,10 @@ paths:
         description, themeColor, ogImage, canonicalUrl, language, and web app manifest fields.
         Supports optional X-Api-Key or Authorization Bearer key for 300 req/min limit.
       operationId: extractBrand
+      security:
+        - {}
+        - ApiKeyAuth: []
+        - BearerAuth: []
       parameters:
         - name: url
           in: query
@@ -229,6 +239,30 @@ paths:
         '429':
           description: Too many signup attempts
 
+  /api/keys/recover:
+    post:
+      summary: Recover or resend an issued FaviconDL API key
+      description: >
+        Pass a Stripe Checkout session ID (cs_...) within 7 days to retrieve an upgraded key
+        directly, or pass an email address to request key recovery via email.
+      operationId: recoverApiKey
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sessionId: { type: string }
+                email: { type: string, format: email }
+      responses:
+        '200':
+          description: Key recovered or recovery email sent
+        '400':
+          description: Invalid email or sessionId payload
+        '429':
+          description: Too many recovery attempts
+
   /api/batch:
     post:
       summary: Batch extract favicons or brand kits for multiple domains
@@ -236,6 +270,10 @@ paths:
         Extracts up to 10 domains per request (Anonymous/Free), 25 (Pro, 2,000 req/min),
         or 50 (Scale, 10,000 req/min).
       operationId: batchExtract
+      security:
+        - {}
+        - ApiKeyAuth: []
+        - BearerAuth: []
       requestBody:
         required: true
         content:
@@ -272,6 +310,20 @@ paths:
       summary: Hosted Remote MCP JSON-RPC 2.0 endpoint
       description: Exposes extract_favicon and extract_brand tools over Streamable HTTP MCP.
       operationId: callMcp
+      security:
+        - {}
+        - ApiKeyAuth: []
+        - BearerAuth: []
       responses:
         '200':
           description: JSON-RPC 2.0 response
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+    BearerAuth:
+      type: http
+      scheme: bearer

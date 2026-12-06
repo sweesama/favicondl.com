@@ -4,6 +4,11 @@
 
 [![favicondl MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/sweesama/favicondl.com/badges/score.svg)](https://glama.ai/mcp/servers/sweesama/favicondl.com)
 
+### ⚡ Quick Install Hosted Remote MCP (`https://favicondl.com/mcp`)
+
+- **[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=favicondl&config=eyJ1cmwiOiJodHRwczovL2Zhdmljb25kbC5jb20vbWNwIn0%3D)** · **[Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22favicondl%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffavicondl.com%2Fmcp%22%7D)**
+- **Claude Code CLI**: `claude mcp add --transport http favicondl https://favicondl.com/mcp`
+
 输入网址/域名 → 即时提取高清 favicon（ICO / PNG / SVG / Apple Touch Icon）与完整品牌元数据（Title、Description、Brand Color、OG Image、Web Manifest）。现已全面迁移至 Cloudflare Workers Paid，提供 Hosted Remote MCP（`https://favicondl.com/mcp`）、`/api/brand`、`/api/batch`、5 语言支持、API Key 体系与自助账单闭环。
 
 ## 🌟 功能特点

@@ -45,6 +45,12 @@
         else if (/\/tools\.html$/.test(file)) pageType = 'tools';
         else if (/\/bulk-favicon-downloader\.html$/.test(file)) pageType = 'bulk';
         else if (/\/documentation\.html$/.test(file)) pageType = 'docs';
+        else if (/\/pricing(\.html)?$/.test(file)) pageType = 'pricing';
+        else if (/\/sponsor(\.html)?$/.test(file)) pageType = 'sponsor';
+        else if (/\/favicon-checker(\.html)?$/.test(file)) pageType = 'checker';
+        else if (/\/svg-to-favicon(\.html)?$/.test(file)) pageType = 'svg_to_favicon';
+        else if (file === '/blog' || file.indexOf('/blog/') === 0) pageType = 'blog';
+        else if (file.indexOf('/favicon/') === 0) pageType = 'favicon_directory';
         return { page_type: pageType, page_lang: lang };
     }
 
