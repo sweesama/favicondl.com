@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon en la nueva pestaña de una extensión de Chrome</title>
+    <meta name="description" content="Crea una extensión de Chrome que reemplace la página Nueva pestaña y tenga su propio favicon. Incluye manifiesto, HTML, carga y solución de problemas.">
+    <meta name="keywords" content="chrome extension new tab favicon, extension page favicon, Chrome new tab extension">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/chrome-extension-new-tab-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/chrome-extension-new-tab-favicon.html">
+    <meta property="og:title" content="Favicon en la nueva pestaña de una extensión de Chrome">
+    <meta property="og:description" content="Crea una extensión de Chrome que reemplace la página Nueva pestaña y tenga su propio favicon. Incluye manifiesto, HTML, carga y solución de problemas.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Favicon en la nueva pestaña de una extensión de Chrome">
+    <meta name="twitter:description" content="Crea una extensión de Chrome que reemplace la página Nueva pestaña y tenga su propio favicon. Incluye manifiesto, HTML, carga y solución de problemas.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Favicon en la nueva pestaña de una extensión de Chrome",
+  "description": "Crea una extensión de Chrome que reemplace la página Nueva pestaña y tenga su propio favicon. Incluye manifiesto, HTML, carga y solución de problemas.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/chrome-extension-new-tab-favicon.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/chrome-extension-new-tab-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/chrome-extension-new-tab-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/chrome-extension-new-tab-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/chrome-extension-new-tab-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/chrome-extension-new-tab-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Favicon en la nueva pestaña de una extensión de Chrome</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">chrome</span><time class="text-sm text-gray-400">2026-12-07</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Favicon en la nueva pestaña de una extensión de Chrome</h1>
+        </header>
+
+        <div class="article-body"><p>El favicon de la página de nueva pestaña de una extensión de Chrome pertenece al documento HTML que sustituye la página New Tab de Chrome, no al icono de la barra de herramientas ni al icono de la tienda de la extensión. Esta distinción importa porque añadir una imagen solo al manifest no proporciona al documento de nueva pestaña un icono de página explícito.</p>
+<p>El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard define la relación de enlace de icono mediante <code>rel='icon'</code></a>. Puedes usar esa relación con un PNG incluido localmente, de modo que la configuración siga siendo sencilla y no requiera una herramienta de compilación.</p>
+<h2>Requisitos previos</h2>
+<ul>
+<li>Una instalación actual de Chrome con el modo desarrollador de extensiones disponible.</li>
+<li>Un PNG cuadrado para el icono de la página. Un archivo de 32×32 es un punto de partida práctico para este ejemplo, no un requisito de empaquetado de la extensión.</li>
+<li>Un editor de texto y una carpeta donde puedas crear los archivos de la extensión.</li>
+</ul>
+<p>No necesitas acceso a un sitio web ni una API que obtenga favicons para este icono de página local. El icono se incluye dentro de la extensión y el documento de New Tab lo referencia directamente.</p>
+<h2>Crear el favicon de la página de nueva pestaña de la extensión de Chrome</h2><ol>
+<li>
+<h3>Crea la carpeta de la extensión</h3>
+<p>Crea una carpeta nueva llamada <code>new-tab-favicon</code>. Añade un directorio <code>icons</code> y, en la raíz de la extensión, crea los archivos del manifest y HTML de la página New Tab.</p>
+<pre><code>new-tab-favicon/
+  manifest.json
+  newtab.html
+  icons/
+    newtab-32.png</code></pre>
+</li>
+<li>
+<h3>Añade el icono de la página</h3>
+<p>Exporta o redimensiona tu diseño como un PNG real de 32×32 píxeles y guárdalo como <code>icons/newtab-32.png</code>. Mantén el diseño lo bastante sencillo para que siga reconociéndose al tamaño de una pestaña.</p>
+<p>Este archivo es el favicon del documento. Los iconos de la barra de herramientas, del manifest y de Web Store son recursos independientes; consulta la <a href="/es/blog/chrome-extension-icon-sizes.html">guía de tamaños de iconos para extensiones de Chrome</a> cuando necesites esas variantes.</p>
+</li>
+<li>
+<h3>Sustituye la página New Tab</h3>
+<p>Crea <code>manifest.json</code> con un objeto de Manifest V3 y asigna la sustitución de <code>newtab</code> de Chrome a <code>newtab.html</code>. Para este ejemplo que solo funciona en local, omite <code>permissions</code>.</p>
+<pre><code>{
+  "manifest_version": 3,
+  "name": "New Tab Favicon Demo",
+  "version": "1.0.0",
+  "description": "Replaces the New Tab page.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}</code></pre>
+<p>El nombre de archivo indicado en <code>chrome_url_overrides.newtab</code> debe coincidir exactamente con el del archivo HTML. JSON no permite comas finales, así que elimina cualquiera que impida cargar el manifest.</p>
+</li>
+<li>
+<h3>Declara el favicon en el head de la página</h3>
+<p>Crea <code>newtab.html</code> y coloca el enlace al icono dentro de <code>head</code>. Usa un <code>href</code> relativo: se resuelve a partir de la página y evita tener que escribir el ID de la extensión.</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang='en'&gt;
+&lt;head&gt;
+  &lt;title&gt;New Tab&lt;/title&gt;
+  &lt;link rel='icon' type='image/png' sizes='32x32' href='icons/newtab-32.png'&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Your new tab page is ready.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Comprueba que las dimensiones declaradas coincidan con las del PNG. Un JPEG o un SVG al que solo le has cambiado el nombre sigue sin ser un PNG, aunque su nombre de archivo termine en <code>.png</code>.</p>
+</li>
+<li>
+<h3>Carga la extensión sin empaquetar</h3>
+<p>Abre <code>chrome://extensions</code>, activa el <strong>Modo de desarrollador</strong> y selecciona <strong>Cargar descomprimida</strong>. Elige la carpeta <code>new-tab-favicon</code> y abre una pestaña nueva para cargar <code>newtab.html</code>.</p>
+<p>Si modificas el manifest o sustituyes el PNG, vuelve a la tarjeta de la extensión y selecciona <strong>Recargar</strong>. Cierra la página New Tab que ya tengas abierta antes de abrir otra.</p>
+</li>
+<li>
+<h3>Verifica la URL resuelta del icono</h3>
+<p>Haz clic con el botón derecho en la página New Tab, elige <strong>Inspeccionar</strong> y busca el elemento <code>link</code> en el panel Elementos. Su URL resuelta debería seguir este patrón, con el ID de tu extensión en lugar del marcador de posición.</p>
+<pre><code>chrome-extension://&lt;extension-id&gt;/icons/newtab-32.png</code></pre>
+<p>Pega esa URL en la barra de direcciones para comprobar directamente la imagen empaquetada. Si se abre, la ruta es correcta; si devuelve un error, revisa el nombre del archivo, el directorio y si la extensión se ha recargado.</p>
+</li>
+</ol><h2>Errores habituales</h2>
+<ul>
+<li><strong>Confundir los iconos de la extensión y de la página:</strong> Los recursos de <code>icons</code> del manifest identifican la extensión en las superficies del navegador. El favicon de New Tab sigue necesitando su propia declaración <code>link rel='icon'</code>.</li>
+<li><strong>Usar una ruta incorrecta:</strong> <code>icons/newtab-32.png</code> e <code>icon/newtab-32.png</code> apuntan a carpetas diferentes. En muchos sistemas de desarrollo, los nombres de archivos y directorios distinguen entre mayúsculas y minúsculas.</li>
+<li><strong>Fijar el ID de la extensión en el código:</strong> El ID puede cambiar si la extensión se carga desde otra carpeta o con otra configuración de distribución. Una URL relativa funciona sin necesidad de conocerlo de antemano.</li>
+<li><strong>Depender de una imagen remota:</strong> Incluye el icono en el paquete de la extensión para obtener un resultado estable. Así evitas que la página New Tab dependa de la disponibilidad de otro servidor o URL.</li>
+<li><strong>Otra extensión controla New Tab:</strong> Si tu página no aparece, desactiva temporalmente las demás extensiones que reemplazan New Tab, recarga tu extensión y abre otra pestaña.</li>
+<li><strong>En realidad, te refieres a los accesos directos de sitios web:</strong> Reemplazar la página New Tab de Chrome es distinto de corregir los iconos de los accesos directos que aparecen en la página New Tab normal. Para ese caso, consulta la <a href="/es/blog/favicon-chrome-new-tab.html">guía sobre el favicon de Chrome New Tab</a>.</li>
+</ul>
+<h2>Mantén separado el icono de la página</h2>
+<p>Trata el reemplazo de New Tab como un documento HTML independiente: regístralo en el manifest, incluye el PNG en el paquete, enlázalo desde el head del documento y comprueba la URL de la extensión que se resuelve. Mantén separado el arte de la barra de herramientas de la extensión y usa una ruta relativa para que futuros cambios en el ID no rompan el icono.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>Prepara el icono antes de empaquetar</h3>
+            <p>Usa Mzu favicondl para crear o convertir un icono cuadrado y añade el archivo descargado a la carpeta icons de tu extensión.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

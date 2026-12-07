@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome拡張の新しいタブにfaviconを設定する方法</title>
+    <meta name="description" content="Manifest V3でChromeの新しいタブを置き換え、そのページ専用のfaviconを設定します。ファイル構成、HTMLコード、読み込み方法、確認手順を説明します。">
+    <meta name="keywords" content="chrome extension new tab favicon, extension page favicon, Chrome new tab extension">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/chrome-extension-new-tab-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/chrome-extension-new-tab-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/chrome-extension-new-tab-favicon.html">
+    <meta property="og:title" content="Chrome拡張の新しいタブにfaviconを設定する方法">
+    <meta property="og:description" content="Manifest V3でChromeの新しいタブを置き換え、そのページ専用のfaviconを設定します。ファイル構成、HTMLコード、読み込み方法、確認手順を説明します。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Chrome拡張の新しいタブにfaviconを設定する方法">
+    <meta name="twitter:description" content="Manifest V3でChromeの新しいタブを置き換え、そのページ専用のfaviconを設定します。ファイル構成、HTMLコード、読み込み方法、確認手順を説明します。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Chrome拡張の新しいタブにfaviconを設定する方法",
+  "description": "Manifest V3でChromeの新しいタブを置き換え、そのページ専用のfaviconを設定します。ファイル構成、HTMLコード、読み込み方法、確認手順を説明します。",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/chrome-extension-new-tab-favicon.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/chrome-extension-new-tab-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/chrome-extension-new-tab-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/chrome-extension-new-tab-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/chrome-extension-new-tab-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/chrome-extension-new-tab-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Chrome拡張の新しいタブにfaviconを設定する方法</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">chrome</span><time class="text-sm text-gray-400">2026-12-07</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Chrome拡張の新しいタブにfaviconを設定する方法</h1>
+        </header>
+
+        <div class="article-body"><p>Chrome extensionのNew Tabページに表示されるfaviconは、extensionのtoolbarアイコンやストアアイコンではなく、ChromeのNew Tabページを置き換えるHTML documentに属します。この違いが重要です。manifestに画像を追加するだけでは、New Tab documentに明示的なページアイコンを設定できません。</p>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standardでは、<code>rel='icon'</code>によるアイコンのlink relationshipが定義されています</a>。この関係を利用し、extensionに同梱したローカルPNGを指定すれば、build toolを使わず、小さな構成で実装できます。</p>
+<h2>前提条件</h2>
+<ul>
+<li>extensionのdeveloper modeを利用できる最新のChrome。</li>
+<li>ページアイコン用の正方形PNG。この例では32×32が実用的な出発点ですが、extensionのパッケージ要件ではありません。</li>
+<li>テキストエディターと、extensionのファイルを作成できるフォルダー。</li>
+</ul>
+<p>このローカルページアイコンに、Webサイトへのアクセスやfavicon取得用のAPIは不要です。アイコンはextension内に同梱し、New Tab documentから直接参照します。</p>
+<h2>Chrome extensionのNew Tab faviconを作成する</h2><ol>
+<li>
+<h3>拡張機能用のフォルダーを作成する</h3>
+<p><code>new-tab-favicon</code> という名前の新しいフォルダーを作成します。<code>icons</code> ディレクトリを追加し、拡張機能のルートに manifest と New Tab 用の HTML ファイルを作成してください。</p>
+<pre><code>new-tab-favicon/
+  manifest.json
+  newtab.html
+  icons/
+    newtab-32.png</code></pre>
+</li>
+<li>
+<h3>ページ用アイコンを追加する</h3>
+<p>アートワークを実際の 32×32 ピクセルの PNG として書き出すか、サイズ変更してから <code>icons/newtab-32.png</code> として保存します。タブに表示されたサイズでも判別できるよう、デザインはシンプルに保ってください。</p>
+<p>このファイルがページの favicon です。ツールバー、manifest、Web Store 用のアートワークは別のアセットです。それらのバリエーションが必要な場合は、<a href="/ja/blog/chrome-extension-icon-sizes.html">Chrome拡張機能のアイコンサイズガイド</a>を参照してください。</p>
+</li>
+<li>
+<h3>New Tab ページを上書きする</h3>
+<p>Manifest V3 のオブジェクトとして <code>manifest.json</code> を作成し、Chrome の <code>newtab</code> override を <code>newtab.html</code> に割り当てます。このローカルだけで動作する例では、<code>permissions</code> は記述しません。</p>
+<pre><code>{
+  "manifest_version": 3,
+  "name": "New Tab Favicon Demo",
+  "version": "1.0.0",
+  "description": "Replaces the New Tab page.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}</code></pre>
+<p><code>chrome_url_overrides.newtab</code> に指定するファイル名は、HTML ファイル名と完全に一致させる必要があります。JSON では末尾のカンマが許可されないため、manifest を読み込めない場合は末尾のカンマを削除してください。</p>
+</li>
+<li>
+<h3>ページの head で favicon を宣言する</h3>
+<p><code>newtab.html</code> を作成し、アイコンの link を <code>head</code> 内に配置します。<code>href</code> には相対パスを指定してください。ページからの相対パスとして解決されるため、拡張機能 ID をハードコードせずに済みます。</p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang='en'&gt;
+&lt;head&gt;
+  &lt;title&gt;New Tab&lt;/title&gt;
+  &lt;link rel='icon' type='image/png' sizes='32x32' href='icons/newtab-32.png'&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Your new tab page is ready.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>宣言したサイズと PNG の実際のサイズが一致することを確認してください。ファイル名の末尾が <code>.png</code> であっても、名前を変更しただけの JPEG や SVG は PNG ではありません。</p>
+</li>
+<li>
+<h3>未パッケージ化の拡張機能を読み込む</h3>
+<p><code>chrome://extensions</code> を開き、<strong>Developer mode</strong> を有効にしてから <strong>Load unpacked</strong> を選択します。<code>new-tab-favicon</code> フォルダーを選択し、新しいタブを開くと <code>newtab.html</code> が読み込まれます。</p>
+<p>manifest を編集したり PNG を差し替えたりした場合は、拡張機能カードに戻って <strong>Reload</strong> を選択してください。そのうえで、既存の New Tab ページを閉じてから新しいタブを開きます。</p>
+</li>
+<li>
+<h3>解決後のアイコン URL を確認する</h3>
+<p>New Tab ページを右クリックして <strong>Inspect</strong> を選び、Elements パネルで <code>link</code> 要素を探します。解決後の URL は、プレースホルダーの部分に自身の拡張機能 ID が入った次の形式になるはずです。</p>
+<pre><code>chrome-extension://&lt;extension-id&gt;/icons/newtab-32.png</code></pre>
+<p>この URL をアドレスバーに貼り付けると、パッケージ内の画像を直接確認できます。画像が開けばパスは正しく、エラーが返される場合は、ファイル名、ディレクトリ、拡張機能が再読み込みされているかを確認してください。</p>
+</li>
+</ol><h2>よくある落とし穴</h2>
+<ul>
+<li><strong>拡張機能とページのアイコンを混同する：</strong>Manifest の <code>icons</code> に指定した画像は、ブラウザー上のさまざまな表示箇所で拡張機能を識別するために使われます。New Tab の favicon には、それとは別に <code>link rel='icon'</code> の宣言が必要です。</li>
+<li><strong>パスを間違える：</strong><code>icons/newtab-32.png</code> と <code>icon/newtab-32.png</code> は異なるフォルダーを指します。また、多くの開発環境ではファイル名とディレクトリ名の大文字・小文字が区別されます。</li>
+<li><strong>拡張機能 ID をハードコードする：</strong>別のフォルダーや配布構成から拡張機能を読み込むと、ID が変わる場合があります。相対 URL なら、ID を事前に知らなくても利用できます。</li>
+<li><strong>リモートの画像に依存する：</strong>安定した結果を得るには、アイコンを拡張機能に同梱してください。これにより、New Tab ページが別のサーバーや URL の可用性に依存することを避けられます。</li>
+<li><strong>別の拡張機能が New Tab を制御している：</strong>ページが表示されない場合は、他の New Tab 上書きを一時的に無効にしてから、拡張機能を再読み込みし、新しいタブを開いてください。</li>
+<li><strong>Web サイトのショートカットを指している：</strong>Chrome の New Tab ページを置き換えることと、通常の New Tab ページに表示されるショートカットのアイコンを修正することは別です。後者については、<a href="/ja/blog/favicon-chrome-new-tab.html">Chrome New Tab favicon ガイド</a>を参照してください。</li>
+</ul>
+<h2>ページアイコンは別ものとして管理する</h2>
+<p>New Tab の上書きは独立した HTML ドキュメントとして扱ってください。Manifest に登録し、PNG を同梱して、ドキュメントの head からリンクし、解決された拡張機能 URL を確認します。拡張機能のツールバーアイコンは別に管理し、相対パスを使用することで、将来拡張機能 ID が変わってもアイコンが壊れないようにしてください。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>パッケージ化する前にアイコンを準備</h3>
+            <p>Mzu favicondlで正方形アイコンを作成または変換し、ダウンロードしたファイルを拡張機能のiconsフォルダーへ追加してください。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
