@@ -1,6 +1,6 @@
 # favicondl
 
-Zero-dependency JavaScript/TypeScript SDK for the [FaviconDL](https://favicondl.com/brand-kit-api) Favicon, Brand Kit, and Batch APIs — works in Node 18+, Cloudflare Workers, Deno, Bun, and modern browsers.
+Zero-dependency JavaScript/TypeScript SDK for the [FaviconDL](https://favicondl.com/brand-kit-api) Favicon (`/api/extract`), Brand Kit (`/api/brand`), and Batch (`/api/batch`) APIs — works in Node 18+, Cloudflare Workers, Deno, Bun, and modern browsers.
 
 ## Installation
 
@@ -17,15 +17,18 @@ const client = new FaviconDL({
   apiKey: process.env.FAVICONDL_API_KEY, // optional for basic calls, free at https://favicondl.com/pricing
 });
 
-// 1. Direct URL for <img> tags
+// 1. Direct image redirect URL for <img> tags (/api/extract)
 const iconSrc = client.getFaviconUrl('stripe.com', { size: 128 });
 
-// 2. Full Brand Kit (icon, themeColor, ogImage, manifest, metadata)
+// 2. Full Brand Kit (icon, themeColor, ogImage, manifest, metadata) (/api/brand)
 const brand = await client.getBrandKit('stripe.com', { size: 128 });
 console.log(brand.themeColor, brand.favicon?.proxyUrl);
 
-// 3. Batch extract up to 50 domains (Pro / Scale key)
-const batch = await client.getBatch(['stripe.com', 'linear.app', 'vercel.com']);
+// 3. Batch extract multiple domains (/api/batch: 10 Free, 25 Pro, 50 Scale)
+const batch = await client.getBatch(['stripe.com', 'linear.app', 'vercel.com'], {
+  mode: 'brand',
+  size: 128,
+});
 console.log(batch);
 ```
 

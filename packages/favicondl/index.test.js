@@ -11,15 +11,15 @@ function createMockFetch(handler) {
   return { fn, calls };
 }
 
-test('getFaviconUrl builds clean encoded URLs', () => {
+test('getFaviconUrl builds clean encoded /api/extract URLs', () => {
   const client = new FaviconDL({ baseUrl: 'https://favicondl.com/' });
   assert.equal(
     client.getFaviconUrl('stripe.com', { size: 128 }),
-    'https://favicondl.com/api/favicon?url=stripe.com&size=128'
+    'https://favicondl.com/api/extract?url=stripe.com&size=128'
   );
   assert.equal(
     client.getFaviconUrl('https://linear.app', { size: 64, format: 'json' }),
-    'https://favicondl.com/api/favicon?url=https%3A%2F%2Flinear.app&size=64&format=json'
+    'https://favicondl.com/api/extract?url=https%3A%2F%2Flinear.app&size=64&format=json'
   );
 });
 
@@ -40,22 +40,31 @@ test('getBrandKit sends GET request with x-api-key and parses Brand Kit JSON', a
   assert.equal(mock.calls[0].init.headers.get('x-api-key'), 'fdk_test_123');
 });
 
-test('getBatch validates inputs and sends POST JSON payload', async () => {
+test('getBatch validates inputs and sends POST { urls, mode, size } with or without apiKey', async () => {
   const mock = createMockFetch(async () => ({
     ok: true,
     status: 200,
     text: async () => JSON.stringify({ ok: true, results: [] }),
   }));
 
-  const noKeyClient = new FaviconDL({ fetch: mock.fn });
-  await assert.rejects(() => noKeyClient.getBatch(['stripe.com']), FaviconDLError);
-
-  const client = new FaviconDL({ apiKey: 'fdk_pro_456', fetch: mock.fn });
-  const res = await client.getBatch(['stripe.com', 'vercel.com'], { size: 64 });
-  assert.equal(res.ok, true);
+  const anonClient = new FaviconDL({ fetch: mock.fn });
+  await assert.rejects(() => anonClient.getBatch([]), TypeError);
+  const anonRes = await anonClient.getBatch(['stripe.com']);
+  assert.equal(anonRes.ok, true);
+  assert.equal(mock.calls[0].url, 'https://favicondl.com/api/batch');
   assert.equal(mock.calls[0].init.method, 'POST');
   assert.deepEqual(JSON.parse(mock.calls[0].init.body), {
-    domains: ['stripe.com', 'vercel.com'],
+    urls: ['stripe.com'],
+    mode: 'brand',
+  });
+
+  const proClient = new FaviconDL({ apiKey: 'fdk_pro_456', fetch: mock.fn });
+  const proRes = await proClient.getBatch(['stripe.com', 'vercel.com'], { mode: 'favicon', size: 64 });
+  assert.equal(proRes.ok, true);
+  assert.equal(mock.calls[1].init.headers.get('x-api-key'), 'fdk_pro_456');
+  assert.deepEqual(JSON.parse(mock.calls[1].init.body), {
+    urls: ['stripe.com', 'vercel.com'],
+    mode: 'favicon',
     size: 64,
   });
 });

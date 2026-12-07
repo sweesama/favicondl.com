@@ -8,7 +8,7 @@
 
 - **[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=favicondl&config=eyJ1cmwiOiJodHRwczovL2Zhdmljb25kbC5jb20vbWNwIn0%3D)** · **[Install in VS Code](vscode:mcp/install?%7B%22name%22%3A%22favicondl%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffavicondl.com%2Fmcp%22%7D)**
 - **Claude Code CLI**: `claude mcp add --transport http favicondl https://favicondl.com/mcp`
-- **JS/TS SDK (`packages/favicondl`)**: `npm install favicondl` — zero-dependency client for `/api/brand`, `/api/favicon`, and `/api/batch` ([SDK README](packages/favicondl/README.md)) · Live [Brand Kit API](https://favicondl.com/brand-kit-api)
+- **JS/TS SDK (`packages/favicondl`)**: `npm install favicondl` — zero-dependency client for `/api/brand`, `/api/extract`, and `/api/batch` ([SDK README](packages/favicondl/README.md)) · Live [Brand Kit API](https://favicondl.com/brand-kit-api)
 
 输入网址/域名 → 即时提取高清 favicon（ICO / PNG / SVG / Apple Touch Icon）与完整品牌元数据（Title、Description、Brand Color、OG Image、Web Manifest）。现已全面迁移至 Cloudflare Workers Paid，提供 Hosted Remote MCP（`https://favicondl.com/mcp`）、`/api/brand`、`/api/batch`、5 语言支持、API Key 体系与自助账单闭环。
 
@@ -192,8 +192,8 @@ GitHub Actions 每天 UTC 00:00 自动执行上述流程 + i18n 构建 + commit 
 暴露工具：`extract_favicon`、`extract_brand`。本地 stdio 版本仍保留在 `mcp/server.mjs`。
 
 ### 2. 核心 REST 接口
-- **Favicon 提取**：`GET https://favicondl.com/api/extract?url={域名或网址}&size={尺寸}&format={redirect|json}`
-- **Brand Kit 元数据**：`GET https://favicondl.com/api/brand?url={域名或网址}&size={尺寸}`（返回 `favicon` 对象 + `title`、`siteName`、`description`、`themeColor`、`ogImage`、`canonicalUrl`、`language`、`manifest` 对象含 `manifest.url`）
+- **Favicon 提取**：`GET https://favicondl.com/api/extract?url=github.com&size=128`（参数：`url` 目标域名或网址、`size` 目标尺寸、`format=redirect|json`）
+- **Brand Kit 元数据**：`GET https://favicondl.com/api/brand?url=github.com&size=128`（返回 `favicon` 对象 + `title`、`siteName`、`description`、`themeColor`、`ogImage`、`canonicalUrl`、`language`、`manifest` 对象含 `manifest.url`）
 - **批量提取**：`POST https://favicondl.com/api/batch`（JSON `{ "urls": [...], "size": 64 }`，按套餐支持每次 10 / 25 / 50 个域名）
 
 `size` 可选，只接受 16、32、48、64、128、180、192、256、512（其他数字就近归位并 308 跳转），得到恰好该边长的正方形 PNG；省略 `size` 则返回网站原始图标。响应头与 JSON 会标明原始尺寸与是否放大（`upscaled`）。

@@ -155,7 +155,7 @@
       resultWrap.classList.remove('hidden');
 
       var resolvedDomain = data.domain || queryDomain;
-      var iconUrl = (data.favicon && (data.favicon.proxyUrl || data.favicon.iconUrl)) || ('/api/favicon?url=' + encodeURIComponent(resolvedDomain) + '&size=128');
+      var iconUrl = (data.favicon && (data.favicon.proxyUrl || data.favicon.iconUrl)) || ('/api/extract?url=' + encodeURIComponent(resolvedDomain) + '&size=128');
       if (iconEl) {
         iconEl.src = iconUrl;
         iconEl.alt = resolvedDomain + ' icon';

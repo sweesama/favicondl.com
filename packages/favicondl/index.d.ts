@@ -6,12 +6,16 @@ export interface FaviconDLOptions {
 
 export interface FaviconUrlOptions {
   size?: number;
-  format?: 'json';
+  format?: 'json' | 'redirect';
 }
 
 export interface RequestOptions {
   size?: number;
   signal?: AbortSignal;
+}
+
+export interface BatchOptions extends RequestOptions {
+  mode?: 'brand' | 'favicon';
 }
 
 export interface BrandFavicon {
@@ -68,7 +72,7 @@ export class FaviconDL {
   getFaviconUrl(domain: string, options?: FaviconUrlOptions): string;
   getFavicon(domain: string, options?: RequestOptions): Promise<Record<string, unknown>>;
   getBrandKit(domain: string, options?: RequestOptions): Promise<BrandKitResult>;
-  getBatch(domains: string[], options?: RequestOptions): Promise<Record<string, unknown>>;
+  getBatch(urls: string[], options?: BatchOptions): Promise<Record<string, unknown>>;
 }
 
 export default FaviconDL;

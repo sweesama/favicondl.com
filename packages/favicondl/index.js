@@ -45,9 +45,9 @@ export class FaviconDL {
   }
 
   /**
-   * Build the direct image or JSON endpoint URL for a single website favicon.
+   * Build the direct image redirect or JSON endpoint URL for a single website favicon (/api/extract).
    * @param {string} domain
-   * @param {{ size?: number, format?: 'json' }} [options]
+   * @param {{ size?: number, format?: 'json' | 'redirect' }} [options]
    * @returns {string}
    */
   getFaviconUrl(domain, options = {}) {
@@ -56,14 +56,14 @@ export class FaviconDL {
     if (options.size != null) {
       params.set('size', String(options.size));
     }
-    if (options.format === 'json') {
-      params.set('format', 'json');
+    if (options.format === 'json' || options.format === 'redirect') {
+      params.set('format', options.format);
     }
-    return `${this.baseUrl}/api/favicon?${params.toString()}`;
+    return `${this.baseUrl}/api/extract?${params.toString()}`;
   }
 
   /**
-   * Extract favicon metadata for a single domain as JSON.
+   * Extract favicon metadata for a single domain as JSON (/api/extract?format=json).
    * @param {string} domain
    * @param {{ size?: number, signal?: AbortSignal }} [options]
    * @returns {Promise<Record<string, any>>}
@@ -92,22 +92,22 @@ export class FaviconDL {
   }
 
   /**
-   * Extract favicons and metadata for up to 50 domains in one request (Pro/Scale API key required).
-   * @param {string[]} domains
-   * @param {{ size?: number, signal?: AbortSignal }} [options]
+   * Extract favicons or brand kits for multiple domains in one request (POST /api/batch: 10 Free, 25 Pro, 50 Scale).
+   * @param {string[]} urls
+   * @param {{ size?: number, mode?: 'brand' | 'favicon', signal?: AbortSignal }} [options]
    * @returns {Promise<Record<string, any>>}
    */
-  async getBatch(domains, options = {}) {
-    if (!Array.isArray(domains) || domains.length === 0) {
-      throw new TypeError('domains must be a non-empty array of domain strings.');
+  async getBatch(urls, options = {}) {
+    if (!Array.isArray(urls) || urls.length === 0) {
+      throw new TypeError('urls must be a non-empty array of domain strings.');
     }
-    if (domains.length > 50) {
-      throw new RangeError('domains may contain at most 50 entries per /api/batch request.');
+    if (urls.length > 50) {
+      throw new RangeError('urls may contain at most 50 entries per /api/batch request.');
     }
-    if (!this.apiKey) {
-      throw new FaviconDLError('An API key is required for /api/batch requests.');
-    }
-    const payload = { domains: domains.map(assertDomainInput) };
+    const payload = {
+      urls: urls.map(assertDomainInput),
+      mode: options.mode === 'favicon' ? 'favicon' : 'brand',
+    };
     if (options.size != null) {
       payload.size = options.size;
     }
