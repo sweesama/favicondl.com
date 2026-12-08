@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FFmpeg PNG to ICO: A Practical Command-Line Guide</title>
+    <meta name="description" content="Convert a PNG to ICO with FFmpeg. Learn the direct single-size command, a reliable multi-size ImageMagick workflow, and how to verify the result.">
+    <meta name="keywords" content="ffmpeg png to ico, convert png to ico, favicon ico, imagemagick ico">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/ffmpeg-png-to-ico.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/ffmpeg-png-to-ico.html">
+    <meta property="og:title" content="FFmpeg PNG to ICO: A Practical Command-Line Guide">
+    <meta property="og:description" content="Convert a PNG to ICO with FFmpeg. Learn the direct single-size command, a reliable multi-size ImageMagick workflow, and how to verify the result.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FFmpeg PNG to ICO: A Practical Command-Line Guide">
+    <meta name="twitter:description" content="Convert a PNG to ICO with FFmpeg. Learn the direct single-size command, a reliable multi-size ImageMagick workflow, and how to verify the result.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "FFmpeg PNG to ICO: A Practical Command-Line Guide",
+  "description": "Convert a PNG to ICO with FFmpeg. Learn the direct single-size command, a reliable multi-size ImageMagick workflow, and how to verify the result.",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/ffmpeg-png-to-ico.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/ffmpeg-png-to-ico.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="FFmpeg PNG to ICO: A Practical Command-Line Guide" data-zh="用 FFmpeg 将 PNG 转换为 ICO：命令行教程" data-ja="FFmpegでPNGをICOに変換：コマンドライン手順" data-ko="FFmpeg로 PNG를 ICO로 변환하는 방법" data-es="Convertir PNG a ICO con FFmpeg: guía práctica">FFmpeg PNG to ICO: A Practical Command-Line Guide</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">conversion</span><time class="text-sm text-gray-400">2026-12-08</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="FFmpeg PNG to ICO: A Practical Command-Line Guide" data-zh="用 FFmpeg 将 PNG 转换为 ICO：命令行教程" data-ja="FFmpegでPNGをICOに変換：コマンドライン手順" data-ko="FFmpeg로 PNG를 ICO로 변환하는 방법" data-es="Convertir PNG a ICO con FFmpeg: guía práctica">FFmpeg PNG to ICO: A Practical Command-Line Guide</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>Need an <strong>ffmpeg PNG to ICO</strong> workflow that produces a real container, not a PNG with a misleading extension? Use FFmpeg for precise resizing, then either mux a single layer directly or pack several generated layers with ImageMagick.</p>
+<h2>Prerequisites</h2>
+<p>Install FFmpeg and ImageMagick, then start with a square PNG. If the source is not square, crop it instead of stretching the artwork.</p>
+<pre><code>ffmpeg -version
+magick -version
+ffmpeg -y -i icon.png -vf "crop='min(iw,ih)':'min(iw,ih)'" icon-square.png</code></pre>
+<p>ImageMagick 6 uses <code>convert</code> and <code>identify</code> instead of the <code>magick</code> prefix. Use <code>icon-square.png</code> in the remaining commands if you created it.</p>
+<h2>How to run an ffmpeg PNG to ICO conversion</h2>
+<ol>
+<li><strong>Check for direct ICO output.</strong> Run the muxers command and look for an entry marked <code>E ico</code>. That means this FFmpeg build can write the container directly.</li>
+</ol>
+<pre><code>ffmpeg -hide_banner -muxers</code></pre>
+<ol start="2">
+<li><strong>Create a single-size ICO.</strong> This command scales the source to 32×32, keeps an alpha channel, and embeds PNG data inside an ICO container.</li>
+</ol>
+<pre><code>ffmpeg -y -i icon.png -vf "scale=32:32:flags=lanczos,format=rgba" -c:v png -frames:v 1 favicon.ico</code></pre>
+<ol start="3">
+<li><strong>Generate separate favicon layers.</strong> If direct ICO output is unavailable, or you need explicit 16, 32, and 48 px images, let FFmpeg create each PNG layer.</li>
+</ol>
+<pre><code>for size in 16 32 48; do
+  ffmpeg -v error -y -i icon.png -vf "scale=${size}:${size}:flags=lanczos,format=rgba" -frames:v 1 "icon-${size}.png"
+done</code></pre>
+<ol start="4">
+<li><strong>Pack and inspect the layers.</strong> ImageMagick combines the three inputs into one ICO file. The identification command should list each embedded size.</li>
+</ol>
+<pre><code>magick icon-16.png icon-32.png icon-48.png favicon.ico
+magick identify favicon.ico</code></pre>
+<h2>Common pitfalls</h2>
+<ul>
+<li><strong>Renaming is not conversion.</strong> Changing <code>icon.png</code> to <code>icon.ico</code> leaves PNG data inside; inspect the output rather than trusting its extension.</li>
+<li><strong>Upscaling cannot restore detail.</strong> A 16×16 source will still look soft at 48×48. Start with a larger master image.</li>
+<li><strong>Small sizes need simpler artwork.</strong> Lanczos scaling preserves smooth edges, but it cannot make tiny text or a detailed logo legible in a browser tab.</li>
+<li><strong>Single and multiple layers serve different needs.</strong> The direct FFmpeg command writes one layer; the ImageMagick route explicitly packs all three sizes.</li>
+</ul>
+<p>For one size, direct FFmpeg output is the shortest route when the ICO muxer is available. For a dependable multi-size <code>favicon.ico</code>, use FFmpeg for resizing and ImageMagick for packing, then follow the <a href="/blog/how-to-add-favicon-to-website.html">favicon HTML setup guide</a>. For more detail about the container, read the <a href="/blog/ico-file-format.html">ICO file format explanation</a>.</p><h2>Check the documented requirements</h2><p>The HTML Standard defines <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> as the link relationship for an icon representing the current page.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>想用 <strong>ffmpeg 将 PNG 转为 ICO</strong>，并确保得到的是真正的 ICO 容器，而不是把 PNG 改个扩展名？可以用 FFmpeg 精确调整尺寸，再视情况直接封装单层图像，或用 ImageMagick 打包多个生成好的图层。</p>
+<h2>准备工作</h2>
+<p>先安装 FFmpeg 和 ImageMagick，并准备一张正方形 PNG。如果原图不是正方形，应先裁剪，而不是拉伸图像。</p>
+<pre><code>ffmpeg -version
+magick -version
+ffmpeg -y -i icon.png -vf "crop='min(iw,ih)':'min(iw,ih)'" icon-square.png</code></pre>
+<p>ImageMagick 6 不使用 <code>magick</code> 前缀，而是使用 <code>convert</code> 和 <code>identify</code>。如果执行了裁剪命令，后续命令请使用 <code>icon-square.png</code>。</p>
+<h2>如何用 ffmpeg 将 PNG 转为 ICO</h2>
+<ol>
+<li><strong>检查是否支持直接输出 ICO。</strong> 运行 muxer 列表命令，查找标记为 <code>E ico</code> 的条目。如果存在，说明当前 FFmpeg 构建可以直接写入 ICO 容器。</li>
+</ol>
+<pre><code>ffmpeg -hide_banner -muxers</code></pre>
+<ol start="2">
+<li><strong>创建单一尺寸的 ICO。</strong> 下面的命令会把原图缩放到 32×32，保留 alpha channel，并将 PNG 数据嵌入 ICO 容器。</li>
+</ol>
+<pre><code>ffmpeg -y -i icon.png -vf "scale=32:32:flags=lanczos,format=rgba" -c:v png -frames:v 1 favicon.ico</code></pre>
+<ol start="3">
+<li><strong>分别生成各个 favicon 图层。</strong> 如果 FFmpeg 无法直接输出 ICO，或者你明确需要 16、32 和 48 px 三种尺寸，可以让 FFmpeg 分别生成每个 PNG 图层。</li>
+</ol>
+<pre><code>for size in 16 32 48; do
+  ffmpeg -v error -y -i icon.png -vf "scale=${size}:${size}:flags=lanczos,format=rgba" -frames:v 1 "icon-${size}.png"
+done</code></pre>
+<ol start="4">
+<li><strong>打包并检查图层。</strong> ImageMagick 会把这三个输入文件合并成一个 ICO 文件。执行识别命令后，输出中应列出每个内嵌尺寸。</li>
+</ol>
+<pre><code>magick icon-16.png icon-32.png icon-48.png favicon.ico
+magick identify favicon.ico</code></pre>
+<h2>常见问题</h2><ul>
+<li><strong>改名不等于转换。</strong>把 <code>icon.png</code> 改成 <code>icon.ico</code>，文件内部仍然是 PNG 数据；不要只看扩展名，还要检查输出文件。</li>
+<li><strong>放大无法找回丢失的细节。</strong>16×16 的源图放大到 48×48 后依然会显得模糊，最好从尺寸更大的母版图开始。</li>
+<li><strong>小尺寸图标需要更简单的图案。</strong>Lanczos 缩放可以保留平滑的边缘，但无法让浏览器标签页里的细小文字或复杂 logo 变得清晰可辨。</li>
+<li><strong>单层和多层图标适用于不同需求。</strong>直接使用 FFmpeg 命令只会写入一层；ImageMagick 方案则会明确打包全部三个尺寸。</li>
+</ul>
+<p>如果只需要一个尺寸，并且 ICO muxer 可用，直接用 FFmpeg 输出最省事。若要生成稳妥的多尺寸 <code>favicon.ico</code>，可以先用 FFmpeg 调整尺寸，再用 ImageMagick 打包，随后参照 <a href="/blog/how-to-add-favicon-to-website.html">favicon HTML 设置指南</a>完成接入。想进一步了解这种容器格式，可以阅读 <a href="/blog/ico-file-format.html">ICO 文件格式说明</a>。</p><h2>核对文档中的要求</h2><p>HTML Standard 将 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> 定义为一种链接关系，用于指定代表当前页面的图标。</p></template>
+        <template data-article-lang="ja"><p>拡張子だけをICOに変えたPNGではなく、正しいICOコンテナを生成する<strong>ffmpeg PNG to ICO</strong>のワークフローが必要でしょうか。FFmpegで正確にサイズを変更し、単一レイヤーを直接ICOとして出力するか、FFmpegで生成した複数レイヤーをImageMagickで1つのファイルにまとめます。</p>
+<h2>事前準備</h2>
+<p>FFmpegとImageMagickをインストールし、まず正方形のPNGを用意します。元画像が正方形でない場合は、アートワークを引き伸ばさず、中央部分を切り抜いてください。</p>
+<pre><code>ffmpeg -version
+magick -version
+ffmpeg -y -i icon.png -vf "crop='min(iw,ih)':'min(iw,ih)'" icon-square.png</code></pre>
+<p>ImageMagick 6では、<code>magick</code>プレフィックスの代わりに<code>convert</code>と<code>identify</code>を使用します。切り抜き用のファイルを作成した場合は、以降のコマンドで<code>icon-square.png</code>を使用してください。</p>
+<h2>ffmpeg PNG to ICO変換の実行方法</h2>
+<ol>
+<li><strong>ICOへの直接出力を確認します。</strong>muxersコマンドを実行し、<code>E ico</code>と表示された項目を探します。この項目があれば、使用しているFFmpegビルドでICOコンテナを直接書き出せます。</li>
+</ol>
+<pre><code>ffmpeg -hide_banner -muxers</code></pre>
+<ol start="2">
+<li><strong>単一サイズのICOを作成します。</strong>このコマンドは元画像を32×32に拡大縮小し、アルファチャンネルを維持したまま、PNGデータをICOコンテナ内に埋め込みます。</li>
+</ol>
+<pre><code>ffmpeg -y -i icon.png -vf "scale=32:32:flags=lanczos,format=rgba" -c:v png -frames:v 1 favicon.ico</code></pre>
+<ol start="3">
+<li><strong>favicon用のレイヤーを個別に生成します。</strong>ICOへ直接出力できない場合や、16、32、48 pxの画像を明示的に用意したい場合は、FFmpegで各サイズのPNGレイヤーを作成します。</li>
+</ol>
+<pre><code>for size in 16 32 48; do
+  ffmpeg -v error -y -i icon.png -vf "scale=${size}:${size}:flags=lanczos,format=rgba" -frames:v 1 "icon-${size}.png"
+done</code></pre>
+<ol start="4">
+<li><strong>レイヤーをまとめて確認します。</strong>ImageMagickで3つの入力ファイルを1つのICOファイルに結合します。確認用コマンドを実行すると、埋め込まれた各サイズが表示されるはずです。</li>
+</ol>
+<pre><code>magick icon-16.png icon-32.png icon-48.png favicon.ico
+magick identify favicon.ico</code></pre>
+<h2>よくある落とし穴</h2><ul>
+<li><strong>拡張子の変更は変換ではありません。</strong><code>icon.png</code>を<code>icon.ico</code>にRenameしても、内部のデータはPNGのままです。拡張子だけを信じて判断せず、出力ファイルを確認してください。</li>
+<li><strong>Upscalingで失われたディテールは復元できません。</strong>16×16の画像を48×48に拡大しても、表示はぼやけたままです。より大きなMaster画像から作成しましょう。</li>
+<li><strong>小さいサイズには簡潔な絵柄が適しています。</strong>Lanczos scalingなら滑らかな輪郭を保てますが、小さな文字や細かいLogoをBrowser tabで読みやすくすることはできません。</li>
+<li><strong>単一Layerと複数Layerは用途が異なります。</strong>FFmpegの直接変換コマンドで作成できるのは1つのLayerです。ImageMagickを使う方法では、3つのサイズすべてを明示的に1つのICOへまとめます。</li>
+</ul>
+<p>1サイズだけなら、ICO muxerが利用できる環境ではFFmpegで直接出力するのが最短です。信頼性の高いmulti-sizeの<code>favicon.ico</code>を作るには、FFmpegでResizeし、ImageMagickで各サイズをまとめてください。その後、<a href="/blog/how-to-add-favicon-to-website.html">favicon HTML setup guide</a>に従って設定します。Containerの詳細については、<a href="/blog/ico-file-format.html">ICO file format explanation</a>も参照してください。</p><h2>文書化された要件を確認する</h2><p>HTML Standardでは、現在のページを表すIconのLink relationshipとして<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a>が定義されています。</p></template>
+        <template data-article-lang="ko"><p>확장자만 ICO로 바꾼 PNG가 아니라 실제 ICO 컨테이너를 만드는 <strong>ffmpeg PNG to ICO</strong> 작업 흐름이 필요하신가요? FFmpeg로 크기를 정밀하게 조정한 뒤, 단일 레이어를 직접 넣거나 ImageMagick으로 여러 레이어를 하나의 파일로 묶으면 됩니다.</p>
+<h2>사전 준비</h2>
+<p>FFmpeg와 ImageMagick을 설치하고 정사각형 PNG에서 작업을 시작합니다. 원본이 정사각형이 아니라면 이미지를 늘려서 찌그러뜨리지 말고 중앙을 잘라 정사각형으로 만듭니다.</p>
+<pre><code>ffmpeg -version
+magick -version
+ffmpeg -y -i icon.png -vf "crop='min(iw,ih)':'min(iw,ih)'" icon-square.png</code></pre>
+<p>ImageMagick 6에서는 <code>magick</code> 접두사 대신 <code>convert</code>와 <code>identify</code>를 사용합니다. <code>icon-square.png</code>를 만들었다면 이후 명령에서도 이 파일을 사용하세요.</p>
+<h2>ffmpeg PNG to ICO 변환 실행 방법</h2>
+<ol>
+<li><strong>ICO 직접 출력이 가능한지 확인합니다.</strong> muxer 목록 명령을 실행한 뒤 <code>E ico</code>로 표시된 항목이 있는지 확인합니다. 이 항목이 있다면 현재 FFmpeg 빌드에서 ICO 컨테이너를 직접 작성할 수 있습니다.</li>
+</ol>
+<pre><code>ffmpeg -hide_banner -muxers</code></pre>
+<ol start="2">
+<li><strong>단일 크기의 ICO를 만듭니다.</strong> 이 명령은 원본을 32×32로 조정하고 alpha channel을 유지하며, PNG 데이터를 ICO 컨테이너 안에 넣습니다.</li>
+</ol>
+<pre><code>ffmpeg -y -i icon.png -vf "scale=32:32:flags=lanczos,format=rgba" -c:v png -frames:v 1 favicon.ico</code></pre>
+<ol start="3">
+<li><strong>개별 favicon 레이어를 생성합니다.</strong> ICO 직접 출력을 사용할 수 없거나 16, 32, 48px 이미지를 각각 명시적으로 만들어야 한다면 FFmpeg로 각 PNG 레이어를 생성합니다.</li>
+</ol>
+<pre><code>for size in 16 32 48; do
+  ffmpeg -v error -y -i icon.png -vf "scale=${size}:${size}:flags=lanczos,format=rgba" -frames:v 1 "icon-${size}.png"
+done</code></pre>
+<ol start="4">
+<li><strong>레이어를 묶고 결과를 확인합니다.</strong> ImageMagick은 세 입력 이미지를 하나의 ICO 파일로 결합합니다. identify 명령을 실행하면 ICO에 내장된 각 크기가 표시되어야 합니다.</li>
+</ol>
+<pre><code>magick icon-16.png icon-32.png icon-48.png favicon.ico
+magick identify favicon.ico</code></pre>
+<h2>자주 발생하는 문제</h2><ul>
+<li><strong>파일명 변경은 변환이 아닙니다.</strong> <code>icon.png</code>의 이름을 <code>icon.ico</code>로 바꿔도 내부 데이터는 여전히 PNG입니다. 확장자만 보고 판단하지 말고 출력 파일을 직접 확인해야 합니다.</li>
+<li><strong>Upscaling으로 잃어버린 세부 정보까지 복원할 수는 없습니다.</strong> 16×16 원본을 48×48로 확대해도 결과는 흐릿하게 보입니다. 더 큰 마스터 이미지에서 시작해야 합니다.</li>
+<li><strong>작은 크기에는 더 단순한 그래픽이 필요합니다.</strong> Lanczos scaling은 부드러운 윤곽을 유지하지만, 작은 글자나 세밀한 로고가 브라우저 탭에서 읽히도록 만들 수는 없습니다.</li>
+<li><strong>단일 레이어와 다중 레이어는 서로 다른 용도에 맞습니다.</strong> 직접 실행하는 FFmpeg 명령은 한 개의 레이어를 생성하며, ImageMagick 경로는 세 가지 크기를 모두 명시적으로 하나의 파일에 넣습니다.</li>
+</ul>
+<p>한 가지 크기만 필요하고 ICO muxer를 사용할 수 있다면 FFmpeg로 직접 출력하는 방법이 가장 짧은 경로입니다. 안정적인 다중 크기 <code>favicon.ico</code>가 필요하다면 FFmpeg로 크기를 조정한 뒤 ImageMagick으로 패킹하고, 이어서 <a href="/blog/how-to-add-favicon-to-website.html">favicon HTML 설정 가이드</a>를 따르시기 바랍니다. 컨테이너의 자세한 구조는 <a href="/blog/ico-file-format.html">ICO 파일 형식 설명</a>에서 확인할 수 있습니다.</p><h2>문서화된 요구 사항 확인</h2><p>HTML Standard는 현재 페이지를 나타내는 아이콘의 link relationship으로 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a>을 정의합니다.</p></template>
+        <template data-article-lang="es"><p>¿Necesitas un flujo de trabajo de <strong>ffmpeg PNG to ICO</strong> que genere un contenedor real y no un PNG con una extensión engañosa? Usa FFmpeg para aplicar un cambio de tamaño preciso y, después, multiplexa directamente una sola capa o empaqueta varias capas generadas con ImageMagick.</p>
+<h2>Requisitos previos</h2>
+<p>Instala FFmpeg e ImageMagick y parte de un PNG cuadrado. Si la imagen original no es cuadrada, recórtala en lugar de deformar el diseño.</p>
+<pre><code>ffmpeg -version
+magick -version
+ffmpeg -y -i icon.png -vf "crop='min(iw,ih)':'min(iw,ih)'" icon-square.png</code></pre>
+<p>ImageMagick 6 utiliza <code>convert</code> e <code>identify</code> en lugar del prefijo <code>magick</code>. Usa <code>icon-square.png</code> en los comandos restantes si lo has creado.</p>
+<h2>Cómo ejecutar una conversión de PNG a ICO con ffmpeg</h2>
+<ol>
+<li><strong>Comprueba si puedes generar ICO directamente.</strong> Ejecuta el comando de multiplexadores y busca una entrada marcada como <code>E ico</code>. Eso significa que esta compilación de FFmpeg puede escribir el contenedor directamente.</li>
+</ol>
+<pre><code>ffmpeg -hide_banner -muxers</code></pre>
+<ol start="2">
+<li><strong>Crea un ICO de un solo tamaño.</strong> Este comando escala la imagen de origen a 32×32, conserva el canal alfa e incrusta datos PNG dentro de un contenedor ICO.</li>
+</ol>
+<pre><code>ffmpeg -y -i icon.png -vf "scale=32:32:flags=lanczos,format=rgba" -c:v png -frames:v 1 favicon.ico</code></pre>
+<ol start="3">
+<li><strong>Genera capas de favicon separadas.</strong> Si no puedes generar ICO directamente o necesitas imágenes explícitas de 16, 32 y 48 px, deja que FFmpeg cree cada capa PNG.</li>
+</ol>
+<pre><code>for size in 16 32 48; do
+  ffmpeg -v error -y -i icon.png -vf "scale=${size}:${size}:flags=lanczos,format=rgba" -frames:v 1 "icon-${size}.png"
+done</code></pre>
+<ol start="4">
+<li><strong>Empaqueta e inspecciona las capas.</strong> ImageMagick combina las tres entradas en un único archivo ICO. El comando de identificación debería mostrar cada tamaño incrustado.</li>
+</ol>
+<pre><code>magick icon-16.png icon-32.png icon-48.png favicon.ico
+magick identify favicon.ico</code></pre>
+<h2>Errores habituales</h2><ul>
+<li><strong>Cambiar el nombre no equivale a convertir.</strong> Si cambias <code>icon.png</code> por <code>icon.ico</code>, los datos PNG siguen dentro; inspecciona el resultado en lugar de confiar en su extensión.</li>
+<li><strong>Ampliar una imagen no permite recuperar los detalles.</strong> Un original de 16×16 seguirá viéndose borroso a 48×48. Parte de una imagen maestra más grande.</li>
+<li><strong>Los tamaños pequeños requieren un diseño más sencillo.</strong> El escalado Lanczos conserva los bordes suaves, pero no puede hacer legibles un texto diminuto ni un logotipo detallado en una pestaña del navegador.</li>
+<li><strong>Una sola capa y varias capas responden a necesidades distintas.</strong> El comando directo de FFmpeg escribe una capa; la ruta con ImageMagick empaqueta explícitamente los tres tamaños.</li>
+</ul>
+<p>Para generar un único tamaño, la salida directa de FFmpeg es la vía más breve cuando el muxer ICO está disponible. Para obtener un <code>favicon.ico</code> fiable con varios tamaños, usa FFmpeg para redimensionar e ImageMagick para empaquetar; después, sigue la <a href="/blog/how-to-add-favicon-to-website.html">guía de configuración HTML del favicon</a>. Si quieres conocer con más detalle el contenedor, consulta la <a href="/blog/ico-file-format.html">explicación del formato de archivo ICO</a>.</p><h2>Comprueba los requisitos documentados</h2><p>El HTML Standard define <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> como la relación de enlace para un icono que representa la página actual.</p></template>
+
+        <div class="cta-box">
+            <h3 data-en="Build the rest of your icon set" data-zh="生成完整的图标文件" data-ja="残りのアイコンセットを作成" data-ko="나머지 아이콘 세트 만들기" data-es="Crea el resto de tu conjunto de iconos">Build the rest of your icon set</h3>
+            <p data-en="Use Mzu favicondl to create and convert favicon assets without building every file by hand." data-zh="使用 Mzu favicondl 创建和转换 favicon 文件，无需手动处理每个图标。" data-ja="Mzu favicondl なら、すべてのファイルを手作業で作らずに favicon 素材を作成・変換できます。" data-ko="Mzu favicondl을 사용하면 모든 파일을 직접 만들지 않고 favicon 자산을 생성하고 변환할 수 있습니다." data-es="Usa Mzu favicondl para crear y convertir recursos favicon sin preparar cada archivo a mano.">Use Mzu favicondl to create and convert favicon assets without building every file by hand.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

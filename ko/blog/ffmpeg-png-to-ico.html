@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="ko"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FFmpeg로 PNG를 ICO로 변환하는 방법</title>
+    <meta name="description" content="FFmpeg로 PNG를 ICO로 변환하는 방법을 알아봅니다. 단일 크기 직접 출력, ImageMagick 기반 다중 크기 워크플로, 결과 확인 방법을 다룹니다.">
+    <meta name="keywords" content="ffmpeg png to ico, convert png to ico, favicon ico, imagemagick ico">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ko/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/ffmpeg-png-to-ico.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ko/blog/ffmpeg-png-to-ico.html">
+    <meta property="og:title" content="FFmpeg로 PNG를 ICO로 변환하는 방법">
+    <meta property="og:description" content="FFmpeg로 PNG를 ICO로 변환하는 방법을 알아봅니다. 단일 크기 직접 출력, ImageMagick 기반 다중 크기 워크플로, 결과 확인 방법을 다룹니다.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="FFmpeg로 PNG를 ICO로 변환하는 방법">
+    <meta name="twitter:description" content="FFmpeg로 PNG를 ICO로 변환하는 방법을 알아봅니다. 단일 크기 직접 출력, ImageMagick 기반 다중 크기 워크플로, 결과 확인 방법을 다룹니다.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "FFmpeg로 PNG를 ICO로 변환하는 방법",
+  "description": "FFmpeg로 PNG를 ICO로 변환하는 방법을 알아봅니다. 단일 크기 직접 출력, ImageMagick 기반 다중 크기 워크플로, 결과 확인 방법을 다룹니다.",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ko/blog/ffmpeg-png-to-ico.html",
+  "inLanguage": "ko"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ko/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ko/documentation.html" class="nav-link">문서</a>
+                <a href="/ko/tools.html" class="nav-link">도구</a>
+                <a href="/ko/blog/" class="nav-link">블로그</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/ffmpeg-png-to-ico.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ko/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ko/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">FFmpeg로 PNG를 ICO로 변환하는 방법</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">conversion</span><time class="text-sm text-gray-400">2026-12-08</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">FFmpeg로 PNG를 ICO로 변환하는 방법</h1>
+        </header>
+
+        <div class="article-body"><p>확장자만 ICO로 바꾼 PNG가 아니라 실제 ICO 컨테이너를 만드는 <strong>ffmpeg PNG to ICO</strong> 작업 흐름이 필요하신가요? FFmpeg로 크기를 정밀하게 조정한 뒤, 단일 레이어를 직접 넣거나 ImageMagick으로 여러 레이어를 하나의 파일로 묶으면 됩니다.</p>
+<h2>사전 준비</h2>
+<p>FFmpeg와 ImageMagick을 설치하고 정사각형 PNG에서 작업을 시작합니다. 원본이 정사각형이 아니라면 이미지를 늘려서 찌그러뜨리지 말고 중앙을 잘라 정사각형으로 만듭니다.</p>
+<pre><code>ffmpeg -version
+magick -version
+ffmpeg -y -i icon.png -vf "crop='min(iw,ih)':'min(iw,ih)'" icon-square.png</code></pre>
+<p>ImageMagick 6에서는 <code>magick</code> 접두사 대신 <code>convert</code>와 <code>identify</code>를 사용합니다. <code>icon-square.png</code>를 만들었다면 이후 명령에서도 이 파일을 사용하세요.</p>
+<h2>ffmpeg PNG to ICO 변환 실행 방법</h2>
+<ol>
+<li><strong>ICO 직접 출력이 가능한지 확인합니다.</strong> muxer 목록 명령을 실행한 뒤 <code>E ico</code>로 표시된 항목이 있는지 확인합니다. 이 항목이 있다면 현재 FFmpeg 빌드에서 ICO 컨테이너를 직접 작성할 수 있습니다.</li>
+</ol>
+<pre><code>ffmpeg -hide_banner -muxers</code></pre>
+<ol start="2">
+<li><strong>단일 크기의 ICO를 만듭니다.</strong> 이 명령은 원본을 32×32로 조정하고 alpha channel을 유지하며, PNG 데이터를 ICO 컨테이너 안에 넣습니다.</li>
+</ol>
+<pre><code>ffmpeg -y -i icon.png -vf "scale=32:32:flags=lanczos,format=rgba" -c:v png -frames:v 1 favicon.ico</code></pre>
+<ol start="3">
+<li><strong>개별 favicon 레이어를 생성합니다.</strong> ICO 직접 출력을 사용할 수 없거나 16, 32, 48px 이미지를 각각 명시적으로 만들어야 한다면 FFmpeg로 각 PNG 레이어를 생성합니다.</li>
+</ol>
+<pre><code>for size in 16 32 48; do
+  ffmpeg -v error -y -i icon.png -vf "scale=${size}:${size}:flags=lanczos,format=rgba" -frames:v 1 "icon-${size}.png"
+done</code></pre>
+<ol start="4">
+<li><strong>레이어를 묶고 결과를 확인합니다.</strong> ImageMagick은 세 입력 이미지를 하나의 ICO 파일로 결합합니다. identify 명령을 실행하면 ICO에 내장된 각 크기가 표시되어야 합니다.</li>
+</ol>
+<pre><code>magick icon-16.png icon-32.png icon-48.png favicon.ico
+magick identify favicon.ico</code></pre>
+<h2>자주 발생하는 문제</h2><ul>
+<li><strong>파일명 변경은 변환이 아닙니다.</strong> <code>icon.png</code>의 이름을 <code>icon.ico</code>로 바꿔도 내부 데이터는 여전히 PNG입니다. 확장자만 보고 판단하지 말고 출력 파일을 직접 확인해야 합니다.</li>
+<li><strong>Upscaling으로 잃어버린 세부 정보까지 복원할 수는 없습니다.</strong> 16×16 원본을 48×48로 확대해도 결과는 흐릿하게 보입니다. 더 큰 마스터 이미지에서 시작해야 합니다.</li>
+<li><strong>작은 크기에는 더 단순한 그래픽이 필요합니다.</strong> Lanczos scaling은 부드러운 윤곽을 유지하지만, 작은 글자나 세밀한 로고가 브라우저 탭에서 읽히도록 만들 수는 없습니다.</li>
+<li><strong>단일 레이어와 다중 레이어는 서로 다른 용도에 맞습니다.</strong> 직접 실행하는 FFmpeg 명령은 한 개의 레이어를 생성하며, ImageMagick 경로는 세 가지 크기를 모두 명시적으로 하나의 파일에 넣습니다.</li>
+</ul>
+<p>한 가지 크기만 필요하고 ICO muxer를 사용할 수 있다면 FFmpeg로 직접 출력하는 방법이 가장 짧은 경로입니다. 안정적인 다중 크기 <code>favicon.ico</code>가 필요하다면 FFmpeg로 크기를 조정한 뒤 ImageMagick으로 패킹하고, 이어서 <a href="/ko/blog/how-to-add-favicon-to-website.html">favicon HTML 설정 가이드</a>를 따르시기 바랍니다. 컨테이너의 자세한 구조는 <a href="/ko/blog/ico-file-format.html">ICO 파일 형식 설명</a>에서 확인할 수 있습니다.</p><h2>문서화된 요구 사항 확인</h2><p>HTML Standard는 현재 페이지를 나타내는 아이콘의 link relationship으로 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a>을 정의합니다.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>나머지 아이콘 세트 만들기</h3>
+            <p>Mzu favicondl을 사용하면 모든 파일을 직접 만들지 않고 favicon 자산을 생성하고 변환할 수 있습니다.</p>
+            <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
+                <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
+                <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

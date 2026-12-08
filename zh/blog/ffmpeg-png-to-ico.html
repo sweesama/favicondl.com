@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用 FFmpeg 将 PNG 转换为 ICO：命令行教程</title>
+    <meta name="description" content="用 FFmpeg 将 PNG 转换为 ICO。包含单尺寸直出命令、可靠的多尺寸 ImageMagick 流程，以及结果检查方法。">
+    <meta name="keywords" content="ffmpeg png to ico, convert png to ico, favicon ico, imagemagick ico">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/ffmpeg-png-to-ico.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/ffmpeg-png-to-ico.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/ffmpeg-png-to-ico.html">
+    <meta property="og:title" content="用 FFmpeg 将 PNG 转换为 ICO：命令行教程">
+    <meta property="og:description" content="用 FFmpeg 将 PNG 转换为 ICO。包含单尺寸直出命令、可靠的多尺寸 ImageMagick 流程，以及结果检查方法。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="用 FFmpeg 将 PNG 转换为 ICO：命令行教程">
+    <meta name="twitter:description" content="用 FFmpeg 将 PNG 转换为 ICO。包含单尺寸直出命令、可靠的多尺寸 ImageMagick 流程，以及结果检查方法。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "用 FFmpeg 将 PNG 转换为 ICO：命令行教程",
+  "description": "用 FFmpeg 将 PNG 转换为 ICO。包含单尺寸直出命令、可靠的多尺寸 ImageMagick 流程，以及结果检查方法。",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/ffmpeg-png-to-ico.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/ffmpeg-png-to-ico.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/ffmpeg-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">用 FFmpeg 将 PNG 转换为 ICO：命令行教程</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">conversion</span><time class="text-sm text-gray-400">2026-12-08</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">用 FFmpeg 将 PNG 转换为 ICO：命令行教程</h1>
+        </header>
+
+        <div class="article-body"><p>想用 <strong>ffmpeg 将 PNG 转为 ICO</strong>，并确保得到的是真正的 ICO 容器，而不是把 PNG 改个扩展名？可以用 FFmpeg 精确调整尺寸，再视情况直接封装单层图像，或用 ImageMagick 打包多个生成好的图层。</p>
+<h2>准备工作</h2>
+<p>先安装 FFmpeg 和 ImageMagick，并准备一张正方形 PNG。如果原图不是正方形，应先裁剪，而不是拉伸图像。</p>
+<pre><code>ffmpeg -version
+magick -version
+ffmpeg -y -i icon.png -vf "crop='min(iw,ih)':'min(iw,ih)'" icon-square.png</code></pre>
+<p>ImageMagick 6 不使用 <code>magick</code> 前缀，而是使用 <code>convert</code> 和 <code>identify</code>。如果执行了裁剪命令，后续命令请使用 <code>icon-square.png</code>。</p>
+<h2>如何用 ffmpeg 将 PNG 转为 ICO</h2>
+<ol>
+<li><strong>检查是否支持直接输出 ICO。</strong> 运行 muxer 列表命令，查找标记为 <code>E ico</code> 的条目。如果存在，说明当前 FFmpeg 构建可以直接写入 ICO 容器。</li>
+</ol>
+<pre><code>ffmpeg -hide_banner -muxers</code></pre>
+<ol start="2">
+<li><strong>创建单一尺寸的 ICO。</strong> 下面的命令会把原图缩放到 32×32，保留 alpha channel，并将 PNG 数据嵌入 ICO 容器。</li>
+</ol>
+<pre><code>ffmpeg -y -i icon.png -vf "scale=32:32:flags=lanczos,format=rgba" -c:v png -frames:v 1 favicon.ico</code></pre>
+<ol start="3">
+<li><strong>分别生成各个 favicon 图层。</strong> 如果 FFmpeg 无法直接输出 ICO，或者你明确需要 16、32 和 48 px 三种尺寸，可以让 FFmpeg 分别生成每个 PNG 图层。</li>
+</ol>
+<pre><code>for size in 16 32 48; do
+  ffmpeg -v error -y -i icon.png -vf "scale=${size}:${size}:flags=lanczos,format=rgba" -frames:v 1 "icon-${size}.png"
+done</code></pre>
+<ol start="4">
+<li><strong>打包并检查图层。</strong> ImageMagick 会把这三个输入文件合并成一个 ICO 文件。执行识别命令后，输出中应列出每个内嵌尺寸。</li>
+</ol>
+<pre><code>magick icon-16.png icon-32.png icon-48.png favicon.ico
+magick identify favicon.ico</code></pre>
+<h2>常见问题</h2><ul>
+<li><strong>改名不等于转换。</strong>把 <code>icon.png</code> 改成 <code>icon.ico</code>，文件内部仍然是 PNG 数据；不要只看扩展名，还要检查输出文件。</li>
+<li><strong>放大无法找回丢失的细节。</strong>16×16 的源图放大到 48×48 后依然会显得模糊，最好从尺寸更大的母版图开始。</li>
+<li><strong>小尺寸图标需要更简单的图案。</strong>Lanczos 缩放可以保留平滑的边缘，但无法让浏览器标签页里的细小文字或复杂 logo 变得清晰可辨。</li>
+<li><strong>单层和多层图标适用于不同需求。</strong>直接使用 FFmpeg 命令只会写入一层；ImageMagick 方案则会明确打包全部三个尺寸。</li>
+</ul>
+<p>如果只需要一个尺寸，并且 ICO muxer 可用，直接用 FFmpeg 输出最省事。若要生成稳妥的多尺寸 <code>favicon.ico</code>，可以先用 FFmpeg 调整尺寸，再用 ImageMagick 打包，随后参照 <a href="/zh/blog/how-to-add-favicon-to-website.html">favicon HTML 设置指南</a>完成接入。想进一步了解这种容器格式，可以阅读 <a href="/zh/blog/ico-file-format.html">ICO 文件格式说明</a>。</p><h2>核对文档中的要求</h2><p>HTML Standard 将 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> 定义为一种链接关系，用于指定代表当前页面的图标。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>生成完整的图标文件</h3>
+            <p>使用 Mzu favicondl 创建和转换 favicon 文件，无需手动处理每个图标。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
