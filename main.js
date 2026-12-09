@@ -291,6 +291,16 @@ class FaviconTool {
             });
         });
 
+        document.getElementById('hero-embed-copy-btn')?.addEventListener('click', () => {
+            const code = document.getElementById('hero-embed-code')?.textContent;
+            if (code) this.copyToClipboard(code, {
+                event: 'copy_snippet',
+                snippet_type: 'hero_embed_img',
+                snippet_language: 'html',
+                tool: 'homepage',
+            });
+        });
+
         // 下载和重置按钮
         document.getElementById('download-btn')?.addEventListener('click', () => this.downloadFavicon());
         document.getElementById('new-search-btn')?.addEventListener('click', () => this.resetForm());
@@ -851,16 +861,33 @@ class FaviconTool {
         return { width: null, height: null, vector: !!(meta && meta.vector), resized: false };
     }
 
+    getPermanentEmbedUrl(requestedSize) {
+        if (!this.currentDomain) return '';
+        const allowed = [16, 32, 48, 64, 128, 180, 192, 256, 512];
+        const num = Number(requestedSize);
+        let size = 64;
+        if (Number.isFinite(num)) {
+            size = allowed.reduce((best, cur) => (Math.abs(cur - num) < Math.abs(best - num) ? cur : best), allowed[0]);
+        }
+        return `https://favicondl.com/api/extract?url=${encodeURIComponent(this.currentDomain)}&size=${size}`;
+    }
+
     updateDownloadUi() {
         const lang = this.currentLang || 'en';
         const selected = typeof this.currentSize === 'number' ? this.currentSize : 32;
         const effective = this.getEffectiveExportDimensions();
+        const w = effective.width || selected;
+        const h = effective.height || selected;
+        const embedUrl = this.getPermanentEmbedUrl(w);
 
         const htmlCode = document.getElementById('html-code');
-        if (htmlCode && this.currentPreviewUrl) {
-            const w = effective.width || selected;
-            const h = effective.height || selected;
-            htmlCode.textContent = `<img src="${this.currentPreviewUrl}" alt="${this.currentDomain} favicon" width="${w}" height="${h}" />`;
+        if (htmlCode && embedUrl) {
+            htmlCode.textContent = `<img src="${embedUrl}" alt="${this.currentDomain} favicon" width="${w}" height="${h}" loading="lazy" />`;
+        }
+
+        const apiUrl = document.getElementById('api-url');
+        if (apiUrl && embedUrl) {
+            apiUrl.textContent = embedUrl;
         }
 
         const downloadLabel = document.querySelector('#download-btn span');

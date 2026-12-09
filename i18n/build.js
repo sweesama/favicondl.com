@@ -31,6 +31,7 @@ const PAGES = [
   'brand-kit-api.html',
   'clearbit-logo-alternative.html',
   'brandfetch-alternative.html',
+  'embed.html',
 ];
 
 // Long-form localized blocks: an element marked data-i18n-block="name" in an
@@ -172,6 +173,7 @@ const CLEAN_PAGE_PATHS = {
   'brand-kit-api.html': '/brand-kit-api',
   'clearbit-logo-alternative.html': '/clearbit-logo-alternative',
   'brandfetch-alternative.html': '/brandfetch-alternative',
+  'embed.html': '/embed',
 };
 
 function pageToPath(page) {
