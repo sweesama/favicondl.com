@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="ko"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storybook favicon: 커스텀 아이콘 추가 방법</title>
+    <meta name="description" content="Storybook에 커스텀 favicon을 추가하는 방법을 단계별로 알아보세요. manager-head.html과 staticDirs를 설정하고 브라우저 탭에서 확인합니다.">
+    <meta name="keywords" content="storybook favicon, storybook custom icon, manager-head.html, staticDirs, favicon setup">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ko/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/storybook-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ko/blog/storybook-favicon.html">
+    <meta property="og:title" content="Storybook favicon: 커스텀 아이콘 추가 방법">
+    <meta property="og:description" content="Storybook에 커스텀 favicon을 추가하는 방법을 단계별로 알아보세요. manager-head.html과 staticDirs를 설정하고 브라우저 탭에서 확인합니다.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Storybook favicon: 커스텀 아이콘 추가 방법">
+    <meta name="twitter:description" content="Storybook에 커스텀 favicon을 추가하는 방법을 단계별로 알아보세요. manager-head.html과 staticDirs를 설정하고 브라우저 탭에서 확인합니다.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Storybook favicon: 커스텀 아이콘 추가 방법",
+  "description": "Storybook에 커스텀 favicon을 추가하는 방법을 단계별로 알아보세요. manager-head.html과 staticDirs를 설정하고 브라우저 탭에서 확인합니다.",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ko/blog/storybook-favicon.html",
+  "inLanguage": "ko"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ko/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ko/documentation.html" class="nav-link">문서</a>
+                <a href="/ko/tools.html" class="nav-link">도구</a>
+                <a href="/ko/blog/" class="nav-link">블로그</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/storybook-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/storybook-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/storybook-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/storybook-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/storybook-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ko/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ko/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Storybook favicon: 커스텀 아이콘 추가 방법</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">framework</span><time class="text-sm text-gray-400">2026-12-09</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Storybook favicon: 커스텀 아이콘 추가 방법</h1>
+        </header>
+
+        <div class="article-body"><p>Storybook을 열었을 때 브라우저 탭에 기본 보라색 책 아이콘이 표시되는 것을 본 적이 있다면, 뭔가 완성되지 않은 느낌을 받았을 것입니다. 디자인 시스템에 브랜드가 있어도 Storybook에는 그 브랜드가 표시되지 않기 때문입니다. 해결 방법은 간단합니다. Storybook의 manager UI에는 사용자 정의 HTML을 삽입할 수 있으며, favicon link도 바로 이 위치에 추가하면 됩니다.</p><p>이 튜토리얼에서는 아이콘 파일을 준비하는 단계부터 브라우저 탭에서 결과를 확인하는 단계까지 Storybook favicon을 추가하는 과정을 하나씩 살펴봅니다. 정상적으로 동작하는 Storybook 인스턴스(6.4 이상)와 Storybook 설정 파일에 대한 기본적인 이해가 있다고 가정합니다.</p><h2>사전 준비</h2><ul><li>Storybook이 설치되어 있고 실행 중이어야 합니다. <code>npx storybook --version</code>으로 확인할 수 있습니다.</li><li>favicon 파일이 필요합니다. 선명하게 크기를 조절할 수 있는 SVG가 가장 좋으며, PNG fallback도 함께 준비합니다. 아직 파일이 없다면 <a href="/ko/">Mzu favicondl</a>로 생성할 수 있습니다.</li><li>프로젝트의 <code>.storybook</code> 폴더에 접근할 수 있어야 합니다.</li></ul><h2>1단계: favicon 파일 준비</h2><p>Storybook의 manager UI는 컴포넌트와 분리된 별도의 React app이므로 메인 사이트의 favicon을 자동으로 가져오지 않습니다. 따라서 아이콘을 명시적으로 제공해야 합니다.</p><p>예를 들어 <code>.storybook/static</code>과 같이 정적 asset용 폴더를 만들고 favicon 파일을 그 안에 넣습니다. 최소 구성은 다음과 같습니다.</p><ul><li><code>favicon.svg</code> — 최신 브라우저용</li><li><code>favicon.ico</code> — 레거시 fallback용</li></ul><p>형식 변환이 필요하다면 <a href="/ko/blog/png-to-ico.html">PNG to ICO 가이드</a>에서 구체적인 과정을 확인할 수 있습니다.</p><h2>2단계: staticDirs 설정</h2><p>Storybook은 <code>staticDirs</code>에 지정된 디렉터리의 정적 파일을 제공합니다. <code>.storybook/main.js</code> 또는 <code>main.ts</code>를 열고 다음과 같이 폴더를 추가합니다.</p><pre><code>module.exports = {
+  stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
+  addons: ['@storybook/addon-essentials'],
+  staticDirs: ['../public', './static'],
+};</code></pre><p>여기에서는 프로젝트의 <code>public</code> 폴더가 있는 경우 해당 폴더와 새로 만든 <code>.storybook/static</code> 폴더를 모두 포함했습니다. 경로는 <code>.storybook</code> 디렉터리를 기준으로 합니다.</p><p>저장한 뒤 Storybook을 다시 시작합니다. 이제 <code>static</code> 폴더의 파일은 Storybook 서버 루트에서 제공되므로 예를 들어 <code>/favicon.svg</code>로 접근할 수 있습니다.</p><h2>3단계: manager-head.html에 link tag 추가</h2><p>Storybook에서는 <code>.storybook</code> 디렉터리 안의 <code>manager-head.html</code> 파일을 사용해 manager의 <code>&lt;head&gt;</code>에 사용자 지정 HTML을 삽입할 수 있습니다. 파일이 없다면 생성한 뒤 favicon 링크를 추가합니다.</p><pre><code>&lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&gt;
+&lt;link rel='alternate icon' type='image/x-icon' href='/favicon.ico'&gt;</code></pre><p>첫 번째 줄은 최신 브라우저에 SVG를 사용하도록 지시하고, 두 번째 줄은 ICO fallback을 제공합니다. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon" target="_blank" rel="noopener">HTML specification</a>에 정의된 대로 <code>rel='icon'</code>은 페이지에 아이콘을 연결하는 표준 방식입니다.</p><p>참고: Storybook의 manager-head.html은 템플릿으로 처리되므로 필요하면 환경 변수를 사용할 수 있습니다. 다만 단순한 favicon이라면 정적 경로만으로 충분합니다.</p><h2>Step 4: 브라우저에서 확인하기</h2><p>Storybook을 다시 시작한 뒤 브라우저에서 열어 보세요. 이제 탭에 사용자 지정 아이콘이 표시되어야 합니다. 표시되지 않는다면 다음 항목을 확인합니다.</p><ul><li>DevTools → Network를 열고 <code>favicon</code>으로 필터링합니다. 요청 결과가 404가 아니라 200인지 확인하세요.</li><li>캐시를 우회하도록 Hard-refresh(Ctrl+Shift+R 또는 Cmd+Shift+R)를 실행합니다.</li><li><code>staticDirs</code> 경로가 <code>.storybook</code>을 기준으로 올바른지 확인합니다.</li></ul><p>더 깊이 있게 문제를排查하려면 <a href="/ko/blog/favicon-not-showing.html">favicon이 표시되지 않을 때의 체크리스트</a>를 참고하세요.</p><h2>자주 발생하는 문제</h2><h3>1. staticDirs의 경로가 잘못된 경우</h3><p><code>staticDirs: ['static']</code>으로 설정했지만 실제 폴더가 <code>.storybook/static</code>에 있다면 Storybook은 해당 폴더를 찾지 못합니다. 경로는 <code>.storybook</code> 디렉터리를 기준으로 하므로 <code>'./static'</code>이 올바릅니다.</p><h3>2. 재시작을 잊어버린 경우</h3><p><code>main.js</code> 또는 <code>manager-head.html</code>을 변경한 뒤에는 Storybook dev server를 다시 시작해야 합니다. manager 설정에는 Hot reload가 적용되지 않습니다.</p><h3>3. 브라우저 캐싱</h3><p>브라우저는 favicon을 aggressively cache합니다. 아이콘을 업데이트했다면 강제로 갱신하도록 href에 <code>?v=2</code> 같은 query string을 추가하는 것을 고려해 보세요.</p><h3>4. 하위 폴더에서 동작하지 않는 상대 경로를 사용하는 경우</h3><p>Storybook이 <code>/storybook/</code>과 같은 하위 경로에서 제공될 수도 있습니다. 이 경우 루트 기준 절대 경로인 <code>href='/storybook/favicon.svg'</code>를 사용하거나, <code>staticDirs</code>에 해당 접두사를 포함하도록 설정합니다.</p><h2>마무리</h2><p>Storybook에 favicon을 추가하는 것은 작은 디테일이지만, 컴포넌트 라이브러리가 더욱 완성도 높게 느껴지도록 합니다. <code>staticDirs</code>와 <code>manager-head.html</code>을 활용하면 탭에 표시할 아이콘을 정확히 지정할 수 있습니다. SVG와 ICO fallback을 모두 테스트하고 아이콘 파일도 최적화해 두세요. 여러 크기의 favicon 패키지를 생성해야 한다면 <a href="/ko/">Mzu favicondl</a>을 사용해 필요한 모든 형식을 한 번에 만들 수 있습니다.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>Storybook favicon 생성하기</h3>
+            <p>Mzu favicondl로 Storybook용 선명한 SVG 및 ICO favicon을 몇 초 만에 만드세요.</p>
+            <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
+                <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
+                <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

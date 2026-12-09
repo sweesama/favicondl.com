@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storybook favicon: cómo añadir un icono personalizado</title>
+    <meta name="description" content="Aprende a añadir un storybook favicon personalizado paso a paso. Configura manager-head.html, staticDirs y verifica el icono en la pestaña del navegador.">
+    <meta name="keywords" content="storybook favicon, storybook custom icon, manager-head.html, staticDirs, favicon setup">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/storybook-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/storybook-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/storybook-favicon.html">
+    <meta property="og:title" content="Storybook favicon: cómo añadir un icono personalizado">
+    <meta property="og:description" content="Aprende a añadir un storybook favicon personalizado paso a paso. Configura manager-head.html, staticDirs y verifica el icono en la pestaña del navegador.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Storybook favicon: cómo añadir un icono personalizado">
+    <meta name="twitter:description" content="Aprende a añadir un storybook favicon personalizado paso a paso. Configura manager-head.html, staticDirs y verifica el icono en la pestaña del navegador.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Storybook favicon: cómo añadir un icono personalizado",
+  "description": "Aprende a añadir un storybook favicon personalizado paso a paso. Configura manager-head.html, staticDirs y verifica el icono en la pestaña del navegador.",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/storybook-favicon.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/storybook-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/storybook-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/storybook-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/storybook-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/storybook-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Storybook favicon: cómo añadir un icono personalizado</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">framework</span><time class="text-sm text-gray-400">2026-12-09</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Storybook favicon: cómo añadir un icono personalizado</h1>
+        </header>
+
+        <div class="article-body"><p>Si alguna vez has abierto Storybook y has visto el icono predeterminado del libro morado en la pestaña del navegador, sabrás que da la sensación de estar a medias. Tu sistema de diseño tiene una identidad de marca, pero Storybook no la muestra. La solución es sencilla: Storybook permite inyectar HTML personalizado en su manager UI, y ahí es donde debes colocar el enlace al favicon.</p><p>En este tutorial aprenderás a añadir un favicon de Storybook paso a paso, desde la preparación de los archivos del icono hasta la comprobación del resultado en la pestaña del navegador. Partiremos de que tienes una instancia de Storybook funcional (versión 6.4 o posterior) y conoces mínimamente sus archivos de configuración.</p><h2>Requisitos previos</h2><ul><li>Storybook instalado y en ejecución (puedes comprobarlo con <code>npx storybook --version</code>).</li><li>Un archivo favicon; idealmente, un SVG para que se escale con nitidez, además de un PNG de respaldo. Si no tienes uno listo, puedes generarlos con <a href="/es/">Mzu favicondl</a>.</li><li>Acceso a la carpeta <code>.storybook</code> de tu proyecto.</li></ul><h2>Paso 1: prepara los archivos del favicon</h2><p>La manager UI de Storybook es una aplicación React independiente de tus componentes, por lo que no recoge automáticamente el favicon de tu sitio principal. Debes proporcionar el icono de forma explícita.</p><p>Crea una carpeta para los recursos estáticos, por ejemplo <code>.storybook/static</code>, y coloca allí los archivos del favicon. Un conjunto mínimo sería:</p><ul><li><code>favicon.svg</code> — navegadores modernos</li><li><code>favicon.ico</code> — respaldo para navegadores antiguos</li></ul><p>Si necesitas ayuda para convertir entre formatos, nuestra <a href="/es/blog/png-to-ico.html">guía de PNG a ICO</a> explica los pasos exactos.</p><h2>Paso 2: configura staticDirs</h2><p>Storybook sirve los archivos estáticos desde los directorios incluidos en <code>staticDirs</code>. Abre <code>.storybook/main.js</code> (o <code>main.ts</code>) y añade la carpeta:</p><pre><code>module.exports = {
+  stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
+  addons: ['@storybook/addon-essentials'],
+  staticDirs: ['../public', './static'],
+};</code></pre><p>Aquí incluimos tanto la carpeta <code>public</code> del proyecto (si existe) como nuestra nueva carpeta <code>.storybook/static</code>. Las rutas son relativas al directorio <code>.storybook</code>.</p><p>Después de guardar los cambios, reinicia Storybook. Los archivos de <code>static</code> estarán disponibles en la raíz del servidor de Storybook, por ejemplo, en <code>/favicon.svg</code>.</p><h2>Paso 3: añade la etiqueta link mediante manager-head.html</h2><p>Storybook te permite inyectar HTML personalizado en el <code>&lt;head&gt;</code> del manager mediante un archivo llamado <code>manager-head.html</code> dentro de <code>.storybook</code>. Si no existe, créalo y añade el enlace al favicon:</p><pre><code>&lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&gt;
+&lt;link rel='alternate icon' type='image/x-icon' href='/favicon.ico'&gt;</code></pre><p>La primera línea indica a los navegadores modernos que usen el SVG; la segunda proporciona un ICO como alternativa. El valor <code>rel='icon'</code> es la forma estándar de asociar un icono con una página, tal como se define en la <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon" target="_blank" rel="noopener">especificación HTML</a>.</p><p>Nota: Storybook procesa <code>manager-head.html</code> como una plantilla, por lo que puedes usar variables de entorno si lo necesitas. No obstante, para un favicon sencillo, una ruta estática es suficiente.</p><h2>Paso 4: comprueba el resultado en el navegador</h2><p>Reinicia Storybook y ábrelo en tu navegador. La pestaña debería mostrar ahora tu icono personalizado. Si no aparece, comprueba lo siguiente:</p><ul><li>Abre DevTools → Network y filtra por <code>favicon</code>. Asegúrate de que la solicitud devuelva 200 y no 404.</li><li>Haz una recarga completa (Ctrl+Shift+R o Cmd+Shift+R) para omitir la caché.</li><li>Confirma que la ruta de <code>staticDirs</code> sea correcta en relación con <code>.storybook</code>.</li></ul><p>Para un diagnóstico más profundo, consulta nuestra <a href="/es/blog/favicon-not-showing.html">lista de comprobación cuando el favicon no aparece</a>.</p><h2>Errores comunes</h2><h3>1. Una ruta incorrecta en staticDirs</h3><p>Si configuras <code>staticDirs: ['static']</code>, pero la carpeta está realmente en <code>.storybook/static</code>, Storybook no la encontrará. Las rutas son relativas al directorio <code>.storybook</code>, por lo que <code>'./static'</code> es la opción correcta.</p><h3>2. Olvidar reiniciar</h3><p>Los cambios en <code>main.js</code> o <code>manager-head.html</code> requieren reiniciar el servidor de desarrollo de Storybook. La recarga en caliente no se aplica a la configuración del manager.</p><h3>3. Caché del navegador</h3><p>Los navegadores almacenan los favicons en caché de forma agresiva. Si actualizas el icono, considera añadir una cadena de consulta como <code>?v=2</code> al href para forzar su actualización.</p><h3>4. Usar una ruta relativa que falla en subcarpetas</h3><p>Storybook puede servirse desde una subruta (por ejemplo, <code>/storybook/</code>). En ese caso, usa una ruta absoluta desde la raíz: <code>href='/storybook/favicon.svg'</code>. También puedes configurar <code>staticDirs</code> para incluir el prefijo.</p><h2>Conclusión</h2><p>Añadir un favicon a Storybook es un pequeño detalle que aporta polish a tu biblioteca de componentes. Con <code>staticDirs</code> y <code>manager-head.html</code>, controlas exactamente qué icono aparece en la pestaña. Remember to test both SVG and ICO fallbacks, and keep your icon files optimized. If you need to generate a multi-size favicon package, <a href="/es/">Mzu favicondl</a> can help you create all the necessary formats in one go.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>Genera tu Storybook favicon</h3>
+            <p>Crea un favicon SVG e ICO nítido para tu Storybook en segundos con Mzu favicondl.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
