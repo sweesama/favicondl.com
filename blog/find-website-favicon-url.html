@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Find a Website Favicon URL Without Guessing</title>
+    <meta name="description" content="Find the exact favicon URL a page declares, resolve relative paths, and verify redirects or false files with DevTools and curl—no guessing required.">
+    <meta name="keywords" content="favicon URL, find website favicon, inspect favicon, favicon href">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/find-website-favicon-url.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/find-website-favicon-url.html">
+    <meta property="og:title" content="How to Find a Website Favicon URL Without Guessing">
+    <meta property="og:description" content="Find the exact favicon URL a page declares, resolve relative paths, and verify redirects or false files with DevTools and curl—no guessing required.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to Find a Website Favicon URL Without Guessing">
+    <meta name="twitter:description" content="Find the exact favicon URL a page declares, resolve relative paths, and verify redirects or false files with DevTools and curl—no guessing required.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Find a Website Favicon URL Without Guessing",
+  "description": "Find the exact favicon URL a page declares, resolve relative paths, and verify redirects or false files with DevTools and curl—no guessing required.",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/find-website-favicon-url.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/find-website-favicon-url.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="How to Find a Website Favicon URL Without Guessing" data-zh="如何找到网站 Favicon URL：从源码定位图标地址" data-ja="网站的 Favicon URL 怎么找？5 步确认图标地址" data-ko="웹사이트 Favicon URL을 5단계로 찾는 방법" data-es="Cómo encontrar la URL del favicon de un sitio web">How to Find a Website Favicon URL Without Guessing</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-10</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="How to Find a Website Favicon URL Without Guessing" data-zh="如何找到网站 Favicon URL：从源码定位图标地址" data-ja="网站的 Favicon URL 怎么找？5 步确认图标地址" data-ko="웹사이트 Favicon URL을 5단계로 찾는 방법" data-es="Cómo encontrar la URL del favicon de un sitio web">How to Find a Website Favicon URL Without Guessing</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>If a page shows the right tab icon but you need the actual asset address, guessing <code>/favicon.ico</code> can send you to a 404. Here is how to find a website favicon URL from the page’s own markup, then verify the address instead of trusting a filename.</p>
+<h2>Prerequisites</h2>
+<p>You need a desktop browser with DevTools. A terminal with <code>curl</code> is optional, but useful when a URL redirects or returns the wrong file.</p>
+<h2>How to find a website favicon URL</h2>
+<ol>
+<li><h3>1. Inspect the page declaration</h3>
+<p>Open the exact page whose icon you need, not automatically the homepage; icon links can vary by page. In DevTools, select <strong>Elements</strong> or <strong>Inspector</strong>, press Ctrl+F (Command+F on macOS), and search for <code>rel=icon</code>.</p>
+<p>The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML standard</a> defines <code>rel='icon'</code> as an icon link relation. A declaration may look like this:</p>
+<pre><code>&amp;lt;link rel='icon' href='/assets/favicon.svg'&amp;gt;</code></pre>
+</li>
+<li><h3>2. Resolve every icon link</h3>
+<p>Open the DevTools Console and paste this script:</p>
+<pre><code>const links = [...document.querySelectorAll('link[rel~=icon]')];
+
+for (const link of links) {
+  const href = link.getAttribute('href');
+  if (!href) continue;
+
+  try {
+    console.log(link.rel, new URL(href, document.baseURI).href);
+  } catch {
+    console.warn('Invalid icon href:', href);
+  }
+}</code></pre>
+<p>The script resolves each raw <code>href</code> against <code>document.baseURI</code>. Copy the absolute address printed beside an <code>icon</code> relation.</p>
+</li>
+<li><h3>3. Choose the right candidate</h3>
+<p>If several candidates appear, compare their <code>type</code> and <code>sizes</code> attributes in Elements. Open each absolute address in a new tab, then choose the asset you need instead of assuming the first tag is correct.</p>
+<p>Keep <code>rel='apple-touch-icon'</code> separate unless you specifically want that asset; it is not a <code>rel='icon'</code> declaration.</p>
+</li>
+<li><h3>4. Verify the URL response</h3>
+<p>Verify the candidate in a terminal so redirects and false files are visible:</p>
+<pre><code>curl -L -o /dev/null -w '%{url_effective} | %{http_code} | %{content_type}' 'PASTE_URL'</code></pre>
+<p>Check the final URL, status, and content type. A successful status plus an image content type is a good check; an HTML content type may mean an SPA fallback is being returned.</p>
+</li>
+<li><h3>5. Check the conventional fallback</h3>
+<p>If no link appears, run <code>new URL('/favicon.ico', location.origin).href</code> in Console. Treat the conventional root file as a candidate, not a guaranteed location, and verify it the same way.</p>
+</li>
+</ol>
+<h2>Common pitfalls</h2>
+<ul>
+<li><strong>Relative paths:</strong> <code>/assets/icon.png</code> is not a complete URL; use the resolved value.</li>
+<li><strong>Wrong page:</strong> Inspect the exact URL because declarations belong to each document.</li>
+<li><strong>Data URIs:</strong> A <code>data:</code> href has no separate file URL; retain the full value when required.</li>
+<li><strong>Redirects:</strong> The address you tested may differ from the final URL reported by <code>curl</code>.</li>
+</ul>
+<p>You now have a verified asset address, not merely the icon displayed in a tab. To save it locally, continue with the <a href="/blog/how-to-download-favicon.html">favicon download guide</a>. For your own site, use the <a href="/blog/favicon-link-tag.html">HTML link tag guide</a>.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>如果页面显示了正确的标签页图标，但你需要的是实际资源地址，直接猜 <code>/favicon.ico</code> 可能会得到一个 404。下面先从页面自身的标记中找到网站 favicon URL，再验证这个地址，而不是盲信文件名。</p>
+<h2>前置条件</h2>
+<p>你需要一个带 DevTools 的桌面浏览器。终端中的 <code>curl</code> 是可选的，但当 URL 发生重定向或返回错误文件时，它会很有用。</p>
+<h2>如何找到网站 favicon URL</h2>
+<ol>
+<li><h3>1. 检查页面声明</h3>
+<p>打开你需要图标的那个具体页面，不要默认打开首页；图标链接可能因页面而异。在 DevTools 中选择 <strong>Elements</strong> 或 <strong>Inspector</strong>，按 Ctrl+F（macOS 上按 Command+F），搜索 <code>rel=icon</code>。</p>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 标准</a>将 <code>rel='icon'</code> 定义为一种图标链接关系。声明可能如下：</p>
+<pre><code>&amp;lt;link rel='icon' href='/assets/favicon.svg'&amp;gt;</code></pre>
+</li>
+<li><h3>2. 解析所有图标链接</h3>
+<p>打开 DevTools 的 Console，粘贴以下脚本：</p>
+<pre><code>const links = [...document.querySelectorAll('link[rel~=icon]')];
+
+for (const link of links) {
+  const href = link.getAttribute('href');
+  if (!href) continue;
+
+  try {
+    console.log(link.rel, new URL(href, document.baseURI).href);
+  } catch {
+    console.warn('Invalid icon href:', href);
+  }
+}</code></pre>
+<p>脚本会以 <code>document.baseURI</code> 为基准，解析每个原始 <code>href</code>。复制输出在 <code>icon</code> 关系旁边的绝对地址。</p>
+</li>
+<li><h3>3. 选择正确的候选项</h3>
+<p>如果出现多个候选项，在 Elements 中比较它们的 <code>type</code> 和 <code>sizes</code> 属性。在新标签页中打开每个绝对地址，然后选择你需要的资源，不要假定第一个标签就是正确的。</p>
+<p>将 <code>rel='apple-touch-icon'</code> 单独处理，除非你明确需要该资源；它不是 <code>rel='icon'</code> 声明。</p>
+</li>
+<li><h3>4. 验证 URL 响应</h3>
+<p>在终端中验证候选项，这样就能看到重定向和错误文件：</p>
+<pre><code>curl -L -o /dev/null -w '%{url_effective} | %{http_code} | %{content_type}' 'PASTE_URL'</code></pre>
+<p>检查最终 URL、状态码和 content type。状态码成功且 content type 为图片，是一个不错的检查结果；content type 为 HTML 则可能意味着返回了 SPA fallback。</p>
+</li>
+<li><h3>5. 检查约定俗成的 fallback</h3>
+<p>如果没有出现任何 link，在 Console 中运行 <code>new URL('/favicon.ico', location.origin).href</code>。把这个惯用的根目录文件当作候选项，而不是必然存在的位置，并按同样的方式验证。</p>
+</li>
+</ol><h2>常见误区</h2>
+<ul>
+<li><strong>相对路径：</strong><code>/assets/icon.png</code> 不是完整的 URL，应使用解析后的地址。</li>
+<li><strong>检查了错误的页面：</strong>请确认你检查的是准确的 URL，因为图标声明属于各个文档。</li>
+<li><strong>Data URI：</strong>以 <code>data:</code> 开头的 href 没有单独的文件 URL；需要使用时应保留完整值。</li>
+<li><strong>重定向：</strong>你测试的地址可能与 <code>curl</code> 报告的最终 URL 不同。</li>
+</ul>
+<p>现在你拿到的是经过验证的资源地址，而不只是浏览器标签页中显示的图标。要把它保存到本地，请继续阅读 <a href="/blog/how-to-download-favicon.html">favicon 下载指南</a>。如果要为自己的网站添加图标，请参考 <a href="/blog/favicon-link-tag.html">HTML link 标签指南</a>。</p></template>
+        <template data-article-lang="ja"><p>タブに正しいアイコンが表示されていても、アセット自体のURLが必要になった場面で <code>/favicon.ico</code> を推測すると、404 になることがあります。ここでは、ページ自身の markup から website favicon のURLを特定し、ファイル名だけを信用せず、アドレスを検証する方法を説明します。</p>
+<h2>前提条件</h2>
+<p>DevTools を備えたデスクトップブラウザが必要です。<code>curl</code> を使える terminal は必須ではありませんが、URL が redirect する場合や、想定不同于ファイルが返される場合の確認に便利です。</p>
+<h2>website favicon のURLを特定する方法</h2>
+<ol>
+<li><h3>1. ページ内の宣言を確認する</h3>
+<p>自動的にホームページを開くのではなく、アイコンが必要なページそのものを開いてください。icon link はページごとに異なる場合があります。DevTools で <strong>Elements</strong> または <strong>Inspector</strong> を選択し、Ctrl+F（macOS では Command+F）を押して <code>rel=icon</code> を検索します。</p>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML standard</a> では、<code>rel='icon'</code> が icon link relation として定義されています。宣言は次のような形です。</p>
+<pre><code>&amp;lt;link rel='icon' href='/assets/favicon.svg'&amp;gt;</code></pre>
+</li>
+<li><h3>2. すべての icon link を解決する</h3>
+<p>DevTools の Console を開き、次の script を貼り付けます。</p>
+<pre><code>const links = [...document.querySelectorAll('link[rel~=icon]')];
+
+for (const link of links) {
+  const href = link.getAttribute('href');
+  if (!href) continue;
+
+  try {
+    console.log(link.rel, new URL(href, document.baseURI).href);
+  } catch {
+    console.warn('Invalid icon href:', href);
+  }
+}</code></pre>
+<p>この script は、各 link の生の <code>href</code> を <code>document.baseURI</code> を基準に解決します。<code>icon</code> relation の横に出力された絶対URLをコピーしてください。</p>
+</li>
+<li><h3>3. 適切な候補を選ぶ</h3>
+<p>複数の候補が見つかった場合は、Elements でそれぞれの <code>type</code> 属性と <code>sizes</code> 属性を比較します。各絶対URLを新しいタブで開き、最初の tag が正しいと決めつけず、必要なアセットを選択してください。</p>
+<p>そのアセットを明示的に必要とする場合を除き、<code>rel='apple-touch-icon'</code> は区別して扱ってください。これは <code>rel='icon'</code> の宣言ではありません。</p>
+</li>
+<li><h3>4. URL の response を検証する</h3>
+<p>redirect や誤ったファイルを見分けられるよう、terminal で候補を検証します。</p>
+<pre><code>curl -L -o /dev/null -w '%{url_effective} | %{http_code} | %{content_type}' 'PASTE_URL'</code></pre>
+<p>最終URL、status、content type を確認します。成功を示す status と画像の content type が揃っていれば、よい検証結果です。HTML の content type が返される場合、SPA の fallback が返されている可能性があります。</p>
+</li>
+<li><h3>5. 慣例的な fallback を確認する</h3>
+<p>link が見つからない場合は、Console で <code>new URL('/favicon.ico', location.origin).href</code> を実行します。慣例的な root ファイルは保証された場所ではなく候補として扱い、同じ方法で検証してください。</p>
+</li>
+</ol><h2>よくある落とし穴</h2>
+<ul>
+<li><strong>相対パス：</strong><code>/assets/icon.png</code>は完全なURLではありません。絶対URLに解決した値を使用してください。</li>
+<li><strong>ページの違い：</strong>宣言はドキュメントごとに異なるため、調べたいページのURLを正確に確認してください。</li>
+<li><strong>Data URI：</strong><code>data:</code>を含むhrefには、独立したファイルURLがありません。必要な場合は値を省略せず、そのまま保持してください。</li>
+<li><strong>リダイレクト：</strong>テストしたアドレスと、<code>curl</code>が報告する最終URLは異なる場合があります。</li>
+</ul>
+<p>これで、タブに表示されているアイコンだけでなく、確認済みのアセットURLがわかりました。ローカルに保存するには、<a href="/blog/how-to-download-favicon.html">faviconのダウンロードガイド</a>に進んでください。自身のサイトで設定する場合は、<a href="/blog/favicon-link-tag.html">HTMLのlinkタグに関するガイド</a>をご覧ください。</p></template>
+        <template data-article-lang="ko"><p>탭 아이콘은 정상적으로 표시되지만 실제 에셋 주소가 필요한 경우, <code>/favicon.ico</code>를 추측했다가 404 응답을 받을 수 있습니다. 페이지의 마크업에서 웹사이트 favicon URL을 찾은 뒤, 파일명만 믿지 말고 주소까지 검증하는 방법을 알아보겠습니다.</p>
+<h2>사전 준비</h2>
+<p>DevTools를 사용할 수 있는 데스크톱 브라우저가 필요합니다. <code>curl</code>이 설치된 터미널은 필수는 아니지만, URL이 리디렉션되거나 예상과 다른 파일을 반환할 때 유용합니다.</p>
+<h2>웹사이트 favicon URL 찾는 방법</h2>
+<ol>
+<li><h3>1. 페이지의 선언 확인하기</h3>
+<p>홈페이지로 자동 이동하지 말고 아이콘이 필요한 정확한 페이지를 엽니다. 아이콘 링크는 페이지마다 다를 수 있습니다. DevTools에서 <strong>Elements</strong> 또는 <strong>Inspector</strong>를 선택한 다음 Ctrl+F(macOS에서는 Command+F)를 누르고 <code>rel=icon</code>을 검색합니다.</p>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 표준</a>은 <code>rel='icon'</code>을 아이콘 링크 관계로 정의합니다. 선언은 다음과 같은 형태일 수 있습니다.</p>
+<pre><code>&amp;lt;link rel='icon' href='/assets/favicon.svg'&amp;gt;</code></pre>
+</li>
+<li><h3>2. 모든 아이콘 링크의 절대 주소 확인하기</h3>
+<p>DevTools Console을 열고 다음 스크립트를 붙여넣습니다.</p>
+<pre><code>const links = [...document.querySelectorAll('link[rel~=icon]')];
+
+for (const link of links) {
+  const href = link.getAttribute('href');
+  if (!href) continue;
+
+  try {
+    console.log(link.rel, new URL(href, document.baseURI).href);
+  } catch {
+    console.warn('Invalid icon href:', href);
+  }
+}</code></pre>
+<p>이 스크립트는 각 원본 <code>href</code>를 <code>document.baseURI</code>를 기준으로 해석합니다. <code>icon</code> 관계와 함께 출력된 절대 주소를 복사합니다.</p>
+</li>
+<li><h3>3. 올바른 후보 선택하기</h3>
+<p>후보가 여러 개라면 Elements에서 각 링크의 <code>type</code>과 <code>sizes</code> 속성을 비교합니다. 각 절대 주소를 새 탭에서 열어 보고, 첫 번째 태그가 올바른 후보라고 가정하지 말고 필요한 에셋을 선택합니다.</p>
+<p>해당 에셋을 특별히 원하는 경우가 아니라면 <code>rel='apple-touch-icon'</code>은 별도로 구분합니다. 이는 <code>rel='icon'</code> 선언이 아닙니다.</p>
+</li>
+<li><h3>4. URL 응답 검증하기</h3>
+<p>리디렉션과 엉뚱한 파일을 확인할 수 있도록 터미널에서 후보 URL을 검증합니다.</p>
+<pre><code>curl -L -o /dev/null -w '%{url_effective} | %{http_code} | %{content_type}' 'PASTE_URL'</code></pre>
+<p>최종 URL, 상태 코드, content type을 확인합니다. 성공 상태 코드와 이미지 content type이 함께 나오면 좋은 검증 결과지만, HTML content type이 나온다면 SPA의 fallback 응답일 수 있습니다.</p>
+</li>
+<li><h3>5. 관례적인 fallback 확인하기</h3>
+<p>아이콘 링크가 하나도 나타나지 않으면 Console에서 <code>new URL('/favicon.ico', location.origin).href</code>를 실행합니다. 루트에 있는 관례적인 파일은 보장된 위치가 아니라 후보로만 취급하고, 다른 후보와 같은 방식으로 검증합니다.</p>
+</li>
+</ol><h2>자주 발생하는 실수</h2>
+<ul>
+<li><strong>상대 경로:</strong> <code>/assets/icon.png</code>은 완전한 URL이 아니므로, 브라우저에서 해석된 최종 값을 사용해야 합니다.</li>
+<li><strong>잘못된 페이지:</strong> favicon 선언은 각 문서에 속하므로 정확한 URL의 페이지를 검사해야 합니다.</li>
+<li><strong>Data URI:</strong> <code>data:</code> href에는 별도의 파일 URL이 없습니다. 필요한 경우 전체 값을 그대로 유지해야 합니다.</li>
+<li><strong>리디렉션:</strong> 테스트한 주소가 <code>curl</code>이 보고한 최종 URL과 다를 수 있습니다.</li>
+</ul>
+<p>이제 탭에 표시된 아이콘만 확인한 것이 아니라 검증된 asset 주소를 확보했습니다. 로컬에 저장하려면 <a href="/blog/how-to-download-favicon.html">favicon 다운로드 가이드</a>를 이어서 확인하세요. 자신의 사이트에 적용하려면 <a href="/blog/favicon-link-tag.html">HTML link tag 가이드</a>를 참고하면 됩니다.</p></template>
+        <template data-article-lang="es"><p>Si una página muestra el icono correcto en la pestaña, pero necesitas la dirección real del recurso, adivinar que está en <code>/favicon.ico</code> puede llevarte a un 404. Aquí te explico cómo encontrar la URL del favicon de un sitio web a partir del propio marcado de la página y cómo verificar la dirección en lugar de confiar en un nombre de archivo.</p>
+<h2>Requisitos previos</h2>
+<p>Necesitas un navegador de escritorio con DevTools. Una terminal con <code>curl</code> es opcional, pero resulta útil cuando una URL redirige o devuelve un archivo incorrecto.</p>
+<h2>Cómo encontrar la URL del favicon de un sitio web</h2>
+<ol>
+<li><h3>1. Inspecciona la declaración de la página</h3>
+<p>Abre la página exacta cuyo icono necesitas, no la página de inicio por defecto; los enlaces de icono pueden variar de una página a otra. En DevTools, selecciona <strong>Elements</strong> o <strong>Inspector</strong>, pulsa Ctrl+F (Command+F en macOS) y busca <code>rel=icon</code>.</p>
+<p>El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">estándar HTML</a> define <code>rel='icon'</code> como una relación de enlace de icono. Una declaración puede tener este aspecto:</p>
+<pre><code>&amp;lt;link rel='icon' href='/assets/favicon.svg'&amp;gt;</code></pre>
+</li>
+<li><h3>2. Resuelve todos los enlaces de icono</h3>
+<p>Abre la Console de DevTools y pega este script:</p>
+<pre><code>const links = [...document.querySelectorAll('link[rel~=icon]')];
+
+for (const link of links) {
+  const href = link.getAttribute('href');
+  if (!href) continue;
+
+  try {
+    console.log(link.rel, new URL(href, document.baseURI).href);
+  } catch {
+    console.warn('Invalid icon href:', href);
+  }
+}</code></pre>
+<p>El script resuelve cada <code>href</code> sin procesar con respecto a <code>document.baseURI</code>. Copia la dirección absoluta que aparece junto a una relación <code>icon</code>.</p>
+</li>
+<li><h3>3. Elige el candidato adecuado</h3>
+<p>Si aparecen varios candidatos, compara sus atributos <code>type</code> y <code>sizes</code> en Elements. Abre cada dirección absoluta en una pestaña nueva y elige el recurso que necesitas, en lugar de dar por hecho que la primera etiqueta es la correcta.</p>
+<p>Mantén <code>rel='apple-touch-icon'</code> aparte, salvo que quieras específicamente ese recurso; no es una declaración <code>rel='icon'</code>.</p>
+</li>
+<li><h3>4. Verifica la respuesta de la URL</h3>
+<p>Verifica el candidato en una terminal para que las redirecciones y los archivos que no corresponden queden visibles:</p>
+<pre><code>curl -L -o /dev/null -w '%{url_effective} | %{http_code} | %{content_type}' 'PASTE_URL'</code></pre>
+<p>Comprueba la URL final, el estado y el tipo de contenido. Un estado correcto junto con un tipo de contenido de imagen es una buena comprobación; un tipo de contenido HTML puede indicar que se está devolviendo el fallback de una SPA.</p>
+</li>
+<li><h3>5. Comprueba el fallback convencional</h3>
+<p>Si no aparece ningún enlace, ejecuta <code>new URL('/favicon.ico', location.origin).href</code> en la Console. Trata el archivo convencional de la raíz como un candidato, no como una ubicación garantizada, y verifícalo de la misma manera.</p>
+</li>
+</ol><h2>Errores habituales</h2>
+<ul>
+<li><strong>Rutas relativas:</strong> <code>/assets/icon.png</code> no es una URL completa; utiliza el valor resuelto.</li>
+<li><strong>Página incorrecta:</strong> inspecciona la URL exacta, porque las declaraciones pertenecen a cada documento.</li>
+<li><strong>Data URIs:</strong> un href <code>data:</code> no tiene una URL de archivo independiente; conserva el valor completo cuando sea necesario.</li>
+<li><strong>Redirecciones:</strong> la dirección que probaste puede diferir de la URL final que indica <code>curl</code>.</li>
+</ul>
+<p>Ahora tienes la dirección de un recurso verificado, no solo el icono que aparece en una pestaña. Para guardarlo localmente, continúa con la <a href="/blog/how-to-download-favicon.html">guía para descargar un favicon</a>. Si quieres añadirlo a tu propio sitio, consulta la <a href="/blog/favicon-link-tag.html">guía sobre la etiqueta link de HTML</a>.</p></template>
+
+        <div class="cta-box">
+            <h3 data-en="Convert the favicon you found" data-zh="转换你找到的 Favicon" data-ja="見つけた favicon を変換" data-ko="찾은 favicon 변환하기" data-es="Convierte el favicon que encontraste">Convert the favicon you found</h3>
+            <p data-en="Use Mzu favicondl to turn the source file into the formats your project needs." data-zh="使用 Mzu favicondl 将源文件转换为你项目需要的格式。" data-ja="Mzu favicondl で元のファイルをプロジェクトに必要な形式へ変換できます。" data-ko="Mzu favicondl로 원본 파일을 프로젝트에 필요한 형식으로 변환합니다." data-es="Usa Mzu favicondl para convertir el archivo original a los formatos que necesita tu proyecto.">Use Mzu favicondl to turn the source file into the formats your project needs.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

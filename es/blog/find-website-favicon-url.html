@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo encontrar la URL del favicon de un sitio web</title>
+    <meta name="description" content="Encuentra la URL del favicon con DevTools, convierte rutas relativas en absolutas y verifica redirecciones, estado y tipo de archivo con curl.">
+    <meta name="keywords" content="favicon URL, find website favicon, inspect favicon, favicon href">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/find-website-favicon-url.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/find-website-favicon-url.html">
+    <meta property="og:title" content="Cómo encontrar la URL del favicon de un sitio web">
+    <meta property="og:description" content="Encuentra la URL del favicon con DevTools, convierte rutas relativas en absolutas y verifica redirecciones, estado y tipo de archivo con curl.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Cómo encontrar la URL del favicon de un sitio web">
+    <meta name="twitter:description" content="Encuentra la URL del favicon con DevTools, convierte rutas relativas en absolutas y verifica redirecciones, estado y tipo de archivo con curl.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cómo encontrar la URL del favicon de un sitio web",
+  "description": "Encuentra la URL del favicon con DevTools, convierte rutas relativas en absolutas y verifica redirecciones, estado y tipo de archivo con curl.",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/find-website-favicon-url.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/find-website-favicon-url.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Cómo encontrar la URL del favicon de un sitio web</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-10</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Cómo encontrar la URL del favicon de un sitio web</h1>
+        </header>
+
+        <div class="article-body"><p>Si una página muestra el icono correcto en la pestaña, pero necesitas la dirección real del recurso, adivinar que está en <code>/favicon.ico</code> puede llevarte a un 404. Aquí te explico cómo encontrar la URL del favicon de un sitio web a partir del propio marcado de la página y cómo verificar la dirección en lugar de confiar en un nombre de archivo.</p>
+<h2>Requisitos previos</h2>
+<p>Necesitas un navegador de escritorio con DevTools. Una terminal con <code>curl</code> es opcional, pero resulta útil cuando una URL redirige o devuelve un archivo incorrecto.</p>
+<h2>Cómo encontrar la URL del favicon de un sitio web</h2>
+<ol>
+<li><h3>1. Inspecciona la declaración de la página</h3>
+<p>Abre la página exacta cuyo icono necesitas, no la página de inicio por defecto; los enlaces de icono pueden variar de una página a otra. En DevTools, selecciona <strong>Elements</strong> o <strong>Inspector</strong>, pulsa Ctrl+F (Command+F en macOS) y busca <code>rel=icon</code>.</p>
+<p>El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">estándar HTML</a> define <code>rel='icon'</code> como una relación de enlace de icono. Una declaración puede tener este aspecto:</p>
+<pre><code>&amp;lt;link rel='icon' href='/assets/favicon.svg'&amp;gt;</code></pre>
+</li>
+<li><h3>2. Resuelve todos los enlaces de icono</h3>
+<p>Abre la Console de DevTools y pega este script:</p>
+<pre><code>const links = [...document.querySelectorAll('link[rel~=icon]')];
+
+for (const link of links) {
+  const href = link.getAttribute('href');
+  if (!href) continue;
+
+  try {
+    console.log(link.rel, new URL(href, document.baseURI).href);
+  } catch {
+    console.warn('Invalid icon href:', href);
+  }
+}</code></pre>
+<p>El script resuelve cada <code>href</code> sin procesar con respecto a <code>document.baseURI</code>. Copia la dirección absoluta que aparece junto a una relación <code>icon</code>.</p>
+</li>
+<li><h3>3. Elige el candidato adecuado</h3>
+<p>Si aparecen varios candidatos, compara sus atributos <code>type</code> y <code>sizes</code> en Elements. Abre cada dirección absoluta en una pestaña nueva y elige el recurso que necesitas, en lugar de dar por hecho que la primera etiqueta es la correcta.</p>
+<p>Mantén <code>rel='apple-touch-icon'</code> aparte, salvo que quieras específicamente ese recurso; no es una declaración <code>rel='icon'</code>.</p>
+</li>
+<li><h3>4. Verifica la respuesta de la URL</h3>
+<p>Verifica el candidato en una terminal para que las redirecciones y los archivos que no corresponden queden visibles:</p>
+<pre><code>curl -L -o /dev/null -w '%{url_effective} | %{http_code} | %{content_type}' 'PASTE_URL'</code></pre>
+<p>Comprueba la URL final, el estado y el tipo de contenido. Un estado correcto junto con un tipo de contenido de imagen es una buena comprobación; un tipo de contenido HTML puede indicar que se está devolviendo el fallback de una SPA.</p>
+</li>
+<li><h3>5. Comprueba el fallback convencional</h3>
+<p>Si no aparece ningún enlace, ejecuta <code>new URL('/favicon.ico', location.origin).href</code> en la Console. Trata el archivo convencional de la raíz como un candidato, no como una ubicación garantizada, y verifícalo de la misma manera.</p>
+</li>
+</ol><h2>Errores habituales</h2>
+<ul>
+<li><strong>Rutas relativas:</strong> <code>/assets/icon.png</code> no es una URL completa; utiliza el valor resuelto.</li>
+<li><strong>Página incorrecta:</strong> inspecciona la URL exacta, porque las declaraciones pertenecen a cada documento.</li>
+<li><strong>Data URIs:</strong> un href <code>data:</code> no tiene una URL de archivo independiente; conserva el valor completo cuando sea necesario.</li>
+<li><strong>Redirecciones:</strong> la dirección que probaste puede diferir de la URL final que indica <code>curl</code>.</li>
+</ul>
+<p>Ahora tienes la dirección de un recurso verificado, no solo el icono que aparece en una pestaña. Para guardarlo localmente, continúa con la <a href="/es/blog/how-to-download-favicon.html">guía para descargar un favicon</a>. Si quieres añadirlo a tu propio sitio, consulta la <a href="/es/blog/favicon-link-tag.html">guía sobre la etiqueta link de HTML</a>.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>Convierte el favicon que encontraste</h3>
+            <p>Usa Mzu favicondl para convertir el archivo original a los formatos que necesita tu proyecto.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>如何找到网站 Favicon URL：从源码定位图标地址</title>
+    <meta name="description" content="通过浏览器开发者工具查找页面声明的 favicon 地址，解析相对路径，并用 curl 验证重定向、状态码和文件类型。">
+    <meta name="keywords" content="favicon URL, find website favicon, inspect favicon, favicon href">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/find-website-favicon-url.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/find-website-favicon-url.html">
+    <meta property="og:title" content="如何找到网站 Favicon URL：从源码定位图标地址">
+    <meta property="og:description" content="通过浏览器开发者工具查找页面声明的 favicon 地址，解析相对路径，并用 curl 验证重定向、状态码和文件类型。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="如何找到网站 Favicon URL：从源码定位图标地址">
+    <meta name="twitter:description" content="通过浏览器开发者工具查找页面声明的 favicon 地址，解析相对路径，并用 curl 验证重定向、状态码和文件类型。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "如何找到网站 Favicon URL：从源码定位图标地址",
+  "description": "通过浏览器开发者工具查找页面声明的 favicon 地址，解析相对路径，并用 curl 验证重定向、状态码和文件类型。",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/find-website-favicon-url.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/find-website-favicon-url.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">如何找到网站 Favicon URL：从源码定位图标地址</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-10</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">如何找到网站 Favicon URL：从源码定位图标地址</h1>
+        </header>
+
+        <div class="article-body"><p>如果页面显示了正确的标签页图标，但你需要的是实际资源地址，直接猜 <code>/favicon.ico</code> 可能会得到一个 404。下面先从页面自身的标记中找到网站 favicon URL，再验证这个地址，而不是盲信文件名。</p>
+<h2>前置条件</h2>
+<p>你需要一个带 DevTools 的桌面浏览器。终端中的 <code>curl</code> 是可选的，但当 URL 发生重定向或返回错误文件时，它会很有用。</p>
+<h2>如何找到网站 favicon URL</h2>
+<ol>
+<li><h3>1. 检查页面声明</h3>
+<p>打开你需要图标的那个具体页面，不要默认打开首页；图标链接可能因页面而异。在 DevTools 中选择 <strong>Elements</strong> 或 <strong>Inspector</strong>，按 Ctrl+F（macOS 上按 Command+F），搜索 <code>rel=icon</code>。</p>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 标准</a>将 <code>rel='icon'</code> 定义为一种图标链接关系。声明可能如下：</p>
+<pre><code>&amp;lt;link rel='icon' href='/assets/favicon.svg'&amp;gt;</code></pre>
+</li>
+<li><h3>2. 解析所有图标链接</h3>
+<p>打开 DevTools 的 Console，粘贴以下脚本：</p>
+<pre><code>const links = [...document.querySelectorAll('link[rel~=icon]')];
+
+for (const link of links) {
+  const href = link.getAttribute('href');
+  if (!href) continue;
+
+  try {
+    console.log(link.rel, new URL(href, document.baseURI).href);
+  } catch {
+    console.warn('Invalid icon href:', href);
+  }
+}</code></pre>
+<p>脚本会以 <code>document.baseURI</code> 为基准，解析每个原始 <code>href</code>。复制输出在 <code>icon</code> 关系旁边的绝对地址。</p>
+</li>
+<li><h3>3. 选择正确的候选项</h3>
+<p>如果出现多个候选项，在 Elements 中比较它们的 <code>type</code> 和 <code>sizes</code> 属性。在新标签页中打开每个绝对地址，然后选择你需要的资源，不要假定第一个标签就是正确的。</p>
+<p>将 <code>rel='apple-touch-icon'</code> 单独处理，除非你明确需要该资源；它不是 <code>rel='icon'</code> 声明。</p>
+</li>
+<li><h3>4. 验证 URL 响应</h3>
+<p>在终端中验证候选项，这样就能看到重定向和错误文件：</p>
+<pre><code>curl -L -o /dev/null -w '%{url_effective} | %{http_code} | %{content_type}' 'PASTE_URL'</code></pre>
+<p>检查最终 URL、状态码和 content type。状态码成功且 content type 为图片，是一个不错的检查结果；content type 为 HTML 则可能意味着返回了 SPA fallback。</p>
+</li>
+<li><h3>5. 检查约定俗成的 fallback</h3>
+<p>如果没有出现任何 link，在 Console 中运行 <code>new URL('/favicon.ico', location.origin).href</code>。把这个惯用的根目录文件当作候选项，而不是必然存在的位置，并按同样的方式验证。</p>
+</li>
+</ol><h2>常见误区</h2>
+<ul>
+<li><strong>相对路径：</strong><code>/assets/icon.png</code> 不是完整的 URL，应使用解析后的地址。</li>
+<li><strong>检查了错误的页面：</strong>请确认你检查的是准确的 URL，因为图标声明属于各个文档。</li>
+<li><strong>Data URI：</strong>以 <code>data:</code> 开头的 href 没有单独的文件 URL；需要使用时应保留完整值。</li>
+<li><strong>重定向：</strong>你测试的地址可能与 <code>curl</code> 报告的最终 URL 不同。</li>
+</ul>
+<p>现在你拿到的是经过验证的资源地址，而不只是浏览器标签页中显示的图标。要把它保存到本地，请继续阅读 <a href="/zh/blog/how-to-download-favicon.html">favicon 下载指南</a>。如果要为自己的网站添加图标，请参考 <a href="/zh/blog/favicon-link-tag.html">HTML link 标签指南</a>。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>转换你找到的 Favicon</h3>
+            <p>使用 Mzu favicondl 将源文件转换为你项目需要的格式。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="ko"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹사이트 Favicon URL을 5단계로 찾는 방법</title>
+    <meta name="description" content="브라우저 개발자 도구로 페이지가 선언한 favicon URL을 찾고, 상대 경로를 절대 URL로 바꾼 뒤 curl로 응답까지 확인합니다.">
+    <meta name="keywords" content="favicon URL, find website favicon, inspect favicon, favicon href">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ko/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/find-website-favicon-url.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/find-website-favicon-url.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ko/blog/find-website-favicon-url.html">
+    <meta property="og:title" content="웹사이트 Favicon URL을 5단계로 찾는 방법">
+    <meta property="og:description" content="브라우저 개발자 도구로 페이지가 선언한 favicon URL을 찾고, 상대 경로를 절대 URL로 바꾼 뒤 curl로 응답까지 확인합니다.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="웹사이트 Favicon URL을 5단계로 찾는 방법">
+    <meta name="twitter:description" content="브라우저 개발자 도구로 페이지가 선언한 favicon URL을 찾고, 상대 경로를 절대 URL로 바꾼 뒤 curl로 응답까지 확인합니다.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "웹사이트 Favicon URL을 5단계로 찾는 방법",
+  "description": "브라우저 개발자 도구로 페이지가 선언한 favicon URL을 찾고, 상대 경로를 절대 URL로 바꾼 뒤 curl로 응답까지 확인합니다.",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ko/blog/find-website-favicon-url.html",
+  "inLanguage": "ko"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ko/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ko/documentation.html" class="nav-link">문서</a>
+                <a href="/ko/tools.html" class="nav-link">도구</a>
+                <a href="/ko/blog/" class="nav-link">블로그</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/find-website-favicon-url.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/find-website-favicon-url.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ko/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ko/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">웹사이트 Favicon URL을 5단계로 찾는 방법</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-10</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">웹사이트 Favicon URL을 5단계로 찾는 방법</h1>
+        </header>
+
+        <div class="article-body"><p>탭 아이콘은 정상적으로 표시되지만 실제 에셋 주소가 필요한 경우, <code>/favicon.ico</code>를 추측했다가 404 응답을 받을 수 있습니다. 페이지의 마크업에서 웹사이트 favicon URL을 찾은 뒤, 파일명만 믿지 말고 주소까지 검증하는 방법을 알아보겠습니다.</p>
+<h2>사전 준비</h2>
+<p>DevTools를 사용할 수 있는 데스크톱 브라우저가 필요합니다. <code>curl</code>이 설치된 터미널은 필수는 아니지만, URL이 리디렉션되거나 예상과 다른 파일을 반환할 때 유용합니다.</p>
+<h2>웹사이트 favicon URL 찾는 방법</h2>
+<ol>
+<li><h3>1. 페이지의 선언 확인하기</h3>
+<p>홈페이지로 자동 이동하지 말고 아이콘이 필요한 정확한 페이지를 엽니다. 아이콘 링크는 페이지마다 다를 수 있습니다. DevTools에서 <strong>Elements</strong> 또는 <strong>Inspector</strong>를 선택한 다음 Ctrl+F(macOS에서는 Command+F)를 누르고 <code>rel=icon</code>을 검색합니다.</p>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 표준</a>은 <code>rel='icon'</code>을 아이콘 링크 관계로 정의합니다. 선언은 다음과 같은 형태일 수 있습니다.</p>
+<pre><code>&amp;lt;link rel='icon' href='/assets/favicon.svg'&amp;gt;</code></pre>
+</li>
+<li><h3>2. 모든 아이콘 링크의 절대 주소 확인하기</h3>
+<p>DevTools Console을 열고 다음 스크립트를 붙여넣습니다.</p>
+<pre><code>const links = [...document.querySelectorAll('link[rel~=icon]')];
+
+for (const link of links) {
+  const href = link.getAttribute('href');
+  if (!href) continue;
+
+  try {
+    console.log(link.rel, new URL(href, document.baseURI).href);
+  } catch {
+    console.warn('Invalid icon href:', href);
+  }
+}</code></pre>
+<p>이 스크립트는 각 원본 <code>href</code>를 <code>document.baseURI</code>를 기준으로 해석합니다. <code>icon</code> 관계와 함께 출력된 절대 주소를 복사합니다.</p>
+</li>
+<li><h3>3. 올바른 후보 선택하기</h3>
+<p>후보가 여러 개라면 Elements에서 각 링크의 <code>type</code>과 <code>sizes</code> 속성을 비교합니다. 각 절대 주소를 새 탭에서 열어 보고, 첫 번째 태그가 올바른 후보라고 가정하지 말고 필요한 에셋을 선택합니다.</p>
+<p>해당 에셋을 특별히 원하는 경우가 아니라면 <code>rel='apple-touch-icon'</code>은 별도로 구분합니다. 이는 <code>rel='icon'</code> 선언이 아닙니다.</p>
+</li>
+<li><h3>4. URL 응답 검증하기</h3>
+<p>리디렉션과 엉뚱한 파일을 확인할 수 있도록 터미널에서 후보 URL을 검증합니다.</p>
+<pre><code>curl -L -o /dev/null -w '%{url_effective} | %{http_code} | %{content_type}' 'PASTE_URL'</code></pre>
+<p>최종 URL, 상태 코드, content type을 확인합니다. 성공 상태 코드와 이미지 content type이 함께 나오면 좋은 검증 결과지만, HTML content type이 나온다면 SPA의 fallback 응답일 수 있습니다.</p>
+</li>
+<li><h3>5. 관례적인 fallback 확인하기</h3>
+<p>아이콘 링크가 하나도 나타나지 않으면 Console에서 <code>new URL('/favicon.ico', location.origin).href</code>를 실행합니다. 루트에 있는 관례적인 파일은 보장된 위치가 아니라 후보로만 취급하고, 다른 후보와 같은 방식으로 검증합니다.</p>
+</li>
+</ol><h2>자주 발생하는 실수</h2>
+<ul>
+<li><strong>상대 경로:</strong> <code>/assets/icon.png</code>은 완전한 URL이 아니므로, 브라우저에서 해석된 최종 값을 사용해야 합니다.</li>
+<li><strong>잘못된 페이지:</strong> favicon 선언은 각 문서에 속하므로 정확한 URL의 페이지를 검사해야 합니다.</li>
+<li><strong>Data URI:</strong> <code>data:</code> href에는 별도의 파일 URL이 없습니다. 필요한 경우 전체 값을 그대로 유지해야 합니다.</li>
+<li><strong>리디렉션:</strong> 테스트한 주소가 <code>curl</code>이 보고한 최종 URL과 다를 수 있습니다.</li>
+</ul>
+<p>이제 탭에 표시된 아이콘만 확인한 것이 아니라 검증된 asset 주소를 확보했습니다. 로컬에 저장하려면 <a href="/ko/blog/how-to-download-favicon.html">favicon 다운로드 가이드</a>를 이어서 확인하세요. 자신의 사이트에 적용하려면 <a href="/ko/blog/favicon-link-tag.html">HTML link tag 가이드</a>를 참고하면 됩니다.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box">
+            <h3>찾은 favicon 변환하기</h3>
+            <p>Mzu favicondl로 원본 파일을 프로젝트에 필요한 형식으로 변환합니다.</p>
+            <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6">
+                <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
+                <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
+                <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
+            </div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
