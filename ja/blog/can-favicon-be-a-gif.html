@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>faviconはGIFにできる？対応状況と注意点</title>
+    <meta name="description" content="faviconにGIFを指定できますが、HTML仕様だけでアニメーション再生は保証されません。表示リスクと安全な代替形式を解説します。">
+    <meta name="keywords" content="GIF favicon, animated favicon, favicon formats, rel icon, static favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/can-favicon-be-a-gif.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/can-favicon-be-a-gif.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/can-favicon-be-a-gif.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/can-favicon-be-a-gif.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/can-favicon-be-a-gif.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/can-favicon-be-a-gif.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/can-favicon-be-a-gif.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/can-favicon-be-a-gif.html">
+    <meta property="og:title" content="faviconはGIFにできる？対応状況と注意点">
+    <meta property="og:description" content="faviconにGIFを指定できますが、HTML仕様だけでアニメーション再生は保証されません。表示リスクと安全な代替形式を解説します。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="faviconはGIFにできる？対応状況と注意点">
+    <meta name="twitter:description" content="faviconにGIFを指定できますが、HTML仕様だけでアニメーション再生は保証されません。表示リスクと安全な代替形式を解説します。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "faviconはGIFにできる？対応状況と注意点",
+  "description": "faviconにGIFを指定できますが、HTML仕様だけでアニメーション再生は保証されません。表示リスクと安全な代替形式を解説します。",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/can-favicon-be-a-gif.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/can-favicon-be-a-gif.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/can-favicon-be-a-gif.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/can-favicon-be-a-gif.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/can-favicon-be-a-gif.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/can-favicon-be-a-gif.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">faviconはGIFにできる？対応状況と注意点</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">format</span><time class="text-sm text-gray-400">2026-12-11</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">faviconはGIFにできる？対応状況と注意点</h1>
+        </header>
+
+        <div class="article-body"><p>faviconにGIFは使えるのでしょうか。ページからGIFファイルをアイコンとして指定すること自体は可能ですが、それは宣言の方法が決まるだけです。すべてのブラウザがそのファイルをデコードし、タブ上でアニメーションを再生するとは限りません。</p>
+<h2>GIFのfaviconが実際に意味すること</h2>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML標準</a>では、<code>rel='icon'</code>をページまたはサイトを表すリソースへのリンクとして定義しています。GIFアニメーションの再生を、すべてのfaviconに共通する要件としているわけではありません。</p>
+<p>faviconは、HTMLによる宣言、サーバーからの配信、ブラウザによる描画という3つの段階を経ます。リンクが正しく指定され、HTTPの<code>200</code>応答が返されただけでは、タブでアニメーションが再生されることの証明にはなりません。</p>
+<h2>GIFを標準の選択肢にするのが危険な理由</h2>
+<p>GIFはアニメーションを保持できますが、フォーマットとしての対応と、faviconとして再生できるかどうかは別の問題です。標準ではアニメーション再生が要件になっていないため、すべてのブラウザで同じ挙動になるとは期待できません。</p>
+<ul>
+<li><strong>宣言：</strong>ページがGIFをアイコンの候補として指定します。</li>
+<li><strong>配信：</strong>サーバーが要求されたGIFファイルを返します。</li>
+<li><strong>描画：</strong>ブラウザがそのリソースをどのようにデコードして表示するかを決定します。</li>
+</ul>
+<p>動きにはデザイン上のコストもあります。ループするアイコンはページの内容と注意を奪い合う可能性があります。また、GIFではCSSを使って<code>prefers-reduced-motion</code>に対応させることはできません。</p>
+<h2>GIFのfaviconを試す方法</h2>
+<p>ドキュメントのhead内でGIFを明示的に指定できます。</p>
+<pre><code>&lt;link rel='icon' href='/favicon.gif' type='image/gif'&gt;</code></pre>
+<p><code>type</code>の値は、そのリソースが<code>image/gif</code>であることを示します。ただし、これは助言的な情報であり、ブラウザにサポートを強制する命令ではありません。サーバーが正しいファイルを返し、応答ヘッダーが<code>Content-Type: image/gif</code>になっていることを確認したうえで、対象のブラウザでテストしてください。</p>
+<p>条件をそろえた実験では、最初のフレームを完成させ、判別しやすい内容にします。アニメーションが無視された場合でも、空のフレームや描きかけのフレームではなく、ブランドのアイコンとして認識できるようにするためです。</p>
+<h2>ベストプラクティス</h2><ul>
+<li>アニメーションが不要なら、安定した静的アイコンには PNG、ICO、SVG を優先しましょう。GIF を選ぶ利点はほとんどありません。</li>
+<li>GIF の画像は正方形にし、シンプルかつタブサイズでも判別できるデザインにしましょう。</li>
+<li>重要な情報を後続のアニメーションフレームだけに含めないでください。</li>
+<li>サポート対象とする各ブラウザでテストし、network response を確認してください。</li>
+<li>タブで動き続けると気が散るため、アニメーションは控えめに使いましょう。</li>
+</ul>
+<p>アニメーション向けの代替手段とトレードオフについては、<a href="/ja/blog/animated-favicon.html">animated favicon guide</a> をご覧ください。本番環境でのより包括的な設定については、<a href="/ja/blog/favicon-fallback-strategy.html">favicon fallback strategy</a> を参照してください。</p>
+<h2>実務上の結論</h2>
+<p>はい、GIF は favicon のリソースとして使用できますが、アニメーションするタブを確実に実現できる方法ではありません。ブラウザによって再生の挙動がそろわないことを許容でき、対象ブラウザで事前に確認済みの場合に限り使用しましょう。ほとんどの本番サイトでは、静的アイコンの方が安全な推奨策です。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>確実に表示されるfaviconが必要ですか？</h3>
+            <p>Mzu favicondlで明確な静的アイコンを準備し、不確かなタブアニメーションへの依存を避けましょう。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
