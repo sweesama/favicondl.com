@@ -104,7 +104,16 @@
             <p>단일 파일 HTML 대시보드나 가벼운 오프라인 도구를 만들어본 적이 있다면 외부 에셋 관리의 고충을 잘 아실 겁니다. 모든 것을 하나의 파일에 깔끔하게 묶고 싶은데, 브라우저는 아이콘이 없다며 404 에러를 뱉어내거나 탭에 빈 흰색 사각형만 보여주곤 하죠. 이 특정한 상황을 위한 가장 깔끔한 해결책이 바로 <strong>favicon base64 inline</strong> 설정입니다.</p><p>서버에 있는 외부 이미지 파일에 링크를 거는 대신, 이미지 데이터를 HTML 문자열 안에 직접 인코딩해 넣는 방식입니다. Toss나 Naver의 내부 엔지니어링 팀들도 단일 파일 진단 도구를 만들 때 이 트릭을 사용하는 것을 보았습니다. 이 방법을 사용하면 오프라인 네트워크 환경에서도 아이콘이 즉시 로드되며, 프로젝트를 완전히 독립적으로 유지할 수 있습니다.</p><h2>Favicon Base64 Inline 구현 방법</h2><p>아이콘을 인라인으로 넣는 것은 간단하지만, HTML이 비대해지는 것을 막으려면 약간의 원칙이 필요합니다. 정확한 작업 흐름은 다음과 같습니다.</p><h3>1단계: 원본 이미지를 아주 작게 유지하기</h3><p>Base64 인코딩은 원본 파일 크기를 약 33% 증가시킵니다. 512x512 크기의 거대한 PNG를 인코딩하면 HTML의 head 부분이 엄청나게 부풀어 오릅니다. 최적화된 16x16 또는 32x32 PNG를 사용하세요. 더 좋은 방법은 문자열이 훨씬 짧게 나오는 <a href="/ko/blog/svg-favicon.html">최신 SVG 파비콘</a>을 사용하는 것입니다.</p><h3>2단계: Base64 문자열 생성하기</h3><p>터미널에서 <code>base64 -i icon.png</code> (macOS/Linux) 같은 명령어를 사용하여 문자열을 생성할 수 있습니다. 시각적인 도구가 편하다면, 이미지를 Mzu favicondl에 드래그 앤 드롭하여 최적화된 복사-붙여넣기용 문자열을 바로 얻을 수 있습니다.</p><h3>3단계: HTML 코드 추가하기</h3><p>문자열을 얻었다면 link 태그의 <code>href</code> 속성에 직접 넣습니다. <code>data:image/png;base64,</code> 접두사에 주목하세요. 이것이 브라우저에게 이 거대한 텍스트 블록을 어떻게 해석할지 알려주는 역할을 합니다.</p><pre><code>&lt;link rel='icon' type='image/png' href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA...' /&gt;</code></pre><h2>언제 사용해야 (그리고 하지 말아야) 할까</h2><p>개발자들이 이 기술을 남용하는 것을 자주 봅니다. 이것은 특수한 도구이지 기본 전략이 아닙니다. 언제 배포해야 할지 알아야 합니다.</p><ul><li><strong>사용해야 할 때:</strong> 단일 파일 웹 앱, 로컬 개발자 도구, 오프라인 문서, 그리고 외부 의존성을 없애 <a href="/ko/blog/favicon-404-error.html">파비콘 404 에러</a>를 방지하고 싶은 커스텀 에러 페이지.</li><li><strong>사용하지 말아야 할 때:</strong> 일반적인 콘텐츠 웹사이트나 대규모 웹 앱. 브라우저는 외부 이미지를 완벽하게 캐시합니다. 인라인 방식을 사용하면 사용자가 페이지를 로드할 때마다 동일한 이미지 데이터를 다시 다운로드해야 하므로 성능이 저하됩니다.</li></ul><p>Base64 문자열을 짧게 유지하고, 독립형 HTML 파일에만 사용하여 깔끔한 브라우저 탭 환경을 즐겨보세요.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Base64 파비콘 즉시 생성하기</h3>
             <p>이미지를 Mzu favicondl에 드롭하고 최적화된 Base64 HTML 문자열을 몇 초 만에 얻으세요. 터미널이 필요 없습니다.</p>
             <a href="/ko/" class="cta-btn">지금 아이콘 인코딩하기 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

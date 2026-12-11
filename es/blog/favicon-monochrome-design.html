@@ -112,7 +112,16 @@
 &lt;/svg&gt;</code></pre><p>Nota lo que hicimos allí. No usamos negro puro (<code>#000000</code>) o blanco puro (<code>#ffffff</code>). El negro puro puede verse abrumadoramente duro en una pestaña gris claro, y el blanco puro puede causar un ligero efecto de resplandor en las pestañas oscuras. Suavizar el contraste ligeramente (usando <code>#111111</code> y <code>#eeeeee</code>) da como resultado una apariencia mucho más pulida y profesional.</p><h2>Manejo de navegadores heredados y requisitos específicos del SO</h2><p>Si bien los SVG dinámicos son el estándar moderno, no todas las plataformas los respetan perfectamente. Todavía necesitas respaldos (fallbacks) sólidos para entornos heredados y elementos de UI específicos del sistema operativo.</p><p>Por ejemplo, Apple históricamente ha requerido una implementación de un solo color muy específica para las pestañas fijadas (pinned tabs). Si bien el Safari moderno soporta mejor los SVG estándar, aún necesitas estructurar tu HTML correctamente para asegurarte de que tu icono monocromo sea detectado en todas partes. Puedes leer las especificaciones exactas para eso en nuestra guía sobre el <a href="/es/blog/safari-pinned-tab-icon.html">icono de pestaña fijada de Safari</a>.</p><h3>La lista de verificación monocroma</h3><p>Antes de implementar tu nuevo icono de un solo color, pásalo por esta lista de verificación:</p><ul><li><strong>Verifica el renderizado a 16px:</strong> Aleja el zoom hasta que el icono tenga exactamente 16x16 píxeles en tu pantalla. ¿Sigue siendo reconocible?</li><li><strong>Prueba ambos extremos:</strong> Coloca tu icono sobre un fondo blanco puro y un fondo negro puro. Asegúrate de que tus media queries de CSS se activen correctamente.</li><li><strong>Verifica los fallbacks:</strong> Asegúrate de haber generado un fallback estático PNG de 32x32 para los navegadores que no logran analizar los estilos SVG.</li></ul><p>Deja de pelear con la UI de tu navegador usando logos complejos y multicolores. Reduce tu marca a su silueta central, impleméntala como un SVG responsivo y usa Mzu favicondl para generar los archivos de respaldo necesarios. Tus usuarios (y sus abarrotadas barras de pestañas) te lo agradecerán.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera tu favicon monocromo perfecto</h3>
             <p>Sube tu SVG y deja que Mzu favicondl genere los archivos PNG e ICO de respaldo exactos que necesitas para una compatibilidad total.</p>
             <a href="/es/" class="cta-btn">Optimizar Favicons Gratis →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

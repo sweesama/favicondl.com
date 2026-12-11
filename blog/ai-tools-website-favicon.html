@@ -132,7 +132,16 @@
 &lt;link rel="manifest" href="/site.webmanifest"&gt;</code></pre><p>注意顺序。浏览器会读取它理解的第一条标签。把 SVG 放在最前面，现代浏览器就能立即获取最清晰的版本。PNG 则充当安全网。</p><h3>处理深色模式</h3><p>开发者和极客用户都钟爱深色模式。如果你的 favicon 是透明背景上的白色图标，在深色浏览器标签页里就会“隐身”。你需要一个能反转或改变颜色的版本。你可以通过在 SVG 内部使用 CSS 媒体查询，仅用单个 SVG 文件实现这一点。</p><p>例如，你可以在 SVG 内部定义样式块，根据用户的系统偏好切换填充颜色。这能确保你的 AI 工具无论是在凌晨三点写代码，还是在明亮的办公室里浏览，看起来都专业得体。</p><h2>2026 年最佳实践</h2><p>别再把 favicon 当作事后才想起的点缀了。它是用户收藏网站或打开新标签页时看到的第一样东西。如果它看起来坏了，用户会默认你的代码也是坏的。对于 AI 工具而言，信任和可靠性更是重中之重。</p><p>务必在多设备上测试你的 favicon。在 iPhone、Android 手机、Windows 笔记本和 Mac 上打开你的网站。检查地址栏、书签栏和新标签页的显示效果。只要在一个设备上看起来模糊，就是失败。</p><h3>需要避开的常见坑</h3><p>一个主要错误是 PNG 文件使用了透明背景。虽然 SVG 处理透明没问题，但某些旧浏览器或特定的系统集成（如 Windows 快捷方式）需要实心背景。如果你的图标是圆形的，请确保 PNG 带有与品牌匹配的实心背景色，否则浏览器可能会在周围加一个白框。</p><p>另一个问题是缓存。如果你更新了 favicon 但用户看到的还是旧的，那是因为浏览器缓存了文件。你必须清除缓存。最简单的方法是在 HTML 链接中添加版本查询字符串，例如 <code>href="/favicon.ico?v=2026"</code>。这会强制浏览器下载新文件。</p><p>如果想深入了解尺寸和格式的技术细节，请查看我们的 <a href="/blog/favicon-sizes-guide.html">Favicon Sizes Guide</a>。如果你在制作图片本身时遇到困难，我们的 <a href="/blog/make-favicon-from-image.html">How to Make a Favicon from Image</a> 指南将带你一步步完成设计流程。</p><p>你的 favicon 是品牌的微型大使。在拥挤的 AI 工具世界里，它是“被找到”和“被无视”的分水岭。别让一个模糊、平庸的图标让你失去用户。花点时间设计一个锐利、独特的形状，用 SVG 正确落地，并在所有地方进行测试。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Perfect AI Favicon Now" data-zh="立即生成您的完美 AI 图标" data-ja="完璧な AI ファビコンを今すぐ生成" data-ko="완벽한 AI 파비콘을 지금 생성하세요" data-es="Genera tu favicon de IA perfecto ahora">Generate Your Perfect AI Favicon Now</h3>
             <p data-en="Upload your logo and get optimized favicons for all devices in seconds. No design skills needed." data-zh="上传您的标志，几秒钟内即可获得适用于所有设备的优化图标。无需设计技能。" data-ja="ロゴをアップロードするだけで、すべてのデバイスに対応した最適化されたファビコンを数秒で取得できます。デザインスキルは不要です。" data-ko="로고를 업로드하면 모든 기기에 최적화된 파비콘을 몇 초 만에 얻을 수 있습니다. 디자인 기술이 필요 없습니다." data-es="Sube tu logo y obtén favicons optimizados para todos los dispositivos en segundos. No se necesitan habilidades de diseño.">Upload your logo and get optimized favicons for all devices in seconds. No design skills needed.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -142,11 +151,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

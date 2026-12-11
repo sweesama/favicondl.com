@@ -105,7 +105,16 @@
 console.log(icon);</code></pre><p>这会立刻输出解析后的绝对 URL。点击它，保存图片即可。</p><h2>复制图标时的常见陷阱</h2><p>把图标扒下来很简单，但盲目复用通常会出问题。小心以下几个坑：</p><ul><li><strong>相对路径：</strong> 如果你直接把 HTML 标签复制到本地项目中，像 <code>href='/favicon.svg'</code> 这样的路径会去你的 localhost 找文件，结果就是标签页一片空白。</li><li><strong>遗漏苹果图标：</strong> 标准的 <code>rel='icon'</code> 管不到 iOS 的主屏幕。你通常还得单独去搜刮 <code>rel='apple-touch-icon'</code>。</li><li><strong>SVG 媒体查询：</strong> 如果你复制了一个 SVG 格式的 favicon，注意它内部可能包含了针对暗黑模式的 CSS。如果你的测试环境不匹配，它可能会隐形。</li></ul><p>如果你需要手动处理好几个网站，那太浪费时间了。虽然控制台技巧偶尔用用很爽，但我开发 Mzu favicondl 就是为了自动化这个过程。它能解析目标 URL，处理所有路径，并为你打包好图标。</p><p>如果你想深入了解其他提取方法，可以看看我们关于<a href="/zh/blog/how-to-download-favicon.html">从任意网站下载 favicon</a>的指南，或者了解为什么现代网站都在使用 <a href="/zh/blog/svg-favicon.html">SVG favicon</a>。别再瞎猜 URL 了，老老实实去审查 DOM 吧。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>别再手动翻找 HTML 标签了</h3>
             <p>使用 Mzu favicondl，只需几秒钟即可瞬间提取、转换并下载任何网站的完整 favicon 资源包。</p>
             <a href="/zh/" class="cta-btn">立即提取 Favicon →</a>
@@ -115,11 +124,15 @@ console.log(icon);</code></pre><p>这会立刻输出解析后的绝对 URL。点
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

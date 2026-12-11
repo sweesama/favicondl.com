@@ -104,7 +104,16 @@
             <p>你有没有过这种经历：花了一整个下午，手动把同一个 Logo 缩放到 16x16、32x32、48x48、180x180 和 512x512，结果发现忘了生成 Apple Touch Icon？我经历过，真的痛苦。这活儿又烦又容易出错，说白了就是浪费程序员的生命。</p><p>一个 <strong>favicon 包生成器</strong> 就能搞定。你给它一张原始图片，它就能吐出你网站需要的所有图标文件——从浏览器标签页上的小 favicon，到 PWA 启动屏的大图标，全齐了。再也不用手动开 GIMP 了，也不用担心漏掉某个尺寸了。</p><h2>Favicon 包生成器到底能干啥</h2><p>你可以把它想象成你网站身份的构建工具。你丢进去一张高分辨率图片（最好是 SVG 或 512x512 的 PNG），它就能生成一整套文件：<code>favicon.ico</code>（里面嵌了多个尺寸）、<code>apple-touch-icon.png</code>、<code>icon-192.png</code>、<code>icon-512.png</code>，还有一个 <code>site.webmanifest</code> 文件。</p><p>它还会生成对应的 HTML 标签。你直接复制粘贴到你的 <code>&lt;head&gt;</code> 里就行了。就这么简单。不用手动写标签，也不用猜该用哪个 <code>rel</code> 属性。</p><h3>为什么 2026 年你还需要它</h3><p>现在的浏览器和设备对图标尺寸的要求多得离谱。Chrome 需要 192x192 和 512x512 来支持“添加到主屏幕”功能。Safari 需要 180x180 的 Apple Touch Icon。老旧的浏览器还在请求 16x16 的 <code>favicon.ico</code>。漏掉一个，你的网站在某个地方就会显得不对劲。</p><p>比如 GitHub，他们提供的 <strong>favicon 包</strong> 里至少包含了 6 个不同的图标文件。他们可不会手动去缩放每一个。你也不应该这么做。</p><h2>用 Mzu favicondl 的包生成器快速上手</h2><p>Mzu favicondl 不只是一个下载器——它也是个很靠谱的 favicon 包生成器。下面是我现在每个项目都会用的工作流：</p><ol><li>上传一张高分辨率源图（SVG 或 512x512 PNG 效果最好）。</li><li>选择输出格式：ICO、PNG 和 Web Manifest。</li><li>点击生成。工具会创建所有需要的尺寸，并打包成一个 ZIP 文件。</li><li>把生成的 HTML 片段复制到你网站的 <code>&lt;head&gt;</code> 里。</li></ol><p>整个过程最多三分钟。对比一下你在图片编辑器里花掉的 20 分钟，这笔账太划算了。</p><h3>挑选生成器时要注意的关键功能</h3><p>不是所有生成器都一样好。下面这些特点能区分出好工具和一般工具：</p><ul><li><strong>多分辨率 ICO 支持</strong>：<code>favicon.ico</code> 文件必须包含 16x16、32x32 和 48x48 的帧。有些工具只生成单尺寸的 ICO，在高 DPI 屏幕上会显得模糊。</li><li><strong>Web Manifest 生成</strong>：一个好的生成器会创建一个 <code>site.webmanifest</code> 文件，里面路径和尺寸都正确。这对 PWA 来说是必须的。</li><li><strong>Apple Touch Icon</strong>：必须输出 180x180 的 PNG。有些工具会跳过这个，然后你的网站在 iPhone 上看起来就是一个普通的白色方块。</li><li><strong>深色模式变体</strong>：最好的生成器现在支持为深色模式单独创建一个 SVG。这是 2026 年的最佳实践——详情请查看我们的 <a href="/zh/blog/favicon-dark-mode.html">favicon 深色模式指南</a>。</li></ul><h3>专业建议：从 SVG 开始</h3><p>如果可以的话，尽量用 SVG 作为源图。矢量图标可以完美缩放到任何尺寸，不会出现像素化。512x512 的 PNG 也行，但 SVG 能在 16x16 这个最难搞的尺寸上给你清晰的结果。</p><p>我是吃过亏才学到的。我的第一个项目用了 256x256 的 PNG 作为源图，结果 16x16 的输出糊成一团。换成 SVG 后，问题全解决了。</p><h2>真实案例：Stripe 是怎么做的</h2><p>Stripe 的 favicon 包堪称教科书级别。他们提供了多分辨率 ICO、Apple Touch Icon 和 Web Manifest。他们的浏览器标签图标一眼就能认出来——一个简单、高对比度的 'S'，在 16x16 时清晰，缩放到 512x512 也很漂亮。</p><p>他们不是靠手动缩放做到的。他们用了生成器，测试了输出，然后迭代优化。用 Mzu favicondl，你也能做到同样的事。</p><h2>要避免的常见坑</h2><p>就算用了生成器，你还是可能搞砸。下面是我最常看到的错误：</p><ul><li><strong>用低分辨率源图</strong>：一张 48x48 的源图永远不可能生成好的 512x512 图标。至少要用 512x512 或 SVG 起步。</li><li><strong>忘了 manifest 文件</strong>：没有 <code>site.webmanifest</code>，Android 用户就无法在主屏幕上看到你的图标。生成器应该自动创建这个文件。</li><li><strong>跳过 Apple Touch Icon</strong>：iOS 上的 Safari 会忽略 <code>favicon.ico</code>。如果你不包含 180x180 的 PNG，你的网站在 iPhone 上会显得很不专业。</li></ul><p>想了解你的 favicon 包应该包含哪些内容，可以阅读我们的 <a href="/zh/blog/favicon-best-practices.html">favicon 最佳实践指南</a>。</p><h2>总结</h2><p>Favicon 包生成器不是奢侈品——对于任何正经的 Web 项目来说，它是必需品。它能节省时间，消除错误，还能确保你的品牌在所有设备和浏览器上看起来都一致。</p><p>别再手动缩放图标了。用个生成器，测试一下输出，然后去忙你项目里真正重要的事情吧。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成您的 Favicon 包</h3>
             <p>上传一张图片，即可获得所有必需的 favicon 尺寸，包括 ICO、PNG 和 Web Manifest。免费且快速。</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

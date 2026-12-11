@@ -122,7 +122,16 @@ export const metadata = {
 };</code></pre><p>Next.js inyecta automáticamente estas etiquetas específicas para cualquier ruta bajo <code>/dashboard</code>, anulando los iconos globales definidos en tu diseño raíz. Esta es la forma más limpia de manejar múltiples favicons en diferentes páginas en una aplicación React.</p><h2>Errores comunes a evitar</h2><ul><li><strong>La caché agresiva del navegador:</strong> Despliegas tus nuevos iconos específicos por página, pero Chrome muestra obstinadamente el viejo logo global. Los navegadores almacenan los favicons en caché de forma agresiva. Para solucionar esto durante el desarrollo, añade una cadena de consulta a las rutas de tus iconos (ej. <code>href='/icons/dashboard/icon.svg?v=2'</code>). Si sigues atascado, lee nuestra guía sobre cómo forzar la <a href="/es/blog/favicon-cache-clear.html">limpieza de caché del favicon</a>.</li><li><strong>El conflicto del Web App Manifest:</strong> Tu archivo <code>site.webmanifest</code> define el icono usado cuando un usuario instala tu sitio como una Progressive Web App (PWA). A diferencia de las etiquetas HTML, el manifiesto suele ser global. Si un usuario instala tu panel, Android podría seguir usando el icono de marketing definido en el manifiesto raíz. Sirve un manifiesto dinámico basado en la ruta, o usa una etiqueta <code>&lt;link rel='manifest' href='/dashboard.webmanifest'&gt;</code> distinta para la sección de tu app.</li><li><strong>Complicar en exceso con JavaScript:</strong> Veo a desarrolladores escribiendo complejos hooks <code>useEffect</code> de React para manipular el DOM e intercambiar iconos en los cambios de ruta. No hagas esto a menos que estés construyendo insignias de notificación en tiempo real. Para iconos estáticos basados en rutas, confía en la API de metadatos nativa de tu framework o en el HTML renderizado en el servidor. Es más rápido, más confiable y no causa parpadeos visuales cuando se carga la página.</li></ul><p>Configurar iconos distintos por página toma unos diez minutos de configuración, pero le ahorra a tus usuarios horas de frustración buscando pestañas a lo largo de la vida útil de tu aplicación. Genera tus conjuntos de iconos específicos con Mzu favicondl, organiza tus carpetas y deja que tu HTML haga el trabajo pesado.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera múltiples conjuntos de iconos en segundos</h3>
             <p>Deja de redimensionar imágenes manualmente. Usa Mzu favicondl para generar iconos SVG, PNG y Apple Touch perfectos para cada ruta de tu app.</p>
             <a href="/es/" class="cta-btn">Crea tus iconos gratis →</a>
@@ -132,11 +141,15 @@ export const metadata = {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

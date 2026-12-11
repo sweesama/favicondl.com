@@ -108,7 +108,16 @@
 &lt;link rel='icon' href='/assets/favicon.ico'&gt;</code></pre><p>先頭のスラッシュ（<code>/</code>）を付けることで、ユーザーがトップページにいようと、ブログの深層ページにいようと、ブラウザは必ず<code>https://yoursite.com/assets/favicon.ico</code>を参照してくれます。（念のため補足しておくと、このスラッシュ一つ抜けのせいで、2026年になっても数え切れないほどの開発時間が無駄になっています。）</p><h2>そもそもなぜファイルパスが壊れるのか</h2><p>パス解決は魔法ではありません。厳密な文字列のパース処理です。<code>/blog/post-1/</code>というURLのページで<code>href='images/icon.png'</code>という指定を見つけると、ブラウザはそれを<code>/blog/post-1/images/icon.png</code>と解釈します。imagesディレクトリがルートにあるなら、このリクエストは失敗するでしょう。</p><h3>静的ビルドの罠</h3><p>Next.jsやViteのようなモダンなフレームワークを使っている場合、ビルド結果がローカルの開発環境と一致するとは限りません。フレームワークはアセットを<code>/dist/</code>や<code>/_next/static/</code>にコンパイルすることがあります。ルートに配置されることを前提にパスを手動でハードコードしていると、本番ビルドでパスが壊れます。</p><h3>Linuxサーバーでの大文字小文字問題</h3><p>macOSやWindowsのファイルシステムは大文字小文字を区別しませんが、Linuxは厳密に区別します。ローカルで<code>Favicon.ico</code>というファイル名で作業し、Ubuntuサーバーにデプロイして<code>favicon.ico</code>としてリクエストすると404になります。これは現場で毎日のように見かけるトラブルです。ファイル名は常に小文字に統一しましょう。</p><h3>MIME Typeの設定漏れ</h3><p>パスが正しくても、サーバーがファイルを正しく配信できていないケースがあります。<code>.ico</code>ファイルには適切なMIME Typeが必要です。サーバーが<code>text/plain</code>として送信してしまうと、ブラウザはそれを拒否します。NginxやApacheの設定で、<code>.ico</code>に対して<code>image/x-icon</code>が指定されているか確認してください。</p><h2>大手ブランドはどう対応しているか</h2><p>例えば、はてなブログやZennのような国内の大手サービスでも、faviconはルートからの絶対パスで配信されています。ユーザーが<code>/articles/tech/how-to-xxx</code>のような深い階層のページに直接ランディングすることを前提に、<code>href='/favicon.ico'</code>のように指定することで、常にファイルを見つけられるようにしています。また、アイコンを更新する際はクエリパラメータでキャッシュバスティングを行い、ユーザーに古いロゴが表示されないように工夫しています。</p><h2>2026年に向けた予防策</h2><p>ファイルの場所を推測するのはやめましょう。以下のルールでfaviconのワークフローを標準化してください：</p><ul><li><strong>ルート相対パスを必ず使う：</strong> <code>href</code>の先頭にスラッシュを付けましょう。</li><li><strong>ファイル名は小文字で統一：</strong> ローカル環境が大文字小文字を区別しなくても、サーバーは区別すると考えておきましょう。</li><li><strong>ビルド結果を確認する：</strong> ビルド後に<code>dist</code>フォルダを確認し、HTMLが指し示す場所にファイルが実際に存在するかチェックしましょう。</li><li><strong>深層ページでテストする：</strong> トップページだけでなく、ネストされたページを開いてパスが正しく解決されるか確認しましょう。</li></ul><p>サイトの移行やリストラクチャリングを行う際、パスエラーはほぼ確実に発生します。<a href="/ja/blog/favicon-migration-checklist.html">favicon移行チェックリスト</a>に従って、ユーザーが気づく前に壊れたリンクを発見しましょう。アイコンが全く読み込まれない原因についてさらに詳しく知りたい場合は、<a href="/ja/blog/favicon-404-error.html">favicon 404エラーの修正ガイド</a>を参照してください。</p><p>パスエラーは地味ですが、必ず直面する問題です。スラッシュを確認し、大文字小文字を揃え、ビルド結果を検証する。これらを徹底すれば、何時間もかけて作ったアイコンがブラウザのタブにちゃんと表示されるようになります。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Favicon のパスを数秒で確認</h3>
             <p>アイコンが読み込まれているか推測するのはやめましょう。Mzu favicondl を使ってサイトの favicon 実装を確認し、壊れたパスを即座に見つけましょう。</p>
             <a href="/ja/" class="cta-btn">Favicon を確認 →</a>
@@ -118,11 +127,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -116,7 +116,16 @@
 &lt;meta name="msapplication-TileImage" content="/mstile-144x144.png"&gt;</code></pre><p>请注意，这里的 <code>TileImage</code> 通常指向一个 144x144 像素的图标。Mzu favicondl 也会为您生成这个尺寸，以防万一。</p><h2>步骤 6：测试您的 Windows 磁贴图标</h2><p>完成所有实现后，是时候进行测试了。清除您的浏览器缓存（尤其是 Edge/IE），然后尝试将您的网站固定到“开始”菜单或任务栏。（遇到问题？我们关于<a href="/zh/blog/favicon-cache-clear.html">如何强制清除 Favicon 缓存</a>的指南可能会有所帮助。）</p><p>检查不同的磁贴尺寸，确保所有图标都正确显示，并且您选择的 <code>TileColor</code> 看起来不错。</p><h2>要避免的常见陷阱</h2><ul><li><strong>路径不正确：</strong> 仔细检查 <code>browserconfig.xml</code>（或 meta 标签）中的 <code>src</code> 属性是否指向正确的图像位置。从根目录开始的相对路径通常是最安全的。</li><li><strong>缺少尺寸：</strong> 如果您只提供一两个尺寸，Windows 可能会拉伸或像素化您的图标以适应其他磁贴尺寸。始终提供所有推荐的尺寸。</li><li><strong>磁贴上的透明背景：</strong> 虽然对于标准 Favicon 来说很棒，但 Windows 磁贴上的透明背景通常会默认为黑色、白色或系统定义的颜色，这可能会与您品牌的 <code>TileColor</code> 冲突。对于 Windows 磁贴，请考虑使用带有纯色背景的图像。</li><li><strong>缓存问题：</strong> Windows 和浏览器会积极缓存这些图标。如果您更新了图标，可能需要清除缓存，取消固定，然后重新固定网站才能看到更改。</li></ul><p>正确设置您的 <strong>Windows 磁贴图标 Favicon</strong> 是一个细节，但它在感知到的专业性和用户体验方面会产生巨大影响。它关乎在所有平台上提供一致的品牌体验，让您的网站在用户的设备上感觉更像一个一流的应用程序。不要让您的 Windows 用户只看到一个通用的、没有品牌标识的图标；给他们应得的精致体验。（有关完整概述，请查看我们<a href="/zh/blog/favicon-best-practices.html">2026 年的 Favicon 最佳实践</a>。）</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>需要生成所有 Favicon 吗？</h3>
             <p>Mzu favicondl 可在几秒钟内为包括 Windows 磁贴、Apple Touch Icons 和标准浏览器 Favicon 在内的所有设备创建完美的 Favicon。</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -126,11 +135,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

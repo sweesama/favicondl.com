@@ -128,7 +128,16 @@
 }</code></pre><p>표준 아이콘과 maskable 아이콘을 모두 제공함으로써, 사용자의 UI 설정에 관계없이 OS가 당신의 브랜드를 완벽하게 표시할 수 있는 유연성을 부여하게 됩니다. (프로 팁: 실제로는 <code>"purpose": "any maskable"</code>을 사용하여 둘을 결합할 수도 있지만, 저희는 패딩을 더 잘 제어하기 위해 파일을 분리하는 것을 선호합니다).</p><h2>3단계: HTML에서 매니페스트 링크하기</h2><p>JSON 파일과 이미지가 준비되면, 브라우저에 그것들을 어디서 찾을 수 있는지 알려줘야 합니다. HTML 문서의 <code>&lt;head&gt;</code>에 다음 줄을 추가하세요.</p><pre><code>&lt;link rel="manifest" href="/manifest.json"&gt;</code></pre><p>잠깐, 이게 다인가요? 그렇지는 않습니다. 매니페스트가 Android와 PWA를 처리하는 동안, Safari를 위해서는 여전히 <code>apple-touch-icon</code>이 필요합니다. 해당 특정 요구 사항에 대한 심층적인 내용은 <a href="/ko/blog/apple-touch-icon-guide.html">Apple Touch Icon 완벽 설정 가이드</a>를 확인하세요. 두 시스템은 함께 작동하여 전체 모바일 시장을 커버합니다.</p><h2>4단계: 테스트 및 검증</h2><p>코드가 깔끔해 보인다고 해서 작동한다고 가정하지 마세요. Chrome에서 사이트를 열고 F12를 눌러 개발자 도구를 연 다음, <strong>Application</strong> 탭으로 이동하세요. 왼쪽 사이드바에서 <strong>Manifest</strong>를 클릭하세요. Chrome은 매니페스트를 찾았는지, 아이콘 크기가 올바른지 알려주고, 심지어 maskable 아이콘의 안전 영역 미리보기도 보여줄 것입니다.</p><table><thead><tr><th>아이콘 크기</th><th>주요 사용 사례</th><th>필수 여부</th></tr></thead><tbody><tr><td>192x192</td><td>Android 홈 화면 아이콘</td><td>예</td></tr><tr><td>512x512</td><td>PWA 스플래시 화면</td><td>예</td></tr><tr><td>모든 크기 (SVG)</td><td>확장 가능한 UI 요소</td><td>권장</td></tr></tbody></table><h2>피해야 할 일반적인 함정</h2><p>Mzu favicondl에서 우리가 가장 자주 보는 문제 중 하나는 <strong>캐싱 문제</strong>입니다. 브라우저는 <code>manifest.json</code> 파일을 믿을 수 없을 정도로 공격적으로 캐싱합니다. 아이콘을 업데이트했지만 파일 이름이나 매니페스트 내용을 변경하지 않으면, 사용자들은 몇 주 동안 업데이트를 보지 못할 수도 있습니다. 브랜드 리프레시를 적용할 때는 항상 버전 관리(예: <code>icon-192x192.png?v=2</code>)를 사용하세요.</p><p>또 다른 실수는 <code>theme_color</code>를 소홀히 하는 것입니다. 이 속성은 매니페스트에만 영향을 미치는 것이 아니라, 모바일 브라우저에 주소 표시줄과 시스템 상태 표시줄을 어떤 색으로 칠할지 알려줍니다. 아이콘이 진한 파란색인데 <code>theme_color</code>가 흰색이라면, 홈 화면에서 앱으로의 전환이 어색하고 세련되지 않게 느껴질 것입니다.</p><p>마지막으로, 경로가 올바른지 확인하세요. 매니페스트 파일의 상대 경로는 HTML 페이지가 아닌 <strong>매니페스트 파일의 위치</strong>를 기준으로 합니다. 특히 깊은 URL 구조를 가진 사이트에서는 혼동을 피하기 위해 항상 루트 상대 경로(<code>/</code>로 시작)를 사용하는 것을 권장합니다.</p><p>Web App Manifest favicon을 설정하는 것은 루트에 <code>favicon.ico</code> 파일을 던져 넣던 옛날에 비하면 추가적인 숙제처럼 느껴질 수 있습니다. 하지만 그 보상은 세계에서 가장 인기 있는 모바일 운영 체제에서 전문적이고 네이티브 앱처럼 느껴지는 존재감을 얻는 것입니다. 10분만 투자해서 제대로 설정하세요. 사용자들은 왜 당신의 사이트가 경쟁사보다 훨씬 좋아 보이는지 정확히 집어내지는 못하더라도 그 차이를 알아차릴 것입니다.</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Ready to Generate Your Manifest Icons?</h3>
             <p>Create perfect 192x192 and 512x512 icons for your manifest in seconds with Mzu favicondl.</p>
             <a href="/ko/" class="cta-btn">Generate Icons Now →</a>
@@ -138,11 +147,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

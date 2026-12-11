@@ -186,7 +186,16 @@ urlpatterns = [
 ]</code></pre><p>这告诉 Django：“每当有人请求 /favicon.ico 时，直接将他们指向静态文件位置。”这很干净、高效，并能立即停止终端报错。</p><h3>常见陷阱与生产环境建议</h3><p>一个常见的头疼问题是<strong>图标在更改后没有更新</strong>。浏览器对这些图标的缓存非常激进。如果你发现自己一直看到旧图标，可能需要执行 <a href="/blog/favicon-cache-clear.html">favicon 缓存清理</a> 或者在静态 URL 后面添加版本字符串，如 <code>?v=2</code>。</p><p>如果你在生产环境中使用 WhiteNoise 提供静态文件，请确保 <code>STATIC_ROOT</code> 配置正确，并且已经运行了 <code>python manage.py collectstatic</code>。否则，<code>RedirectView</code> 将指向服务器上不存在的文件，你又会回到 404 错误的起点。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Django Favicon Package" data-zh="生成你的 Django 图标包" data-ja="Django 用ファビコンパッケージを生成" data-ko="Django 파비콘 패키지 생성하기" data-es="Genera tu paquete de favicon para Django">Generate Your Django Favicon Package</h3>
             <p data-en="Don't settle for a blurry icon. Use Mzu favicondl to create high-quality SVG and ICO files for your Django project in seconds." data-zh="不要满足于模糊的图标。使用 Mzu favicondl 为你的 Django 项目在几秒钟内创建高质量的 SVG 和 ICO 文件。" data-ja="ぼやけたアイコンで妥協しないでください。Mzu favicondl を使えば、Django プロジェクト用の高品質な SVG および ICO ファイルを数秒で作成できます。" data-ko="흐릿한 아이콘에 만족하지 마세요. Mzu favicondl을 사용하여 Django 프로젝트를 위한 고품질 SVG 및 ICO 파일을 몇 초 만에 만들어보세요." data-es="No te conformes con un icono borroso. Usa Mzu favicondl para crear archivos SVG e ICO de alta calidad para tu proyecto Django en segundos.">Don't settle for a blurry icon. Use Mzu favicondl to create high-quality SVG and ICO files for your Django project in seconds.</p>
             <a href="/" class="cta-btn" data-en="Start Generating →" data-zh="开始生成 →" data-ja="生成を開始する →" data-ko="생성 시작하기 →" data-es="Empezar a generar →">Start Generating →</a>
@@ -196,11 +205,15 @@ urlpatterns = [
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -106,7 +106,16 @@
 &lt;link rel='manifest' href='/manifest.webmanifest'&gt;</code></pre><p>이게 전부입니다. 단 세 줄의 코드입니다. SVG는 모든 최신 데스크톱 브라우저를 처리하며 품질 저하 없이 무한대로 확장됩니다. Apple Touch Icon(180x180 PNG여야 함)은 iOS 홈 화면을 처리합니다. manifest 파일은 Android 및 PWA 설치를 담당합니다.</p><h3>16x16 그리드를 위한 디자인 규칙</h3><p>스타트업의 아이덴티티를 작은 정사각형으로 변환하려면 무자비한 편집이 필요합니다. 단순히 로고를 축소할 수는 없습니다. 브라우저 탭의 컨텍스트에 맞게 다시 디자인해야 합니다.</p><ul><li><strong>텍스트를 완전히 제거하세요:</strong> 로고에 회사 이름이 포함되어 있다면 삭제하세요. 16픽셀에서는 텍스트를 읽을 수 없습니다. 로고마크만 사용하세요.</li><li><strong>순수 블랙과 순수 화이트 배경에서 테스트하세요:</strong> Chrome은 다크 모드를 사용합니다. Safari는 틴트 탭을 사용합니다. 아이콘이 투명한 배경의 어두운 회색이라면 절반의 사용자에게는 완전히 사라져 보일 것입니다. 단색 배경을 사용하거나 SVG 주변에 흰색 테두리를 추가하세요.</li><li><strong>실루엣을 활용하세요:</strong> 가장 눈에 띄는 스타트업 파비콘은 단일하고 대담한 형태에 의존합니다. Vercel의 검은색 삼각형이나 Stripe의 날카로운 'S'를 생각해 보세요.</li></ul><p>브랜드가 단일 색상에 크게 의존하는 경우, 다양한 운영 체제에서 올바르게 렌더링되도록 <a href="/ko/blog/favicon-monochrome-design.html">파비콘 모노크롬 디자인 가이드</a>를 읽어보는 것을 고려하세요.</p><h3>추측은 멈추고, 배포를 시작하세요</h3><p>파비콘은 스타트업의 확고한 악수와 같습니다. 디테일에 신경 쓰고 있다는 것을 증명합니다. 일반적인 지구본 아이콘 때문에 제품을 구축하는 데 쏟은 수백 시간의 노력이 훼손되지 않도록 하세요.</p><p>로고의 핵심 형태를 추출하고, 다크 모드에 대비할 수 있도록 대비를 높이며, 모던한 SVG 스택을 구현하세요. 품질 저하 없이 Apple Touch Icon과 manifest 파일을 빠르게 생성해야 한다면 마스터 SVG를 Mzu favicondl에 넣으세요. 복잡한 픽셀 계산은 저희가 처리할 테니, 여러분은 실제 애플리케이션 코드를 작성하는 데 집중하세요.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>스타트업의 신뢰 신호를 구축하세요</h3>
             <p>초기 사용자에게 흐릿한 아이콘을 제공하지 마세요. Mzu favicondl을 사용하여 선명한 2026 SVG 스택과 Apple Touch Icon을 즉시 생성하세요.</p>
             <a href="/ko/" class="cta-btn">스타트업 파비콘 생성하기 →</a>
@@ -116,11 +125,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

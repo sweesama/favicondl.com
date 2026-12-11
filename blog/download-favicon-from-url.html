@@ -153,7 +153,16 @@
 }</code></pre><p>这里能找到高分辨率图标——完美适合你自己的项目。</p><h3>第三步：用 Mzu favicondl 搞定繁重工作</h3><p>手动检查每个站点很快就烦了。所以我做了 <a href="/">Mzu favicondl</a>——它能自动化整个流程。粘贴 URL，它会扫描页面的 HTML、Manifest 和 Apple Touch 标签。返回所有 favicon 变体，包括 SVG、PNG、ICO，甚至旧版 Windows 磁贴图标。</p><p>不用再猜了。不用再遇到 404。只有一份清晰的可下载文件列表。</p><h2>下载 Favicon 的常见坑</h2><p>就算用对了工具，也可能踩坑。下面是我最常见的错误：</p><ul><li><strong>抓错尺寸</strong>：默认的 <code>/favicon.ico</code> 通常是 16x16。对于 Dashboard 或应用图标，至少需要 Manifest 里的 192x192。</li><li><strong>忽略暗色模式变体</strong>：有些站点用 <code>media='(prefers-color-scheme: dark)'</code> 提供不同的暗色模式 favicon。如果下载了亮色版本，在暗色背景上就会消失。</li><li><strong>忘了 SVG</strong>：SVG favicon 在任何尺寸下都清晰。如果站点提供，就抓它。这是最面向未来的格式。</li></ul><p>想深入了解故障排查，可以看看我们的指南 <a href="/blog/favicon-not-showing.html">为什么你的 favicon 不显示</a>——它从服务器端覆盖了同样的问题。</p><h2>实战案例：Stripe 的 Favicon 堆栈</h2><p>让我展示一下专业配置是什么样的。Stripe 从 CDN 提供 favicon，有多个变体。我检查他们站点时发现了：</p><ul><li>一个 SVG favicon 给现代浏览器</li><li>一个 32x32 PNG 回退给旧浏览器</li><li>一个 180x180 的 Apple Touch Icon</li><li>一个包含 192x192 和 512x512 图标的 Web Manifest</li></ul><p>他们还用了缓存破坏查询字符串（<code>?v=123</code>）来强制更新。如果你在搭建一个注重品牌一致性的站点（你应该这样），这就是要遵循的模式。</p><h2>2026 年的专业技巧</h2><p>下面是我多年经验总结的几点：</p><ul><li><strong>优先下载 SVG</strong>。它文件最小，缩放完美。只有在需要支持旧浏览器时才回退到 PNG。</li><li><strong>单独检查 Apple Touch Icon</strong>。这些通常比标准 favicon 分辨率更高，作为应用图标很好用。</li><li><strong>用 Manifest 获取 PWA 图标</strong>。如果站点是 Progressive Web App，Manifest 里会有最高质量的图标。</li></ul><p>想了解尺寸和格式的完整参考，请阅读我们的 <a href="/blog/favicon-sizes-guide.html">favicon 尺寸指南</a>。它能帮你避免在 Retina 屏幕上显示模糊图标。</p><h2>总结</h2><p>从网站 URL 下载 favicon 不必靠猜。用 DevTools 找到真实 URL，检查 Manifest 获取高分辨率变体，让 Mzu favicondl 处理自动化。当图标在每个设备上都清晰显示时，未来的你和你的用户都会感谢你。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Grab Any Favicon in Seconds" data-zh="秒抓任何Favicon" data-ja="あらゆるファビコンを瞬時に取得" data-ko="모든 파비콘을 즉시 다운로드" data-es="Obtén cualquier favicon en segundos">Grab Any Favicon in Seconds</h3>
             <p data-en="Paste a URL and get every favicon variant instantly. No DevTools needed." data-zh="粘贴URL，立即获取所有favicon变体。无需DevTools。" data-ja="URLを貼り付けるだけで、すべてのファビコンのバリエーションを即座に取得。DevToolsは不要です。" data-ko="URL을 붙여넣으면 모든 파비콘 변형을 즉시 얻을 수 있습니다. DevTools가 필요 없습니다." data-es="Pega una URL y obtén todas las variantes del favicon al instante. Sin necesidad de DevTools.">Paste a URL and get every favicon variant instantly. No DevTools needed.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -163,11 +172,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

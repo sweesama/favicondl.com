@@ -172,7 +172,16 @@
 &lt;/svg&gt;</code></pre><p>注意通知圆圈上的<code>stroke='#ffffff'</code>。这2像素的白色边框创造了负空间，在主Logo和次要角标之间强制进行了物理隔离。这防止了两个形状互相渗透，确保角标能在视觉层级中跳脱出来。</p><h3>4. 内边距的作用</h3><p>内边距是决定比例的无形力量。许多开发者的错误在于把Logo一直推到16x16网格的边缘。这会让图标显得拥挤，在视觉上令人压抑。反之，内边距太大又会让你的主体形状缩成一个小点。最佳的平衡点是：在主体形状周围留下精确的1到2像素的透明内边距。</p><h2>下次开发时的最佳实践</h2><p>建立强大的视觉层级不需要设计学位。它需要的是克制和简化的意愿。</p><ul><li><strong>眯眼测试：</strong>把画布缩小到16x16，然后对着显示器眯起眼睛。如果你不能立刻认出核心形状，继续简化它。</li><li><strong>干掉文字：</strong>字母是极其复杂的形状。除非你的Logo就是单个粗体字母（比如维基百科的'W'），否则删掉Favicon里所有的文字。</li><li><strong>利用负空间：</strong>正如上面SVG代码展示的，使用粗边框在重叠元素之间雕刻出空间。</li><li><strong>在真实环境中测试：</strong>不要在巨大的白色画板上审查你的图标。把它放到深色模式的浏览器标签页里，挨着其他五个图标一起看。</li></ul><p>如果你需要根据用户操作通过代码动态控制这些状态，可以看看我们的<a href="/blog/dynamic-favicon-javascript.html">动态Favicon JavaScript指南</a>，了解如何实时渲染角标。</p><h2>最后的打磨</h2><p>网站图标往往是用户对你Web应用的第一印象。一个模糊、过于复杂的图标透着一股业余的气息。而一个清晰、结构良好、焦点明确的图标则告诉用户：你非常在乎细节。</p><p>别再瞎猜你的图标在浏览器里会是什么样了。剔除噪音，专注于单一的主导形状，并使用Mzu favicondl这样的工具为你需要的每个平台生成精确优化的尺寸。你的用户的眼睛会感谢你的。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Fix Your Favicon Hierarchy Today" data-zh="立刻优化你的Favicon层级" data-ja="今すぐファビコンの階層を修正する" data-ko="지금 파비콘 계층 구조를 수정하세요" data-es="Arregla la Jerarquía de tu Favicon Hoy">Fix Your Favicon Hierarchy Today</h3>
             <p data-en="Generate crisp, high-contrast favicons that command attention in any browser tab." data-zh="生成清晰、高对比度的Favicon，让你的网站在任何浏览器标签页中脱颖而出。" data-ja="どのブラウザタブでも目を引く、鮮明で高コントラストなファビコンを生成します。" data-ko="어떤 브라우저 탭에서도 시선을 사로잡는 선명하고 고대비의 파비콘을 생성하세요." data-es="Genera favicons nítidos y de alto contraste que capten la atención en cualquier pestaña.">Generate crisp, high-contrast favicons that command attention in any browser tab.</p>
             <a href="/" class="cta-btn" data-en="Generate Perfect Favicons →" data-zh="生成完美图标 →" data-ja="完璧なファビコンを作成 →" data-ko="완벽한 파비콘 생성하기 →" data-es="Generar Favicons Perfectos →">Generate Perfect Favicons →</a>
@@ -182,11 +191,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

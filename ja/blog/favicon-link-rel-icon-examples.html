@@ -104,7 +104,16 @@
             <p>先週、クライアントのサイトを監査していたら、<code>&lt;head&gt;</code>内に6つもfaviconタグが埋め込まれているのに、Safariではどれも動作していないというケースに遭遇しました。2014年から2024年まで、5つの異なるStack Overflowの回答から断片的にコピペした結果です。本番サイトが実際にどう構造化しているかを見なければ、断片的なアドバイスをコピペするだけでは意味がありません。</p><p>この記事では、2026年のブラウザでも通用する正確なHTMLパターンを解説します。主要企業が実際に使っているコードを検証し、なぜその<code>rel</code>属性を選んだのかを分析し、すぐに使えるクリーンなテンプレートを提供します。</p><h2>本番サイトが実際に使っているパターン</h2><p>まずはGitHubを見てみましょう。毎日何百万人もの開発者が利用するGitHubのfavicon設定は、実戦で鍛え抜かれています。ソースコードを覗くと、モダンブラウザ向けにSVGを優先し、古いブラウザ向けにPNGでフォールバックする、非常に意図的なパターンが見えてきます。</p><p>GitHubのアプローチはシンプルです。モダンブラウザには1つのSVG、レガシーサポートには1つのICO、iOS用にApple Touch Icon。もはや15種類ものPNGサイズを配信していません。Stripeもほぼ同様の手法を採用しており、両社ともSVGを最優先の情報源として扱っています。</p><h3>GitHubのパターン：SVGファースト</h3><p>GitHubはSVG内にメディアクエリを埋め込み、ダークモードに自動対応しています。つまり、1つのファイルでOSのテーマに適応し、JavaScriptは不要です。実際のパターンはこちら：</p><pre><code>&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;<br>&lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;<br>&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>順序に注目してください。モダンブラウザは最初にマッチしたタグを優先するため、SVGを先に配置しています。ICOはTridentや旧Edgeなどの古いエンジン向けのフォールバックです。ICOに<code>sizes='any'</code>を指定することで、複数の解像度を含むことをパーサーに伝え、不要なDOM解析を防ぎます。</p><h3>Stripeのパターン：明確な分離</h3><p>Stripeは少し異なるアプローチを取っています。ダークモード用のSVGを、<code>media</code>属性を持つ別の<code>&lt;link&gt;</code>タグで完全に分離しています。これは、ロゴがダーク背景で単なる色の切り替えではなく、まったく異なるアートワークを必要とする場合に有効です。</p><pre><code>&lt;link rel='icon' href='/favicon-light.svg' type='image/svg+xml'&gt;<br>&lt;link rel='icon' href='/favicon-dark.svg' type='image/svg+xml' media='(prefers-color-scheme: dark)'&gt;</code></pre><p>私はGitHubのアプローチのほうが好みです。1つのファイルを管理するほうが2つより簡単だからです。ただし、ブランドガイドラインでダークモード用に異なるシルエットが求められる場合は、Stripeのパターンが適しています。</p><h2>ステップバイステップ：2026年対応のfaviconスタックを構築する</h2><p>どのタグが必要か迷うのはもう終わりにしましょう。以下が、堅牢なfavicon設定を構築するための正確で順序立てたプロセスです。99%のデバイスをカバーする最小限のスタックに焦点を当てます。</p><h3>ステップ1：ファイルを準備する</h3><p>必要なファイルは正確に3つだけです。PWAを構築するのでなければ、大量のレガシーPNGフォルダを生成する必要はありません。元のSVGと、高解像度の512x512 PNGを用意してください。Mzu favicondlにアクセスして、そのPNGをマルチ解像度ICOとApple Touch Iconに自動変換しましょう。</p><h3>ステップ2：HTMLタグを記述する</h3><p>これらのタグは、<code>&lt;head&gt;</code>内のできるだけ上部、理想的には文字コード宣言の直後に配置してください。ブラウザはfaviconを優先的に解析するため、配置が遅れるとデフォルトのドキュメントアイコンが一瞬表示されることがあります。</p><pre><code>&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;<br>&lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;<br>&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png' sizes='180x180'&gt;</code></pre><p>この3行のスタックがあれば、標準的なWebサイトには十分です。なぜ<code>rel='shortcut icon'</code>がもはや使われないのかについては、<a href="/ja/blog/shortcut-icon.html">link rel shortcut iconのレガシー問題に関する詳細記事</a>をご覧ください。</p><h3>ステップ3：DevToolsで検証する</h3><p>Chrome DevToolsを開き、Applicationタブに移動します。ManifestとIconsのセクションを確認してください。SVGがリストに表示されない場合は、パスに問題があります。サブディレクトリでのルーティングバグを防ぐため、常にサイトルートからの絶対パス（<code>/</code>で始まる）を使用してください。</p><h2>サンプルをコピーするときのよくある落とし穴</h2><p>正しいHTMLを使っていても、問題は発生します。以下は、開発者がWeb上のfavicon link rel iconのサンプルをコピーする際に頻繁に遭遇する3つの問題です。</p><h3>1. 競合するtype属性</h3><p>ICOファイルに<code>type='image/png'</code>を指定すると、Safariはそれを無視します。ブラウザはMIMEタイプのヒントを信頼します。間違っていると、タグは静かに無視されます。常に<code>type</code>属性が実際のファイル形式と一致していることを確認してください。</p><h3>2. タグの順序の誤り</h3><p>一部の古いブラウザは最後に見つけたfaviconタグを採用します。モダンブラウザは通常、最初にレンダリングできるものを採用します。SVGの前に16x16 PNGを配置すると、Chromeは鮮明なベクターではなく、ぼやけたPNGをレンダリングする可能性があります。常に最高品質のソースを最初に配置してください。</p><h3>3. サイズヒントの欠落</h3><p>複数のPNGを配信する場合は、<code>sizes</code>属性を正確に宣言する必要があります。ブラウザはすべてのファイルをダウンロードして寸法を確認するわけではありません。sizesを省略すると、ブラウザは推測しますが、たいてい間違った推測をします。</p><ul><li><strong>16x16:</strong> 標準ディスプレイのブラウザタブ</li><li><strong>32x32:</strong> Retinaディスプレイのブラウザタブ</li><li><strong>180x180:</strong> iOS Apple Touch Icon</li><li><strong>192x192:</strong> Android Chromeホーム画面</li></ul><p>必要なすべての解像度の完全な内訳については、<a href="/ja/blog/favicon-sizes-guide.html">faviconサイズガイド</a>をご覧ください。ただし、正直なところ、SVGを配信しているのであれば、そのリストのほとんどは無視して構いません。</p><h2>ミニマリストアプローチが最適</h2><p>プロフェッショナルなfavicon設定のために、12ものHTMLタグは必要ありません。GitHubとStripeの例が証明しているように、クリーンでSVGファーストの戦略が完璧に機能します。3つのファイルを使い、3行のHTMLを記述し、ダークモードの実装をテストしてください。OSのテーマを切り替えてもSVGの色が変わらない場合は、SVGファイル自体にCSSメディアクエリを追加する必要があります。それはまた別の機会に取り上げますが、ここで構築したHTMLの基礎はしっかりしています。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Favicon ファイルを今すぐ生成</h3>
             <p>手動でのリサイズは不要です。1枚の画像をアップロードするだけで、SVG、ICO、Apple Touch アイコンを含む完全な favicon パッケージを数秒で取得できます。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

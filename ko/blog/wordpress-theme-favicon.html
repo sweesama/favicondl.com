@@ -112,7 +112,16 @@ function custom_theme_favicon_stack() {
 }</code></pre><p><code>get_stylesheet_directory_uri()</code>를 사용한 것에 주목하세요. 이렇게 하면 나중에 새 도메인으로 사이트를 이전하더라도 경로가 항상 자식 테마를 가리키게 됩니다.</p><h3>4. 블록 테마(FSE) 다루기</h3><p>Twenty Twenty-Four와 같은 모던 풀 사이트 편집(FSE) 테마를 사용하는 경우 규칙이 약간 다릅니다. 블록 테마는 종종 <code>parts/header.html</code>에서 헤더를 정의합니다. <code>wp_head</code> 훅은 여전히 작동하지만, 일부 블록 테마는 '사이트 로고' 블록을 강제합니다. 코드가 무시된다면 사이트 에디터를 열어 사이트 로고 블록을 완전히 삭제하고 우리의 PHP 주입에만 의존해야 할 수도 있습니다.</p><h2>흔히 발생하는 문제들</h2><ul><li><strong>하드코딩된 헤더:</strong> 일부 오래된 ThemeForest 테마는 <code>header.php</code> 안에 직접 <code>&lt;link rel='shortcut icon'&gt;</code>을 하드코딩합니다. PHP 훅이 실패하면 <code>header.php</code>를 자식 테마로 복사하고 문제가 되는 HTML 줄을 수동으로 삭제하세요.</li><li><strong>강력한 캐싱:</strong> WP Rocket과 같은 워드프레스 캐시 플러그인은 이전 HTML을 계속 유지합니다. <code>functions.php</code>를 저장한 후 페이지 캐시를 지우세요. 브라우저에 여전히 이전 아이콘이 표시된다면 로컬에서 <a href="/ko/blog/favicon-cache-clear.html">파비콘 캐시 지우기</a>를 강제해야 합니다.</li><li><strong>SVG MIME 타입:</strong> 보안상의 이유로 워드프레스는 기본적으로 SVG 업로드를 차단합니다. 우리는 FTP를 통해 업로드하고 테마에서 직접 링크하기 때문에 미디어 라이브러리 제한을 완전히 우회할 수 있습니다.</li></ul><h2>마무리</h2><p>워드프레스 테마 파비콘 커스터마이징을 제어하는 것은 전문가의 빌드와 아마추어의 설정을 구분 짓는 요소입니다. 기본 테마 설정에 의존하면 종종 HTML이 비대해지고 다크 모드 지원이 누락됩니다. 자식 테마를 통해 깔끔한 3-파일 스택을 주입함으로써 모든 기기에서 사이트가 네이티브처럼 보이도록 보장할 수 있습니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>테마 파비콘을 커스터마이징할 준비가 되셨나요?</h3>
             <p>자식 테마에 완벽한 SVG, PNG, ICO 스택을 몇 초 만에 생성하세요.</p>
             <a href="/ko/" class="cta-btn">테마 파비콘 생성하기 →</a>
@@ -122,11 +131,15 @@ function custom_theme_favicon_stack() {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

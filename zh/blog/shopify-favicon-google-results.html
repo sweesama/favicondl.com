@@ -102,7 +102,16 @@
 
         <div class="article-body"><p>如果 Shopify 的 Favicon 能在浏览器中显示，却没有出现在 Google 搜索结果里，首先要把 Shopify 配置与 Google 处理流程分开。Shopify 和 Google 都没有说，这种情况通常是 Shopify CDN 导致；Google 也没有强制要求恰好 48×48 的 PNG。</p><p>可靠排查应依据两份第一方资料：Shopify 的 <a href="https://help.shopify.com/en/manual/online-store/images/add-favicon">Favicon 设置与排障文档</a>和 Google 的<a href="https://developers.google.com/search/docs/appearance/favicon-in-search">搜索结果 Favicon 文档</a>。</p><h2>1. 在已发布店铺中确认图标</h2><p>在 Shopify 后台进入 <strong>Online Store → Themes → Edit theme → Theme settings</strong>，选择 Logo 或 Favicon 并保存图片。Shopify 特别说明：Theme Editor 属于后台，不代表线上店铺，因此编辑器里不会显示 Favicon。</p><p>应在普通浏览器标签页打开已经发布的店铺检查。添加店铺 Favicon 还需要 Basic 或更高套餐。</p><h2>2. 检查线上首页与文件</h2><ul><li>查看公开首页源代码，找到 <code>rel='icon'</code> 声明。</li><li>直接打开声明中的图片 URL，确认无需登录且返回图片。</li><li>确认图片是正方形，并能代表店铺。</li><li>修复后保持 URL 稳定。</li></ul><p>Shopify 对主题设置建议使用 16×16 或 32×32，并可能缩小较大的上传图片。Google 搜索的规则不同：最低 8×8，建议大于 48×48。两者针对不同使用场景，都没有要求商家必须在 <code>theme.liquid</code> 中硬编码一张专用 48×48 文件。</p><h2>3. 检查 Google 抓取资格</h2><p>Googlebot 必须能抓取首页，Googlebot-Image 必须能抓取图标。确认店铺已公开，并且两个 URL 都没有被 <code>robots.txt</code> 或登录验证拦截。</p><p>Shopify 官方排障建议把店铺 Sitemap 提交给 Google。线上店铺能看到新图标后，在 Google Search Console 检查首页并请求编入索引。</p><h2>4. 等待处理，不要使用没有依据的修复</h2><p>Google 表示处理可能需要数天到数周，而且不保证一定展示。如果真实响应没有发现问题，就不要随意改主题代码、清空 CDN、放松安全规则或反复更换资源 URL。</p><p>关于尺寸的准确说法，参见<a href="/zh/blog/google-favicon-requirements-48x48.html">Google Favicon 48×48：要求还是建议？</a>。线上文件有效且首页可抓取之后，剩余时间可能只是 Google 的刷新周期。</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即验证您的 Shopify Favicon</h3>
             <p>使用 Mzu favicondl 检查 Googlebot 是否能看到您的 Shopify favicon。修复 CDN 缓存问题并生成完美的 48x48 PNG。</p>
             <a href="/zh/" class="cta-btn">检查您的 Favicon →</a>
@@ -112,11 +121,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

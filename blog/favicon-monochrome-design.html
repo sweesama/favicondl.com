@@ -157,7 +157,16 @@
 &lt;/svg&gt;</code></pre><p>注意我们在这里做的小细节。我们没有使用纯黑（<code>#000000</code>）或纯白（<code>#ffffff</code>）。纯黑在浅灰色标签页上看起来会过于刺眼，而纯白在深色标签页上会产生轻微的光晕效应。稍微柔和一下对比度（使用 <code>#111111</code> 和 <code>#eeeeee</code>）会带来更加精致、专业的外观。</p><h2>处理旧版浏览器和特定 OS 需求</h2><p>虽然动态 SVG 是现代标准，但并非每个平台都能完美解析它们。你仍然需要为旧环境和特定的操作系统 UI 元素提供可靠的后备方案。</p><p>例如，苹果历史上对固定标签页（Pinned Tabs）有非常严格的单色实现要求。虽然现代 Safari 对标准 SVG 的支持更好了，但你仍然需要正确构建 HTML，以确保你的单色图标在所有地方都能被正确读取。你可以在我们的 <a href="/blog/safari-pinned-tab-icon.html">Safari 固定标签页图标</a>指南中阅读具体的规范。</p><h3>单色图标检查清单</h3><p>在部署新的单色图标之前，请对照此清单进行检查：</p><ul><li><strong>检查 16px 渲染：</strong> 缩小视图，直到图标在你的屏幕上正好是 16x16 像素。它还能被认出来吗？</li><li><strong>测试两个极端：</strong> 将你的图标放在纯白背景和纯黑背景上。确保你的 CSS 媒体查询正常触发。</li><li><strong>验证后备方案：</strong> 确保你生成了一个静态的 32x32 PNG 后备文件，以防某些浏览器无法解析 SVG 样式。</li></ul><p>别再用复杂的多色 Logo 和浏览器的 UI 较劲了。把你的品牌精简到核心轮廓，将其实现为响应式 SVG，并使用 Mzu favicondl 生成必要的后备文件。你的用户（以及他们拥挤的标签栏）会感谢你的。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Perfect Monochrome Favicon" data-zh="生成完美的单色 Favicon" data-ja="サイトのファビコンURLを確認する" data-ko="완벽한 단색 파비콘 생성하기" data-es="Genera tu favicon monocromo perfecto">Generate Your Perfect Monochrome Favicon</h3>
             <p data-en="Upload your SVG and let Mzu favicondl generate the exact fallback PNGs and ICO files you need for 100% browser compatibility." data-zh="上传您的 SVG，让 Mzu favicondl 为您生成实现 100% 浏览器兼容性所需的 PNG 和 ICO 后备文件。" data-ja="公開中のページが返しているアイコンのURLは、ホームページのファビコン取得ツールで確認できます。ドメインを貼ると、見つかったアイコンを表示します。" data-ko="SVG를 업로드하면 Mzu favicondl이 100% 브라우저 호환성에 필요한 정확한 폴백 PNG 및 ICO 파일을 생성해 드립니다." data-es="Sube tu SVG y deja que Mzu favicondl genere los archivos PNG e ICO de respaldo exactos que necesitas para una compatibilidad total.">Upload your SVG and let Mzu favicondl generate the exact fallback PNGs and ICO files you need for 100% browser compatibility.</p>
             <a href="/" class="cta-btn" data-en="Optimize Favicons Free →" data-zh="免费优化图标 →" data-ja="ファビコンを取得する →" data-ko="무료로 파비콘 최적화하기 →" data-es="Optimizar Favicons Gratis →">Optimize Favicons Free →</a>
@@ -167,11 +176,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

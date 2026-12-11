@@ -106,7 +106,16 @@
 &lt;link rel='manifest' href='/manifest.webmanifest'&gt;</code></pre><p>これだけです。たった3行のコード。SVGはすべての最新デスクトップブラウザを処理し、品質を損なうことなく無限にスケーリングします。Apple Touch Icon（180x180のPNGであるべきです）はiOSのホーム画面を処理します。manifestファイルはAndroidとPWAのインストールを処理します。</p><h3>16x16グリッドのためのデザインルール</h3><p>スタートアップのアイデンティティを小さな正方形に変換するには、容赦のない編集が必要です。単にロゴを縮小するだけではいけません。ブラウザのタブというコンテキストに合わせて再設計する必要があります。</p><ul><li><strong>テキストを完全に排除する：</strong>ロゴに会社名が含まれている場合は削除してください。16ピクセルではテキストは読めません。ロゴマークのみを使用します。</li><li><strong>純黒と純白の背景でテストする：</strong>Chromeはダークモードを使用します。Safariは色付きのタブを使用します。アイコンが透明な背景のダークグレーの場合、ユーザーの半数にとっては完全に消えてしまいます。単色の背景色を使用するか、SVGの周囲に白い境界線を追加してください。</li><li><strong>シルエットを活かす：</strong>最も認知度の高いスタートアップのFaviconは、単一の大胆な形状に依存しています。Vercelの黒い三角形やStripeの鋭い「S」を思い浮かべてください。</li></ul><p>ブランドが単一のカラーに大きく依存している場合は、<a href="/ja/blog/favicon-monochrome-design.html">Faviconのモノクロデザインガイド</a>を読んで、異なるOS間で正しくレンダリングされることを確認してください。</p><h3>推測をやめて、デプロイしよう</h3><p>Faviconはスタートアップの力強い握手です。細部にまで気を配っていることの証明になります。一般的な地球儀のアイコンのせいで、プロダクト開発に費やした何百時間もの努力を台無しにしないでください。</p><p>ロゴのコアとなる形状を抽出し、ダークモードに耐えうるコントラストを確保し、モダンなSVGスタックを実装しましょう。品質を落とさずにApple Touch Iconやmanifestファイルを素早く生成したい場合は、マスターSVGをMzu favicondlに放り込んでください。面倒なピクセル計算は私たちが処理するので、あなたはアプリケーションのコードを書くことに集中できます。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>スタートアップの「信頼のシグナル」を構築する</h3>
             <p>初期ユーザーにぼやけたアイコンを見せるのはやめましょう。Mzu favicondlを使って、鮮明な2026年版SVGスタックとApple Touch Iconを瞬時に生成します。</p>
             <a href="/ja/" class="cta-btn">スタートアップFaviconを生成 →</a>
@@ -116,11 +125,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

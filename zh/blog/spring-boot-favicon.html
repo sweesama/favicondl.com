@@ -116,7 +116,16 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 }</code></pre><p>通过添加 <code>requestMatchers('/favicon.ico', '/icons/**').permitAll()</code>，你允许浏览器在用户登录之前就获取你的品牌图标。这对于让登录页面本身看起来更专业至关重要。</p><h2>常见问题排查</h2><p>即使 Spring 配置完美，图标可能还是显示不出来。以下是常见的背锅侠：</p><ul><li><strong>激进的浏览器缓存：</strong> 浏览器对 favicon 的缓存非常顽固。你可能已经修好了 Spring Security 的问题，但 Chrome 还在显示那片绿叶。你需要强制进行<a href="/zh/blog/favicon-cache-clear.html">清除 favicon 缓存</a>才能看到变化。</li><li><strong>DispatcherServlet 覆盖：</strong> 如果你把 <code>DispatcherServlet</code> 映射到了 <code>/</code> 而不是默认路径，你可能不小心禁用了 Spring 的静态资源处理。如果你有自定义路由，确保实现 <code>WebMvcConfigurer</code> 并重写 <code>addResourceHandlers</code>。</li></ul><p>由于路由和安全层的存在，自定义 Spring Boot 的 favicon 确实比纯静态 HTML 网站要多费点心思。但干掉那片默认的绿叶，是你将本地 Java 项目转变为生产级 Web 应用的第一步。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>需要生成 Spring Boot 兼容的图标？</h3>
             <p>将您的 Logo 转换为完美的多分辨率 ICO 和现代 SVG 组合，直接放入 Spring Boot 的 static 文件夹中。</p>
             <a href="/zh/" class="cta-btn">为 Spring Boot 生成图标 →</a>
@@ -126,11 +135,15 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

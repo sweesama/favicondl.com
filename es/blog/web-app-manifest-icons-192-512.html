@@ -126,7 +126,16 @@
 }</code></pre><p>En realidad puedes tener múltiples entradas de 192x192 en tu manifest siempre y cuando su <code>purpose</code> sea distinto. Te recomiendo tener uno <code>any</code> y otro <code>maskable</code> tanto para el tamaño 192 como para el 512.</p><h3>Error 2: Servir el MIME Type equivocado</h3><p>Si tus iconos no cargan en el móvil pero en el escritorio van bien, revisa las cabeceras de tu servidor. Hay servidores web estrictos que por defecto sirven los PNG como <code>application/octet-stream</code> en lugar de <code>image/png</code>.</p><p>Android Chrome es especialito con los MIME types en el manifest. Si el campo <code>type</code> de tu JSON no coincide con la cabecera Content-Type del servidor, el SO va a rechazar el icono sin decir ni pío. Asegúrate de que tu configuración de Nginx o Apache mapea correctamente los archivos <code>.png</code>.</p><h3>Error 3: Usar un icono de 512px con exceso de detalle</h3><p>El hecho de tener un canvas de 512x512 no significa que debas meter todo el manifiesto de tu empresa ahí dentro. Cuando Android escala ese icono de 512px para una notificación o un acceso directo pequeño, todo ese detalle se convierte en manchas borrosas.</p><p>Fíjate cómo gestiona Cabify el icono de su PWA. Usan una marca simple y de alto contraste sobre un fondo sólido. Se ve nítido tanto a 512px en un splash screen como escalado a 48px en la barra de notificaciones. Mantenlo simple.</p><h2>Verificando tu configuración</h2><p>No hagas un deploy y rece para que funcione. Tienes que verificar que tus iconos del manifest están funcionando. Abre Chrome DevTools, ve a la pestaña de Application y haz clic en Manifest. Ahí deberías ver tus iconos de 192 y 512 renderizados claramente en la sección de 'Icons'.</p><p>Si aparecen ahí sin el icono de imagen rota, lo has hecho bien. Si quieres sacar rápidamente un icono de 192 o 512 de otro site para ver cómo han estructurado su padding, puedes usar Mzu favicondl para descargar los archivos manifest exactos y comparar su configuración con la tuya.</p><p>Configurar bien tus web app manifest icons 192 512 te lleva unos diez minutos si tienes el archivo de origen correcto. Salta el ensayo-error, exporta los tamaños exactos, declara los MIME types correctos y tu PWA se verá nativa en cualquier dispositivo Android.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>¿Necesitas Iconos PWA Perfectos?</h3>
             <p>Genera íconos PNG exactos de 192x192 y 512x512 desde tu logo en segundos. Usa Mzu favicondl gratis hoy.</p>
             <a href="/es/" class="cta-btn">Generar Iconos →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

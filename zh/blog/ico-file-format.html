@@ -107,7 +107,16 @@
 &lt;link rel='icon' type='image/x-icon' href='/favicon.ico'&gt;</code></pre><p>注意 <code>type='image/x-icon'</code> 属性。这明确地告诉浏览器接下来会收到什么。如果你手头只有现代的矢量文件，你应该使用专门的 <a href="/zh/blog/svg-to-ico.html">SVG 转 ICO 转换器</a>，以确保内部目录结构被正确写入。</p><h2>最佳实践建议</h2><p>保持你的 ICO 文件小巧。我经常看到开发者把 512x512 的 PNG 塞进 ICO 容器里，导致文件大小飙升到 300KB，严重阻塞了页面的初始加载。这对性能来说简直是灾难。</p><p>你的 ICO 文件只需要三个尺寸：16x16、32x32 和 48x48。任何更大的尺寸都应该交给 Web App Manifest 或 Apple Touch Icons 来处理。通过将 ICO 限制在这三个传统尺寸，你可以将文件大小控制在 15KB 以内，同时保持对过去 30 年内构建的所有系统的 100% 兼容。使用 Mzu favicondl 来自动生成这个优化过的容器，你就再也不用操心位掩码或服务器日志报错的问题了。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>别再瞎猜你的 Favicon 格式了</h3>
             <p>瞬间生成像素级完美的跨分辨率 ICO 文件。Mzu favicondl 帮你搞定底层字节结构，让你专注于开发。</p>
             <a href="/zh/" class="cta-btn">立即生成 ICO →</a>
@@ -117,11 +126,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

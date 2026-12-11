@@ -108,7 +108,16 @@
 &lt;link rel='icon' href='/assets/favicon.ico'&gt;</code></pre><p>Esa barra inicial (<code>/</code>) fuerza al navegador a buscar en <code>https://tusitio.com/assets/favicon.ico</code> sin importar si el usuario está en la home o tres niveles por debajo en el archivo de tu blog. (Sí, esa simple barra que falta se ha comido cientos de horas de desarrollo en 2026.)</p><h2>Por Qué Se Rompen Las Rutas En Primer Lugar</h2><p>La resolución de rutas no es magia. Es un parseo estricto de strings. Cuando el navegador se encuentra con <code>href='images/icon.png'</code> en una página que está en <code>/blog/post-1/</code>, resuelve el URL a <code>/blog/post-1/images/icon.png</code>. Si tu carpeta de imágenes vive en el directorio raíz, esa petición va a fallar.</p><h3>La Trampa del Static Build</h3><p>Si estás usando un framework moderno como Next.js o Vite, el output de tu build puede no coincidir con tu entorno de desarrollo. Un framework puede compilar tus assets en una carpeta <code>/dist/</code> o <code>/_next/static/</code>. Si hardcodeaste una ruta asumiendo que se iba a mantener en la raíz, el build de producción se va a romper.</p><h3>Case Sensitivity en Servidores Linux</h3><p>macOS y Windows no distinguen mayúsculas de minúsculas. Linux sí. Si desarrollas localmente con <code>Favicon.ico</code> y despliegas en un servidor Ubuntu que pide <code>favicon.ico</code>, te lleva un 404. Esto lo vemos todos los días. Usa siempre minúsculas en los nombres de archivo.</p><h3>El MIME Type Que Falta</h3><p>A veces la ruta es correcta, pero el servidor no sabe cómo servir el archivo. Un archivo <code>.ico</code> necesita el MIME type adecuado. Si tu servidor lo manda como <code>text/plain</code>, los navegadores lo van a rechazar. Asegúrate de que tu config de Nginx o Apache incluya <code>image/x-icon</code> para los archivos <code>.ico</code>.</p><h2>Cómo Lo Manejan Las Grandes Empresas</h2><p>Mira GitHub. Sirven su favicon desde una ruta absoluta en la raíz. No dependen de la resolución relativa porque saben que los usuarios aterrizan en enlaces profundos como <code>/github/docs</code>. Al usar <code>href='/favicon.ico'</code>, garantizan que el navegador siempre encuentre el archivo. También usan query strings de cache-busting cuando el icono se actualiza, así los usuarios nunca ven un logo desactualizado.</p><h2>Consejos de Prevención para 2026</h2><p>Deja de adivinar dónde viven tus archivos. Estandariza tu flujo de trabajo de favicon con estas reglas:</p><ul><li><strong>Usa siempre rutas relativas a la raíz:</strong> Empieza tu <code>href</code> con una barra.</li><li><strong>Mantenlo en minúsculas:</strong> Trata a tu servidor como case-sensitive, aunque tu máquina local no lo sea.</li><li><strong>Verifica el output del build:</strong> Revisa tu carpeta <code>dist</code> después de compilar. ¿El archivo realmente existe donde tu HTML dice que está?</li><li><strong>Prueba enlaces profundos:</strong> No revises solo la home. Carga una página anidada para confirmar que la ruta se resuelve correctamente.</li></ul><p>Si estás migrando o reestructurando tu sitio, un error de ruta está casi garantizado. Sigue nuestro <a href="/es/blog/favicon-migration-checklist.html">favicon migration checklist</a> para cazar los enlaces rotos antes de que lo hagan tus usuarios. Para profundizar en por qué los iconos fallan al cargar por completo, revisa nuestra guía sobre el <a href="/es/blog/favicon-404-error.html">favicon 404 error fix</a>.</p><p>Los errores de ruta son aburridos pero inevitables. Arregla la barra, revisa las mayúsculas y verifica el output del build. Tus pestañas del navegador por fin mostrarán el icono que pasaste horas diseñando.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Verifica la Ruta de tu Favicon en Segundos</h3>
             <p>Deja de adivinar si tu icono carga. Usa Mzu favicondl para revisar la implementación de tu favicon y detectar rutas rotas al instante.</p>
             <a href="/es/" class="cta-btn">Revisa tu Favicon →</a>
@@ -118,11 +127,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

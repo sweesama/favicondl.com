@@ -115,7 +115,16 @@ function your_theme_page_attachments_alter(array &amp;$attachments) {
 }</code></pre><p>이 스니펫은 페이지 빌드 프로세스를 가로채어 Drupal이 기본적으로 주입하려는 모든 아이콘 링크를 강제로 제거하고 깔끔한 Twig 구현만 남깁니다.</p><h2>Drupal 캐시 지우기</h2><p>코드를 아무리 많이 변경하더라도 캐시를 지울 때까지 Drupal은 이를 표시하지 않습니다. 렌더링 캐시는 매우 고집이 셉니다.</p><ol><li>터미널을 열고 프로젝트 루트로 이동합니다.</li><li><code>drush cr</code>(Cache Rebuild)을 실행합니다.</li><li>Varnish와 같은 리버스 프록시나 Cloudflare와 같은 CDN을 사용하는 경우 해당 캐시도 제거하세요.</li></ol><p>여전히 예전의 파란 물방울이 보인다면 브라우저가 이를 붙잡고 있을 가능성이 높습니다. 로컬 브라우저의 고집을 해결하려면 <a href="/ko/blog/favicon-cache-clear.html">파비콘 캐시 강제 지우기 가이드</a>를 읽어보세요.</p><h2>Drupal 10/11의 일반적인 함정</h2><p>설정이 여전히 실패하는 경우 다음 일반적인 원인을 확인하세요.</p><ul><li><strong>파일 권한:</strong> <code>/icons/</code> 디렉토리를 웹 서버에서 읽을 수 있는지 확인합니다(일반적으로 디렉토리는 755, 파일은 644).</li><li><strong>기본 경로 문제:</strong> 하위 디렉토리에서 Drupal을 실행하는 경우 <code>active_theme_path()</code>에 기본 URL 접두사가 필요할 수 있습니다.</li><li><strong>테마 상속:</strong> 하위 테마(예: Radix 또는 Olivero 기반)를 구축하는 경우 상위 테마가 더 높은 우선순위의 후크를 통해 자체 아이콘을 주입하지 않는지 확인하세요.</li></ul><p>Drupal UI와 씨름하지 마세요. 아이콘 로직을 테마의 코드베이스로 이동하면 모든 브라우저 탭에서 안정적이고 버전 관리되는 전문적인 브랜드 입지를 확보할 수 있습니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Drupal 아이콘 즉시 생성</h3>
             <p>수동으로 이미지 크기를 조정하지 마세요. Mzu favicondl을 사용하여 몇 초 만에 Drupal 테마에 완벽한 SVG 및 ICO 파일을 생성하세요.</p>
             <a href="/ko/" class="cta-btn">Drupal 파비콘 만들기 →</a>
@@ -125,11 +134,15 @@ function your_theme_page_attachments_alter(array &amp;$attachments) {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

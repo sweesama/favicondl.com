@@ -192,7 +192,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><p>那Windows的磁贴图标呢？Safari的固定标签页遮罩呢？统统删掉。微软几年前就废弃了磁贴图标，而苹果也终于在Safari标签页中支持了标准SVG。代码越少，解析越快。</p><h2>常见坑点 (为什么你的代码不生效)</h2><ul><li><strong>绝对路径 vs 相对路径：</strong> 如果你的网站在子目录（比如 <code>/blog/</code>），相对路径（<code>href='favicon.svg'</code>）就会报错。永远使用根目录相对路径（<code>href='/favicon.svg'</code>）或绝对URL。</li><li><strong>激进的缓存：</strong> 浏览器对favicon的缓存比任何其他资源都要顽固。如果你换了图标却看不到更新，你需要加上一个缓存破坏查询字符串，比如 <code>href='/favicon.svg?v=2'</code>。</li><li><strong>文件缺失：</strong> 写好HTML只完成了一半。如果服务器对这些文件返回404，浏览器就会放弃。阅读我们关于<a href="/blog/favicon-not-showing.html">为什么favicon不显示</a>的指南来排查服务端问题。</li></ul><p>写HTML很简单，但生成尺寸完美、经过优化的图片文件却很繁琐。这正是我们开发 Mzu favicondl 的原因。只需上传一次高清Logo，我们就会为你生成精确的SVG、ICO、PNG和Manifest文件，让这些代码片段完美运行。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your 2026 Favicon Stack Instantly" data-zh="一键生成2026年终极Favicon代码与图标" data-ja="2026年版Faviconスタックを瞬時に生成" data-ko="2026년 완벽한 파비콘 세트 즉시 생성" data-es="Genera tu stack de Favicon 2026 al instante">Generate Your 2026 Favicon Stack Instantly</h3>
             <p data-en="Stop resizing images manually. Upload your logo to Mzu favicondl and get the exact HTML code, SVG, ICO, and PNG files required for modern browsers." data-zh="别再手动调整图片尺寸了。将Logo上传至Mzu favicondl，即可获取现代浏览器所需的完美HTML代码及所有SVG、ICO和PNG文件。" data-ja="手動での画像リサイズはもう不要です。Mzu favicondlにロゴをアップロードするだけで、最新ブラウザに必要なHTMLコードと画像ファイルを一括取得できます。" data-ko="수동으로 이미지를 리사이징하지 마세요. Mzu favicondl에 로고를 업로드하고 최신 브라우저에 필요한 정확한 HTML 코드와 이미지 파일을 받으세요." data-es="Deja de redimensionar imágenes manualmente. Sube tu logo a Mzu favicondl y obtén el código HTML exacto y los archivos necesarios para navegadores modernos.">Stop resizing images manually. Upload your logo to Mzu favicondl and get the exact HTML code, SVG, ICO, and PNG files required for modern browsers.</p>
             <a href="/" class="cta-btn" data-en="Generate HTML &amp; Icons →" data-zh="生成HTML与图标 →" data-ja="HTMLとアイコンを生成 →" data-ko="HTML 및 아이콘 생성 →" data-es="Generar HTML e Iconos →">Generate HTML &amp; Icons →</a>
@@ -202,11 +211,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

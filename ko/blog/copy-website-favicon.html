@@ -105,7 +105,16 @@
 console.log(icon);</code></pre><p>이렇게 하면 절대 URL이 즉시 확인됩니다. 클릭해서 이미지를 저장하세요.</p><h2>아이콘 복사 시 흔한 함정</h2><p>아이콘을 가져오는 것은 쉽지만, 맹목적으로 재사용하면 대개 문제가 발생합니다. 다음 함정에 주의하세요.</p><ul><li><strong>상대 경로:</strong> HTML 태그를 로컬 프로젝트에 직접 복사하면 <code>href='/favicon.svg'</code>와 같은 경로가 localhost에서 파일을 찾으려고 하므로 빈 탭이 나타납니다.</li><li><strong>Apple Touch Icon 누락:</strong> 표준 <code>rel='icon'</code>은 iOS 홈 화면을 커버하지 않습니다. 종종 <code>rel='apple-touch-icon'</code>을 따로 찾아야 합니다.</li><li><strong>SVG 미디어 쿼리:</strong> SVG 파비콘을 복사하는 경우 다크 모드를 위한 내부 CSS가 포함되어 있을 수 있다는 점에 유의하세요. 목업 환경이 일치하지 않으면 보이지 않을 수 있습니다.</li></ul><p>여러 사이트에서 이 작업을 수동으로 하고 있다면 시간을 낭비하고 있는 것입니다. 콘솔 트릭은 일회성으로 사용하기에는 훌륭하지만, 저는 이 과정을 자동화하기 위해 Mzu favicondl을 만들었습니다. 대상 URL을 파싱하고 모든 경로를 확인하여 아이콘을 패키징해 줍니다.</p><p>다른 추출 방법에 대해 더 깊이 알고 싶다면 <a href="/ko/blog/how-to-download-favicon.html">웹사이트에서 파비콘을 다운로드하는 방법</a>에 대한 가이드를 확인하거나, 최신 사이트들이 왜 <a href="/ko/blog/svg-favicon.html">SVG 파비콘</a>을 사용하는지 알아보세요. URL 추측은 그만두고 DOM 검사를 시작하세요.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>HTML 태그 뒤지기는 이제 그만</h3>
             <p>Mzu favicondl을 사용하여 몇 초 만에 모든 웹사이트의 전체 파비콘 패키지를 즉시 추출, 변환 및 다운로드하세요.</p>
             <a href="/ko/" class="cta-btn">지금 파비콘 추출하기 →</a>
@@ -115,11 +124,15 @@ console.log(icon);</code></pre><p>이렇게 하면 절대 URL이 즉시 확인�
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

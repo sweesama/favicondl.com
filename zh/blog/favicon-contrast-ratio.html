@@ -112,7 +112,16 @@
 &lt;/svg&gt;</code></pre><p>将其保存为 <code>favicon.svg</code> 并在 HTML 中引入。当浏览器切换到深色模式时，SVG 会瞬间从深灰色翻转为米白色，保持完美的对比度。</p><h3>第四步：通用的降级策略</h3><p>并非所有浏览器都支持 SVG Favicon（说的就是你，老版本的 Safari）。你仍然需要一个 PNG 或 ICO 文件作为降级方案。由于 PNG 无法使用 CSS 媒体查询，你需要一个能在浅色和深色背景下都通过对比度测试的单一设计。</p><p>我最喜欢的技巧是“保护性描边”。在你的深色图标周围添加 1px 或 2px 的半透明白色描边（比如 <code>rgba(255, 255, 255, 0.8)</code>）。在浅色标签页上，描边是隐形的。在深色标签页上，描边就像一个光环，创造出清晰的边界，从而通过 3:1 的对比度要求。</p><p>或者，你可以将透明 Logo 放在一个纯色的圆角矩形底板内。只要确保该背景色与 <code>#F1F3F4</code> 和 <code>#202124</code> 都有良好的对比度即可。如果你想完美匹配网站的头部颜色，请阅读我们的<a href="/zh/blog/favicon-color-matching.html">Favicon 配色方案匹配</a>指南。</p><h3>需要避免的常见陷阱</h3><p>永远不要在动态图标中使用纯黑（<code>#000000</code>）或纯白（<code>#FFFFFF</code>）。纯色在现代 OLED 屏幕上会引起视觉疲劳，并且经常与浏览器用于活动标签页的微妙渐变发生冲突。坚持使用偏黑和偏白的颜色。</p><p>此外，避免依赖纤细复杂的线条。1px 的线条可能在数学上通过了对比度测试，但当它在浏览器标签页中缩小到 16x16 像素时，抗锯齿处理会把它模糊成一团泥。</p><p>一旦你准备好了高对比度的 SVG 和降级用的 PNG，你就可以把它们扔进 Mzu favicondl，生成你的服务器所需的确切尺寸和 ICO 格式。看得见的标签页才是会被点击的标签页——别让糟糕的对比度毁了你的心血。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成高对比度 Favicon</h3>
             <p>上传你的 SVG 或 PNG。Mzu favicondl 会自动处理你的图标，确保在所有浏览器标签页中完美可见。</p>
             <a href="/zh/" class="cta-btn">优化你的 Favicon →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

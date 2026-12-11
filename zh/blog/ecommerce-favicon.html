@@ -111,7 +111,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><h3>动态购物车角标（高阶玩法）</h3><p>想真正脱颖而出吗？用JavaScript动态替换你的Favicon。当用户把商品加入购物车时，把标准的SVG替换成一个带有红色通知小圆点的版本。</p><p>即使用户正在浏览其他网站，这个微妙的视觉提示依然会在浏览器标签页中保持可见。它就像一个被动的备忘录，提醒他们还有东西没买。（不过千万别让它闪烁——那就不是贴心，而是烦人了）。</p><h2>店铺图标的最佳实践</h2><p>在上传下一个图标之前，先过一遍这个检查清单。在Mzu favicondl，我们每天都能看到这些错误。</p><ul><li><strong>简化形状：</strong> 删掉文字。如果你的Logo是纯文字，提取第一个字母并加粗。</li><li><strong>在16px下测试：</strong> 把你的设计在显示器上缩小到16x16像素。如果它看起来像一团污渍，那就是太复杂了。</li><li><strong>为移动端优化：</strong> 超过60%的电商流量来自移动端。确保你的 <code>apple-touch-icon</code> 没有透明像素，否则iOS会用难看的黑条填满背景。</li><li><strong>检查搜索结果：</strong> Google会在移动端搜索结果的店铺名称旁边显示你的图标。这里的高对比度图标能直接提升自然流量。了解更多关于<a href="/zh/blog/favicon-for-seo.html">Favicon如何影响SEO</a>的信息。</li></ul><h3>PWA与移动应用视角</h3><p>许多现代的Shopify和定制店铺都是作为渐进式Web应用（PWA）运行的。当用户点击“添加到主屏幕”时，Android完全依赖你的 <code>site.webmanifest</code> 文件来生成应用图标。</p><p>如果你没有在manifest中定义 <code>maskable</code> 图标，Android会强行把你的方形Logo塞进一个圆圈里，直接切掉四个角。</p><table><thead><tr><th>图标类型</th><th>在电商中的用途</th><th>所需尺寸</th></tr></thead><tbody><tr><td>SVG</td><td>主要的浏览器标签页图标（完美缩放）</td><td>任意（矢量）</td></tr><tr><td>Apple Touch</td><td>iOS主屏幕书签</td><td>180x180px</td></tr><tr><td>Maskable PNG</td><td>Android PWA安装</td><td>512x512px</td></tr></tbody></table><p>在混乱的浏览器环境中，店铺的Favicon就是你品牌的锚点。别再把它当成敷衍的差事了。生成一套清晰、高对比度的图标，实现现代的HTML代码栈，给你的买家提供他们期望的专业体验。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即升级您的电商Favicon</h3>
             <p>别再因为模糊的浏览器标签页流失订单了。使用 Mzu favicondl，几秒钟内为您的店铺生成清晰、高转化率的图标集。</p>
             <a href="/zh/" class="cta-btn">生成店铺图标 →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -128,7 +128,16 @@
 }</code></pre><p>Al proporcionar tanto un icono estándar como uno adaptable, le das al sistema operativo la flexibilidad de mostrar tu marca perfectamente sin importar la configuración de la interfaz de usuario del usuario. (Consejo profesional: en realidad puedes combinarlos usando <code>"purpose": "any maskable"</code>, pero preferimos archivos separados para un mejor control sobre el relleno).</p><h2>Paso 3: Enlazar el manifiesto en HTML</h2><p>Una vez que tu archivo JSON y tus imágenes estén listos, debes decirle al navegador dónde encontrarlos. Añade la siguiente línea en el <code>&lt;head&gt;</code> de tus documentos HTML:</p><pre><code>&lt;link rel="manifest" href="/manifest.json"&gt;</code></pre><p>Espera, ¿eso es todo? No exactamente. Aunque el manifiesto se encarga de Android y las PWAs, todavía necesitas el <code>apple-touch-icon</code> para Safari. Para una inmersión profunda en ese requisito específico, echa un vistazo a nuestra <a href="/es/blog/apple-touch-icon-guide.html">guía completa de configuración del Apple Touch Icon</a>. Los dos sistemas trabajan juntos para cubrir todo el mercado móvil.</p><h2>Paso 4: Pruebas y validación</h2><p>No asumas que funciona solo porque el código se ve limpio. Abre tu sitio en Chrome, presiona F12 para abrir las DevTools y ve a la pestaña <strong>Application</strong>. En la barra lateral izquierda, haz clic en <strong>Manifest</strong>. Chrome te dirá si se encontró el manifiesto, si los iconos tienen el tamaño correcto e incluso te mostrará una vista previa de la zona segura del icono adaptable.</p><table><thead><tr><th>Tamaño del icono</th><th>Caso de uso principal</th><th>¿Requerido?</th></tr></thead><tbody><tr><td>192x192</td><td>Icono de la pantalla de inicio de Android</td><td>Sí</td></tr><tr><td>512x512</td><td>Pantalla de bienvenida de PWA</td><td>Sí</td></tr><tr><td>Cualquiera (SVG)</td><td>Elementos de UI escalables</td><td>Recomendado</td></tr></tbody></table><h2>Errores comunes que debes evitar</h2><p>Uno de los problemas más frecuentes que vemos en Mzu favicondl es el <strong>problema de caché</strong>. Los navegadores son increíblemente agresivos al almacenar en caché el archivo <code>manifest.json</code>. Si actualizas tus iconos pero no cambias los nombres de los archivos o el contenido del manifiesto, es posible que los usuarios no vean la actualización durante semanas. Siempre usa versionado (p. ej., <code>icon-192x192.png?v=2</code>) si estás lanzando una actualización de marca.</p><p>Otro error es descuidar el <code>theme_color</code>. Esta propiedad no solo afecta al manifiesto; le dice al navegador móvil de qué color pintar la barra de direcciones y la barra de estado del sistema. Si tu icono es azul oscuro pero tu <code>theme_color</code> es blanco, la transición desde la pantalla de inicio a tu aplicación se sentirá discordante y poco pulida.</p><p>Finalmente, asegúrate de que tus rutas sean correctas. Las rutas relativas en un archivo de manifiesto son relativas a la <strong>ubicación del archivo de manifiesto</strong>, no a la página HTML. Siempre recomendamos usar rutas relativas a la raíz (que comienzan con <code>/</code>) para evitar confusiones, especialmente en sitios con estructuras de URL profundas.</p><p>Configurar un favicon de manifiesto de aplicación web puede parecer un trabajo adicional en comparación con los viejos tiempos de simplemente soltar un <code>favicon.ico</code> en la raíz. Sin embargo, la recompensa es una presencia profesional y con una sensación nativa en el sistema operativo móvil más popular del mundo. Tómate los diez minutos para hacerlo bien; tus usuarios notarán la diferencia, incluso si no pueden explicar exactamente por qué tu sitio se ve mucho mejor que el de la competencia.</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Ready to Generate Your Manifest Icons?</h3>
             <p>Create perfect 192x192 and 512x512 icons for your manifest in seconds with Mzu favicondl.</p>
             <a href="/es/" class="cta-btn">Generate Icons Now →</a>
@@ -138,11 +147,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -112,7 +112,16 @@
             <p>如果你曾写过单文件 HTML 仪表盘或轻量级的本地离线工具，你一定懂管理外部静态资源的痛苦。你希望把所有东西都打包在一个文件里，但浏览器总是因为找不到图标而报 404 错误，或者在标签页上显示一个难看的空白方块。针对这种特定场景，最干净的解决方案就是使用 <strong>favicon base64 inline</strong>（Base64 内联图标）。</p><p>与链接到服务器上的外部图片文件不同，我们将图片数据直接编码成字符串塞进 HTML 中。我见过腾讯和阿里的内部工程团队在编写单文件诊断工具时就用了这招。它能保证图标瞬间加载，即使在物理隔离的内网环境中也能正常工作，让你的项目真正做到“开箱即用”。</p><h2>如何实现 Favicon Base64 Inline</h2><p>内联图标的原理很简单，但如果不注意控制体积，很容易让你的 HTML 文件变得臃肿不堪。以下是标准的开发工作流。</p><h3>步骤 1：保持源图片极小</h3><p>Base64 编码会使原始文件体积增加约 33%。如果你把一张 512x512 的高清 PNG 进行编码，你的 HTML 头部会变成一场灾难。请务必使用经过极限压缩的 16x16 或 32x32 PNG。或者更好的选择是，使用<a href="/blog/svg-favicon.html">现代的 SVG 图标</a>，它的代码量通常要短得多。</p><h3>步骤 2：生成 Base64 字符串</h3><p>你可以直接在终端使用 <code>base64 -i icon.png</code> 命令（macOS/Linux 下）来生成。如果你不想敲命令行，直接把图片拖进 Mzu favicondl，就能获取优化好、可直接复制的字符串。</p><h3>步骤 3：编写 HTML 代码</h3><p>拿到字符串后，直接把它粘贴到 link 标签的 <code>href</code> 属性中。请注意 <code>data:image/png;base64,</code> 这个前缀——它负责告诉浏览器如何解析后面那长串文本。</p><pre><code>&lt;link rel='icon' type='image/png' href='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA...' /&gt;</code></pre><h2>什么时候该用（什么时候绝对别用）</h2><p>我经常看到新手滥用这个技巧。它是一个专用工具，而不是默认策略。你必须清楚它的适用场景。</p><ul><li><strong>推荐使用场景：</strong> 单文件 Web 应用、本地开发者工具、离线文档，以及你希望没有任何外部依赖的自定义错误页面（这能有效避免烦人的 <a href="/blog/favicon-404-error.html">favicon 404 错误</a>）。</li><li><strong>千万别用在：</strong> 标准的内容型网站或大型 Web 应用。浏览器对外部图片的缓存机制非常完美。如果使用内联，用户在每次切换页面时都要重新下载这串冗长的图片数据，严重拖慢性能。</li></ul><p>控制好 Base64 字符串的长度，仅在独立 HTML 文件中使用它，享受干净利落的浏览器标签页体验吧。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Base64 Favicon Instantly" data-zh="一键生成 Base64 图标代码" data-ja="Base64アイコンを瞬時に生成" data-ko="Base64 파비콘 즉시 생성하기" data-es="Genera tu Favicon Base64 al Instante">Generate Your Base64 Favicon Instantly</h3>
             <p data-en="Drop your image into Mzu favicondl and get the optimized Base64 HTML string in seconds. No terminal required." data-zh="将图片拖入 Mzu favicondl，几秒钟即可获取优化后的 Base64 HTML 代码。无需使用命令行。" data-ja="画像をMzu favicondlにドロップするだけで、最適化されたBase64 HTML文字列を数秒で取得できます。ターミナルは不要です。" data-ko="이미지를 Mzu favicondl에 드롭하고 최적화된 Base64 HTML 문자열을 몇 초 만에 얻으세요. 터미널이 필요 없습니다." data-es="Suelta tu imagen en Mzu favicondl y obtén la cadena HTML Base64 optimizada en segundos. No se requiere terminal.">Drop your image into Mzu favicondl and get the optimized Base64 HTML string in seconds. No terminal required.</p>
             <a href="/" class="cta-btn" data-en="Encode Icon Now →" data-zh="立即编码图标 →" data-ja="今すぐアイコンをエンコード →" data-ko="지금 아이콘 인코딩하기 →" data-es="Codificar icono ahora →">Encode Icon Now →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

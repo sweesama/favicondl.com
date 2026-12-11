@@ -126,7 +126,16 @@
 }</code></pre><p>必要な正確なサイズとその理由についてさらに深く掘り下げたい場合は、当社の<a href="/ja/blog/favicon-sizes-guide.html">favicon sizes guide</a>をチェックしてください。16x16から512x512までのすべての寸法を分解し、各ファイルが何をするのかを正確に知ることができます。</p><h2>zipパッケージを使用するためのベストプラクティス</h2><p>完全なパッケージを持っているからといって、設定して忘れていいわけではありません。正しくデプロイする必要があります。多くの開発者がファイルを解凍し、<code>/assets/images/</code>のようなサブフォルダにドロップして、なぜ何も機能しないのか不思議に思うのを見てきました。ブラウザはデフォルトでルートディレクトリ内の特定のファイル名を探します。ルートに置いてください。</p><h3>ファイルをルートレベルに保つ</h3><p>faviconファイルを深いディレクトリ構造に埋もれさせないでください。<code>site.webmanifest</code>が<code>/android-chrome-192x192.png</code>を参照している場合、そのファイルはドメインの絶対的なルートでアクセス可能でなければなりません。サブフォルダに移動するには、manifestとHTMLのすべてのパスを手動で更新する必要があり、それは事前パッケージ化されたバンドルの目的を損ないます。</p><h3>キャッシュバスティング戦略の検証</h3><p>faviconはブラウザによって積極的にキャッシュされます。来年ロゴを更新して新しい完全なfavicon zipパッケージを生成しても、再訪問者には古いアイコンが表示されたままになります。更新を強制するためにファイルパスにバージョンクエリ文字列を追加する必要があります。HTMLを<code>&lt;link rel='icon' href='/favicon.svg?v=2'&gt;</code>に変更すれば、ブラウザは新しいファイルを取得します。これについてさらに深く知りたい場合は、当社の<a href="/ja/blog/favicon-cache-busting.html">favicon cache busting best practices</a>ガイドが、ユーザーセッションを壊さずにタブ更新を強制するために使用する正確な戦略をカバーしています。</p><h3>パッケージ内容の検証</h3><p>デプロイする前にzipを開いてファイルを検証してください。設計した場合、SVGファイルにダークモードmedia queryが実際に含まれていることを確認してください。<code>browserconfig.xml</code>が正しいタイルカラーを指していることをチェックしてください。優れたパッケージジェネレーターはこれを処理しますが、念のため確認するに越したことはありません。内部で何が起きているかを理解するために、当社の<a href="/ja/blog/ico-file-format.html">ICO file format</a>に関する記事でコンテナ形式について詳しく学ぶことができます。</p><h2>手動リサイズに時間を無駄にするのをやめよう</h2><p>必要なすべてのサイズと形式を手動で生成するのは、開発者時間の大きな無駄です。画像エディタを開き、15種類の異なるPNGをエクスポートし、手動でICOコンテナを作成し、JSON manifestを書き、ファイル名をタイプミスしないことを祈ることもできます。あるいは、数秒で完全なfavicon zipパッケージを出力するツールを使用することもできます。選択は明らかです。Mzu favicondlは、ソースSVGまたは高解像度PNGを取り込み、2026年のブラウザに必要な正確なバンドルを生成することで、重労働を処理します。</p><p>ソース画像を取得し、Mzu favicondlに通し、結果のzipパッケージをルートディレクトリにデプロイしてください。ブラウザタブ、iOSホーム画面、Android PWA、Windowsタイルすべてが意図した通りに表示されます。もう白い四角はありません。ぼやけたアイコンもありません。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>今すぐ favicon パッケージを生成</h3>
             <p>ロゴをアップロードして、すべてのサイズ、フォーマット、設定ファイルを含む完全な favicon zip パッケージを数秒で取得。</p>
             <a href="/ja/" class="cta-btn">パッケージを生成 →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

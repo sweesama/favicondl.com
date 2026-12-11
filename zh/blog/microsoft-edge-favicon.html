@@ -122,7 +122,16 @@
 }</code></pre><p>在 HTML 中引入它：<code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code>。如果你不知道怎么生成这些特定尺寸，可以去看看我们的<a href="/zh/blog/web-app-manifest-favicon.html">Web App Manifest 图标指南</a>，深入了解 PWA 的要求。</p><h3>第三步：针对 Edge 侧边栏优化</h3><p>Edge 侧边栏是微软在 2026 年的重头戏。用户喜欢把移动版网站固定在这里。当网站被固定时，Edge 会优先寻找 Apple Touch Icon（我知道这听起来很讽刺），然后才会降级去读 Manifest。</p><p>为了保证你的 Logo 在深色主题的 Edge 侧边栏中依然锐利，请提供一个高对比度的 180x180 PNG。</p><pre><code>&lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png'&gt;</code></pre><p>务必确保这个图标有纯色背景。如果用户开启了深色模式，侧边栏里的透明背景图标往往会直接“隐身”。</p><h3>Edge 常见的坑</h3><ul><li><strong>极其顽固的 Edge 缓存：</strong> Edge 缓存 Favicon 的力度比几乎所有浏览器都猛。你可能更新了 HTML，狂刷 50 次页面，看到的还是旧图标。如果卡住了，你需要强制<a href="/zh/blog/favicon-cache-clear.html">清理 Favicon 缓存</a>，方法是物理删除本地 AppData 文件夹里的 Favicons SQLite 文件，或者在开发时直接给 HTML 标签加上缓存破坏参数（<code>?v=2</code>）。</li><li><strong>无视 Bing 的搜索要求：</strong> Edge 默认使用 Bing。Bing 要求你的 Favicon 尺寸必须是 48px 的倍数（比如 48x48, 96x96）才能在搜索结果中展示。如果你只给了一个 32x32 的 PNG，Bing 可能会直接让你的图标在搜索页上消失。</li><li><strong>依赖过时的 ICO 文件：</strong> 虽然 Edge 为了向后兼容仍然支持 <code>favicon.ico</code>，但指望它来搞定 Windows 系统集成绝对是个错误。Windows 11 和 Edge 会把一个 32x32 的 ICO 强行拉伸来填满开始菜单磁贴，结果就是一场马赛克灾难。</li></ul><p>把 Edge 当作事后诸葛亮，只会让你的产品显得不够专业。配置好你的 SVG，写好对接 Windows 的 Web Manifest，再把侧边栏要用的 Apple Touch Icon 准备好。你的 Windows 用户会感谢你的。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立刻完美适配 Edge 图标</h3>
             <p>使用 Mzu favicondl，只需几秒钟即可为 Microsoft Edge 和 Windows 生成遮罩图标、Web Manifest 和完美的 SVG。</p>
             <a href="/zh/" class="cta-btn">免费生成 Edge 图标 →</a>
@@ -132,11 +141,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

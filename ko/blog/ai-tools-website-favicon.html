@@ -108,7 +108,16 @@
 &lt;link rel="manifest" href="/site.webmanifest"&gt;</code></pre><p>순서에 유의하십시오. 브라우저는 이해할 수 있는 첫 번째 태그를 읽습니다. SVG 를 먼저 배치하면 최신 브라우저가 즉시 가장 선명한 버전을 가져옵니다. PNG 들은 안전장치 역할을 합니다.</p><h3>다크 모드 처리</h3><p>개발자와 파워 유저들은 다크 모드를 사랑합니다. 투명 배경 위에 흰색 아이콘인 favicon 은 다크 브라우저 탭에서 사라져 버립니다. 색상을 반전시키거나 변경하는 버전이 필요합니다. SVG 파일 내부에 CSS 미디어 쿼리를 사용하여 하나의 SVG 파일로 이를 달성할 수 있습니다.</p><p>예를 들어, SVG 내부에 스타일 블록을 정의하여 사용자의 시스템 설정에 따라 채우기 색상을 전환할 수 있습니다. 이렇게 하면 사용자가 새벽 3 시에 코딩을 하든 밝은 사무실에서 브라우징을 하든 AI 도구가 전문적으로 보이도록 보장합니다.</p><h2>2026 년을 위한 모범 사례</h2><p>favicon 을 사후 처리로 생각하지 마십시오. 사용자가 사이트를 북마크하거나 새 탭을 열 때 가장 먼저 보는 것이 favicon 입니다. 깨져 보인다면 사용자는 당신의 코드도 깨져 있다고 가정합니다. 신뢰와 안정성이 최우선인 AI 도구에서는 특히 그렇습니다.</p><p>여러 기기에서 favicon 을 테스트하십시오. iPhone, Android 폰, Windows 노트북, Mac 에서 사이트를 열어보십시오. 주소창, 북마크 바, 새 탭 페이지에서 어떻게 보이는지 확인하십시오. 한 기기에서 흐릿하게 보인다면 실패한 것입니다.</p><h3>피해야 할 일반적인 함정</h3><p>가장 큰 실수 중 하나는 PNG 파일에 투명 배경을 사용하는 것입니다. SVG 는 투명도를 잘 처리하지만, 일부 구형 브라우저나 특정 OS 통합 (예: Windows 바로가기) 은 단단한 배경을 기대합니다. 아이콘이 원형이라면, PNG 에 브랜드 색상과 일치하는 단색 배경이 있는지 확인하십시오. 그렇지 않으면 브라우저가 흰색 상자를 추가합니다.</p><p>또 다른 문제는 캐싱입니다. favicon 을 업데이트했는데 사용자가 여전히 이전 버전을 본다면, 브라우저가 파일을 캐시했기 때문입니다. 캐시를 강제로 갱신해야 합니다. 가장 쉬운 방법은 HTML 링크에 버전 쿼리 문자열을 추가하는 것입니다. 예를 들어 <code>href="/favicon.ico?v=2026"</code>와 같이 작성하면 브라우저가 새 파일을 다운로드하도록 강제할 수 있습니다.</p><p>크기와 포맷에 대한 기술적 세부 사항을 더 깊이 알고 싶다면 <a href="/ko/blog/favicon-sizes-guide.html">Favicon Sizes Guide</a>를 확인하십시오. 이미지 제작에 어려움을 겪고 있다면, <a href="/ko/blog/make-favicon-from-image.html">How to Make a Favicon from Image</a> 가이드가 디자인 과정을 안내해 드립니다.</p><p>favicon 은 브랜드의 작은 대사입니다. 경쟁이 치열한 AI 도구 세상에서, 이는 발견되는 것과 무시되는 것의 차이입니다. 흐릿하고 범용적인 아이콘으로 사용자를 잃지 마십시오. 선명하고 독특한 형태를 설계하고, SVG 로 올바르게 구현하며, 모든 곳에서 테스트하는 데 시간을 투자하십시오.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>완벽한 AI 파비콘을 지금 생성하세요</h3>
             <p>로고를 업로드하면 모든 기기에 최적화된 파비콘을 몇 초 만에 얻을 수 있습니다. 디자인 기술이 필요 없습니다.</p>
             <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
@@ -118,11 +127,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

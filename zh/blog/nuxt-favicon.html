@@ -121,7 +121,16 @@
 ]</code></pre><p>这行代码告诉浏览器检查用户的系统偏好，并自动加载对应的图标。虽然只是个小细节，但能让你的应用看起来更加原生和精致。</p><h2>常见陷阱与避坑指南</h2><p>即使配置正确，也可能会出问题。浏览器控制台报 '404 Not Found' 是最常见的情况。这通常是因为路径不对。记住，<code>public</code> 目录下的文件是直接映射到根路径的。如果你把 <code>favicon.ico</code> 放在了 <code>public/icons</code> 里，URL 就会变成 <code>/icons/favicon.ico</code>，你的配置必须严格匹配这个路径。</p><p>另一个坑是“图标不更新”。如果你改了代码但标签页还是旧图标，请清除浏览器缓存或强制刷新（Mac 按 Cmd+Shift+R，Windows 按 Ctrl+Shift+R）。有时候 Nuxt 的开发服务器会激进地缓存 <code>public</code> 文件夹，重启一下开发服务器通常就能解决。</p><p>如果你正在构建 PWA，还需要配置 <code>web-app-manifest</code>。Manifest 里的 favicon 必须和 HTML head 里的一致。查看我们的 <a href="/zh/blog/web-app-manifest-favicon.html">Web App Manifest Favicon 指南</a>，确保你的 Android 和 iOS 主屏幕图标与浏览器标签页图标保持一致。</p><h2>为什么这套方案在 2026 年更胜一筹</h2><p>在 <code>nuxt.config.ts</code> 中使用文件化元数据，比手动修改 HTML 高明得多，因为它保持了配置的 DRY（Don't Repeat Yourself）原则。即使你的应用有多个页面且 Meta 标签不同，全局的图标设置也能确保整个应用的一致性，而不会把组件搞得一团糟。</p><p>此外，这种方法与 Nuxt 的 SSR（服务端渲染）无缝集成。服务器在将响应发送给客户端之前，会将正确的 link 标签注入到 HTML head 中。这意味着搜索引擎和社交媒体爬虫能立即看到你的图标，从而提升 SEO 效果和社交分享预览的展示质量。</p><p>别让一个通用的默认图标毁了品牌的第一印象。花五分钟生成一个干净的 SVG，放入 <code>public</code> 目录，更新一下配置。你的用户会在浏览器标签页上感受到这份用心。</p><p>需要从 Logo 生成完美的图标？使用 <a href="/zh/">Mzu favicondl</a> 可以瞬间生成优化好的 SVG 和 ICO 文件。这是让你的资源快速适配 Nuxt 构建流程的最快方式。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成您的完美图标</h3>
             <p>将您的徽标在几秒钟内转换为优化的 ICO、PNG 和 SVG 文件。已准备好用于 Nuxt 部署。</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -131,11 +140,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

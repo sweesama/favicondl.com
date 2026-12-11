@@ -106,7 +106,16 @@
 &lt;link rel="icon" type="image/x-icon" href="/favicon.ico"&gt;</code></pre><p>브라우저는 일반적으로 <code>apng</code>를 먼저 시도합니다. 지원하지 않으면 <code>png</code>로, 그 다음 <code>ico</code>로 대체됩니다. 여기서 순서가 중요하므로 애니메이션 버전을 먼저 배치하세요.</p><h3>5. 테스트, 테스트, 테스트</h3><p>변경 사항을 배포한 다음 웹사이트에 접속하세요. Chrome, Firefox, Edge, Safari에서 확인해 보세요. (Safari의 APNG 지원은 일반적으로 좋습니다.)</p><p>표시되지 않는다면, 브라우저가 favicon을 적극적으로 캐시한다는 것을 기억하세요. 강제 새로고침(<code>Ctrl+Shift+R</code> 또는 <code>Cmd+Shift+R</code>)을 시도하거나, 브라우저 캐시를 지우거나, 시크릿 창에서 열어보세요. 때로는 잠시 기다려야 할 수도 있습니다.</p><h2>애니메이션 Favicon의 일반적인 함정</h2><p>애니메이션 favicon은 이론상 멋지게 들리지만, 극복해야 할(또는 완전히 피해야 할) 몇 가지 문제점이 있습니다.</p><h3>성능 오버헤드:</h3><p>애니메이션 favicon은 본질적으로 정적인 것보다 큽니다. 프레임이 많을수록 파일 크기가 커지고, 이는 로드 시간이 약간 길어진다는 것을 의미합니다. 대부분의 사이트에서는 이 영향이 미미하지만, 성능에 민감한 애플리케이션에서는 모든 킬로바이트가 중요합니다. (진지하게, 모든 밀리초를 쫓고 있다면 애니메이션을 사용하지 마세요.)</p><h3>주의 산만 요소:</h3><p>지속적으로 움직이는 아이콘은 특히 사용자가 많은 탭을 열어두었을 때 매우 주의를 산만하게 할 수 있습니다. 미묘함이 핵심입니다. 부드러운 맥박은 괜찮지만, 레이브 라이트 쇼는 안 됩니다.</p><h3>브라우저 비일관성:</h3><p>APNG 지원은 최신 브라우저에서 견고하지만, 항상 오래된 클라이언트나 틈새 브라우저에서 제대로 작동하지 않는 경우가 발생할 것입니다. 이것이 정적인 대체 파일이 중요한 이유입니다. 애니메이션이 모든 곳에서 보일 것이라고 기대하지 마세요.</p><h3>작은 세부 사항 손실:</h3><p>favicon은 매우 작습니다. 16x16 픽셀에서는 복잡한 애니메이션이 읽을 수 없는 흐릿한 이미지로 변합니다. 디자인을 단순하게 유지하고 애니메이션을 최소화하세요. 128x128에서는 멋지게 보일지라도 탭 바에서는 보이지 않을 수 있습니다.</p><h3>SVG 애니메이션 제한 사항:</h3><p>'SVG도 애니메이션이 되는데, 왜 그걸 사용하지 않지?'라고 생각할 수도 있습니다. 좋은 생각입니다! 하지만 탭 바에서 애니메이션 SVG를 <em>favicon으로</em> 사용하는 브라우저 지원은 여전히 매우 제한적이거나 존재하지 않습니다. 실제 애니메이션을 원한다면 당분간 APNG를 고수하세요.</p><p>자, <strong>애니메이션 favicon</strong>에 대한 모든 정보였습니다. 이것은 멋진 트릭이며, 이 경로를 선택한다면 APNG가 확실히 최고의 형식입니다.</p><p>솔직한 제 의견으로는, 대부분의 경우 Mzu favicondl에서 생성하고 최적화한 것과 같은 잘 디자인된 정적 favicon이 브랜드 인지도, 성능 및 보편적인 호환성 측면에서 더 우수한 선택입니다. 하지만 특정 사용 사례가 있고 주의 사항을 받아들일 준비가 되어 있다면, 애니메이션을 시도해 보세요!</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Ready to Animate Your Favicon?</h3>
             <p>Create stunning, optimized favicons for your website with Mzu favicondl. Get started for free!</p>
             <a href="/ko/" class="cta-btn">Try It Free →</a>
@@ -116,11 +125,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

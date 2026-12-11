@@ -114,7 +114,16 @@
 ]</code></pre><h2>Ejemplo del Mundo Real: Cómo lo Maneja GitHub</h2><p>Mira a GitHub. Alojan avatares de usuarios e iconos de la interfaz de usuario en <code>avatars.githubusercontent.com</code>. Si inspeccionas sus solicitudes de red, verás que envían explícitamente <code>Access-Control-Allow-Origin: *</code> para todos estos activos.</p><p>¿Por qué? Porque GitHub depende en gran medida de las actualizaciones dinámicas de la interfaz de usuario. Si no configuraran sus encabezados CORS perfectamente, cualquier script del lado del cliente que intentara leer datos de píxeles de esas imágenes bloquearía la ejecución de JavaScript de la pestaña del navegador. Combinan este encabezado del servidor con el atributo <code>crossorigin='anonymous'</code> en su HTML, creando una configuración a prueba de balas.</p><h2>Consejos de Prevención y mi Opinión Personal</h2><p>Después de depurar estos problemas durante años, tengo una opinión firme al respecto: <strong>Mantén tu favicon.ico principal en tu dominio raíz.</strong></p><ul><li>Incluso si usas un CDN para todo lo demás, coloca un <code>favicon.ico</code> codificado en <code>https://yoursite.com/favicon.ico</code>.</li><li>Las herramientas heredadas, los lectores de RSS y algunos firewalls empresariales agresivos ignoran por completo tus etiquetas HTML y solicitan ciegamente el archivo raíz.</li><li>Si ese archivo está en un CDN, no lo encontrarán.</li></ul><p>Para activos modernos como el web manifest y los SVG de alta resolución, <a href="/es/blog/favicon-cdn-hosting.html">alojarlos en un CDN</a> está bien, siempre que configures los encabezados como se muestra arriba.</p><h2>Conclusión</h2><p>Los errores CORS del favicon son un dolor de cabeza, pero son completamente predecibles una vez que comprendes el modelo de seguridad del navegador. Agrega el atributo <code>crossorigin</code> a tus etiquetas de enlace, asegúrate de que tu CDN envíe el encabezado <code>Access-Control-Allow-Origin</code> y mantén un icono de respaldo en tu dominio raíz.</p><p>Si deseas evitar los problemas del CDN por completo para proyectos pequeños, usa Mzu favicondl para generar un conjunto de iconos locales perfectamente optimizados. A veces, la mejor manera de solucionar los problemas de origen cruzado es permanecer en el mismo origen.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Evita los Errores CORS por Completo</h3>
             <p>Genera un paquete de favicons locales perfectamente optimizado con Mzu favicondl. Mantén tus iconos en el mismo origen y olvídate de los errores CORS.</p>
             <a href="/es/" class="cta-btn">Generar Favicons Locales →</a>
@@ -124,11 +133,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -112,7 +112,16 @@
 &lt;/svg&gt;</code></pre><p>ブラウザがタブバーのためにこのSVGを解析するとき、ウェブページのDOMではなく、ブラウザの現在のUIテーマに対して<code>prefers-color-scheme</code>メディアクエリを評価します。これは非常に重要な違いです。ウェブサイト自体がライトテーマを強制していても、ユーザーのChrome UIがダークであれば、ファビコンはダークモードのバリアントを描画します。</p><h2>Safariの色付け問題</h2><p>Safariが数年前に導入したタブバーの色付け機能は、タブの美学の扱い方を完全に変えてしまいました。<code>&lt;meta name='theme-color' content='#ff0000'&gt;</code>を設定すると、Safariはブラウザの上部全体を赤くします。もしあなたのファビコンも赤であれば、完全に透明になって見えなくなってしまいます。</p><p>これを修正するには、カラースキームマッチングの戦略に自分自身のテーマカラーを考慮に入れる必要があります。私が常にお勧めするのは、宣言したテーマカラーと鋭くコントラストをなすCSS変数をSVG内で定義することです。ブランドカラーの彩度が非常に高い場合、色付けされたブラウザのクロームに対してアイコンを際立たせるために、ファビコンに白またはライトグレーの輪郭線を追加する必要があります。</p><h2>2026年の譲れないルール</h2><h3>1. ベタ塗りの白背景をやめる</h3><p>洗練されたダークグレーのブラウザタブに、ベタ塗りの白い四角が置かれているほど「素人くさい」ものはありません。ロゴが文字通り白い箱でない限り、<a href="/ja/blog/favicon-transparent-background.html">透明な背景のファビコンを作成する</a>必要があります。ブラウザのネイティブなタブの色がロゴマークの周りに流れるようにしましょう。それがネイティブでプロフェッショナルな見栄えです。</p><h3>2. 純粋なHex値（黒・白）を避ける</h3><p>ファビコンのSVGで<code>#000000</code>や<code>#ffffff</code>を絶対に使用しないでください。純粋な黒は標準的なグレーのタブで滲み、純粋な白は高DPIのRetinaスクリーンでハレーション（光の滲み効果）を引き起こします。代わりに、オフブラック（<code>#1a1a1a</code>など）とオフホワイト（<code>#f4f4f5</code>など）を使用してください。この微妙な変化が、16x16の極小サイズでのアンチエイリアスを劇的に改善します。</p><h3>3. PWAマニフェストを監査する</h3><p>カラーマッチングはデスクトップのタブだけのものではありません。ユーザーがAndroidのホーム画面にサイトをインストールしたとき、<code>site.webmanifest</code>の<code>background_color</code>と<code>theme_color</code>がスプラッシュ画面とタスクスイッチャーの色を決定します。マスカブルアイコンがこれらのJSON値と強いコントラストを持つようにしてください。そうしないと、モバイルでの見栄えが非常に濁ったものになります。</p><h2>設定のまとめ</h2><p>ブラウザのUIと戦うのはやめて、それにマッチさせ始めましょう。SVGのメディアクエリを活用し、OSレベルのテーマ設定を尊重することで、どこでもブランドが洗練されて見えることを保証できます。ナイトモード設定に必要な正確なCSSについてさらに深く知りたい場合は、<a href="/ja/blog/favicon-dark-mode.html">ファビコンのダークモード対応</a>に関するプロ向けガイドをご覧ください。様々な環境でアイコンをテストし、静的なPNGを捨てて、面倒な作業はブラウザに任せましょう。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>数秒で動的SVGを生成</h3>
             <p>CSSメディアクエリとの格闘は終わりにしましょう。Mzu favicondlを使えば、カラースキームにマッチしたSVGと完璧なフォールバックアイコンを瞬時に生成できます。</p>
             <a href="/ja/" class="cta-btn">ファビコンを作成 →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

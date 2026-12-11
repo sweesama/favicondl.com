@@ -112,7 +112,16 @@
 &lt;/svg&gt;</code></pre><p>これを <code>favicon.svg</code> として保存し、HTMLでリンクします。ブラウザがダークモードに切り替わると、SVGは瞬時にダークグレーからオフホワイトに反転し、完璧なコントラスト比を維持します。</p><h3>ステップ4：普遍的なフォールバック戦略</h3><p>すべてのブラウザがSVG Faviconをサポートしているわけではありません（古いSafariなど）。依然としてフォールバック用のPNGまたはICOファイルが必要です。PNGはCSSメディアクエリを使用できないため、明るい背景と暗い背景の両方でコントラストテストに合格する単一のデザインが必要です。</p><p>私のお気に入りのテクニックは「保護ストローク」です。暗いアイコンの周りに1pxまたは2pxの半透明の白いストローク（例：<code>rgba(255, 255, 255, 0.8)</code>）を追加します。明るいタブではストロークは見えません。暗いタブではストロークが後光のように機能し、3:1のコントラスト要件をクリアするシャープな境界線を作り出します。</p><p>あるいは、透明なロゴを単色の角丸の背景（ピル形状など）の中に配置することもできます。その背景色が <code>#F1F3F4</code> と <code>#202124</code> の両方と良好なコントラストを保つようにしてください。サイトのヘッダーと完璧に色を合わせたい場合は、<a href="/ja/blog/favicon-color-matching.html">Faviconのカラースキームマッチング</a>に関するガイドをお読みください。</p><h3>避けるべきよくある落とし穴</h3><p>動的アイコンに純黒（<code>#000000</code>）や純白（<code>#FFFFFF</code>）は絶対に使用しないでください。純色は最新のOLED画面で眼精疲労を引き起こし、ブラウザがアクティブなタブに使用する微妙なグラデーションと衝突することがよくあります。オフブラックとオフホワイトを使用しましょう。</p><p>また、細く複雑な線に頼るのも避けてください。1pxの線は数学的なコントラスト比テストには合格するかもしれませんが、ブラウザのタブで16x16ピクセルに縮小されると、アンチエイリアス処理によってぼやけた塊になってしまいます。</p><p>高コントラストのSVGとフォールバック用のPNGの準備ができたら、Mzu favicondlに通して、サーバーが必要とする正確なサイズとICOフォーマットを生成しましょう。見えるタブこそがクリックされるタブです。不適切なコントラストであなたの努力を無駄にしないでください。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>高コントラストのFaviconを即座に生成</h3>
             <p>SVGまたはPNGをアップロードするだけ。Mzu favicondlがブラウザのタブで完璧に見えるようアイコンを自動処理します。</p>
             <a href="/ja/" class="cta-btn">Faviconを最適化する →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

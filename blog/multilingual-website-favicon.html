@@ -162,7 +162,16 @@
 &lt;link rel='manifest' href='/zh/site.webmanifest'&gt;</code></pre><p>在这个本地化的 JSON 文件中，将 <code>src</code> 属性指向你经过文化适配的图标。这保证了用户主屏幕上的图标与他们实际使用的语言相匹配。</p><h2>全球浏览器标签页的最佳实践</h2><p>我强烈建议在 Favicon 中完全避免使用文本。抽象的几何形状、吉祥物或独特的视觉符号可以毫不费力地跨越语言障碍。</p><p>如果你绝对必须使用字母标志或特定文化的图像，请遵循以下严格的规则：</p><ul><li><strong>生成本地化的字母组合：</strong>为你网站支持的每种字母体系创建特定的 SVG 图标。不要强迫西里尔语受众接受拉丁字符。</li><li><strong>使用绝对路径：</strong>在定义本地化图标时，绝对 URL 可以防止在复杂的 i18n 路由设置中出现路径解析错误。</li><li><strong>全局验证对比度：</strong>确保你的本地化图标保持高可见性。你可以将其与 <a href="/blog/favicon-monochrome-design.html">Favicon 单色设计</a> 技术结合使用，以支持所有地区的暗黑模式。</li><li><strong>通过 VPN 进行测试：</strong>始终使用 VPN 测试你的本地化 Favicon，以确保你的 CDN 没有在全球范围内激进地缓存默认的英文图标。</li></ul><p>管理多个分辨率下的几十个本地化图标很快就会变得乏味。我使用 Mzu favicondl 批量将我的本地化 SVG 转换为 2026 年浏览器标准所需的精确格式。它处理了尺寸计算和格式转换，这样我就可以专注于实际的路由逻辑。</p><p>不要让一个单一的英文字母决定你的全球品牌形象。审查你的本地化路由，更新你的头部标签，给你的国际用户一个真正会说他们语言的浏览器标签页。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Localize Your Favicons Instantly" data-zh="一键本地化您的 Favicon" data-ja="Faviconを瞬時にローカライズ" data-ko="Favicon을 즉시 현지화하세요" data-es="Localiza tus Favicons al Instante">Localize Your Favicons Instantly</h3>
             <p data-en="Stop serving broken icons to global users. Use Mzu favicondl to generate perfect multi-language favicons in seconds." data-zh="停止向全球用户提供错误的图标。使用 Mzu favicondl 在几秒钟内生成完美的多语言 Favicon。" data-ja="グローバルユーザーに不適切なアイコンを提供するのをやめましょう。Mzu favicondlを使って、完璧な多言語Faviconを数秒で生成します。" data-ko="글로벌 사용자에게 깨진 아이콘을 제공하지 마세요. Mzu favicondl을 사용하여 완벽한 다국어 Favicon을 몇 초 만에 생성하세요." data-es="Deja de servir iconos rotos a usuarios globales. Usa Mzu favicondl para generar favicons multilingües perfectos en segundos.">Stop serving broken icons to global users. Use Mzu favicondl to generate perfect multi-language favicons in seconds.</p>
             <a href="/" class="cta-btn" data-en="Generate Global Favicons →" data-zh="生成全球 Favicon →" data-ja="グローバルFaviconを生成 →" data-ko="글로벌 Favicon 생성하기 →" data-es="Generar Favicons Globales →">Generate Global Favicons →</a>
@@ -172,11 +181,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

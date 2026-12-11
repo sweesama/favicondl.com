@@ -102,7 +102,16 @@
 
         <div class="article-body"><p>Shopify 파비콘이 브라우저에는 보이지만 Google 검색에는 나타나지 않는다면 Shopify 설정과 Google 처리를 분리해서 확인해야 합니다. Shopify와 Google 모두 일반적인 원인이 Shopify CDN이라고 설명하지 않으며, Google은 정확히 48×48 PNG를 강제하지 않습니다.</p><p>Shopify의 <a href="https://help.shopify.com/en/manual/online-store/images/add-favicon">파비콘 설정 및 문제 해결 문서</a>와 Google의 <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">검색 파비콘 공식 문서</a>를 기준으로 확인하세요.</p><h2>1. 공개 스토어에서 확인</h2><p>Shopify 관리자에서 <strong>Online Store → Themes → Edit theme → Theme settings</strong>로 이동해 Logo 또는 Favicon을 선택하고 저장합니다. Shopify는 Theme Editor가 관리 화면의 일부라서 공개 스토어 파비콘을 반영하지 않는다고 설명합니다.</p><p>게시된 스토어를 일반 브라우저 탭에서 열어 확인하세요. 스토어 파비콘 추가는 Basic 이상 플랜에서 가능합니다.</p><h2>2. 공개 홈페이지와 파일 확인</h2><ul><li>홈페이지 소스에서 <code>rel='icon'</code> 링크를 찾습니다.</li><li>이미지 URL을 직접 열어 인증 없이 이미지가 반환되는지 확인합니다.</li><li>정사각형이며 스토어를 대표하는 그림인지 확인합니다.</li><li>수정 후 URL을 안정적으로 유지합니다.</li></ul><p>Shopify는 테마 설정용으로 16×16 또는 32×32를 이상적인 크기로 안내하며 큰 업로드를 축소할 수 있습니다. Google 검색 지침은 최소 8×8, 48×48보다 큰 이미지를 권장합니다. 서로 다른 용도의 설명이며 <code>theme.liquid</code>에 전용 48×48 파일을 강제로 넣으라는 뜻이 아닙니다.</p><h2>3. Google 표시 자격 확인</h2><p>Googlebot이 홈페이지를, Googlebot-Image가 이미지를 크롤링할 수 있어야 합니다. 스토어가 공개되어 있고 <code>robots.txt</code>나 인증이 URL을 막지 않는지 확인합니다.</p><p>Shopify 공식 문제 해결은 스토어 사이트맵을 Google에 제출하라고 안내합니다. 공개 스토어에서 새 아이콘을 확인한 뒤 Google Search Console에서 홈페이지를 검사하고 색인을 요청하세요.</p><h2>4. 기다리고 근거 없는 수정 피하기</h2><p>Google 처리는 며칠에서 몇 주가 걸릴 수 있고 표시가 보장되지 않습니다. 실제 응답에 문제가 없다면 테마 코드 수정, CDN 삭제, 보안 완화, URL 교체를 하지 마세요.</p><p>크기 규칙은 <a href="/ko/blog/google-favicon-requirements-48x48.html">Google 파비콘 48×48: 필수인가 권장인가</a>에서 확인할 수 있습니다.</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>지금 Shopify Favicon을 확인하세요</h3>
             <p>Mzu favicondl을 사용하여 Googlebot이 Shopify favicon을 인식할 수 있는지 확인하세요. CDN 캐싱 문제를 수정하고 SERP를 위한 완벽한 48x48 PNG를 생성하세요.</p>
             <a href="/ko/" class="cta-btn">Favicon 확인하기 →</a>
@@ -112,11 +121,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

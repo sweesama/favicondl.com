@@ -104,7 +104,16 @@
             <p>NginxやApacheのログで<code>/favicon.ico</code>に対する404エラーが大量に表示されているのを見たことがあるなら、それはウェブ標準の過去の亡霊に遭遇したことになります。HTMLで美しく高解像度のPNGを定義したとしても、ブラウザ（特にウェブクローラー）は、その特定のレガシーファイルを求めてルートディレクトリにアクセスし続けます。これは、すべての開発者が最終的に直面する、古典的な<strong>ico vs png favicon</strong>の議論です。</p><p>選択は単にファイル拡張子の問題ではありません。ブラウザがアセットの優先順位付けとレガシーサポートをどのように処理するかに関わっています。ICOを単なる別の画像形式として考えるのをやめ、特殊なコンテナとして捉え始める必要があります。現在の状況で、これらがどのように比較されるかを見ていきましょう。</p><h2>技術的な内訳</h2><table><thead><tr><th>Feature</th><th>ICO (Windows Icon)</th><th>PNG (Portable Network Graphics)</th></tr></thead><tbody><tr><td><strong>Structure</strong></td><td>コンテナ（複数のサイズを1ファイルに）</td><td>単一の画像レイヤー</td></tr><tr><td><strong>Transparency</strong></td><td>バイナリまたは8ビット（粗くなる場合あり）</td><td>フル8ビットアルファ（滑らかなグラデーション）</td></tr><tr><td><strong>Browser Support</strong></td><td>普遍的（IE6からChrome 130+）</td><td>現代的（IE11+、すべてのモダンブラウザ）</td></tr><tr><td><strong>Performance</strong></td><td>複数のレイヤーのため重い</td><td>軽量で高度に最適化されている</td></tr><tr><td><strong>Auto-Discovery</strong></td><td>はい（ブラウザが/favicon.icoを探す）</td><td>いいえ（HTML宣言が必要）</td></tr></tbody></table><h3>ICOの「コンテナ」の秘密</h3><p>ほとんどの開発者は<code>.ico</code>を<code>.jpg</code>のように扱いますが、実際にはリソースコンテナです。1つの<code>favicon.ico</code>ファイルは、複数の解像度（通常は16x16、32x32、48x48ピクセル）を格納できます（そしてそうすべきです）。これが、1KBのPNGと比較して15KBのICOファイルを見かけることがある理由です。ブラウザがデスクトップショートカット用のアイコンを必要とする場合、48pxバージョンを読み込み、タブ用には16pxバージョンを読み込みます。これらの特定の寸法がなぜ重要なのかについて深く掘り下げたい場合は、<a href="/ja/blog/favicon-sizes-guide.html">ファビコンサイズガイド</a>をご覧ください。</p><h3>PNGがデザイナーに選ばれる理由</h3><p>PNGは視覚的な忠実度において常に優れています。PNGはアルファ透明度をサポートしているため、ダークテーマのブラウザタブやカスタムOSアクセントカラーで表示されたときに、アイコンの端にギザギザの「白いピクセル」が表示されることはありません。ICOファイルもアルファ透明度を<em>サポートできます</em>が、古いツールでの実装は一貫性がなく、多くの場合、1998年のピクセル化された混乱のように見えるバイナリの「オン/オフ」透明度になります。</p><h2>各オプションの使用時期</h2><p>実際には、どちらか一方だけを選ぶべきではありません。2026年においては、「プロ」の動きはハイブリッドアプローチです。ただし、どちらかを選ぶ必要がある場合は、次のロジックを参考にしてください。</p><p><strong>PNGを使用する場合：</strong><br>モダンなパフォーマンスと高DPI（Retina）ディスプレイを優先する場合。PNGは生成が容易で、提供するファイルサイズが小さく、モバイルデバイスで鮮明に見えます。ほとんどのモダンフレームワークは、ビルドツールやWebpack/Viteパイプラインとうまく連携するため、PNGをデフォルトとしています。高解像度のソースがある場合は、簡単に<a href="/ja/blog/png-to-ico.html">PNGをICOに変換</a>してフォールバックとして使用できます。</p><p><strong>ICOを使用する場合：</strong><br>「賢くない」クライアントに対応する必要がある場合。これには、RSSリーダー、古いエンタープライズブラウザ、および<code>&lt;link&gt;</code>タグを見つけるためにHTMLを解析しない特定のSEOクローラーが含まれます。これらは単に<code>yourdomain.com/favicon.ico</code>にpingを送信します。それがなければ、404エラーが発生します。それだけのことです。</p><h2>実例：GitHub</h2><p><strong>GitHub</strong>を見てください。彼らはどちらか一方だけを選んでいるわけではありません。ソースを調べると、メインのブラウザタブにはSVGを使用していますが（無限のスケーラビリティのため）、ルートには<code>favicon.ico</code>を維持していることがわかります。なぜでしょうか？サイトをブックマークしたり、レガシー環境に保存したりする場合、システムがICO形式をデフォルトとすることが多いためです。彼らは「すごい」要素のためにSVGを、そして「ただ動作する」要素のためにICOを使用しています。</p><h2>2026年の推奨事項</h2><p>これを「どちらか一方」の状況として扱うのはやめましょう。業界標準は、品質と互換性のバランスを取るマルチフォーマット戦略へと移行しています。これが勝利のスタックです。</p><ul><li><strong>1つのSVG favicon:</strong> モダンブラウザとダークモードサポート用。</li><li><strong>1つの180x180 PNG:</strong> 特にApple Touch Icons用。</li><li><strong>1つの32x32 ICO:</strong> ルートディレクトリに配置し、その他のすべてのサイレントフォールバックとして。</li></ul><p><strong>Mzu favicondl</strong>を使用することで、Photoshopで手動で画像をリサイズすることなく、これらの特定のバリエーションを生成できます。目標は、ユーザーが5Kモニターを使用しているかレガシーターミナルを使用しているかにかかわらず、ブランドが鮮明に見えるようにすることです。<a href="/ja/blog/favicon-best-practices.html">ファビコンのベストプラクティス</a>に従うことは、すべての状況に対応し、ログに迷惑な404エラーが二度と表示されないようにすることを意味します。</p><p>現実として、PNGはより優れた画像形式ですが、ICOはより優れた「ウェブ市民」です。コードではPNGを使用し、サーバーにはICOを置いてください。あなたのログ（そしてユーザー）が感謝するでしょう。</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Generate Your Perfect Favicon Pack</h3>
             <p>Don't choose between ICO and PNG. Get both, plus SVG and Apple Touch Icons, in one click with Mzu favicondl.</p>
             <a href="/ja/" class="cta-btn">Start Generating Now →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -126,7 +126,16 @@
 }</code></pre><p>如果你想深入了解到底需要哪些尺寸以及背后的原因，强烈建议看看我们的 <a href="/zh/blog/favicon-sizes-guide.html">favicon 尺寸指南</a>。文章把从 16x16 到 512x512 的每一个尺寸都拆解得明明白白，让你清楚知道每个文件的具体作用。</p><h2>使用 Favicon 压缩包的最佳实践</h2><p>拿到一套完整的包不代表你就可以当甩手掌柜了。你得正确部署它。我见过太多开发者解压后把文件随手扔进 <code>/assets/images/</code> 这种深层子目录里，然后跑来抱怨图标全失效。浏览器默认是去根目录找那些特定文件名的，请务必把它们放在根目录。</p><h3>把文件留在根目录层级</h3><p>别把 favicon 文件埋在深层目录结构里。如果你的 <code>site.webmanifest</code> 引用了 <code>/android-chrome-192x192.png</code>，那这个文件必须能通过你域名的绝对根路径访问到。把它们移到子目录意味着你得手动去改 manifest 和 HTML 里的每一条路径，这就完全失去了用预打包工具的意义。</p><h3>检查你的 Cache Busting 策略</h3><p>浏览器对 favicons 的缓存极其顽固。假设你明年换了新 Logo 并重新生成了一套 favicon zip 包，你的老用户看到的可能还是旧图标。你需要在文件路径后面加上版本查询字符串来强制刷新。把 HTML 里的代码改成 <code>&lt;link rel='icon' href='/favicon.svg?v=2'&gt;</code>，浏览器就会乖乖去拉取新文件了。想深入研究的同学，可以看看我们关于 <a href="/zh/blog/favicon-cache-busting.html">favicon cache busting 最佳实践</a> 的指南，里面详细介绍了我们用来强制刷新标签页图标且不中断用户会话的具体策略。</p><h3>校验压缩包内容</h3><p>部署上线前，打开 zip 包检查一下里面的文件。如果你设计了暗黑模式，确认一下 SVG 文件里到底有没有包含相应的 media query。看看 <code>browserconfig.xml</code> 里的磁贴颜色配置对不对。好的生成工具通常会处理好这些，但自己再检查一遍总没坏处。你可以阅读我们关于 <a href="/zh/blog/ico-file-format.html">ICO 文件格式</a> 的文章来了解更多底层原理。</p><h2>别再手动切图浪费时间了</h2><p>纯靠手动去生成所有需要的尺寸和格式，简直是对开发者时间的巨大浪费。你可以打开图片编辑器，导出 15 张不同尺寸的 PNG，手动制作一个 ICO 容器，手写一份 JSON manifest，然后祈祷自己没敲错任何一个文件名。或者，你可以直接用工具几秒钟生成一套完整的 favicon zip 包。怎么选很明显吧。Mzu favicondl 就能帮你干这些脏活累活，只要给它一张源 SVG 或高清 PNG，它就能为 2026 年的浏览器生成你站点所需的完整资源包。</p><p>拿好你的源图，丢进 Mzu favicondl 跑一遍，把生成的 zip 包解压部署到根目录就行了。你的浏览器标签页、iOS 主屏幕、Android PWA 还有 Windows 磁贴都会按你预想的样子完美展示。告别白方块，告别糊图标。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成你的 favicon 压缩包</h3>
             <p>上传你的 logo，几秒钟内获取包含所有尺寸、格式和配置文件的完整 favicon zip 压缩包。</p>
             <a href="/zh/" class="cta-btn">生成压缩包 →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

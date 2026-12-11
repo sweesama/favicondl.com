@@ -102,7 +102,16 @@
 
         <div class="article-body"><p>浏览器标签页能够正常显示 Favicon，并不代表 Google 搜索结果一定会显示它。这是两个不同的系统。Google 会自行决定是否展示站点图标，而且官方文档明确说明：即使完全符合规范，也不保证一定展示。</p><p>不要先反复换文件。下面的清单依据当前的 <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">Google 搜索 Favicon 官方文档</a>（最后更新于 2026 年 2 月 4 日）。</p><h2>1. 检查首页声明</h2><p>Google 从每个 hostname 的首页读取 Favicon 声明。页面应包含有效的 icon link，例如：</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre><p>图标 URL 可以是相对地址，也可以是绝对地址。根路径写法比较方便，但不是排名规则。应查看线上首页的原始源代码，而不只是开发者工具中经过 JavaScript 修改的 DOM，并确认声明指向准备长期保留的文件。</p><h2>2. 验证抓取权限和文件响应</h2><p>Google 要求 Googlebot 能抓取首页，Googlebot-Image 能抓取图标文件。确认两个 URL 都没有被 <code>robots.txt</code>、登录验证或安全规则拦截。</p><ul><li>直接打开图标 URL，确认返回图片，而不是 HTML 错误页。</li><li>保持图标 URL 稳定，不要每次部署都更换。</li><li>使用正方形图片；最低要求是 8×8 像素，官方建议大于 48×48 像素。</li><li>使用有效的 Favicon 格式，图形应能够代表网站。</li></ul><h2>3. 区分官方要求与猜测</h2><p>这份 Google 文档没有规定 3KB 文件上限、强制 48×48 文件，也没有公布固定的“先查 manifest”顺序。不要围绕这些说法重做整套配置。图标缺失也不等于 CDN 或防火墙一定拦截了 Googlebot；先查看真实响应再改安全设置。</p><p>如果浏览器里的图标本身就坏了，先用<a href="/zh/blog/favicon-not-showing.html">通用 Favicon 排障指南</a>解决源文件问题。</p><h2>4. 请求重新抓取，然后等待处理</h2><p>修复线上首页后，在 Google Search Console 的 URL 检查中查看首页并请求编入索引。Google 提醒，重新抓取和处理可能需要数天到数周。在这期间反复重命名图标，反而会破坏 URL 的稳定性。</p><p>你能够验证的是“是否符合资格”；最终是否展示，仍由 Google 决定。</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>生成适配 Google 的 Favicon</h3>
             <p>Mzu favicondl 可生成尺寸完美、标头正确的 ICO 和 PNG 文件。别再猜测你的图标能否通过 Googlebot 的严格检查了。</p>
             <a href="/zh/" class="cta-btn">生成你的 Favicon →</a>
@@ -112,11 +121,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

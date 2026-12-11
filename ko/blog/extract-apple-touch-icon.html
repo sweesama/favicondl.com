@@ -108,7 +108,16 @@ links.forEach(link =&gt; console.log(link.href));</code></pre><p>이 코드는 �
   .forEach(i =&gt; console.log(i.src)));</code></pre><p>이 코드는 매니페스트를 가져와서 180x180 아이콘(Apple Touch의 표준 크기)만 필터링하여 출력합니다.</p><h2>추출한 아이콘으로 무엇을 할까</h2><p>아이콘 파일을 얻었다면, 자신의 디자인을 위한 레퍼런스로 사용할 수 있습니다. 하지만 그냥 복사하지 말고 분석해보세요. 큰 브랜드들이 180x180 픽셀이라는 작은 공간에서 로고를 어떻게 단순화하는지 주목해보세요. Apple은 실루엣을, Google은 'G' 마크를, Stripe은 'S'를 사용합니다.</p><p>자신만의 Apple Touch Icon을 설정하려면, <a href="/ko/blog/apple-touch-icon-guide.html">Apple Touch Icon: 완벽 설정 가이드</a>에서 필요한 정확한 HTML과 크기를 확인하세요. 그리고 iOS에서 아이콘이 표시되지 않는 문제를 해결 중이라면, <a href="/ko/blog/favicon-not-showing.html">Favicon이 안 보여요? 7가지 일반적인 원인과 해결책</a>에서 가장 흔한 문제들을 다루고 있습니다.</p><h2>결론</h2><p>웹사이트에서 Apple Touch Icon을 추출하는 것은 어디를 봐야 하는지만 알면 어렵지 않습니다. DevTools로 link 태그에 즉시 접근할 수 있고, 매니페스트는 대체 경로를 제공합니다. 그리고 자주 이 작업을 한다면, Mzu favicondl이 반복 작업을 덜어줄 것입니다.</p><p>다음에 iPhone 홈 화면에서 선명한 아이콘을 보게 된다면, 그것을 어떻게 가져올지, 그리고 내 사이트에도 그렇게 멋진 아이콘을 어떻게 만들지 정확히 알게 될 것입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Apple Touch 아이콘 즉시 추출</h3>
             <p>DevTools를 뒤질 필요가 없습니다. URL을 붙여넣고 한 번의 클릭으로 모든 Apple Touch 아이콘 크기를 가져오세요.</p>
             <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
@@ -118,11 +127,15 @@ links.forEach(link =&gt; console.log(link.href));</code></pre><p>이 코드는 �
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

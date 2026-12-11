@@ -104,7 +104,16 @@
             <p>真新しい、完璧に最適化されたファビコンをサイトにプッシュしたばかり。ワクワクしながらページを更新すると…あれ？古いアイコンが表示されている。もっと悪いことに、汎用的な灰色の四角が表示されている。心当たりはありませんか？これはウェブ開発における古典的な問題で、十中八九、原因はあなたのコードではなく、過去を手放そうとしない頑固なブラウザやCDNのキャッシュです。（ファビコンが<i>全く</i>表示されない場合は、<a href="/ja/blog/favicon-not-showing.html">ファビコンが表示されない？7つの一般的な原因と修正方法</a>のガイドをご覧ください。）</p><p>では、<strong>ファビコンのキャッシュクリア</strong>を強制し、その輝かしい新しいアイコンを表示させるにはどうすればよいでしょうか？</p><h2>クイックフィックス：キャッシュを徹底的にクリアする</h2><p>古いアイコンを追い出す最も手っ取り早い方法は、通常、ハードリフレッシュです。ほとんどのブラウザでは、<code>Ctrl + Shift + R</code>（Windows/Linux）または<code>Cmd + Shift + R</code>（macOS）です。これにより、ブラウザはローカルキャッシュを無視して、ページ上の<i>すべて</i>を再ダウンロードするように指示されます。</p><p>それがうまくいかない場合は、手動でブラウザのキャッシュをクリアする必要があります。これは少し強引ですが、しばしば必要です。</p><ul>  <li><strong>Chrome:</strong> 設定 &gt; プライバシーとセキュリティ &gt; 閲覧履歴データを消去 &gt; 「キャッシュされた画像とファイル」にチェック &gt; データを消去。</li>  <li><strong>Firefox:</strong> オプション &gt; プライバシーとセキュリティ &gt; Cookieとサイトデータ &gt; データを消去… &gt; 「キャッシュされたウェブコンテンツ」にチェック &gt; 消去。</li>  <li><strong>Safari:</strong> Safari &gt; 環境設定 &gt; 詳細 &gt; 「メニューバーに“開発”メニューを表示」にチェック &gt; 開発 &gt; キャッシュを空にする。</li></ul><p>クリア後、念のためブラウザを再起動してください。これで通常、ローカルマシンでの問題は解決します。</p><h2>ファビコンが固まる理由：キャッシュのジレンマ</h2><p>ファビコンが古いバージョンに固執する理由は、単純にキャッシュです。ブラウザ、CDN、さらにはオペレーティングシステム（デスクトップショートカットなど）も、ファビコンが小さく、めったに変わらず、ほとんどすべてのページ読み込みでリクエストされるため、積極的にキャッシュします。キャッシュは速度を向上させますが、更新をすぐに表示させたいときには厄介な問題となります。GitHubが象徴的なOctocatを変更したと想像してみてください。もしあなたのブラウザがキャッシュをクリアしなければ、あなたはいつまでも古いアイコンを見続けることになるでしょう。</p><h2>将来のファビコンキャッシュの悩みを防ぐ</h2><p>キャッシュをクリアすることは差し迫った問題を解決しますが、予防策を講じることで苦労を減らすことができます。私のおすすめの戦略は<strong>キャッシュバスティング</strong>です。</p><p>ファビコンを更新するときは、HTML内のURLにバージョンクエリパラメータを追加するだけです。</p><pre><code>&lt;link rel="icon" href="/favicon.ico?v=20260315"&gt;</code></pre><p>ファビコンを更新するたびに<code>v=</code>の値（例：日付やバージョン番号）を変更してください。ブラウザは「新しい」URLと認識し、キャッシュをバイパスして新しいファイルをフェッチします。これはシンプルで効果的であり、広くサポートされています。</p><p>より高度な設定では、サーバーが適切なHTTPキャッシュヘッダーを送信していることを確認してください。開発中は、ファビコンに<code>Cache-Control: no-cache</code>を設定するかもしれません。本番環境では、より長い<code>max-age</code>でも問題ありませんが、更新時にはキャッシュバスティングを使用することを忘れないでください。Mzu favicondlは、必要なすべてのファビコンサイズとフォーマットを生成するのに役立ち、キャッシュ戦略の強固な基盤を確保します。（詳細については、<a href="/ja/blog/favicon-best-practices.html">2026年のファビコンベストプラクティス</a>をご覧ください。）</p><h2>古いアイコンにタブを悩まされないでください</h2><p>ファビコンを確実に更新させるのは、まるでタコと格闘するような気分になることもあります。しかし、ブラウザのキャッシュを理解し、シンプルなキャッシュバスティング技術を実装することで、ブラウザのタブに表示されるブランドの顔を常に新鮮で正確に保つことができます。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>新しいファビコンが必要ですか？</h3>
             <p>Mzu favicondlで、あらゆるデバイスに最適なファビコンを無料で生成しましょう。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

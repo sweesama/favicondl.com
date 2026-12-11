@@ -112,7 +112,16 @@
 &lt;/svg&gt;</code></pre><p>브라우저가 탭 막대를 위해 이 SVG를 파싱할 때, 웹페이지의 DOM이 아니라 브라우저의 현재 UI 테마를 기준으로 <code>prefers-color-scheme</code> 미디어 쿼리를 평가합니다. 이는 매우 중요한 차이점입니다. 웹사이트가 라이트 테마를 강제하더라도, 사용자의 Chrome UI가 어둡다면 파비콘은 다크 모드 변형을 렌더링합니다.</p><h2>Safari 색상 틴팅 문제</h2><p>Safari가 몇 년 전 탭 막대 틴팅을 도입하면서, 우리가 탭의 미학을 다루는 방식이 완전히 바뀌었습니다. <code>&lt;meta name='theme-color' content='#ff0000'&gt;</code>를 설정하면 Safari는 브라우저 상단 전체를 빨간색으로 만듭니다. 만약 파비콘도 빨간색이라면 완전히 보이지 않게 됩니다.</p><p>이 문제를 해결하려면, 색상 구성표 일치 전략에 여러분 자체의 테마 색상도 고려해야 합니다. 저는 항상 선언된 테마 색상과 뚜렷하게 대비되는 CSS 변수를 SVG 내에 정의할 것을 권장합니다. 브랜드 색상의 채도가 매우 높다면, 틴팅된 브라우저 크롬에서 돋보일 수 있도록 파비콘에 흰색이나 밝은 회색 윤곽선이 필요합니다.</p><h2>2026년을 위한 필수 규칙</h2><h3>1. 단색 흰색 배경 없애기</h3><p>세련되고 어두운 회색 브라우저 탭 위에 덩그러니 놓인 단색 흰색 사각형만큼 '아마추어' 같은 것은 없습니다. 로고 자체가 말 그대로 흰색 상자가 아닌 이상, <a href="/ko/blog/favicon-transparent-background.html">투명한 배경의 파비콘을 생성</a>해야 합니다. 브라우저의 네이티브 탭 색상이 로고 마크 주변으로 자연스럽게 흐르도록 하세요. 그것이 훨씬 네이티브하고 전문적으로 보입니다.</p><h3>2. 순수 Hex 값 피하기</h3><p>파비콘 SVG에서 <code>#000000</code>이나 <code>#ffffff</code>는 절대 사용하지 마세요. 순수한 검은색은 표준 회색 탭에서 번져 보이고, 순수한 흰색은 고해상도 레티나 화면에서 빛 번짐 현상(할레이션)을 일으킵니다. 대신 약간 부드러운 검은색(예: <code>#1a1a1a</code>)과 부드러운 흰색(예: <code>#f4f4f5</code>)을 사용하세요. 이 미묘한 변화가 16x16의 작은 크기에서 안티앨리어싱을 극적으로 향상시킵니다.</p><h3>3. PWA 매니페스트 점검하기</h3><p>색상 일치는 데스크톱 탭만을 위한 것이 아닙니다. 사용자가 Android 홈 화면에 사이트를 설치할 때, <code>site.webmanifest</code>의 <code>background_color</code>와 <code>theme_color</code>가 스플래시 화면과 작업 전환기 색상을 결정합니다. 마스커블 아이콘이 이 JSON 값들과 강하게 대비되는지 확인하세요. 그렇지 않으면 모바일에서의 모습이 매우 탁해 보일 것입니다.</p><h2>설정 마무리하기</h2><p>브라우저 UI와 싸우지 말고, 일치시키기 시작하세요. SVG 미디어 쿼리를 활용하고 OS 수준의 테마 기본 설정을 존중함으로써, 어디서든 브랜드가 세련되게 보이도록 보장할 수 있습니다. 야간 모드 설정에 필요한 정확한 CSS에 대해 더 깊이 알고 싶다면, <a href="/ko/blog/favicon-dark-mode.html">파비콘 다크 모드 지원</a>에 대한 프로 가이드를 확인해 보세요. 다양한 환경에서 아이콘을 테스트하고, 정적인 PNG는 버리고, 브라우저가 무거운 작업을 대신하게 하세요.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>몇 초 만에 동적 SVG 생성</h3>
             <p>CSS 미디어 쿼리와 씨름하지 마세요. Mzu favicondl을 사용하여 색상이 완벽하게 일치하는 SVG와 모든 브라우저를 위한 완벽한 대체 아이콘을 즉시 생성하세요.</p>
             <a href="/ko/" class="cta-btn">파비콘 만들기 →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

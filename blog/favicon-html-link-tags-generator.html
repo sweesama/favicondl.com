@@ -132,7 +132,16 @@
 &lt;meta name='theme-color' content='#ffffff'&gt;</code></pre><p>直接把这坨代码甩进 HTML 文档的 <code>&lt;head&gt;</code> 里就行。完全不需要手动改东西，路径和 ZIP 里的文件目录完美对应。</p><h2>专业 Generator 的核心 Features</h2><p>市面上的生成器良莠不齐。基础工具可能只是帮你缩放个 PNG 就完事了。像 Mzu favicondl 这种专业工具，能给你提供非常细粒度的控制。</p><h3>Maskable Icon 支持</h3><p>Android 系统采用 maskable icons 机制来保证桌面图标的视觉统一。如果你用的 generator 不支持 safe-zone padding，你的 logo 很可能被系统强行裁切成奇怪的圆形。Mzu favicondl 会自动处理这个问题，确保你的图标在各种系统裁切下都能活下来。</p><h3>自动生成 Manifest</h3><p>现代 PWA 必须要有 web app manifest。generator 会帮你构建 <code>site.webmanifest</code> 文件，关联所有生成的 PNG，并定义正确的 display 属性。你再也不用去手写那些繁琐的 JSON arrays 了。</p><h3>Legacy ICO 打包</h3><p>哪怕到了 2026 年，Windows 和一些老古董浏览器依然在找 ICO 文件。generator 会把多分辨率 ICO 文件（16x16、32x32、48x48）打包进去。这能直接干掉你服务器日志里那些烦人的 404 报错。</p><h2>进阶避坑指南</h2><p>用 generator 很简单，但几个进阶 tips 能让你的实现稳如老狗。</p><ul><li><strong>永远用 SVG 作为源文件：</strong> 如果先把矢量 logo 转成 512x512 的 PNG 再上传，你其实已经损失了画质。直接上传原始 SVG，generator 会通过数学计算完美缩放每一条路径。</li><li><strong>检查你的路径：</strong> 生成的 HTML 默认你把资源放在根目录。如果你用了类似 <code>/assets/img/</code> 的静态资源目录，粘贴前记得全局替换一下路径。</li><li><strong>测试 dark mode SVG：</strong> 别盲目相信输出结果。用文本编辑器打开生成的 SVG，确认 <code>@media (prefers-color-scheme: dark)</code> 代码块在里面，且对比度足够清晰。</li></ul><h3>真实案例：Stripe</h3><p>扒一下 Stripe 首页的源码就知道了。人家根本不是放一张 PNG 就完事。他们提供的是高度优化的 SVG favicon，能根据你的系统主题动态变色。header 里也声明了多种尺寸的 Apple Touch Icon，保证所有 iOS 设备上的桌面图标都清晰锐利。用 generator，你不需要投入额外的研发成本，就能在自己的项目里复刻这种企业级方案。</p><h2>别再手写 Head Tags 了</h2><p>手写 favicon markup 早就属于历史遗迹了。这活儿容易出错、枯燥乏味，而且总会在某些冷门设备上出现图标丢失的情况。用 favicon html link tags generator，把这套复杂的尺寸和格式矩阵交给真正喜欢干这活的机器去处理。上传源文件，复制输出结果，然后继续去写真正有价值的业务代码吧。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Favicon Tags Now" data-zh="立即生成你的 Favicon 标签" data-ja="今すぐ Favicon タグを生成" data-ko="지금 Favicon 태그를 생성하세요" data-es="Genera Tus Etiquetas Favicon Ahora">Generate Your Favicon Tags Now</h3>
             <p data-en="Stop wasting time calculating icon sizes. Upload your image and get the perfect HTML link tags in seconds." data-zh="不要再浪费时间计算图标尺寸了。上传你的图片，几秒钟内获取完美的 HTML link 标签。" data-ja="アイコンサイズの計算に時間を無駄にしないでください。画像をアップロードして、数秒で完璧な HTML link タグを取得。" data-ko="아이콘 크기 계산에 시간을 낭비하지 마세요. 이미지를 업로드하고 몇 초 만에 완벽한 HTML link 태그를 받아보세요." data-es="Deja de perder tiempo calculando tamaños. Sube tu imagen y obtén las etiquetas link HTML perfectas en segundos.">Stop wasting time calculating icon sizes. Upload your image and get the perfect HTML link tags in seconds.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -142,11 +151,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

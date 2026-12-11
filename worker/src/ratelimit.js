@@ -8,7 +8,7 @@
  */
 
 export const TIER_RATE_LABELS = {
-  anon: '60 uncached requests/min for anonymous callers',
+  anon: '20 uncached requests/min for anonymous callers',
   free: '300 uncached requests/min',
   keyed: '300 uncached requests/min',
   site: '300 uncached requests/min',
@@ -64,7 +64,9 @@ export function rateLimitResponse(tier) {
       ok: false,
       error: `Rate limit exceeded (${limitLabel}).`,
       tier,
-      upgrade: 'Get a free API key (300 req/min) or Pro/Scale plan at https://favicondl.com/pricing',
+      upgrade: tier === 'anon'
+        ? 'Get a free API key (300 req/min, 10-domain batches) at https://favicondl.com/pricing#free-key-form'
+        : 'Upgrade to Pro (2,000 req/min) or Scale (10,000 req/min) at https://favicondl.com/pricing',
       pricingUrl: 'https://favicondl.com/pricing',
     }),
     {

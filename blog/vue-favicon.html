@@ -148,7 +148,16 @@
 }</code></pre><p>你可以在 <code>App.vue</code> 的 <code>watch</code> 效果中调用此函数。例如，如果用户有未读消息，你可以将 <code>/favicon.svg</code> 切换为 <code>/favicon-notification.svg</code>。这是一个微小的细节，却能让你的 Web 应用感觉像原生的桌面程序。</p><h2>常见坑点</h2><p>我最常看到的错误是使用相对路径，如 <code>./favicon.ico</code>。在具有嵌套路径（如 <code>/user/settings/profile</code>）的 Vue Router 设置中，相对路径会失效，因为浏览器会在 <code>/user/settings/favicon.ico</code> 处寻找图标。请始终使用以斜杠开头的绝对路径 (<code>/favicon.ico</code>)。</p><p>另一个陷阱是忽略了 manifest 文件。如果你希望你的 Vue 应用在 Android 上“添加到主屏幕”时显得专业，你需要在 public 文件夹中准备一个 <code>manifest.json</code> 并指向你的图标。否则，Android 只会显示网站的通用截图，看起来非常业余。</p><p>归根结底，Favicon 是你品牌最小的形象大使。在 Vue 中正确设置它只需不到五分钟，但每当用户看向他们拥挤的浏览器标签页时，这都会带来回报。保持简单，利用 public 文件夹，并始终提供 SVG 版本以获得 2026 年的最佳效果。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Create Your Vue Favicon in Seconds" data-zh="秒级生成你的 Vue Favicon" data-ja="Vue Favicon を数秒で作成" data-ko="몇 초 만에 Vue 파비콘 만들기" data-es="Crea tu Favicon para Vue en segundos">Create Your Vue Favicon in Seconds</h3>
             <p data-en="Stop struggling with sizes and formats. Mzu favicondl generates all the files you need for a perfect Vue setup in 2026." data-zh="不再为尺寸和格式烦恼。Mzu favicondl 为你生成 2026 年完美 Vue 设置所需的所有文件。" data-ja="サイズや形式で悩むのはもうやめましょう。Mzu favicondl は、2026 年の完璧な Vue 設定に必要なすべてのファイルを生成します。" data-ko="크기와 형식으로 고민하지 마세요. Mzu favicondl은 2026년 완벽한 Vue 설정을 위해 필요한 모든 파일을 생성합니다." data-es="Deja de pelear con tamaños y formatos. Mzu favicondl genera todos los archivos que necesitas para una configuración de Vue perfecta en 2026.">Stop struggling with sizes and formats. Mzu favicondl generates all the files you need for a perfect Vue setup in 2026.</p>
             <a href="/" class="cta-btn" data-en="Generate Now →" data-zh="立即生成 →" data-ja="今すぐ生成 →" data-ko="지금 생성하기 →" data-es="Generar ahora →">Generate Now →</a>
@@ -158,11 +167,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

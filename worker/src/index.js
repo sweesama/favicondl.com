@@ -247,6 +247,18 @@ function buildCacheKey(url) {
   return new Request(cacheUrl.toString(), { method: 'GET' });
 }
 
+function attachTierHintHeaders(res, tier) {
+  if (tier !== 'anon') return res;
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (!contentType.includes('application/json')) return res;
+  res.headers.set('x-favicondl-tier', 'anon');
+  res.headers.set(
+    'x-favicondl-ratelimit',
+    '20/min; batch=3; free-key=300/min; signup=https://favicondl.com/pricing#free-key-form',
+  );
+  return res;
+}
+
 async function handleApi(request, env, ctx, url, handler) {
   const started = Date.now();
   const isGet = request.method === 'GET';
@@ -263,6 +275,7 @@ async function handleApi(request, env, ctx, url, handler) {
       res.headers.delete('x-origin-cache-control');
       res.headers.set('x-cache', 'HIT');
       const hitCaller = await resolveCaller(request, env, url, { allowKvLookup: false });
+      attachTierHintHeaders(res, hitCaller.tier);
       logApi(request, url, { status: res.status, cache: 'HIT', tier: hitCaller.tier, ms: Date.now() - started });
       return res;
     }
@@ -301,6 +314,7 @@ async function handleApi(request, env, ctx, url, handler) {
   const res = new Response(response.body, response);
   res.headers.set('x-cache', 'MISS');
   const missTier = callerTier || (await resolveCaller(request, env, url, { allowKvLookup: false })).tier;
+  attachTierHintHeaders(res, missTier);
   logApi(request, url, { status: res.status, cache: 'MISS', tier: missTier, ms: Date.now() - started });
   return res;
 }
@@ -340,11 +354,12 @@ export default {
         tier = caller.tier;
         const limited = await enforceTieredRateLimit(request, env, url, caller.tier, caller.keyHash);
         if (limited) {
+          attachTierHintHeaders(limited, tier);
           logApi(request, url, { status: 429, cache: 'BYPASS', tier, ms: Date.now() - started });
           return applySiteHeaders(limited, url);
         }
       }
-      const res = await handleBatchRequest(request, env, url, tier);
+      const res = attachTierHintHeaders(await handleBatchRequest(request, env, url, tier), tier);
       logApi(request, url, { status: res.status, cache: 'BYPASS', tier, ms: Date.now() - started });
       return applySiteHeaders(res, url);
     }

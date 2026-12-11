@@ -162,7 +162,16 @@ app.get('*', (req, res) =&gt; {
 });</code></pre><h3>2. 缓存头配错</h3><p>浏览器对 favicon 的缓存极其激进。如果你更新了图标，但设置的 max-age 太长又没带版本号查询参数，用户就会顶着旧图标看几个月。建议根目录的 ICO 文件缓存设 30 天，而那些时髦的 SVG/PNG 图标用带版本号的文件名来处理更新。</p><h3>3. 无视 404 噪音</h3><p>如果你铁了心不放根目录 ICO 文件，别就这么干放着不管 404。它会塞满你的日志，把真正的报错给淹没。如果你想闭嘴但不返回真实图片，可以返回 204 No Content 头。我们在 <a href="/blog/favicon-404-error.html">favicon 404 error fix guide</a> 里详细拆解过这个技巧。</p><h2>还需要 HTML Link 标签吗？</h2><p>必须的。根目录的 <code>favicon.ico</code> 是你的安全网，用来对付老浏览器、老 WebView 和各种爬虫。但想要支持暗黑模式、高分 Retina 屏和 PWA 这些现代特性，你还得靠 HTML 显式标签。</p><p>你需要在 HTML head 里声明 SVG、Apple Touch Icon 和 web manifest。如果你不确定 2026 年完整的标签栈长啥样，直接去我们的 <a href="/blog/favicon-html-code.html">favicon HTML code cheat sheet</a> 抄代码。把显式 HTML 和根目录 ICO 文件结合起来，你的配置就无懈可击了。</p><p>别再让浏览器瞎猜你的图标长啥样了。往根目录扔一个多分辨率 ICO，设好 MIME type，剩下的交给现代 Web 处理就行。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Perfect ICO File" data-zh="生成完美的 ICO 文件" data-ja="完璧な ICO ファイルを生成" data-ko="완벽한 ICO 파일 생성" data-es="Genera Tu Archivo ICO Perfecto">Generate Your Perfect ICO File</h3>
             <p data-en="Upload your logo and instantly download a multi-resolution favicon.ico ready for your root directory." data-zh="上传您的 Logo，立即下载适用于根目录的多分辨率 favicon.ico 文件。" data-ja="ロゴをアップロードして、ルートディレクトリ用のマルチ解像度 favicon.ico を即座にダウンロード。" data-ko="로고를 업로드하고 루트 디렉토리를 위한 다중 해상도 favicon.ico를 즉시 다운로드하세요." data-es="Sube tu logo y descarga al instante un favicon.ico multirresolución listo para tu directorio raíz.">Upload your logo and instantly download a multi-resolution favicon.ico ready for your root directory.</p>
             <a href="/" class="cta-btn" data-en="Generate Favicon →" data-zh="生成 Favicon →" data-ja="Favicon を生成 →" data-ko="Favicon 생성 →" data-es="Generar Favicon →">Generate Favicon →</a>
@@ -172,11 +181,15 @@ app.get('*', (req, res) =&gt; {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

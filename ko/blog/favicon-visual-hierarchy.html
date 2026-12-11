@@ -116,7 +116,16 @@
 &lt;/svg&gt;</code></pre><p>알림 원의 <code>stroke='#ffffff'</code>에 주목하세요. 이 2픽셀의 흰색 테두리는 네거티브 스페이스를 만들어 기본 로고와 부차적인 배지 사이에 물리적인 분리를 강제합니다. 이렇게 하면 두 형태가 서로 번지는 것을 막고 배지가 계층 구조의 전면으로 튀어나오게 합니다.</p><h3>4. 여백(Padding)의 역할</h3><p>여백은 비율을 결정하는 보이지 않는 힘입니다. 많은 개발자가 로고를 16x16 그리드의 가장자리까지 끝까지 밀어붙이는 실수를 합니다. 이렇게 하면 아이콘이 답답해 보이고 시각적으로 부담스러워집니다. 반대로 여백이 너무 많으면 주요 형태가 너무 작아져 보이지 않게 됩니다. 가장 이상적인 비율은 주요 형태 주위에 정확히 1~2픽셀의 투명한 여백을 남기는 것입니다.</p><h2>다음 프로젝트를 위한 모범 사례</h2><p>강력한 시각적 계층 구조를 구축하는 데 디자인 학위는 필요하지 않습니다. 필요한 것은 원칙과 단순화하려는 의지입니다.</p><ul><li><strong>실눈 테스트:</strong> 캔버스를 16x16으로 축소하고 모니터를 실눈으로 바라보세요. 핵심 형태를 즉시 식별할 수 없다면 더 단순화하세요.</li><li><strong>텍스트 제거:</strong> 글자는 복잡한 형태입니다. 로고가 단일 굵은 글자(위키백과의 'W'처럼)가 아닌 이상 파비콘에서 모든 텍스트를 제거하세요.</li><li><strong>네거티브 스페이스 활용:</strong> 위의 SVG 코드에서 보여준 것처럼 굵은 테두리를 사용하여 겹치는 요소 사이에 공간을 조각하세요.</li><li><strong>컨텍스트에서 테스트:</strong> 거대한 흰색 대지에서 아이콘을 검토하지 마세요. 다크 모드 브라우저 탭에서 다른 5개의 아이콘 옆에 두고 검토하세요.</li></ul><p>사용자 작업에 따라 이러한 상태를 프로그래밍 방식으로 조작해야 한다면, 즉석에서 배지 렌더링을 처리하는 <a href="/ko/blog/dynamic-favicon-javascript.html">동적 파비콘 JavaScript</a> 가이드를 확인해 보세요.</p><h2>마무리</h2><p>사이트 아이콘은 종종 사용자가 웹 애플리케이션에 대해 갖는 첫인상입니다. 흐릿하고 지나치게 복잡한 아이콘은 아마추어처럼 보입니다. 명확한 초점을 가진 선명하고 구조화된 아이콘은 사용자가 세부 사항에 신경 쓰고 있다는 것을 알려줍니다.</p><p>아이콘이 브라우저에서 어떻게 렌더링될지 추측하지 마세요. 노이즈를 제거하고 단일 지배적인 형태에 집중하며, Mzu favicondl과 같은 도구를 사용하여 모든 플랫폼에 필요한 정확하고 최적화된 크기를 생성하세요. 사용자의 눈이 감사해할 것입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>지금 파비콘 계층 구조를 수정하세요</h3>
             <p>어떤 브라우저 탭에서도 시선을 사로잡는 선명하고 고대비의 파비콘을 생성하세요.</p>
             <a href="/ko/" class="cta-btn">완벽한 파비콘 생성하기 →</a>
@@ -126,11 +135,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -182,7 +182,16 @@
 }</code></pre><p>这样既能保持 HTML 代码整洁，又能为平台上的每个租户提供个性化的品牌展示。</p><h2>需要避免的常见陷阱</h2><ul><li><strong>跨域资源共享 (CORS)：</strong> 如果你的子域名从中央 CDN（如 <code>cdn.example.com</code>）获取图标，浏览器可能会拦截它。你必须配置 CDN 发送正确的请求头。查看我们关于修复 <a href="/blog/favicon-cors.html">favicon CORS 跨域问题</a> 的指南以获取确切的服务器配置。</li><li><strong>激进的浏览器缓存：</strong> 浏览器对缓存的 favicon 抓得死死的。如果你更新了子域名的图标但它没有改变，那你就是掉进缓存陷阱了。始终在你的资源 URL 后面附加一个版本查询字符串（如 <code>?v=2</code>）。想深入了解，请阅读我们的 <a href="/blog/favicon-cache-busting.html">favicon 缓存清除最佳实践</a>。</li><li><strong>过时的 Shortcut Icon：</strong> 永远不要在子域名上使用 <code>rel='shortcut icon'</code>。这是 Internet Explorer 时代的遗物，现代浏览器要么忽略它，要么会解析错误。坚持使用 <code>rel='icon'</code> 即可。</li></ul><p>正确配置子域名图标只需多花几分钟时间，但它为你的 Web 架构带来的专业感是毋庸置疑的。别再让空白方块毁了你的浏览器标签页，给你的子域名它们应得的独立身份吧。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Subdomain Icons Fast" data-zh="快速生成子域名专属图标" data-ja="サブドメイン用アイコンを高速生成" data-ko="서브도메인 아이콘 빠른 생성" data-es="Genera iconos de subdominio rápido">Generate Subdomain Icons Fast</h3>
             <p data-en="Stop guessing image sizes. Use Mzu favicondl to create perfect SVG and PNG icons for all your subdomains in seconds." data-zh="别再手动调整图片尺寸了。使用 Mzu favicondl，几秒钟内为你的所有子域名生成完美的 SVG 和 PNG 图标。" data-ja="画像サイズの推測はもうやめましょう。Mzu favicondlを使えば、すべてのサブドメインに最適なSVGとPNGを数秒で作成できます。" data-ko="이미지 크기를 고민하지 마세요. Mzu favicondl을 사용하여 몇 초 만에 모든 서브도메인에 완벽한 SVG 및 PNG 아이콘을 만드세요." data-es="Deja de adivinar tamaños. Usa Mzu favicondl para crear iconos SVG y PNG perfectos para tus subdominios en segundos.">Stop guessing image sizes. Use Mzu favicondl to create perfect SVG and PNG icons for all your subdomains in seconds.</p>
             <a href="/" class="cta-btn" data-en="Create Favicon Now →" data-zh="立即生成 Favicon →" data-ja="今すぐファビコンを作成 →" data-ko="지금 파비콘 만들기 →" data-es="Crear Favicon Ahora →">Create Favicon Now →</a>
@@ -192,11 +201,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

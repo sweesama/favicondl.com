@@ -105,7 +105,16 @@
 &lt;link rel='icon' href='/icon-dark.svg' type='image/svg+xml' media='(prefers-color-scheme: dark)'&gt;</code></pre><p>这告诉浏览器根据用户当前的主题动态切换图标。这是一个不需要任何 JavaScript 就能实现的巨大 UX 提升。</p><h2>常见的实现陷阱</h2><p>即便是资深开发者也经常在这些标签上栽跟头。以下是我在代码审查中最常看到的错误。</p><ul><li><strong>使用过时的 shortcut 属性：</strong> 你可能会看到一些老旧的教程推荐使用 <code>rel='shortcut icon'</code>。别再这么做了。这是一个被废弃的 IE 时代的 Hack。如果你想了解完整的历史，请阅读我们关于 <a href="/zh/blog/shortcut-icon.html">为什么必须停止使用 shortcut icon</a> 的指南。</li><li><strong>错误的文件路径：</strong> 使用像 <code>href='icon.png'</code> 这样的相对路径会破坏你在子页面（例如 <code>/blog/post-name</code>）上的图标。请始终使用以斜杠开头的绝对路径。如果你在这方面遇到困难，请查看我们的 <a href="/zh/blog/favicon-not-showing.html">favicon 不显示</a> 排障指南。</li><li><strong>缺少 manifest 文件：</strong> 虽然 link 标签处理了标签页和 iOS，但 Android 依赖于 Web App Manifest。你应该始终在图标标签旁边包含 <code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code>。</li></ul><p>手动编写这些标签很容易出现拼写错误。与其死记硬背确切的语法和 MIME 类型，不如使用 Mzu favicondl 上传你的 Logo。该工具将生成你需要粘贴到文档头部的确切的、生产级别的 HTML 代码块，确保在每台设备上都能完美兼容。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成你的 HTML Link 标签</h3>
             <p>别再手写 meta 标签了。上传你的图片，让 Mzu favicondl 为你生成包含 SVG、PNG 和 Apple Touch 图标的完美 HTML 代码。</p>
             <a href="/zh/" class="cta-btn">免费生成标签 →</a>
@@ -115,11 +124,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

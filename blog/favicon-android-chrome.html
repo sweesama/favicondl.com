@@ -153,7 +153,16 @@
 }</code></pre><p>如果你想深入了解为什么“可遮罩图标”是救星，可以查看我们的 <a href="/blog/maskable-icon.html">可遮罩图标大师指南</a>。</p><h3>3. Theme Color 元标签</h3><p>这是 Android Chrome 的“秘密武器”。你见过浏览器地址栏颜色随网站改变吗？那就是 <code>theme-color</code> 的功劳。它让浏览器看起来像是应用的一部分，极大地提升了用户体验的质感。</p><h2>实施步骤</h2><ol><li><strong>准备素材：</strong> 创建 192x192 和 512x512（用于启动页）的 PNG。</li><li><strong>引用 Manifest：</strong> 在 HTML <code>&lt;head&gt;</code> 中添加 <code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code>。</li><li><strong>添加移动端专用标签：</strong> 即使有 manifest，Chrome 也喜欢直接的 link 标签：<code>&lt;link rel='icon' type='image/png' sizes='192x192' href='/android-icon-192x192.png'&gt;</code>。</li><li><strong>设置主题色：</strong> 添加 <code>&lt;meta name='theme-color' content='#你的颜色'&gt;</code>。</li></ol><h2>常见陷阱</h2><p>最大的问题是 Chrome 的缓存。它对图标的缓存非常顽固。如果你更新了图标但手机上没变化，通常是因为内部 SQLite 数据库没更新。建议在链接后加上版本号（如 <code>?v=2</code>）。如果图标完全不显示，请参考我们的 <a href="/blog/favicon-not-showing-chrome.html">Chrome 图标不显示排查指南</a>。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Android Icons Now" data-zh="立即生成您的 Android 图标" data-ja="Android用アイコンを今すぐ生成" data-ko="지금 바로 안드로이드 아이콘 생성하기" data-es="Genera tus iconos para Android ahora">Generate Your Android Icons Now</h3>
             <p data-en="Use Mzu favicondl to create perfect 192x192 PNGs and manifests for Android Chrome in seconds." data-zh="使用 Mzu favicondl，几秒钟内即可为 Android Chrome 创建完美的 192x192 PNG 和 manifest 文件。" data-ja="Mzu favicondl を使って、Android版Chromeに最適な192x192 PNGとマニフェストを数秒で作成しましょう。" data-ko="Mzu favicondl을 사용하여 안드로이드 크롬에 최적화된 192x192 PNG와 매니페스트를 몇 초 만에 만들어보세요." data-es="Usa Mzu favicondl para crear PNGs de 192x192 y archivos manifest perfectos para Android Chrome en segundos.">Use Mzu favicondl to create perfect 192x192 PNGs and manifests for Android Chrome in seconds.</p>
             <a href="/" class="cta-btn" data-en="Start Generating →" data-zh="开始生成 →" data-ja="生成を開始する →" data-ko="생성 시작하기 →" data-es="Empezar a generar →">Start Generating →</a>
@@ -163,11 +172,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

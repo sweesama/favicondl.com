@@ -126,7 +126,16 @@
 }</code></pre><p>purpose 필드를 주목하세요. OS가 파일을 어떻게 사용할지 알려주는 역할입니다. 생략하면 브라우저는 any로 간주하는데, 이렇게 되면 maskable icon이 표준 아이콘으로 사용되어 이상하게 여백만 큰 아이콘이 될 수 있습니다.</p><h2>자주 발생하는 실수들</h2><p>코드가 맞아도 문제는 생깁니다. 제가 가장 많이 겪은 실수들입니다.</p><h3>하나의 'any maskable' Icon으로 때우기</h3><p>일부 개발자는 용량을 아끼려고 하나의 아이콘에 "purpose": "any maskable"을 선언합니다. 절대 하지 마세요. maskable icon은 기본적으로 여백이 내장되어 있습니다. 브라우저가 그 파일을 표준 any 요청에도 사용하면 런처 안에서 아이콘이 비정상적으로 작게 보입니다. 무조건 파일을 분리하세요.</p><h3>Safe Zone 무시하기</h3><p>예쁜 512x512 아이콘을 디자인했습니다. maskable로 업로드했습니다. 그런데 OS가 원으로 자르니까 로고가 반쯤 잘려나갔습니다. maskable icon은 캔버스 중앙 80% 영역(safe zone) 안에 아트워크를 위치시켜야 합니다.</p><h3>sizes 속성과 실제 파일 사이즈 불일치</h3><p>실제 파일은 512x512인데 manifest에 "sizes": "192x192"라고 적는 경우가 있습니다. Android는 혼란스러워합니다. OS는 실제 파일 크기보다 manifest 선언값을 우선합니다. 항상 이미지 크기와 선언값이 일치하는지 확인하세요.</p><h2>프로들은 어떻게 하는가</h2><p>GitHub의 PWA를 분석해보세요. 15개나 되는 다양한 PNG 사이즈를 만들지 않습니다. 표준 192, 512, 그리고 전용 maskable 버전만 제공합니다. 이게 현대적인 표준입니다. DevTools를 열어 manifest를 직접 확인해보면 됩니다.</p><p>다른 사이트들이 아이콘을 어떻게 처리하는지 분석하고 싶다면 Mzu favicondl을 사용해 manifest 설정을 다운로드하고 분석해보세요. minify된 HTML을 뒤질 필요가 없습니다.</p><h2>마무리</h2><p>수십 개의 아이콘 파일을 만들지 마세요. site webmanifest icon sizes 배열에 필요한 건 세 가지뿐입니다: 192x192, 512x512, 그리고 512x512 maskable 버전. 코드를 깔끔하게 유지하고 safe zone을 지키면 모든 기기에서 네이티브 앱처럼 보이는 PWA를 만들 수 있습니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>매니페스트 아이콘 지금 생성하세요</h3>
             <p>크기 추측은 그만. Mzu favicondl을 사용해 단일 이미지에서 완벽한 192x192, 512x512 및 마스커블 아이콘을 몇 초 만에 생성하세요.</p>
             <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

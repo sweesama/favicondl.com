@@ -113,7 +113,16 @@ function versioned_favicon_injection() {
 }</code></pre><p>크롬이 <code>?v=1.2</code>를 보면 완전히 새로운 파일로 취급하고 즉시 다운로드합니다.</p><h4>3. 사이트 로고 블록 동기화 수정</h4><p>최신 블록 테마(Twenty Twenty-Four 등)를 사용 중이라면 사이트 편집기를 확인하세요. 외모 &gt; 편집기로 이동합니다.</p><p>헤더 템플릿을 클릭하고 사이트 로고 블록을 선택합니다. 블록 설정 사이드바에서 '사이트 아이콘으로 사용' 토글을 찾으세요. 이것이 꺼져 있으면 워드프레스가 업로드된 이미지를 브라우저 탭용으로 무시할 수 있습니다. 켜고 템플릿을 저장한 후 캐시를 삭제하세요.</p><h4>4. 업로드 폴더 권한 확인</h4><p>때로는 코드가 아니라 서버 설정이 문제일 수 있습니다. <code>wp-content/uploads</code> 폴더의 권한이 너무 엄격하면(예: <code>755</code> 대신 <code>700</code>), 브라우저가 이미지 파일을 읽지 못하도록 차단될 수 있습니다.</p><ul><li>브라우저의 개발자 도구(F12)를 엽니다.</li><li>네트워크 탭으로 이동하여 새로고침합니다.</li><li>파비콘 URL이 403 Forbidden 에러를 반환하면 FTP를 통해 폴더 권한을 업데이트하세요.</li></ul><h3>향후 아이콘 문제 예방하기</h3><p>거대한 512x512 PNG를 선명한 16x16 아이콘으로 리사이즈하는 것을 워드프레스에 맡기지 마세요. 내장된 PHP 리사이즈 알고리즘은 품질보다 속도를 우선시하여 브라우저 탭이 흐릿해지는 경우가 많습니다.</p><p>대신 업로드 전에 에셋을 준비하세요. 전용 도구를 사용하여 <a href="/ko/blog/multi-size-favicon-ico.html">다중 크기 파비콘 ICO</a>와 확장 가능한 SVG를 만드세요.</p><p>사이트 아이콘의 일반적인 메커니즘에 대해 더 깊이 알고 싶다면 <a href="/ko/blog/favicon-wordpress.html">워드프레스 파비콘 추가 방법</a> 가이드를 확인하세요. 하지만 위의 수동 주입 방법을 고수한다면 탭 아이콘 누락 문제를 다시 해결할 일은 거의 없을 것입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>지금 워드프레스 파비콘을 수정하세요</h3>
             <p>워드프레스의 이미지 리사이즈에 의존하지 마세요. Mzu favicondl로 모든 브라우저에서 선명하게 보이는 다중 크기 파비콘을 생성하세요.</p>
             <a href="/ko/" class="cta-btn">워드프레스 파비콘 생성하기 →</a>
@@ -123,11 +132,15 @@ function versioned_favicon_injection() {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

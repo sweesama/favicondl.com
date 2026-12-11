@@ -111,7 +111,16 @@
 }</code></pre><p>你可以在 <code>App.vue</code> 的 <code>watch</code> 效果中调用此函数。例如，如果用户有未读消息，你可以将 <code>/favicon.svg</code> 切换为 <code>/favicon-notification.svg</code>。这是一个微小的细节，却能让你的 Web 应用感觉像原生的桌面程序。</p><h2>常见坑点</h2><p>我最常看到的错误是使用相对路径，如 <code>./favicon.ico</code>。在具有嵌套路径（如 <code>/user/settings/profile</code>）的 Vue Router 设置中，相对路径会失效，因为浏览器会在 <code>/user/settings/favicon.ico</code> 处寻找图标。请始终使用以斜杠开头的绝对路径 (<code>/favicon.ico</code>)。</p><p>另一个陷阱是忽略了 manifest 文件。如果你希望你的 Vue 应用在 Android 上“添加到主屏幕”时显得专业，你需要在 public 文件夹中准备一个 <code>manifest.json</code> 并指向你的图标。否则，Android 只会显示网站的通用截图，看起来非常业余。</p><p>归根结底，Favicon 是你品牌最小的形象大使。在 Vue 中正确设置它只需不到五分钟，但每当用户看向他们拥挤的浏览器标签页时，这都会带来回报。保持简单，利用 public 文件夹，并始终提供 SVG 版本以获得 2026 年的最佳效果。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>秒级生成你的 Vue Favicon</h3>
             <p>不再为尺寸和格式烦恼。Mzu favicondl 为你生成 2026 年完美 Vue 设置所需的所有文件。</p>
             <a href="/zh/" class="cta-btn">立即生成 →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

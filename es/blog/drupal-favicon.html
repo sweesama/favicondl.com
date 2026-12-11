@@ -115,7 +115,16 @@ function your_theme_page_attachments_alter(array &amp;$attachments) {
 }</code></pre><p>Este fragmento intercepta el proceso de construcción de la página y elimina agresivamente cualquier enlace de icono que Drupal intente inyectar de forma nativa, dejando solo tu implementación limpia de Twig.</p><h2>Borrando la caché de Drupal</h2><p>Puedes hacer todos los cambios de código del mundo, pero Drupal no los mostrará hasta que borres la caché. La caché de renderizado es notoriamente obstinada.</p><ol><li>Abre tu terminal y navega a la raíz de tu proyecto.</li><li>Ejecuta <code>drush cr</code> (Cache Rebuild).</li><li>Si estás usando un proxy inverso como Varnish o un CDN como Cloudflare, purga esas cachés también.</li></ol><p>Si aún ves la vieja gota azul, es probable que tu navegador la esté reteniendo. Lee nuestra guía sobre <a href="/es/blog/favicon-cache-clear.html">cómo forzar el borrado de la caché del favicon</a> para resolver la obstinación del navegador local.</p><h2>Errores comunes en Drupal 10/11</h2><p>Si tu configuración sigue fallando, revisa estos culpables comunes:</p><ul><li><strong>Permisos de archivos:</strong> Asegúrate de que tu directorio <code>/icons/</code> sea legible por el servidor web (generalmente 755 para directorios, 644 para archivos).</li><li><strong>Problemas de ruta base:</strong> Si estás ejecutando Drupal en un subdirectorio, es posible que <code>active_theme_path()</code> necesite el prefijo de la URL base.</li><li><strong>Herencia de temas:</strong> Si estás construyendo un subtema (por ejemplo, basado en Radix u Olivero), asegúrate de que tu tema principal no esté inyectando sus propios iconos a través de un hook de mayor prioridad.</li></ul><p>Deja de pelear con la UI de Drupal. Al mover la lógica de tu icono a la base de código de tu tema, garantizas una presencia de marca estable, controlada por versiones y profesional en cada pestaña del navegador.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera tus Iconos para Drupal al Instante</h3>
             <p>Deja de redimensionar imágenes manualmente. Usa Mzu favicondl para generar los archivos SVG e ICO perfectos para tu tema de Drupal en segundos.</p>
             <a href="/es/" class="cta-btn">Crear Favicon para Drupal →</a>
@@ -125,11 +134,15 @@ function your_theme_page_attachments_alter(array &amp;$attachments) {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

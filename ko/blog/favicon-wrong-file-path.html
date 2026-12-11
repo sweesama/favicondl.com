@@ -108,7 +108,16 @@
 &lt;link rel='icon' href='/assets/favicon.ico'&gt;</code></pre><p>앞에 붙은 슬래시(<code>/</code>) 하나가 브라우저에게 <code>https://yoursite.com/assets/favicon.ico</code>를 무조건 바라보게 만듭니다. 사용자가 메인 페이지에 있든, 3단계 깊이의 블로그 아카이브에 있든 상관없이요. (네, 이 슬래시 하나 때문에 2026년에도 개발자들이 수백 시간을 날리고 있습니다.)</p><h2>파일 경로가 깨지는 근본적인 이유</h2><p>경로 해석은 마법이 아닙니다. 엄격한 문자열 파싱일 뿐입니다. 브라우저가 <code>/blog/post-1/</code> 페이지에서 <code>href='images/icon.png'</code>를 만나면, URL을 <code>/blog/post-1/images/icon.png</code>로 해석합니다. images 폴더가 root 디렉토리에 있다면, 그 요청은 당연히 실패합니다.</p><h3>Static Build의 함정</h3><p>Next.js나 Vite 같은 최신 framework를 사용 중이라면, build 결과물이 개발 환경과 다를 수 있습니다. Framework가 assets을 <code>/dist/</code>나 <code>/_next/static/</code> 폴더로 컴파일할 수 있습니다. 파일이 root에 있을 거라고 가정하고 경로를 하드코딩했다면, production build에서 깨지는 게 당연합니다.</p><h3>Linux Server의 대소문자 구분</h3><p>macOS와 Windows는 대소문자를 구분하지 않습니다. 하지만 Linux는 다릅니다. 로컬에서 <code>Favicon.ico</code>로 개발하고 Ubuntu server에 <code>favicon.ico</code>로 요청하면 404가 떨어집니다. 이런 케이스를 정말 매일 봅니다. 파일명은 항상 소문자로 사용하세요.</p><h3>MIME Type 누락</h3><p>경로는 맞는데 server가 파일을 어떻게 서빙할지 모르는 경우도 있습니다. <code>.ico</code> 파일에는 적절한 MIME type이 필요합니다. Server가 <code>text/plain</code>으로 보내면 브라우저가 거부합니다. Nginx나 Apache 설정에서 <code>.ico</code> 파일에 대해 <code>image/x-icon</code>을 명시하세요.</p><h2>유명 서비스들은 어떻게 처리할까</h2><p>GitHub를 보세요. 절대 root 경로에서 favicon을 서빙합니다. 사용자가 <code>/github/docs</code> 같은 깊은 링크로 유입될 수 있다는 걸 알기에 relative path에 의존하지 않습니다. <code>href='/favicon.ico'</code>를 사용해서 브라우저가 항상 파일을 찾도록 보장합니다. 또한 icon이 업데이트될 때 cache-busting query string을 사용해서 사용자가 이전 로고를 보지 않도록 처리합니다.</p><h2>2026년에 대비하는 예방 팁</h2><p>파일이 어디 있는지 추측하지 마세요. 다음 규칙으로 favicon 워크플로우를 표준화하세요:</p><ul><li><strong>항상 root-relative path 사용:</strong> <code>href</code>를 슬래시로 시작하세요.</li><li><strong>소문자 유지:</strong> 로컬 머신이 대소문자를 구분하지 않더라도 server는 구분한다고 가정하세요.</li><li><strong>build 결과물 확인:</strong> build 후 <code>dist</code> 폴더를 확인하세요. HTML이 가리키는 위치에 파일이 실제로 존재하나요?</li><li><strong>깊은 링크 테스트:</strong> 메인 페이지만 확인하지 마세요. 중첩된 페이지를 로드해서 경로가 제대로 해석되는지 확인하세요.</li></ul><p>사이트를 마이그레이션하거나 구조를 변경할 때 경로 에러는 거의 필연적으로 발생합니다. <a href="/ko/blog/favicon-migration-checklist.html">favicon migration checklist</a>를 따라서 사용자보다 먼저 깨진 링크를 잡아내세요. icon이 아예 로드되지 않는 이유에 대해 더 깊이 알고 싶다면 <a href="/ko/blog/favicon-404-error.html">favicon 404 error fix</a> 가이드를 확인해보세요.</p><p>경로 에러는 지루하지만 피할 수 없습니다. 슬래시를 고치고, 대소문자를 확인하고, build 결과물을 검증하세요. 그러면 당신이 디자인에 쏟은 시간만큼이나 탭에 예쁘게 보일 favicon을 볼 수 있습니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>몇 초 만에 Favicon 경로 확인</h3>
             <p>아이콘이 로드되는지 추측하지 마세요. Mzu favicondl로 사이트의 favicon 구현을 확인하고 끊어진 경로를 즉시 찾아내세요.</p>
             <a href="/ko/" class="cta-btn">Favicon 확인하기 →</a>
@@ -118,11 +127,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

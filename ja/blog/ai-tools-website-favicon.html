@@ -108,7 +108,16 @@
 &lt;link rel="manifest" href="/site.webmanifest"&gt;</code></pre><p>順序に注意してください。ブラウザは理解できる最初のタグを読み取ります。SVG を最初に置くことで、現代のブラウザはすぐに最も鮮明なバージョンを取得します。PNG はセーフティネットとして機能します。</p><h3>ダークモードへの対応</h3><p>開発者やパワーユーザーはダークモードを愛しています。もし favicon が透明背景の白いアイコンだと、ダークモードのブラウザタブでは消えてしまいます。反転させるか色を変えるバージョンが必要です。これは、SVG 自体内に CSS メディアクエリを含めることで、単一の SVG ファイルで実現できます。</p><p>例えば、SVG 内にスタイルブロックを定義し、ユーザーのシステム設定に基づいて塗りつぶし色を切り替えることができます。これにより、ユーザーが午前 3 時にコーディングしているか、明るいオフィスで閲覧しているかに関わらず、あなたの AI ツールはプロフェッショナルに見えます。</p><h2>2026 年のベストプラクティス</h2><p>favicon を後回しにしてはいけません。ユーザーがサイトをブックマークしたり新しいタブを開いたりした際に最初に見えるのはこれです。もし壊れて見えたなら、ユーザーはあなたのコードも壊れていると疑います。信頼性と信頼性が極めて重要な AI ツールにおいては、これは特に真実です。</p><p>複数のデバイスで favicon をテストしてください。iPhone、Android、Windows ノートパソコン、Mac でサイトを開き、アドレスバー、ブックマークバー、新しいタブページでの表示を確認してください。一つのデバイスでもぼやけて見えるなら、それは失敗です。</p><h3>避けるべき一般的な落とし穴</h3><p>大きな間違いの一つが、PNG ファイルに透明背景を使用することです。SVG は透明度をうまく扱いますが、古いブラウザや特定の OS 統合（Windows ショートカットなど）では、不透明な背景を期待する場合があります。アイコンが円形の場合、PNG にブランドカラーに合わせた不透明な背景色を含めるようにしてください。そうしないと、ブラウザが周りに白い枠を追加してしまいます。</p><p>もう一つの課題はキャッシュです。favicon を更新してもユーザーが古いものを見ている場合、それはブラウザがファイルをキャッシュしているからです。キャッシュを破棄する必要があります。最も簡単な方法は、HTML リンクにバージョンクエリ文字列を追加することです。<code>href="/favicon.ico?v=2026"</code> のようにします。これにより、ブラウザに新しいファイルのダウンロードを強制できます。</p><p>サイズやフォーマットの技術的な詳細についてさらに深く学びたい場合は、<a href="/ja/blog/favicon-sizes-guide.html">Favicon Sizes Guide</a> をご覧ください。画像そのものの作成に困っている場合は、デザインプロセスを解説する <a href="/ja/blog/make-favicon-from-image.html">How to Make a Favicon from Image</a> ガイドが役立ちます。</p><p>あなたの favicon は、ブランドの小さな大使です。混雑した AI ツールの世界において、それは「見つけられること」と「無視されること」の違いを生みます。ぼやけた一般的なアイコンでユーザーを失わないでください。鮮明で独自の形状をデザインし、SVG で正しく実装し、あらゆる場所でテストする時間を費やしてください。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>完璧な AI ファビコンを今すぐ生成</h3>
             <p>ロゴをアップロードするだけで、すべてのデバイスに対応した最適化されたファビコンを数秒で取得できます。デザインスキルは不要です。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -118,11 +127,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

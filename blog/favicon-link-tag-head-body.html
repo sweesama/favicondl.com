@@ -157,7 +157,16 @@
 &lt;/head&gt;</code></pre><h2>浏览器为什么无视 body 里的标签</h2><p>HTML 规范写得很明确：<code>&lt;link&gt;</code> 元素只能放在 <code>&lt;head&gt;</code> 里。虽然现代浏览器对各种奇葩 HTML 写法都有很强的纠错能力，但一旦在 body 里碰到资源引入标签，解析器的行为就开始变得不可预测。</p><h3>解析器会强制中断 body 渲染</h3><p>当浏览器的 HTML parser 在 body 里撞见 <code>&lt;link&gt;</code> 标签时，通常会把该标签强行挪到 head 里。但如果你的 JavaScript 框架是在页面加载完成后动态注入这个标签，浏览器就不会重新触发图标请求。标签页自然就一直空白。</p><h3>FOUC（无样式内容闪烁）问题</h3><p>如果 favicon link 解析得太晚，浏览器可能在图标下载完成之前就先把标签页渲染出来了。你会看到一个空白标签页闪一下，然后图标才慢吞吞地加载出来。这种体验很糙。</p><h2>实战参考：GitHub 是怎么做的</h2><p>扒一下 GitHub 的源码看看。他们把所有图标相关的逻辑都死死摁在 <code>&lt;head&gt;</code> 里面。一个标准的 ICO 兜底，一个给现代浏览器的 SVG，再加一个 Apple Touch Icon。他们绝不会把这些标签散落到 DOM 各处。因为严格的标签位置能避免渲染竞态条件。照抄作业就行了。</p><h2>2026 年的避坑指南</h2><p>用框架的开发者特别容易踩这个坑，因为组件化写法容易让人顺手把 link 标签塞进 layout 组件里。几个防止翻车的建议：</p><ul><li><strong>用框架的 metadata API：</strong> Next.js、Remix、Astro 都提供了专门的 metadata 导出机制。用这些规范 API，别手动往 layout 组件里塞标签。可以看看我们的 <a href="/blog/nextjs-favicon.html">Next.js favicon 配置指南</a>，专门讲 App Router 下的处理方式。</li><li><strong>定期审查 DOM：</strong> 用 Mzu favicondl 工具跑一下你的站点验证。如果需要参考标准实现，可以 <a href="/blog/how-to-download-favicon.html">下载 favicon</a> 看看大厂是怎么组织 head 结构的。</li><li><strong>别再用 React Helmet 注入静态图标：</strong> 到了 2026 年，用 JavaScript 动态注入静态 favicon 标签已经是反模式了。直接在 head 文档里写死原始 HTML。</li></ul><p>图标该放哪就放哪。head 存放元数据，body 承载页面内容。守住这个边界，你的浏览器标签页就不会出幺蛾子。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Verify Your Favicon Setup" data-zh="验证你的 Favicon 设置" data-ja="Favicon 設定を確認" data-ko="Favicon 설정 확인" data-es="Verifica tu configuración de Favicon">Verify Your Favicon Setup</h3>
             <p data-en="Use Mzu favicondl to download, convert, and verify your favicon implementation across all browsers and devices." data-zh="使用 Mzu favicondl 下载、转换并验证你的 favicon 在所有浏览器和设备上的实现。" data-ja="Mzu favicondl を使って、すべてのブラウザとデバイスで favicon の実装をダウンロード、変換、確認しましょう。" data-ko="Mzu favicondl을 사용하여 모든 브라우저와 기기에서 favicon 구현을 다운로드, 변환 및 확인하세요." data-es="Usa Mzu favicondl para descargar, convertir y verificar tu implementación de favicon en todos los navegadores y dispositivos.">Use Mzu favicondl to download, convert, and verify your favicon implementation across all browsers and devices.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -167,11 +176,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

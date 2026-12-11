@@ -106,7 +106,16 @@
 &lt;link rel="icon" type="image/x-icon" href="/favicon.ico"&gt;</code></pre><p>ブラウザは通常、最初に <code>apng</code> を試します。サポートされていない場合は、<code>png</code> にフォールバックし、次に <code>ico</code> にフォールバックします。ここでは順序が重要なので、アニメーションバージョンを最初に配置してください。</p><h3>5. テスト、テスト、テスト</h3><p>変更をデプロイし、ウェブサイトにアクセスしてください。Chrome、Firefox、Edge、Safari で確認します。（Safari の APNG サポートは通常良好です。）</p><p>表示されない場合は、ブラウザが favicon を積極的にキャッシュしていることを覚えておいてください。ハードリフレッシュ（<code>Ctrl+Shift+R</code> または <code>Cmd+Shift+R</code>）を試したり、ブラウザキャッシュをクリアしたり、シークレットウィンドウで開いたりしてみてください。時には、少し待つだけで良い場合もあります。</p><h2>アニメーション Favicon の一般的な落とし穴</h2><p>アニメーション favicon は紙の上ではクールに聞こえますが、いくつか克服すべき（または完全に避けるべき）問題があります。</p><h3>パフォーマンスのオーバーヘッド:</h3><p>アニメーション favicon は、静的なものよりも本質的に大きくなります。フレーム数が増えればファイルサイズも大きくなり、ロード時間がわずかに長くなります。ほとんどのサイトではこの影響は無視できますが、パフォーマンスが重要なアプリケーションでは、すべてのキロバイトが重要です。（真剣に、ミリ秒単位で追求している場合はアニメーション化しないでください。）</p><h3>注意散漫の要因:</h3><p>常に動くアイコンは、特にユーザーが多くのタブを開いている場合、非常に注意散漫になる可能性があります。繊細さが鍵です。穏やかな脈動は問題ありませんが、レイブのようなライトショーは避けるべきです。</p><h3>ブラウザの非一貫性:</h3><p>APNG のサポートは最新のブラウザではしっかりしていますが、古いクライアントやニッチなブラウザではうまく動作しないことが常にあります。そのため、静的なフォールバックが非常に重要です。アニメーションがどこでも表示されるとは期待しないでください。</p><h3>小さなディテールは失われる:</h3><p>favicon は非常に小さいです。16x16 ピクセルでは、複雑なアニメーションは判読不能なぼやけになります。デザインはシンプルに、アニメーションは最小限に抑えてください。128x128 で見栄えが良くても、タブバーでは見えなくなる可能性があります。</p><h3>SVG アニメーションの制限:</h3><p>「SVG はアニメーションできるのに、なぜそれを使わないの？」と思うかもしれません。良い考えです！しかし、タブバーでアニメーション SVG を <em>favicon として</em>使用するためのブラウザサポートは、まだ非常に限られているか、存在しません。実際の​​アニメーションが必要な場合は、今のところ APNG に固執してください。</p><p>というわけで、<strong>アニメーション favicon</strong> の詳細でした。これは気の利いたトリックであり、この方法を選択する場合は APNG が間違いなく最適な形式です。</p><p>私の正直な意見としては、ほとんどの場合、Mzu favicondl によって生成および最適化されたような、適切にデザインされた静的な favicon が、ブランド認知、パフォーマンス、および普遍的な互換性の点で優れた選択肢です。しかし、特定のユースケースがあり、注意点を理解した上で挑戦する準備ができているなら、ぜひアニメーション化してみてください！</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Ready to Animate Your Favicon?</h3>
             <p>Create stunning, optimized favicons for your website with Mzu favicondl. Get started for free!</p>
             <a href="/ja/" class="cta-btn">Try It Free →</a>
@@ -116,11 +125,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

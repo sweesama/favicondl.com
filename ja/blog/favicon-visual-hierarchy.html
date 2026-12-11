@@ -116,7 +116,16 @@
 &lt;/svg&gt;</code></pre><p>通知の円にある<code>stroke='#ffffff'</code>に注目してください。この2ピクセルの白い境界線がネガティブスペースを作り出し、プライマリロゴとセカンダリバッジの間に物理的な分離を強制します。これにより、2つの形状が滲んで混ざるのを防ぎ、バッジが階層の前面に飛び出すようにします。</p><h3>4. 余白（パディング）の役割</h3><p>パディングはスケールを決定する見えない力です。多くの開発者は、ロゴを16x16グリッドの端ギリギリまで押し広げるというミスを犯します。これではアイコンが窮屈になり、視覚的に圧迫感を与えます。逆に、パディングが多すぎると主要な形状が小さすぎて見えなくなります。最適なバランスは、主要な形状の周りに正確に1〜2ピクセルの透明なパディングを残すことです。</p><h2>次回の開発に向けたベストプラクティス</h2><p>強力な視覚的階層を構築するのに、デザインの学位は必要ありません。必要なのは規律と、シンプルにする勇気です。</p><ul><li><strong>薄目テスト：</strong>キャンバスを16x16に縮小し、モニターを薄目で見てください。コアとなる形状を即座に識別できない場合は、さらにシンプルにします。</li><li><strong>テキストを排除する：</strong>文字は複雑な形状です。ロゴが単一の太い文字（Wikipediaの「W」など）でない限り、ファビコンからすべてのテキストを削除してください。</li><li><strong>ネガティブスペースを活用する：</strong>上記のSVGコードで示したように、太い境界線を使用して、重なり合う要素の間に空間を削り出します。</li><li><strong>コンテキストでテストする：</strong>巨大な白いアートボード上でアイコンを評価しないでください。ダークモードのブラウザタブで、他の5つのアイコンと並べて評価します。</li></ul><p>ユーザーのアクションに基づいてこれらの状態をプログラムで操作する必要がある場合は、<a href="/ja/blog/dynamic-favicon-javascript.html">動的ファビコンJavaScript</a>のガイドを参照して、バッジのオンザフライレンダリングを処理してください。</p><h2>最後の仕上げ</h2><p>サイトアイコンは、ユーザーがあなたのウェブアプリに対して抱く第一印象になることがよくあります。泥のように濁った複雑すぎるアイコンは、素人っぽさを露呈します。明確な焦点を持つ、鮮明で構造化されたアイコンは、あなたが細部にまで気を配っていることをユーザーに伝えます。</p><p>アイコンがブラウザでどうレンダリングされるかを推測するのはやめましょう。ノイズを取り除き、単一の支配的な形状に焦点を当て、Mzu favicondlのようなツールを使用して、すべてのプラットフォームに必要な正確に最適化されたサイズを生成してください。ユーザーの目もきっと喜ぶはずです。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>今すぐファビコンの階層を修正する</h3>
             <p>どのブラウザタブでも目を引く、鮮明で高コントラストなファビコンを生成します。</p>
             <a href="/ja/" class="cta-btn">完璧なファビコンを作成 →</a>
@@ -126,11 +135,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

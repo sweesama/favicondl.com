@@ -106,7 +106,16 @@
 &lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>もし監査中に<code>rel='shortcut icon'</code>を見つけたら、即座に削除してください。これはIE5時代の遺物であり、現代のHTML仕様に違反しています。</p><h3>2. ダークモードのコントラストテスト</h3><p>GitHubのブラウザタブを見てください。OSをダークモードに切り替えると、黒いOctocatのロゴが白に反転します。もしあなたのロゴが暗い色で、SVGのメディアクエリを使用していない場合、半数のユーザーにとってアイコンは完全に透明になってしまいます。</p><p>監査にはシステムテーマの切り替えを必ず含めてください。ロゴがダークグレーのChromeタブに溶け込んで消えてしまう場合、SVGファイルに<code>@media (prefers-color-scheme: dark)</code>ブロックを追加する必要があります。高コントラストなアイコンは、ユーザビリティの絶対条件です。</p><h3>3. iOSホーム画面の検証</h3><p>Appleはアイコンに関して非常に頑固です。美しくスケーラブルなSVGを無視し、<code>apple-touch-icon</code>の宣言をピンポイントで探します。</p><p>iOS向けの監査基準：</p><ul><li>画像は正確に180x180ピクセルか？</li><li>背景はベタ塗りか？（iOSは透明なピクセルを黒に変換するため、デザインが崩れる原因になります）</li><li>フォールバックとしてルートディレクトリから配信されているか？</li></ul><h3>4. Google Search Console (SEO) 監査</h3><p>Googleはモバイルおよびデスクトップの検索結果の横にFaviconを表示します。アイコンが欠落していたり低品質だったりすると、オーガニックのクリック率（CTR）が確実に低下します。</p><p>監査手順：サーバーログをチェックし、<code>Googlebot-Image</code>からのリクエストがあるか確認します。Googlebotがアイコンのパスを取得する際に404やリダイレクトループに陥った場合、検索結果には一般的な地球儀のアイコンが表示されます。クローラーがアクセス可能で、適切なサイズ（48pxの倍数）であることを確認してください。</p><h2>Mzu favicondlによる監査の自動化</h2><p>6つの異なるブラウザとデバイスでこれを手動で行うのは非常に面倒です。私はこのチェックリストの重労働を自動化するために、Mzu favicondlを使用しています。</p><p>HTMLを解析したりマニフェストファイルをチェックしたりするカスタムスクリプトを書く代わりに、ツールにURLを入力するだけです。サイト上のすべてのアイコン宣言を即座に抽出し、2026年の最新ブラウザ標準に照らし合わせて検証します。</p><p>SVGに適切な<code>viewBox</code>がない、ICOファイルが肥大化している、またはApple Touch Iconに透明部分がある場合、Mzu favicondlは即座にフラグを立てます。何が壊れているかを教えてくれるだけでなく、監査に合格するために必要な修正済みのファイルを生成してダウンロードすることができます。</p><h2>監査に合格するためのプロのヒント</h2><p>コードが完璧であっても、ブラウザの強力なキャッシュのせいで、自分自身の目視監査に不合格になることがあります。ブラウザはFaviconを執拗にキャッシュします。</p><p>ファイルを更新したのに古いロゴが表示される場合は、強制的にリフレッシュする必要があります。リンクタグに<code>?v=2</code>のようなクエリ文字列パラメータを使用してください。この厄介な問題についてさらに深く知りたい場合は、<a href="/ja/blog/favicon-cache-busting.html">Faviconのキャッシュクリアのベストプラクティス</a>のガイドをご覧ください。</p><p>最後に、PWA（Progressive Web App）のマニフェストを忘れないでください。監査で<code>site.webmanifest</code>が見つからない場合、AndroidのChromeはマスク可能アイコン（Maskable icons）の表示方法を認識できません。正確なマニフェストの寸法については、<a href="/ja/blog/favicon-best-size-2026.html">2026年の最適なFaviconサイズ</a>のスタックに関する記事で詳しく読むことができます。</p><p>Faviconを他の重要なUIコンポーネントと同じように扱ってください。このチェックリストでサイトを監査し、警告を修正して、ブラウザタブでの存在感を確固たるものにしましょう。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Favicon監査を即座にパスする</h3>
             <p>Mzu favicondlにURLを入力して、欠落ファイルやコントラストの問題を検出し、2026年標準の完璧なアイコンセットを数秒で生成します。</p>
             <a href="/ja/" class="cta-btn">無料でサイトを監査する →</a>
@@ -116,11 +125,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

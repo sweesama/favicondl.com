@@ -113,7 +113,16 @@
 &lt;link rel="alternate icon" href="/favicon.ico" type="image/x-icon"&gt;</code></pre><p><code>type="image/svg+xml"</code>を使用することで、このファイルが内部スタイリングに対応していることをブラウザに伝えます。異なるフォーマットの具体的なコードについてさらに深く知りたい場合は、私たちの<a href="/ja/blog/how-to-add-favicon-to-website.html">HTML guide for favicons</a>をご覧ください。</p><h2>ステップ3: Safariのピン留めタブの処理</h2><p>AppleのSafariは、少し異なる方法で処理します。SVG faviconをサポートしていますが、ピン留めされたタブには特定の「mask-icon」も使用します。そこでもブランドが美しく見えるようにするには、アイコンのモノクロバージョンを定義する必要があります。</p><pre><code>&lt;link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"&gt;</code></pre><p><code>color</code>属性は、タブがアクティブなときのアイコンの塗りつぶし色を定義します。これはメインの適応型SVGとは別のファイルですが、真に洗練されたエクスペリエンスのためには必要なステップです。</p><h2>よくある落とし穴</h2><p><strong>faviconのダークモード対応</strong>における最大の悩みは、ブラウザのキャッシュです。ブラウザはfaviconを非常に積極的にキャッシュすることで知られています。SVGを更新しても変更が表示されない場合は、URLにバージョン文字列を追加する（例: <code>favicon.svg?v=2</code>）か、ブラウザのサイトデータを完全にクリアしてみてください。</p><p>もう一つのよくある間違いは、SVGを過度に複雑にすることです。パスはクリーンに保ってください。もしSVGのすべてのパス要素にハードコードされた<code>fill</code>属性がある場合、ステップ1で追加したCSSブロックは、CSSの特異性ルールにより無視される可能性があります。メディアクエリが優先されるように、クラスを使用するか、タグを直接ターゲットにしてください。</p><h2>私の推奨</h2><p>faviconを変更するために複雑なJavaScriptのテーマリスナーに悩まされる必要はありません。それは脆弱で不要です。SVGの<code>prefers-color-scheme</code>メソッドに固執してください。これはネイティブで、パフォーマンスが高く、一度デプロイすればメンテナンスは不要です。既存の画像からこれらのファイルを素早く生成する必要がある場合は、カスタムCSSロジックを追加する前に、<strong>Mzu favicondl</strong>を使用して基本アセットを準備することができます。</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Ready to Modernize Your Favicon?</h3>
             <p>Generate high-quality SVG and ICO icons in seconds with Mzu favicondl. Perfect for dark mode and all modern browsers.</p>
             <a href="/ja/" class="cta-btn">Start Generating Now →</a>
@@ -123,11 +132,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

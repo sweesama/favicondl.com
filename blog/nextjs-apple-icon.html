@@ -170,7 +170,16 @@ export const metadata: Metadata = {
   },
 };</code></pre><p>Este enfoque te da control total sobre los atributos <code>rel</code>, <code>sizes</code> y <code>type</code>. También puedes usarlo para añadir un icono <code>maskable</code> para PWAs de Android, aunque eso es un tema aparte.</p><h2>Errores comunes</h2><p>Aquí tienes algunos problemas con los que podrías encontrarte:</p><ul><li><strong>Archivo no encontrado:</strong> Verifica el nombre del archivo. Debe ser <code>apple-icon.png</code> o <code>apple-icon.jpg</code>. Next.js no reconocerá <code>apple-touch-icon.png</code>.</li><li><strong>Problemas de caché:</strong> iOS almacena en caché los iconos de forma agresiva. Si has cambiado el icono y no ves la actualización, intenta limpiar la caché de Safari o usa otro dispositivo.</li><li><strong>Tamaño incorrecto:</strong> Apple recomienda 180×180, pero si usas un tamaño diferente, iOS lo escalará. El escalado puede causar borrosidad, así que sigue el tamaño recomendado.</li><li><strong>Transparencia:</strong> iOS no admite transparencia en los iconos táctiles de Apple. Si tu PNG tiene áreas transparentes, aparecerán en negro. Asegúrate de que tu icono tenga un fondo sólido.</li></ul><h2>Conclusión</h2><p>Configurar el icono táctil de Apple en Next.js es sencillo una vez que conoces la convención basada en archivos. Coloca un PNG del tamaño adecuado en tu carpeta <code>app/</code>, y Next.js se encarga del resto. Para escenarios más avanzados, la API de metadatos te da control programático.</p><p>Si necesitas generar el icono en sí, prueba <a href="/">Mzu favicondl</a> para crear todos los tamaños requeridos a partir de tu logo. Y para una visión más amplia de la configuración de favicons en Next.js, consulta nuestra <a href="/blog/nextjs-favicon.html">guía de favicons de Next.js</a>.</p><h2>Consulta los requisitos documentados</h2><p>Next.js documenta los favicons y los iconos de aplicaciones en sus <a href="https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons">convenciones de archivos de metadatos</a>.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Apple Icon Now" data-zh="立即生成您的Apple图标" data-ja="今すぐAppleアイコンを生成" data-ko="지금 Apple 아이콘 생성" data-es="Genera tu icono de Apple ahora">Generate Your Apple Icon Now</h3>
             <p data-en="Use Mzu favicondl to create a perfect 180x180 PNG for your Next.js app." data-zh="使用Mzu favicondl为您的Next.js应用创建完美的180x180 PNG。" data-ja="Mzu favicondlを使って、Next.jsアプリ用の完璧な180x180 PNGを作成しましょう。" data-ko="Mzu favicondl을 사용하여 Next.js 앱용 완벽한 180x180 PNG를 만드세요." data-es="Usa Mzu favicondl para crear un PNG perfecto de 180x180 para tu aplicación Next.js.">Use Mzu favicondl to create a perfect 180x180 PNG for your Next.js app.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -180,11 +189,15 @@ export const metadata: Metadata = {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

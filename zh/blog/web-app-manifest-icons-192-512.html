@@ -126,7 +126,16 @@
 }</code></pre><p>在 manifest 里，你可以声明多个 192x192 的条目，只要它们的 <code>purpose</code> 不同就行。强烈建议 192 和 512 尺寸各配一个 <code>any</code> 和一个 <code>maskable</code>。</p><h3>坑 2：服务器返回了错误的 MIME Type</h3><p>如果你发现图标在桌面端正常，但在手机上死活加载不出来，查一下服务器的响应头。有些配置严格的服务器会把 PNG 默认以 <code>application/octet-stream</code> 返回，而不是 <code>image/png</code>。</p><p>Android Chrome 对 manifest 里的 MIME type 极其敏感。如果你 JSON 里写的 <code>type</code> 跟服务器返回的 Content-Type 对不上，系统会直接静默丢弃这个图标。确保你的 Nginx 或 Apache 正确映射了 <code>.png</code> 文件的响应头。</p><h3>坑 3：在 512px 画布里塞太多细节</h3><p>给了你 512x512 的画布，不代表你要把公司使命宣言全塞进去。当 Android 把这个 512px 的图标缩小用做通知栏小图标时，那些细节全会糊成一团。</p><p>看看大厂是怎么做的，比如支付宝或者微信的 PWA 图标，都是在纯色背景上放一个高对比度的简单标识。不管是在启动页放大到 512px，还是在通知栏缩小到 48px，看着都很锐利。做减法就对了。</p><h2>验证你的配置</h2><p>别写完直接上线就祈祷没事。你需要验证 manifest icons 是否生效。打开 Chrome DevTools，切到 Application 面板，点击 Manifest。你应该能在 'Icons' 区域清晰地看到 192 和 512 的图标。</p><p>如果这里显示正常，没有碎图图标，那就稳了。如果你想看看其他网站是怎么处理内边距的，可以用 Mzu favicondl 直接拉取它们的 manifest 文件，对比一下别人的配置。</p><p>只要源文件没问题，正确配置 web app manifest icons 192 512 顶多花你十分钟。别瞎猜，按规矩导出尺寸，声明对的 MIME type，你的 PWA 在 Android 上就能拥有原生的质感。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>需要完美的 PWA 图标？</h3>
             <p>几秒钟内从您的徽标生成精确的 192x192 和 512x512 PNG 图标。立即免费使用 Mzu favicondl。</p>
             <a href="/zh/" class="cta-btn">立即生成图标 →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

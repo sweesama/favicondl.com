@@ -112,7 +112,16 @@ function custom_theme_favicon_stack() {
 }</code></pre><p>¿Notas cómo usamos <code>get_stylesheet_directory_uri()</code>? Esto asegura que la ruta siempre apunte a tu tema hijo, incluso si migras tu sitio a un nuevo dominio.</p><h3>4. Manejo de temas de bloques (FSE)</h3><p>Si estás utilizando un tema moderno de Edición Completa del Sitio (FSE) como Twenty Twenty-Four, las reglas cambian ligeramente. Los temas de bloques a menudo definen la cabecera en <code>parts/header.html</code>. Aunque el hook <code>wp_head</code> sigue funcionando, algunos temas de bloques imponen agresivamente el bloque de Logo del Sitio. Si tu código es ignorado, es posible que debas abrir el Editor del Sitio, eliminar el bloque del Logo del Sitio por completo y confiar puramente en nuestra inyección PHP.</p><h2>Errores comunes a evitar</h2><ul><li><strong>La cabecera codificada (Hardcoded):</strong> Algunos temas antiguos de ThemeForest codifican un <code>&lt;link rel='shortcut icon'&gt;</code> directamente dentro de <code>header.php</code>. Si nuestro hook PHP falla, copia <code>header.php</code> a tu tema hijo y elimina manualmente la línea HTML problemática.</li><li><strong>Caché agresiva:</strong> Los plugins de caché de WordPress (como WP Rocket) retendrán el HTML antiguo. Después de guardar tu <code>functions.php</code>, purga la caché de tu página. Si el navegador sigue mostrando el icono antiguo, tendrás que forzar una <a href="/es/blog/favicon-cache-clear.html">limpieza de caché del favicon</a> localmente.</li><li><strong>Tipos MIME de SVG:</strong> Por defecto, WordPress bloquea las subidas de SVG por razones de seguridad. Como estamos subiendo vía FTP y enlazando directamente en el tema, eludimos por completo las restricciones de la biblioteca de medios.</li></ul><h2>Reflexiones finales</h2><p>Tomar el control de la personalización del favicon de tu tema de WordPress separa las construcciones profesionales de las configuraciones de aficionados. Confiar en la configuración predeterminada del tema a menudo resulta en un HTML inflado y en la falta de soporte para el modo oscuro. Al inyectar un stack limpio de tres archivos a través de tu tema hijo, garantizas que tu sitio se vea nativo en todos los dispositivos.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>¿Listo para personalizar el Favicon de tu tema?</h3>
             <p>Genera el stack perfecto de SVG, PNG e ICO para tu tema hijo en segundos.</p>
             <a href="/es/" class="cta-btn">Generar Favicons del Tema →</a>
@@ -122,11 +131,15 @@ function custom_theme_favicon_stack() {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

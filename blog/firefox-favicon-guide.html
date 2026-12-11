@@ -157,7 +157,16 @@
 &lt;/svg&gt;</code></pre><p>这就是 Firefox 真正闪耀的地方。Gecko 引擎完美地执行这个内嵌的 CSS，确保你的图标瞬间适应操作系统的深色主题。</p><h2>Firefox Favicon 最佳实践</h2><ul><li><strong>验证你的 XML：</strong>确保你的 SVG 具有正确的命名空间属性且没有未闭合的标签。</li><li><strong>抛弃纯色背景：</strong>因为容器标签页的存在，你的 Logo 周围如果有一个纯白色的方块会显得非常业余。你需要<a href="/blog/favicon-transparent-background.html">创建透明背景的 favicon</a>，让你的 Logo 干净地悬浮。</li><li><strong>保持在 2KB 以下：</strong>Firefox 在渲染标签页之前必须解析这个 XML。简化你的矢量路径，避免浪费 CPU 周期。</li><li><strong>始终提供 ICO：</strong>即使你的 SVG 是完美的，也要为边缘情况提供一个多尺寸的 ICO 后备。</li></ul><p>如果你在让你的矢量文件通过 Mozilla 严格的解析器时遇到困难，你可以使用 Mzu favicondl。我们的工具会自动清理你的文件，以确保它们符合 Firefox 的要求，同时生成必要的 ICO 后备。</p><p>为 Firefox 进行构建不需要一大堆 HTML 标签。它只需要精确。给 Mozilla 的浏览器一个干净、有效的 <a href="/blog/svg-favicon.html">SVG favicon</a> 和一个可靠的后备，你的浏览器标签页就会看起来无比清晰。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Fix Your Firefox Favicon Today" data-zh="立即修复您的 Firefox 网站图标" data-ja="FirefoxのFaviconを今すぐ修正" data-ko="지금 파이어폭스 파비콘을 수정하세요" data-es="Arregla tu Favicon de Firefox Hoy">Fix Your Firefox Favicon Today</h3>
             <p data-en="Generate perfectly formatted SVGs and ICO fallbacks that pass Mozilla's strict parser in seconds." data-zh="几秒钟内生成完美格式的 SVG 和 ICO 后备文件，轻松通过 Mozilla 的严格解析器。" data-ja="Mozillaの厳格なパーサーを通過する、完璧にフォーマットされたSVGとICOフォールバックを数秒で生成します。" data-ko="Mozilla의 엄격한 파서를 통과하는 완벽한 형식의 SVG 및 ICO 폴백을 몇 초 만에 생성하세요." data-es="Genera SVGs perfectamente formateados y respaldos ICO que pasan el estricto analizador de Mozilla en segundos.">Generate perfectly formatted SVGs and ICO fallbacks that pass Mozilla's strict parser in seconds.</p>
             <a href="/" class="cta-btn" data-en="Generate Firefox Icons →" data-zh="生成 Firefox 图标 →" data-ja="Firefoxアイコンを生成 →" data-ko="파이어폭스 아이콘 생성 →" data-es="Generar Iconos Firefox →">Generate Firefox Icons →</a>
@@ -167,11 +176,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

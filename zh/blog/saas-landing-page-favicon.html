@@ -104,7 +104,16 @@
 &lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;
 &lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>文件名和属性必须与实际上线的文件一致。<a href="https://html.spec.whatwg.org/dev/links.html#link-type-icon">HTML 标准</a>解释了 icon 关系与 <code>sizes</code> 属性；Apple 的 <a href="https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html">Web Clip 文档</a>说明了 touch icon 的设置方式。</p><h2>按照最小显示尺寸来设计</h2><h3>使用符号，不要塞入完整文字 Logo</h3><p>完整产品名在浏览器标签页中通常无法辨认。先提取 Logo 中最简单、最有辨识度的形状，再分别查看 16×16 和 32×32 像素的效果。如果轮廓已经糊成一团，应先删减细节，而不是只追求更高清的导出。</p><h3>同时检查明暗界面</h3><p>透明背景上的深色图形可能消失在深色标签栏中，过浅的图形也可能消失在浅色界面中。两种环境都要测试。如果同一素材无法保持对比度，可以考虑经过验证的 SVG 配色方案；具体方法见<a href="/zh/blog/favicon-dark-mode.html">深色模式 Favicon 指南</a>。</p><h3>保持资源地址稳定</h3><p>在同一个 URL 下直接替换图标，可能让浏览器或抓取缓存继续显示旧图。确实更换设计时，可以使用明确的版本化 URL，并只更新一次声明，避免频繁变动。</p><h2>Google 搜索结果有单独的资格要求</h2><p>浏览器标签页显示正常，并不保证搜索结果一定采用同一个图标。Google 当前文档要求图标为正方形且至少 8×8 像素，建议大于 48×48 像素，并要求首页和图标文件都能被抓取；同时也明确说明，即使符合要求也不保证展示。</p><p>应以 <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">Google 搜索 Favicon 官方文档</a>为准，并保持图标 URL 稳定。不要把“建议大于 48×48”误写成“所有浏览器都强制要求 48×48”。</p><h2>上线前检查清单</h2><ul><li>直接打开图标 URL，确认返回成功且内容确实是图片。</li><li>检查页面源代码，确认所有声明的文件都真实存在。</li><li>测试普通标签页、需要时测试保存到主屏幕，并检查明暗主题。</li><li>在小尺寸下判断辨识度，不要只看高清 Logo。</li><li>部署后给浏览器缓存和搜索抓取留出更新时间。</li></ul><p>如果要先检查已有网站的图标文件，可以从<a href="/zh/blog/how-to-download-favicon.html">下载 Favicon 指南</a>开始。少量但彼此一致、经过验证的文件，比声明与实际资源互相矛盾的大礼包更可靠。</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>检查或下载网站 Favicon</h3>
             <p>输入网站地址，先查看它公开了哪些 Favicon 文件，再调整你自己的配置。</p>
             <a href="/zh/" class="cta-btn">检查一个网站 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -107,7 +107,16 @@
 }</code></pre><h3>3.厳格すぎるCORSポリシー</h3><p>faviconをサブドメインや専用の静的アセットバケットでホストしている場合、CORS（Cross-Origin Resource Sharing）ポリシーがブロックしている可能性があります。レスポンスに適切な<code>Access-Control-Allow-Origin</code>ヘッダーがないと、ブラウザはfaviconをレンダリングしません。</p><p>この点については、GitHubが完璧な実装をしています。GitHubはSVG faviconを別のCDNドメインでホストしつつ、CORSヘッダーでメインドメインからの取得を許可しています。大手ブランドがどのように対応しているか参考にしたい場合は、GitHubのタブアイコンのネットワークリクエストを確認してみてください。セキュリティ警告を出さずにアイコンを瞬時に読み込むために、適切なヘッダーが設定されています。</p><h2>2026年にこの悩みをなくす方法</h2><p>手動でのキャッシュクリアに頼るのはやめましょう。それは終わりのない戦いです。古いfaviconが表示される状況を構造的に防ぐデプロイ戦略が必要です。</p><ul><li><strong>ファイルに必ずバージョンを付ける：</strong> ファイル名を<code>favicon-20260115.ico</code>に変更するか、前述のクエリ文字列の手法を使いましょう。</li><li><strong>Web Manifestも更新する：</strong> <code>manifest.json</code>を使用している場合は、そこに記載されているアイコンパスのバージョンも変更してください。ブラウザはHTMLとは独立してmanifestを読み込みます。</li><li><strong>デプロイ時にCDNをパージする：</strong> CI/CDパイプラインに、ビルド成功後に自動的にfaviconキャッシュをパージするステップを追加しましょう。</li></ul><p>また、本番環境にデプロイする前に設定を検証することも重要です。Mzu favicondlなどのツールを使って、サーバーが正しいヘッダーとファイルタイプを返しているか確認しましょう。</p><h2>推測をやめて検証を始めよう</h2><p>キャッシュを消してもfaviconが表示されない問題は、ブラウザのバグだと思い込みがちですが、実際はブラウザがサーバーや隠されたSQLiteデータベースからの古い指示に従っているだけです。</p><p>クエリ文字列を付与して強制的にダウンロードさせ、Service Workerを確認し、CDNやMIME Typeを検証しましょう。アイコンが表示されない問題の一般的なトラブルシューティングについては、<a href="/ja/blog/favicon-not-showing.html">favicon not showing</a>の包括的なガイドも参考にしてください。</p><p>もし推測なしに全プラットフォームでのアイコン設定を検証したいなら、Mzu favicondlにURLを入力してみてください。ユーザーに実際に何が表示されているかを正確に確認できます。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>今すぐ Favicon の設定を検証</h3>
             <p>アイコンが見えない理由を推測するのはやめましょう。Mzu favicondl を使って、すべてのブラウザ、デバイス、ダークモードで Favicon を数秒で確認できます。</p>
             <a href="/ja/" class="cta-btn">Favicon を確認 →</a>
@@ -117,11 +126,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

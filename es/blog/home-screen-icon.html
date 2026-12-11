@@ -122,7 +122,16 @@
 }</code></pre><p>Nota la propiedad <code>display: standalone</code>. Esta es la línea mágica que elimina la barra de URL cuando un usuario abre tu sitio desde su pantalla de inicio, dándole esa sensación de app nativa.</p><h3>Paso 3: Vincula el Manifest en tu HTML</h3><p>Necesitas apuntar tu documento HTML a ese archivo manifest. Agrega esto justo debajo de tu etiqueta de Apple touch icon:</p><pre><code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><h2>Errores comunes a evitar</h2><p>Incluso los desarrolladores senior se equivocan en esto. Aquí están las trampas en las que veo a la gente caer cada semana:</p><ul><li><strong>Usar SVGs para iOS:</strong> Safari todavía no soporta completamente SVG para el ícono de la pantalla de inicio. Quédate con PNG. Lee nuestra <a href="/es/blog/svg-favicon.html">guía de favicon SVG</a> para ver dónde pertenecen realmente los SVGs (pista: pestañas de escritorio).</li><li><strong>Olvidar el color de fondo:</strong> Como mencioné, iOS odia la transparencia. Rellena el fondo de tu PNG con un color sólido de tu marca.</li><li><strong>Pesadillas de caché:</strong> Si actualizas tu ícono, iOS se aferrará obstinadamente al antiguo. Agrega una cadena de consulta de versión como <code>?v=2</code> a la ruta del archivo en tu HTML para forzar una actualización.</li></ul><h2>Probando tu implementación</h2><p>No confíes en las herramientas de desarrollo de tu navegador de escritorio para esto. La única forma real de probar tu ícono de pantalla de inicio es en un dispositivo físico.</p><p>Abre tu sitio en un iPhone, toca el botón Compartir y selecciona 'Agregar a la pantalla de inicio'. Mira el ícono de vista previa. Si es tu nítido PNG de 180x180, has ganado. Haz lo mismo en un dispositivo Android usando el menú de Chrome. Si el ícono se ve pixelado, revisa las rutas de tu manifest.</p><p>No compliques demasiado este proceso. En 2026 necesitas exactamente tres archivos: un ícono de escritorio estándar, un Apple Touch Icon de 180px y un manifest con íconos de Android. Si necesitas generar estos archivos exactos a partir de un solo logo de alta resolución, pásalo por Mzu favicondl y suelta el resultado en tu directorio raíz. Maneja el tamaño y el formato automáticamente.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera Íconos Perfectos para la Pantalla de Inicio al Instante</h3>
             <p>Sube tu logo una vez. Mzu favicondl crea automáticamente tu Apple Touch Icon, Android Manifest y favicons estándar en segundos.</p>
             <a href="/es/" class="cta-btn">Generar Íconos Gratis →</a>
@@ -132,11 +141,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

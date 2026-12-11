@@ -121,7 +121,16 @@
 ]</code></pre><p>これにより、ブラウザはユーザーのシステム設定を確認し、適切なアイコンを自動的に読み込みます。これは小さな詳細ですが、アプリがネイティブで洗練された印象を与えるために不可欠です。</p><h2>一般的な落とし穴とその回避策</h2><p>設定が正しくても、問題が発生することがあります。最も頻繁な問題は、ブラウザコンソールに表示される「404 Not Found」エラーです。これは通常、パスが正しくないために発生します。覚えておいてください。<code>public</code> 内のファイルはルートで提供されます。もし <code>favicon.ico</code> を <code>public/icons</code> に置いた場合、URL は <code>/icons/favicon.ico</code> となり、設定もそのパスと完全に一致する必要があります。</p><p>もう一つの罠は「favicon が更新されない」問題です。コードを変更してもタブに古いアイコンが表示されたままの場合、ブラウザのキャッシュをクリアするか、ハードリフレッシュ（Mac は Cmd+Shift+R、Windows は Ctrl+Shift+R）を行ってください。場合によっては、Nuxt の開発サーバーが <code>public</code> フォルダを過剰にキャッシュしていることがあります。開発サーバーを再起動すると、この問題が解消されることが多いです。</p><p>PWA を構築している場合は、<code>web-app-manifest</code> の設定も必要です。マニフェスト内の favicon は、HTML の head 内のものと一致している必要があります。Android と iOS のホーム画面アイコンがブラウザのタブアイコンと一致していることを確認するために、<a href="/ja/blog/web-app-manifest-favicon.html">Web App Manifest Favicon Guide</a> をご覧ください。</p><h2>なぜこのアプローチが 2026 年で勝つのか</h2><p><code>nuxt.config.ts</code> 内のファイルベースのメタデータを使用することは、手動の HTML 編集よりも優れています。なぜなら、設定を DRY（Don't Repeat Yourself）に保つことができるからです。異なるメタタグを持つ複数のページがあっても、グローバルなアイコン設定により、コンポーネントを汚すことなくアプリケーション全体で一貫性を保つことができます。</p><p>さらに、この方法は Nuxt の SSR（サーバーサイドレンダリング）とシームレスに連携します。サーバーはクライアントにレスポンスを送信する前に、HTML の head に正しいリンクタグを注入します。つまり、検索エンジンやソーシャルメディアのスクレイパーが即座にアイコンを認識でき、SEO やソーシャルシェアリングのプレビューが向上します。</p><p>汎用的なアイコンで、ブランドの第一印象を台無しにしないでください。きれいな SVG を生成し、<code>public</code> フォルダに配置して、設定を更新するだけで 5 分です。ユーザーはブラウザのタブの違いに気づくはずです。</p><p>ロゴから完璧なアイコンを生成したいですか？<a href="/ja/">Mzu favicondl</a> を使って、即座に最適化された SVG と ICO ファイルを作成しましょう。Nuxt パイプラインのアセット準備を完了させる最速の方法です。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>今すぐ完璧なファビコンを生成</h3>
             <p>ロゴを数秒で最適化された ICO、PNG、SVG ファイルに変換します。Nuxt 展開の準備が整いました。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -131,11 +140,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

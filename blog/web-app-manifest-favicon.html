@@ -232,7 +232,16 @@
 }</code></pre><p>通过同时提供标准图标和可遮罩图标，你可以让操作系统根据用户的 UI 设置完美地展示你的品牌。（专业提示：你其实可以使用 <code>"purpose": "any maskable"</code> 将两者合二为一，但我们更倾向于使用独立文件，以便更好地控制边距）。</p><h2>第三步：在 HTML 中链接 Manifest</h2><p>准备好 JSON 文件和图像后，必须告诉浏览器在哪里找到它们。在 HTML 文档的 <code>&lt;head&gt;</code> 中添加以下代码：</p><pre><code>&lt;link rel="manifest" href="/manifest.json"&gt;</code></pre><p>这就完了吗？还没。虽然 Manifest 处理了安卓和 PWA，你仍然需要为 Safari 设置 <code>apple-touch-icon</code>。关于这一特定需求，请查看我们的 <a href="/blog/apple-touch-icon-guide.html">Apple Touch Icon 设置全攻略</a>。这两套系统共同协作，才能覆盖整个移动市场。</p><h2>第四步：测试与验证</h2><p>不要仅仅因为代码看起来没问题就认为它生效了。在 Chrome 中打开你的网站，按 F12 打开开发者工具，切换到 <strong>Application</strong> 面板。在左侧栏点击 <strong>Manifest</strong>。Chrome 会告诉你是否找到了 Manifest，图标尺寸是否正确，甚至会为你展示可遮罩图标的安全区域预览。</p><table><thead><tr><th>图标尺寸</th><th>主要使用场景</th><th>是否必须</th></tr></thead><tbody><tr><td>192x192</td><td>安卓主屏幕图标</td><td>是</td></tr><tr><td>512x512</td><td>PWA 启动页</td><td>是</td></tr><tr><td>任意 (SVG)</td><td>可伸缩 UI 元素</td><td>推荐</td></tr></tbody></table><h2>需要避开的常见坑</h2><p>在 Mzu favicondl，我们经常看到的一个问题是<strong>缓存问题</strong>。浏览器对 <code>manifest.json</code> 文件的缓存非常激进。如果你更新了图标但没有更改文件名或 Manifest 内容，用户可能几周都看不到更新。如果你进行了品牌更新，请务必使用版本号（例如 <code>icon-192x192.png?v=2</code>）。</p><p>另一个错误是忽视了 <code>theme_color</code>。这个属性不仅影响 Manifest，它还告诉移动浏览器用什么颜色来填充地址栏和系统状态栏。如果你的图标是深蓝色但 <code>theme_color</code> 是白色，从主屏幕切换到应用时的视觉过渡会显得非常生硬且缺乏打磨。</p><p>最后，确保路径正确。Manifest 文件中的相对路径是相对于 <strong>Manifest 文件所在位置</strong>的，而不是 HTML 页面。我们始终建议使用根相对路径（以 <code>/</code> 开头）以避免混淆，尤其是在 URL 结构较深的网站上。</p><p>与过去只需在根目录丢一个 <code>favicon.ico</code> 相比，设置 Web App Manifest Favicon 确实感觉像多了不少额外工作。然而，回报是你在全球最流行的移动操作系统上拥有了专业的、原生般的品牌存在感。花十分钟把它做对——你的用户会感受到这种差异，即使他们说不出为什么你的网站看起来比竞争对手好得多。</p>
         </template>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Ready to Generate Your Manifest Icons?" data-zh="准备好生成你的 Manifest 图标了吗？">Ready to Generate Your Manifest Icons?</h3>
             <p data-en="Create perfect 192x192 and 512x512 icons for your manifest in seconds with Mzu favicondl." data-zh="使用 Mzu favicondl，几秒钟内即可为你的 Manifest 创建完美的 192x192 和 512x512 图标。">Create perfect 192x192 and 512x512 icons for your manifest in seconds with Mzu favicondl.</p>
             <a href="/" class="cta-btn" data-en="Generate Icons Now →" data-zh="立即生成图标 →">Generate Icons Now →</a>
@@ -242,11 +251,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

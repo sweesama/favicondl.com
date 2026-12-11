@@ -102,7 +102,16 @@
 
         <div class="article-body"><p>Un favicon puede verse correctamente en la pestaña y no aparecer en Google Search. Son sistemas distintos. Google decide si lo muestra y avisa de que no está garantizado aunque se cumplan todas las directrices.</p><p>Antes de cambiar archivos repetidamente, sigue la <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">documentación oficial de favicons en Google Search</a>, actualizada el 4 de febrero de 2026.</p><h2>1. Comprueba la declaración en la página principal</h2><p>Google lee la declaración en la página principal de cada hostname. Debe existir un link válido como este:</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre><p>La URL puede ser relativa o absoluta. Una ruta desde la raíz es cómoda, pero no es un requisito de posicionamiento. Revisa el código fuente público, no solo el DOM modificado por JavaScript.</p><h2>2. Verifica el rastreo y la respuesta</h2><p>Googlebot debe poder rastrear la página principal y Googlebot-Image el archivo. Comprueba que <code>robots.txt</code>, la autenticación o una regla de seguridad no bloqueen esas URL.</p><ul><li>Abre la URL del icono y confirma que devuelve una imagen, no una página de error.</li><li>Mantén estable la URL entre despliegues.</li><li>Usa una imagen cuadrada: el mínimo es 8×8 y Google recomienda más de 48×48.</li><li>Usa un formato válido y una imagen representativa del sitio.</li></ul><h2>3. Separa requisitos de suposiciones</h2><p>La guía no publica un límite de 3KB, no obliga a usar exactamente 48×48 y no define un orden fijo que empiece por el manifest. Tampoco debes culpar al CDN o al firewall sin comprobar la respuesta real.</p><p>Si el icono falla también en el navegador, resuélvelo primero con la <a href="/es/blog/favicon-not-showing.html">guía general de problemas de favicon</a>.</p><h2>4. Solicita un nuevo rastreo y espera</h2><p>Después de corregir la página pública, usa Inspección de URL en Google Search Console para solicitar la indexación de la página principal. El nuevo rastreo puede tardar de varios días a varias semanas. No cambies la URL repetidamente durante ese tiempo.</p><p>Puedes verificar que el sitio cumple los requisitos; la aparición final sigue siendo decisión de Google.</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera un favicon listo para Google</h3>
             <p>Mzu favicondl crea archivos ICO y PNG perfectamente dimensionados con encabezados correctos. Deja de adivinar si tu icono pasará los estrictos controles de Googlebot.</p>
             <a href="/es/" class="cta-btn">Genera tu favicon →</a>
@@ -112,11 +121,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

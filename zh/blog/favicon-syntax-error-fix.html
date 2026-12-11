@@ -104,7 +104,16 @@
             <p>项目刚上线，你兴冲冲地打开新标签页，结果浏览器标签上赫然是一个默认的地球图标——你的品牌 logo 没显示出来。打开 DevTools 的 Console，赫然看到一条 favicon 相关的报错警告。十有八九，是你的 HTML <code>&lt;link&gt;</code> 标签写挂了。</p><p>最快的修复办法就是检查并纠正你的 HTML 属性。浏览器对 icon 的声明要求非常严格。引号没闭合，或者标签没正确结束，解析器会直接把这个元素忽略掉。下面是一套绝对不会出错的模板，直接抄就行：</p><pre><code>&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' /&gt;<br>&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png' /&gt;</code></pre><p>注意这里的自闭合斜杠和显式的 <code>type</code> 属性。<code>type</code> 声明能明确告诉浏览器文件的具体格式，避免解析时的歧义。（如果你需要更完整的标签属性说明，可以看我们整理的 <a href="/zh/blog/favicon-html-code.html">Favicon HTML Code Cheat Sheet</a>。）</p><h2>浏览器为什么会抛出 Syntax Error</h2><p>HTML 解析器虽然容错率很高，但也有底线。当它遇到格式错误的代码时，会尝试自动修复。但有时候它猜错了，就会直接跳过你的 icon 标签。</p><h3>引号缺失或中英文混淆</h3><p>如果你是从某些技术博客或者掘金评论区复制的代码，很可能会带入全角引号，或者干脆漏掉了闭合引号：</p><pre><code>&lt;!-- BROKEN: missing closing quote on href --&gt;<br>&lt;link rel='icon' href='/favicon.ico /&gt;</code></pre><p>解析器读到这行代码，会以为后面的 HTML 内容都是 <code>href</code> 的 URL 的一部分。结果就是你的 favicon 消失了，而且浏览器把后续的标签也吃掉了，导致页面布局出现连锁崩溃。</p><h3><code>shortcut icon</code> 这个 Rel 属性的坑</h3><p>一些老教程会教你写 <code>rel='shortcut icon'</code>。这早就过时了。现代浏览器只需要 <code>rel='icon'</code> 就够了。'shortcut' 这个词是当年 Internet Explorer 留下的历史包袱，逼着开发者必须写成带空格的 <code>rel='shortcut icon'</code>。但在 <code>rel</code> 属性里加空格会产生多个 token 值，一些严格的 HTML5 校验器会直接把这判定为 syntax error。听我的，老老实实用 <code>rel='icon'</code> 就行。</p><h2>真实案例：看看 GitHub 是怎么做的</h2><p>扒一下 GitHub 的源码就知道了。他们只用了一个 SVG favicon，并且在这个 SVG 里内置了暗黑模式的 media query。他们的 HTML 非常干净：</p><pre><code>&lt;link rel='icon' class='js-site-favicon' type='image/svg+xml' href='https://github.githubassets.com/favicons/favicon.svg' /&gt;</code></pre><p>没有语法错误，也没有 <code>shortcut</code> 这种历史遗留关键词。他们显式声明了 MIME type，让浏览器不用去猜。（关于这种方案的尺寸适配策略，我们在 <a href="/zh/blog/favicon-best-size-2026.html">Favicon Best Size 2026 guide</a> 里有详细解析。）</p><h2>如何预防这类 Syntax Error</h2><p>语法错误往往是因为我们手写 link 标签导致的。这里有几个彻底杜绝这个问题的方法：</p><ul><li><strong>用 Lint 工具：</strong> 像 HTMLHint 这类工具能在代码提交前就揪出未闭合的标签和引号错误。</li><li><strong>别手写了：</strong> 用生成器来产出标签。Mzu favicondl 每次都能输出经过校验的、干净的 HTML link 标签。</li><li><strong>校验你的 manifest：</strong> 如果你用了 <code>site.webmanifest</code>，JSON 里多出一个 trailing comma 就能让你的图标全部失效。记得过一遍 JSON validator。</li></ul><p>把标签改对，跑一遍校验工具，你的浏览器标签页就能在各个平台上都正常显示图标了。告别默认的地球图标。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>瞬间生成完美的 Favicon 标签</h3>
             <p>停止手动编写 link 标签并冒着语法错误的风险。让 Mzu favicondl 为您的图标生成经过验证的跨浏览器 HTML。</p>
             <a href="/zh/" class="cta-btn">免费生成标签 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

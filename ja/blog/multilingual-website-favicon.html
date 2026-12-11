@@ -114,7 +114,16 @@
 &lt;link rel='manifest' href='/ja/site.webmanifest'&gt;</code></pre><p>そのローカライズされたJSONファイル内で、<code>src</code> 属性を文化に適応したアイコンに向けます。これにより、ユーザーのホーム画面のアイコンが、彼らが実際に話す言語と一致することが保証されます。</p><h2>グローバルなブラウザタブのベストプラクティス</h2><p>私の強いお勧めは、Faviconにテキストを使用するのを完全に避けることです。抽象的な幾何学模様、マスコット、または明確な視覚的シンボルは、言語の壁を簡単に越えます。</p><p>どうしてもレターマークや文化に特有の画像を使用しなければならない場合は、以下の厳格なルールに従ってください：</p><ul><li><strong>ローカライズされたモノグラムを生成する：</strong> サイトがサポートする各アルファベット用に特定のSVGアイコンを作成します。キリル文字の読者にラテン文字を押し付けないでください。</li><li><strong>絶対パスを使用する：</strong> ローカライズされたアイコンを定義する際、絶対URLを使用することで、複雑なi18nルーティング設定全体でのパス解決エラーを防ぎます。</li><li><strong>グローバルでコントラストを検証する：</strong> ローカライズされたアイコンが高い視認性を維持していることを確認します。これを <a href="/ja/blog/favicon-monochrome-design.html">Faviconのモノクロデザイン</a> 技術と組み合わせることで、すべての地域でダークモードをサポートできます。</li><li><strong>VPN経由でテストする：</strong> CDNがデフォルトの英語アイコンをグローバルに強力にキャッシュしていないことを確認するために、常にVPNを使用してローカライズされたFaviconをテストします。</li></ul><p>複数の解像度にわたって何十ものローカライズされたアイコンを管理するのはすぐに面倒になります。私はMzu favicondlを使用して、ローカライズされたSVGを2026年のブラウザ標準に必要な正確なフォーマットに一括変換しています。サイズ計算やフォーマット変換を処理してくれるので、私は実際のルーティングロジックに集中できます。</p><p>単一の英文字にグローバルなブランドプレゼンスを決定させるのはやめましょう。ローカライズされたルートを監査し、headタグを更新して、国際的なユーザーに彼らの言語を実際に話すブラウザタブを提供してください。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Faviconを瞬時にローカライズ</h3>
             <p>グローバルユーザーに不適切なアイコンを提供するのをやめましょう。Mzu favicondlを使って、完璧な多言語Faviconを数秒で生成します。</p>
             <a href="/ja/" class="cta-btn">グローバルFaviconを生成 →</a>
@@ -124,11 +133,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

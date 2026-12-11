@@ -128,7 +128,16 @@
 }</code></pre><h3>第一步：正确定义你的图标</h3><p><code>icons</code> 数组是奇迹发生的地方。注意到 <code>purpose: 'maskable'</code> 了吗？这在 2026 年是必须的。Android 使用不同的形状（圆形、方形、圆角矩形）来显示图标。如果你不提供可遮罩图标（maskable icon），系统会强制给你的 logo 套上一个丑陋的白边。可遮罩图标应该在 logo 周围留出一定的安全边距，以便被裁剪时不会丢失核心部分。</p><h3>第二步：在 HTML 中链接 Manifest</h3><p>浏览器不会读心术。你必须告诉它在哪里可以找到这个配置。在 HTML 文档的 <code>&lt;head&gt;</code> 中添加这一行：</p><pre><code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><p>我见过一些开发者把它放在 head 的最底部，但我更喜欢把它放在靠近顶部的地方，紧跟在字符集和 viewport 标签之后。这确保了浏览器能尽早开始获取清单。如果你对它与其他标签的配合仍感困惑，可以参考我们的 <a href="/zh/blog/favicon-best-practices.html">2026 Favicon 最佳实践</a>。</p><h3>第三步：主题色与背景色</h3><p><code>theme_color</code> 属性控制移动端浏览器地址栏或状态栏的颜色。<code>background_color</code> 则用于从主屏幕启动网站时显示的启动页（splash screen）。确保这些颜色符合你的品牌主色调。如果你的 logo 是深色的，白色背景通常是最稳妥的选择。</p><h3>常见坑点</h3><ul><li><strong>多余的逗号：</strong> JSON 对语法非常挑剔。在 <code>icons</code> 数组末尾多加一个逗号会让清单在许多浏览器中失效，你会花一个小时纠结为什么图标死活不出来。</li><li><strong>错误的 MIME 类型：</strong> 确保你的服务器在返回 <code>.webmanifest</code> 文件时带有 <code>application/manifest+json</code> 的响应头。大多数现代托管平台会自动处理，但自定义的 Nginx 配置可能需要手动调整。</li><li><strong>相对路径困惑：</strong> 我始终建议在清单的 <code>src</code> 中使用绝对路径（以 <code>/</code> 开头）。这可以防止从子目录访问清单时出现路径错误。</li></ul><p>配置 <strong>favicon site.webmanifest</strong> 看起来像是为了一个小细节在做额外工作，但正是这些细节区分了专业产品和业余项目。它只需要五分钟配置，却能确保你的品牌在 Chrome 标签页或用户主屏幕上始终如一。如果你觉得调整各种尺寸太麻烦，Mzu favicondl 这样的工具可以帮你搞定缩放和格式转换，让你专注于代码本身。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>秒级生成你的 Web Manifest 图标</h3>
             <p>不要浪费时间手动调整图像大小。使用 Mzu favicondl 为你的项目创建完美的高分辨率图标和开箱即用的 site.webmanifest。</p>
             <a href="/zh/" class="cta-btn">立即生成图标 →</a>
@@ -138,11 +147,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

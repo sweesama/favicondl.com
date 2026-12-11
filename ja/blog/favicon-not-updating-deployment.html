@@ -112,7 +112,16 @@ location ~* \.(ico|png|svg)$ {
 }</code></pre><p><code>max-age</code>を短く（1年ではなく1日など）設定することで、古いアイコンがキャッシュされたとしても、数ヶ月にわたって新しいデプロイを妨害するような事態を防ぐことができます。</p><h2>まとめ</h2><p>デプロイ後にFaviconが更新されない問題に対処することは、Web開発者にとって一種の通過儀礼です。ブラウザからCDN、Service Workerに至るまでのキャッシュ階層はWebを高速化するために設計されていますが、静的アセットの更新を非常に困難なものにしています。</p><p>次回のブランド変更時には、この頭痛の種を未然に防ぎましょう。Mzu favicondlを使用して鮮明でモダンなアイコンセットを生成し、物理ファイル名にバージョン番号を含め、ユーザーが即座に新しいブランドを目にすることができるという確信を持ってデプロイしてください。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>デプロイに最適なFaviconを生成</h3>
             <p>キャッシュとの戦いは終わりにしましょう。Mzu favicondlを使って、バージョニング対応のSVG、ICO、Apple Touch Iconを数秒で生成します。</p>
             <a href="/ja/" class="cta-btn">Faviconを作成する →</a>
@@ -122,11 +131,15 @@ location ~* \.(ico|png|svg)$ {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

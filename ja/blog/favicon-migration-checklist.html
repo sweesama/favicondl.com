@@ -129,7 +129,16 @@
 }</code></pre><p>マニフェストのJSON内にもバージョン文字列を追加していることに注目してください。AndroidのChromeはマニフェストアイコンをキャッシュすることで悪名高いため、この手順は絶対に省略できません。</p><h3>5. サイレントなルートフォールバックを配置する</h3><p>HTMLでリンクしていなくても、レガシーブラウザ、RSSリーダー、一部のエンタープライズ向けクローラーは、盲目的に<code>https://yoursite.com/favicon.ico</code>をリクエストします。これを提供しないと、サーバーのログが404エラーで埋め尽くされてしまいます。</p><p>Mzu favicondlを使用してマルチ解像度のICOファイル（16x16と32x32サイズを含む）を生成し、ルートディレクトリに直接配置します。HTMLでリンクする必要はありません。それを必要とするボットやレガシーシステムのために、ただ静かに置いておくだけで十分です。</p><h2>移行時のよくある落とし穴</h2><p>完璧なチェックリストがあっても、エッジケースがデプロイを台無しにすることがあります。以下の罠に注意してください。</p><p><strong>ダークモードの無視：</strong> 新しいダークカラーのロゴは、白い背景では素晴らしく見えるかもしれませんが、Safariのダークモードのタブでは完全に消えてしまいます。SVGファビコンにCSSメディアクエリ（<code>@media (prefers-color-scheme: dark)</code>）を含め、色を動的に切り替えられるようにしてください。</p><p><strong>サブドメインの忘れ：</strong> メインのマーケティングサイトが<code>yoursite.com</code>にあり、アプリケーションが<code>app.yoursite.com</code>にある場合、移行がそれらの環境もカバーしていることを確認してください。サブドメインはブラウザ内で独自のファビコンキャッシュを保持します。</p><p>ブランドのブラウザアイコンの移行は、イライラする当て推量である必要はありません。レガシータグを監査し、無駄のない最新のスタックを生成し、厳格なキャッシュバスティングを実施することで、新しいロゴはすべてのデバイスに瞬時に反映されるでしょう。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>ファビコンの移行をスムーズに</h3>
             <p>完璧な2026年版アイコンスタックを数秒で生成。Mzu favicondlがSVG、Apple Touch、Manifestファイルを自動作成します。</p>
             <a href="/ja/" class="cta-btn">今すぐアイコンを生成する →</a>
@@ -139,11 +148,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

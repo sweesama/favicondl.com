@@ -116,7 +116,16 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 }</code></pre><p><code>requestMatchers('/favicon.ico', '/icons/**').permitAll()</code>을 추가함으로써 사용자가 로그인하기 전에 브라우저가 브랜드 아이콘을 가져올 수 있도록 허용합니다. 이는 로그인 페이지 자체를 프로페셔널하게 보이게 하는 데 매우 중요합니다.</p><h2>자주 발생하는 문제들</h2><p>완벽한 Spring 설정을 마쳤더라도 여전히 문제가 발생할 수 있습니다. 주로 다음과 같은 원인들입니다:</p><ul><li><strong>강력한 브라우저 캐싱:</strong> 브라우저는 favicon을 매우 강력하게 캐시합니다. Spring Security 문제를 해결했더라도 Chrome이 여전히 초록색 나뭇잎을 표시할 수 있습니다. 변경 사항을 확인하려면 강제로 <a href="/ko/blog/favicon-cache-clear.html">favicon 캐시 지우기</a>를 수행해야 합니다.</li><li><strong>DispatcherServlet 덮어쓰기:</strong> <code>DispatcherServlet</code>을 기본값이 아닌 <code>/</code>로 매핑한 경우, 실수로 Spring의 정적 리소스 처리를 비활성화했을 수 있습니다. 커스텀 라우팅이 있다면 <code>WebMvcConfigurer</code>를 구현하고 <code>addResourceHandlers</code>를 오버라이드해야 합니다.</li></ul><p>Spring Boot에서 favicon을 커스터마이징하는 것은 라우팅과 보안 계층 때문에 정적 HTML 사이트보다 조금 더 노력이 필요합니다. 하지만 그 기본 나뭇잎을 제거하는 것이 로컬 Java 프로젝트를 프로덕션 수준의 웹 애플리케이션으로 전환하는 첫걸음입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Spring Boot용 Favicon이 필요하신가요?</h3>
             <p>로고를 완벽한 다중 해상도 ICO 및 최신 SVG 스택으로 변환하여 Spring Boot static 폴더에 바로 적용하세요.</p>
             <a href="/ko/" class="cta-btn">Spring Boot용 생성하기 →</a>
@@ -126,11 +135,15 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

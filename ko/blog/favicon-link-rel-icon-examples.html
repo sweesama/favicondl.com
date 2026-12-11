@@ -104,7 +104,16 @@
             <p>지난주에 클라이언트 사이트를 감사하다가 <code>&lt;head&gt;</code>에 favicon 태그가 6개나 있는데, 사파리에서는 하나도 동작하지 않는 걸 발견했습니다. 2014년부터 2024년까지 Stack Overflow 답변 5개에서 조각을 복사해 붙여넣은 거였죠. 실제 favicon link rel icon 예제를 찾고 있다면, 단순히 조각난 조언을 복사하는 게 아니라 실제 프로덕션 사이트가 어떻게 태그를 구성하는지 봐야 합니다.</p><p>2026년 브라우저에서도 문제없이 동작하는 정확한 HTML 패턴을 알려드리겠습니다. 주요 기업들이 실제로 어떤 태그를 사용하는지 살펴보고, 왜 특정 <code>rel</code> 속성을 선택했는지 분석한 후, 바로 사용할 수 있는 깔끔한 템플릿을 만들어 보겠습니다.</p><h2>실제 프로덕션 사이트는 어떻게 구성할까</h2><p>GitHub을 살펴보겠습니다. 매일 수백만 개발자에게 서비스를 제공하는 GitHub의 favicon 설정은 실전에서 검증되었습니다. 소스 코드를 보면, 최신 브라우저를 위해 SVG를 우선하고, 구형 브라우저를 위해 PNG로 폴백하는 매우 의도적인 패턴을 찾을 수 있습니다.</p><p>GitHub의 접근 방식은 간단합니다. 최신 브라우저용 SVG 하나, 레거시 지원용 ICO 하나, iOS용 Apple Touch Icon 하나입니다. 더 이상 15개의 다른 PNG 크기를 제공하지 않습니다. Stripe도 매우 비슷한 방식을 사용합니다. 두 회사 모두 SVG를 기본 소스로 취급합니다.</p><h3>GitHub 패턴: SVG 우선</h3><p>GitHub는 SVG 내부에 미디어 쿼리를 사용하여 다크 모드를 자동으로 처리합니다. 즉, 단일 파일이 JavaScript 없이 사용자의 OS 테마에 적응합니다. 다음은 그들이 사용하는 정확한 패턴입니다:</p><pre><code>&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;<br>&lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;<br>&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>순서에 주목하세요. SVG가 먼저 오는데, 최신 브라우저는 첫 번째 일치하는 태그를 우선시하기 때문입니다. ICO는 Trident나 초기 Edge 같은 구형 엔진을 위한 폴백 역할을 합니다. ICO의 <code>sizes='any'</code> 속성은 파서에게 여러 해상도를 포함하고 있음을 알려주어 불필요한 DOM 파싱을 방지합니다.</p><h3>Stripe 패턴: 엄격한 분리</h3><p>Stripe는 약간 다른 방식을 사용합니다. 다크 모드 SVG를 미디어 속성이 있는 별도의 <code>&lt;link&gt;</code> 태그로 완전히 분리합니다. 이는 로고가 단순한 색상 변경이 아닌 다크 배경에 완전히 다른 아트웍이 필요한 경우 유용합니다.</p><pre><code>&lt;link rel='icon' href='/favicon-light.svg' type='image/svg+xml'&gt;<br>&lt;link rel='icon' href='/favicon-dark.svg' type='image/svg+xml' media='(prefers-color-scheme: dark)'&gt;</code></pre><p>저는 GitHub의 방식을 선호합니다. 파일 하나를 유지하는 것이 두 개보다 쉽기 때문입니다. 하지만 브랜드 가이드라인이 다크 모드에서 완전히 다른 실루엣을 요구한다면 Stripe의 패턴이 정답입니다.</p><h2>단계별 가이드: 2026년 Favicon 스택 구축하기</h2><p>어떤 태그가 필요한지 더 이상 추측하지 마세요. 다음은 완벽한 favicon 설정을 위한 정확하고 순서가 정해진 프로세스입니다. 99%의 기기를 커버하는 최소한의 스택에 초점을 맞추겠습니다.</p><h3>1단계: 파일 준비</h3><p>정확히 세 개의 파일이 필요합니다. PWA를 구축하는 것이 아니라면 레거시 PNG로 가득 찬 거대한 폴더를 생성하지 마세요. 원본 SVG와 고해상도 512x512 PNG를 준비하세요. Mzu favicondl에서 해당 PNG를 다중 해상도 ICO와 Apple Touch Icon으로 자동 변환할 수 있습니다.</p><h3>2단계: HTML 태그 작성</h3><p>이 태그들을 <code>&lt;head&gt;</code>에서 가능한 한 위쪽에, 이상적으로는 charset 선언 바로 뒤에 배치하세요. 브라우저는 favicon을 적극적으로 파싱하므로, 늦게 배치하면 기본 문서 아이콘이 잠시 표시될 수 있습니다.</p><pre><code>&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml'&gt;<br>&lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;<br>&lt;link rel='apple-touch-icon' href='/apple-touch-icon.png' sizes='180x180'&gt;</code></pre><p>이 세 줄의 스택은 표준 웹사이트에 필요한 전부입니다. 더 이상 <code>rel='shortcut icon'</code>을 사용하지 않는 이유를 알고 싶다면 <a href="/ko/blog/shortcut-icon.html">link rel shortcut icon 레거시 이슈</a>에 대한 심층 분석을 확인하세요.</p><h3>3단계: DevTools로 확인</h3><p>Chrome DevTools를 열고 Application 탭으로 이동하세요. Manifest 및 Icons 섹션을 확인합니다. SVG가 거기에 나열되지 않으면 경로 문제가 있는 것입니다. 항상 사이트 루트에서 시작하는 절대 경로(<code>/</code>)를 사용하여 하위 디렉토리에서의 라우팅 버그를 방지하세요.</p><h2>예제 복사 시 흔한 실수</h2><p>올바른 HTML을 사용하더라도 문제가 발생할 수 있습니다. 개발자들이 웹에서 favicon link rel icon 예제를 복사할 때 가장 자주 겪는 세 가지 문제를 소개합니다.</p><h3>1. 충돌하는 Type 속성</h3><p>ICO 파일에 <code>type='image/png'</code>를 선언하면 Safari가 무시합니다. 브라우저는 MIME 타입 힌트를 신뢰합니다. 잘못되면 태그를 조용히 드롭합니다. 항상 <code>type</code> 속성이 실제 파일 형식과 일치하는지 확인하세요.</p><h3>2. 잘못된 태그 순서</h3><p>일부 구형 브라우저는 찾은 마지막 favicon 태그를 선택합니다. 최신 브라우저는 일반적으로 렌더링할 수 있는 첫 번째 태그를 선택합니다. SVG 앞에 16x16 PNG를 배치하면 Chrome이 선명한 벡터 대신 흐릿한 PNG를 렌더링할 수 있습니다. 항상 가장 고품질의 소스를 먼저 배치하세요.</p><h3>3. 크기 힌트 누락</h3><p>여러 PNG를 제공하는 경우 <code>sizes</code> 속성을 정확하게 선언해야 합니다. 브라우저는 크기를 확인하기 위해 모든 파일을 다운로드하지 않습니다. sizes를 생략하면 브라우저가 추측하며, 일반적으로 틀립니다.</p><ul><li><strong>16x16:</strong> 표준 디스플레이의 브라우저 탭</li><li><strong>32x32:</strong> Retina 디스플레이의 브라우저 탭</li><li><strong>180x180:</strong> iOS Apple Touch Icon</li><li><strong>192x192:</strong> Android Chrome 홈 화면</li></ul><p>필요할 수 있는 모든 해상도에 대한 완전한 분석은 <a href="/ko/blog/favicon-sizes-guide.html">favicon 크기 가이드</a>를 참조하세요. 하지만 솔직히 SVG를 사용한다면 대부분의 목록은 무시해도 됩니다.</p><h2>미니멀리스트 접근법이 승리한다</h2><p>전문적인 favicon 설정을 위해 수십 개의 HTML 태그가 필요하지 않습니다. GitHub와 Stripe의 예제는 깔끔한 SVG 우선 전략이 완벽하게 작동한다는 것을 증명합니다. 세 개의 파일을 사용하고, 세 줄의 HTML을 작성하고, 다크 모드 구현을 테스트하세요. SVG가 OS 테마를 전환할 때 색상을 변경하지 않는다면, SVG 파일 자체에 CSS 미디어 쿼리를 추가해야 합니다. 이는 다른 주제이지만, 방금 구축한 HTML 기반은 견고합니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>지금 Favicon 파일을 생성하세요</h3>
             <p>수동 리사이즈는 건너뛰세요. 이미지 하나를 업로드하면 SVG, ICO, Apple Touch 아이콘이 포함된 완전한 favicon 패키지를 몇 초 만에 받을 수 있습니다.</p>
             <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

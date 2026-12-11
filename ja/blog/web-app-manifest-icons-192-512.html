@@ -126,7 +126,16 @@
 }</code></pre><p><code>purpose</code>が異なれば、manifest内に複数の192x192エントリを持つことができます。192と512の両サイズについて、<code>any</code>と<code>maskable</code>を1つずつ持たせることをおすすめします。</p><h3>落とし穴2：間違ったMIME Typeを配信している</h3><p>デスクトップでは問題なく表示されるのにモバイルでアイコンが読み込まれない場合、サーバーのヘッダーを確認してください。厳格な設定のWebサーバーでは、PNGを<code>image/png</code>ではなく<code>application/octet-stream</code>として配信してしまうことがあります。</p><p>AndroidのChromeは、manifest内のMIME typeに対して非常に厳格です。JSON内の<code>type</code>フィールドとサーバーのContent-Typeヘッダーが一致しない場合、OSは警告なしにアイコンを拒否します。NginxやApacheの設定で、<code>.png</code>ファイルが正しくマッピングされているか確認しましょう。</p><h3>落とし穴3：512pxアイコンに細部を詰め込みすぎる</h3><p>512x512のキャンバスがあるからといって、会社のミッションステートメントを全部詰め込むべきではありません。Androidがその512pxアイコンを通知や小さなショートカット用に縮小表示するとき、細部はすべて泥のように潰れてしまいます。</p><p>LINEやPayPayのような大手のPWAアイコンを見てみてください。彼らは単純でコントラストの高いマークを単色の背景に配置しています。これにより、スプラッシュスクリーンで512pxで表示されても、通知バーで48pxに縮小されても、完璧にシャープに見えます。シンプルに保つことが重要です。</p><h2>設定の検証</h2><p>デプロイして祈るようなことはやめましょう。manifestのアイコンが正しく機能しているか検証する必要があります。Chrome DevToolsを開き、Applicationタブに移動して、Manifestをクリックしてください。'Icons'セクションの下に、192pxと512pxのアイコンが明確にレンダリングされているはずです。</p><p>そこで壊れた画像アイコンなしで表示されていれば、設定は成功しています。他のサイトがどのように余白を設定しているか確認するために、192pxや512pxのアイコンを手早く取得したい場合は、Mzu favicondlを使ってmanifestファイルを直接取得し、設定を比較してみるのがおすすめです。</p><p>正しいソースファイルさえあれば、Web App Manifestの192pxと512pxアイコンの設定は約10分で完了します。推測に頼らず、正確なサイズを書き出し、正しいMIME typeを宣言すれば、あなたのPWAはすべてのAndroidデバイスでネイティブアプリのように美しく表示されるでしょう。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>完璧な PWA アイコンが必要ですか？</h3>
             <p>ロゴから正確な 192x192 と 512x512 の PNG アイコンを数秒で生成。今すぐ Mzu favicondl を無料で使ってみましょう。</p>
             <a href="/ja/" class="cta-btn">アイコンを生成する →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

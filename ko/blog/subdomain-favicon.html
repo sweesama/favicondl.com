@@ -118,7 +118,16 @@
 }</code></pre><p>이렇게 하면 HTML을 깔끔하게 유지하면서 플랫폼의 모든 테넌트에게 개인화된 브랜딩을 제공할 수 있습니다.</p><h2>피해야 할 일반적인 함정</h2><ul><li><strong>CORS(교차 출처 리소스 공유):</strong> 서브도메인이 중앙 CDN(예: <code>cdn.example.com</code>)에서 아이콘을 가져오는 경우 브라우저가 이를 차단할 수 있습니다. 올바른 헤더를 보내도록 CDN을 구성해야 합니다. 정확한 서버 구성은 <a href="/ko/blog/favicon-cors.html">파비콘 CORS 교차 출처 문제 해결</a> 가이드를 확인하세요.</li><li><strong>강력한 브라우저 캐싱:</strong> 브라우저는 캐시된 파비콘을 끈질기게 유지합니다. 서브도메인의 아이콘을 업데이트했는데도 변경되지 않는다면 캐시 트랩에 빠진 것입니다. 에셋 URL에 항상 버전 쿼리 문자열(예: <code>?v=2</code>)을 추가하세요. 자세한 내용은 <a href="/ko/blog/favicon-cache-busting.html">파비콘 캐시 무효화 모범 사례</a>를 읽어보세요.</li><li><strong>레거시 Shortcut Icon:</strong> 서브도메인에 <code>rel='shortcut icon'</code>을 절대 사용하지 마세요. 이는 최신 브라우저가 무시하거나 오해하는 시대에 뒤떨어진 Internet Explorer의 유물입니다. <code>rel='icon'</code>만 고수하세요.</li></ul><p>서브도메인 아이콘을 올바르게 설정하려면 몇 분의 추가 구성이 필요하지만, 이를 통해 웹 아키텍처에 더해지는 완성도는 부인할 수 없습니다. 빈 사각형이 브라우저 탭을 망치게 내버려 두지 말고, 서브도메인에 걸맞은 고유한 정체성을 부여하세요.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>서브도메인 아이콘 빠른 생성</h3>
             <p>이미지 크기를 고민하지 마세요. Mzu favicondl을 사용하여 몇 초 만에 모든 서브도메인에 완벽한 SVG 및 PNG 아이콘을 만드세요.</p>
             <a href="/ko/" class="cta-btn">지금 파비콘 만들기 →</a>
@@ -128,11 +137,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

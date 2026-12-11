@@ -118,7 +118,16 @@
 }</code></pre><p>这样既能保持 HTML 代码整洁，又能为平台上的每个租户提供个性化的品牌展示。</p><h2>需要避免的常见陷阱</h2><ul><li><strong>跨域资源共享 (CORS)：</strong> 如果你的子域名从中央 CDN（如 <code>cdn.example.com</code>）获取图标，浏览器可能会拦截它。你必须配置 CDN 发送正确的请求头。查看我们关于修复 <a href="/zh/blog/favicon-cors.html">favicon CORS 跨域问题</a> 的指南以获取确切的服务器配置。</li><li><strong>激进的浏览器缓存：</strong> 浏览器对缓存的 favicon 抓得死死的。如果你更新了子域名的图标但它没有改变，那你就是掉进缓存陷阱了。始终在你的资源 URL 后面附加一个版本查询字符串（如 <code>?v=2</code>）。想深入了解，请阅读我们的 <a href="/zh/blog/favicon-cache-busting.html">favicon 缓存清除最佳实践</a>。</li><li><strong>过时的 Shortcut Icon：</strong> 永远不要在子域名上使用 <code>rel='shortcut icon'</code>。这是 Internet Explorer 时代的遗物，现代浏览器要么忽略它，要么会解析错误。坚持使用 <code>rel='icon'</code> 即可。</li></ul><p>正确配置子域名图标只需多花几分钟时间，但它为你的 Web 架构带来的专业感是毋庸置疑的。别再让空白方块毁了你的浏览器标签页，给你的子域名它们应得的独立身份吧。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>快速生成子域名专属图标</h3>
             <p>别再手动调整图片尺寸了。使用 Mzu favicondl，几秒钟内为你的所有子域名生成完美的 SVG 和 PNG 图标。</p>
             <a href="/zh/" class="cta-btn">立即生成 Favicon →</a>
@@ -128,11 +137,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

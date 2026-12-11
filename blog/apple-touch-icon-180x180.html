@@ -112,7 +112,16 @@
             <p>做过前端或者搞过独立站的朋友，肯定踩过这个坑：把网页添加到 iPhone 主屏幕后，图标糊得像马赛克，简直没法看。这通常是因为 apple touch icon 180x180 没配置对，或者压根就没配。我以前也干过这种事，为了适配 iOS，打包十几个不同尺寸的 PNG，费时费力不说，其实根本没必要。</p><p>2026 年了，咱们得明白一个硬道理：你只需要一个 Apple Touch Icon 文件。<strong>apple touch icon 180x180</strong> 这个尺寸就是黄金标准。iOS 会自动把这一个文件缩小给老设备用，也会给新设备的 retina 高清屏用，完全不用你操心。</p><p>之前我们在 <a href="/blog/apple-touch-icon-sizes.html">Apple Touch Icon Sizes Guide</a> 里讲过整体配置思路，今天咱们就单刀直入，聊聊为什么这个 180 像素的文件才是唯一需要你关心的。</p><h2>什么是 apple touch icon 180x180？</h2><p>apple touch icon 180x180 是一个正方形的 PNG 文件。当用户把你的网站存到 iOS 主屏幕时，系统调用的就是它。Safari 生成快捷方式时，不会随便抓取你 HTML 里默认的 favicon，而是专门找这种高分辨率的图片来当 App 图标。</p><p>Apple 是在 iPhone 6 Plus 那会儿引入 180x180 像素尺寸的。现在的 iPhone 都是高 DPI 的 retina 屏，你要是还拿个 32x32 的标准 favicon 凑数，放大到 App 图标大小后，边缘锯齿能让你密集恐惧症发作。而 180 像素的正方形提供了足够的像素密度，在任何 iOS 设备上都能保持刀锋般锐利。</p><h3>iOS 是如何缩放这个单文件的</h3><p>你可能会问，那些没有 3x retina 屏的老 iPhone 怎么办？这事儿完全是自动的。比如 iPhone 8（用的是 2x retina 缩放比例）请求图标时，iOS 会拿你的 180x180 PNG 在内部自动缩到 120x120。</p><p>你根本不需要再单独提供 152x152 或者 120x120 的文件。Apple 的渲染引擎处理这种缩小操作毫无压力。只提供一个高清大图，不仅简化了构建流程，还能保证源图像质量永远是最高水准。</p><h2>为什么这个尺寸对品牌展示至关重要</h2><p>第一印象往往决定生死。用户把你的网站钉到主屏幕，结果看到一个白板中间一个芝麻大的字母，他们大概率会觉得这网站是个草台班子，甚至觉得不安全。一张清晰的 apple touch icon 180x180 文件能让你的 Web App 看起来跟原生应用一样专业。</p><p>这方面 GitHub 做得相当讲究。你扒一下他们前端的 HTML 就会发现，他们为主屏幕图标专门配了精心设计的 180x180 PNG。你把 GitHub 加到主屏幕，看到的是高分辨率的 Octocat 标志，而不是一张模糊的主屏幕截图。</p><h3>低分辨率图标的灾难</h3><p>我之前接手过一个老项目，前任开发用的还是 57x57 的图标（2010 年的老古董尺寸）。在 iPhone 14 Pro 上看，那图标糊得就像水彩画，像素被拉伸得连品牌 Logo 都认不出来。换成 180x180 文件后，问题瞬间解决。</p><p>2026 年了，你要是提供的图标小于 180x180，iOS 就会强行放大。浏览器和操作系统在放大位图方面就是个灾难。结果永远是软绵绵、模糊不清的图标，直接破坏用户主屏幕的视觉体验。</p><h2>如何实现 apple touch icon 180x180</h2><p>给你的网站加这个文件非常简单。只需要在 HTML 的 head 里加一行 link 标签。不需要写复杂的 JavaScript，也不需要搞 PWA 的 manifest 配置，就能搞定基础 iOS 支持。</p><p>把下面这段 HTML 贴到你的 <code>&lt;head&gt;</code> 标签里：</p><pre><code>&lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png'&gt;</code></pre><p>把这个文件放在根目录下。虽然理论上放哪都行，但放在根目录能保证老版本 iOS 在忽略 HTML 标签时也能自动找到它。</p><h3>如何设计完美的 180px 正方形</h3><p>别直接把公司的完整 Logo 硬塞进 180x180 的正方形里。Logo 通常是横向的，硬挤进去会变得极小且无法辨认。你需要提取核心标识。</p><p>设计时遵循这几个原则：</p><ul><li><strong>使用 PNG 格式：</strong> iOS 主屏幕图标不支持 SVG。必须用光栅化的 PNG。</li><li><strong>填满画布：</strong> 别留一大圈透明边框。Apple 会自动给你加圆角和阴影。</li><li><strong>保持简洁：</strong> 如果 Logo 里有细小的文字，缩进去后基本就没了。多用粗线条和高对比度。</li></ul><p>想深入了解如何提取核心标识并避免边缘模糊，可以看看我们的 <a href="/blog/favicon-vs-logo.html">Favicon vs Logo Difference</a> 指南。浏览器标签页的设计原则在主屏幕 App 图标上更是要加倍注意。</p><h2>2026 年的最佳实践</h2><p>别再在构建流程里浪费时间去生成十几个 iOS 图标尺寸了。那些 57x57、72x72、114x114 的老古董文件早就是废料了，现代 iOS 根本不认。</p><p>2026 年我的硬性建议是：只生成一个 apple touch icon 180x180 文件。通过压缩 PNG 把文件大小控制在 30KB 以内。你可以用 Mzu favicondl 从任何网站提取、验证并下载精确的 180x180 尺寸图标，看看大厂是怎么做的。</p><p>最后，一定要在真机上测试。把网站加到主屏幕，在浅色和深色模式下都看看图标是否清晰。如果图标在深色模式下跟背景融为一体，说明你的对比度太低了。</p><p>只交付一个干净的 180x180 PNG，说明你懂现代设备如何渲染 Web 内容。这既能让 HTML 保持精简，又能给用户完美的原生 App 体验。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Verify Your iOS Icon Setup" data-zh="验证你的 iOS 图标设置" data-ja="iOSアイコンの設定を確認" data-ko="iOS 아이콘 설정 확인" data-es="Verifica tu configuración de icono iOS">Verify Your iOS Icon Setup</h3>
             <p data-en="Use Mzu favicondl to download and inspect the apple touch icon 180x180 from any website. Ensure your home screen icon is pixel-perfect." data-zh="使用 Mzu favicondl 从任何网站下载并检查 apple touch icon 180x180。确保你的主屏幕图标像素级完美。" data-ja="Mzu favicondl を使って、任意のウェブサイトから apple touch icon 180x180 をダウンロードして検査しましょう。ホーム画面アイコンがピクセルパーフェクトであることを確認してください。" data-ko="Mzu favicondl을 사용하여 모든 웹사이트에서 apple touch icon 180x180을 다운로드하고 검사하세요. 홈 화면 아이콘이 완벽한 픽셀인지 확인하세요." data-es="Usa Mzu favicondl para descargar e inspeccionar el apple touch icon 180x180 de cualquier sitio web. Asegúrate de que tu icono sea perfecto.">Use Mzu favicondl to download and inspect the apple touch icon 180x180 from any website. Ensure your home screen icon is pixel-perfect.</p>
             <a href="/" class="cta-btn" data-en="Extract Icons Now →" data-zh="立即提取图标 →" data-ja="アイコンを抽出する →" data-ko="아이콘 추출하기 →" data-es="Extraer iconos →">Extract Icons Now →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

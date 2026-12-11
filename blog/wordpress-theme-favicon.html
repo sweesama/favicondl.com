@@ -152,7 +152,16 @@ function custom_theme_favicon_stack() {
 }</code></pre><p>注意到我们使用了<code>get_stylesheet_directory_uri()</code>吗？这能确保路径始终指向你的子主题，即使你以后把网站迁移到新域名也不会失效。</p><h3>4. 处理全站编辑(FSE)主题</h3><p>如果你使用的是像Twenty Twenty-Four这样的现代全站编辑（FSE）主题，规则会有所不同。区块主题通常在<code>parts/header.html</code>中定义头部。虽然<code>wp_head</code>钩子仍然有效，但一些区块主题会强制渲染“站点Logo”区块。如果你的代码被忽略了，你可能需要打开站点编辑器，彻底删除“站点Logo”区块，完全依赖我们的PHP注入。</p><h2>常见的坑</h2><ul><li><strong>写死的Header：</strong> 一些老旧的ThemeForest主题会直接在<code>header.php</code>里写死<code>&lt;link rel='shortcut icon'&gt;</code>。如果我们的PHP钩子失效，把<code>header.php</code>复制到子主题中，手动删掉那行碍事的HTML。</li><li><strong>激进的缓存：</strong> WordPress缓存插件（如WP Rocket）会死死抱住旧的HTML不放。保存<code>functions.php</code>后，务必清除页面缓存。如果浏览器还是显示旧图标，你需要在本地强制执行<a href="/blog/favicon-cache-clear.html">Favicon缓存清理</a>。</li><li><strong>SVG MIME类型：</strong> 出于安全原因，WordPress默认阻止SVG上传。由于我们是通过FTP上传并直接在主题中链接，因此完全绕过了媒体库的限制。</li></ul><h2>总结</h2><p>掌握WordPress主题Favicon定制，是区分专业开发和业余建站的标志。依赖默认的主题设置通常会导致HTML臃肿，且无法支持暗黑模式。通过子主题注入干净的三文件图标栈，你可以保证你的网站在任何设备上都拥有原生的质感。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Ready to Customize Your Theme's Favicon?" data-zh="准备好定制你的主题Favicon了吗？" data-ja="テーマのFaviconをカスタマイズする準備はできましたか？" data-ko="테마 파비콘을 커스터마이징할 준비가 되셨나요?" data-es="¿Listo para personalizar el Favicon de tu tema?">Ready to Customize Your Theme's Favicon?</h3>
             <p data-en="Generate the perfect SVG, PNG, and ICO stack for your child theme in seconds." data-zh="几秒钟内为你的子主题生成完美的SVG、PNG和ICO图标栈。" data-ja="子テーマに最適なSVG、PNG、ICOのスタックを数秒で生成します。" data-ko="자식 테마에 완벽한 SVG, PNG, ICO 스택을 몇 초 만에 생성하세요." data-es="Genera el stack perfecto de SVG, PNG e ICO para tu tema hijo en segundos.">Generate the perfect SVG, PNG, and ICO stack for your child theme in seconds.</p>
             <a href="/" class="cta-btn" data-en="Generate Theme Favicons →" data-zh="生成主题图标 →" data-ja="テーマアイコンを生成 →" data-ko="테마 파비콘 생성하기 →" data-es="Generar Favicons del Tema →">Generate Theme Favicons →</a>
@@ -162,11 +171,15 @@ function custom_theme_favicon_stack() {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

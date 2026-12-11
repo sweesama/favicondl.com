@@ -106,7 +106,16 @@
 &lt;link rel="icon" type="image/x-icon" href="/favicon.ico"&gt;</code></pre><p>浏览器通常会优先尝试 <code>apng</code>。如果不支持，它会回退到 <code>png</code>，然后是 <code>ico</code>。这里的顺序很重要，所以把你的动态版本放在最前面。</p><h3>5. 反复测试</h3><p>部署你的更改，然后访问你的网站。在 Chrome、Firefox、Edge 和 Safari 中检查。（Safari 对 APNG 的支持通常很好。）</p><p>如果它没有显示，请记住浏览器会积极缓存 favicon。尝试硬刷新（<code>Ctrl+Shift+R</code> 或 <code>Cmd+Shift+R</code>），清除浏览器缓存，或者在隐身窗口中打开。有时，你只需要稍等片刻。</p><h2>动态 Favicon 的常见陷阱</h2><p>虽然动态 favicon 听起来很酷，但有一些坑需要避开（或者干脆完全避免）：</p><h3>性能开销：</h3><p>动态 favicon 本质上比静态的更大。更多的帧意味着更大的文件大小，这会稍微增加加载时间。对于大多数网站来说，这种影响可以忽略不计，但对于对性能要求极高的应用程序，每一千字节都很重要。（说真的，如果你在追求每一毫秒的优化，就别搞动画了。）</p><h3>分散注意力：</h3><p>一个不断移动的图标可能会非常分散注意力，尤其是在用户打开了许多标签页时。微妙是关键。轻柔的脉冲可以接受；闪烁的迪斯科灯光则不行。</p><h3>浏览器不一致性：</h3><p>尽管现代浏览器对 APNG 的支持已经很稳固，但你总会遇到一些旧客户端或小众浏览器不兼容。这就是为什么静态回退方案至关重要。不要指望你的动画能在所有地方都显示。</p><h3>微小细节丢失：</h3><p>Favicon 非常小。在 16x16 像素下，复杂的动画会变成一团模糊。保持你的设计简洁，动画最小化。在 128x128 像素下看起来很棒的东西，在标签栏里可能就完全看不见了。</p><h3>SVG 动画的局限性：</h3><p>你可能会想，‘嘿，SVG 也能动画，为什么不用它呢？’ 好想法！但浏览器对作为 favicon 的 SVG 动画在标签栏中的支持仍然非常有限或根本不存在。如果你想要真正的动画效果，目前还是坚持使用 APNG 吧。</p><p>好了，这就是关于 <strong>动态 favicon</strong> 的全部内容。它们是一个很酷的小技巧，如果你决定走这条路，APNG 绝对是最好的格式。</p><p>我的真心话？大多数时候，一个精心设计的静态 favicon（比如由 Mzu favicondl 生成和优化的那些）在品牌识别、性能和普遍兼容性方面都是更优的选择。但如果你有特定的使用场景，并且准备好接受这些注意事项，那就去动画吧！</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>准备好让你的 Favicon 动起来了吗？</h3>
             <p>使用 Mzu favicondl 为你的网站创建令人惊叹、优化过的 favicon。免费开始！</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -116,11 +125,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

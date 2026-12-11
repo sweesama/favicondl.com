@@ -129,7 +129,16 @@
 }</code></pre><p>这个例子展示了一个基本设置。请注意最后一个图标上的<code>purpose</code>属性。这对于现代Android设备来说是一个改变游戏规则的特性，我们稍后会深入探讨。</p><h3>Apple的例外：Apple Touch图标</h3><p>虽然Web应用清单处理大多数平台，但Apple的iOS对于“添加到主屏幕”图标有自己稍微不同的系统。为了让您的PWA在iPhone和iPad上看起来完美，您仍然需要在HTML的<code>&lt;head&gt;</code>中包含<a href="/zh/blog/apple-touch-icon-guide.html">Apple Touch图标</a>。这些图标与清单图标不同，但对于完整的跨平台体验同样重要。</p><h2>2026年渐进式Web应用图标的最佳实践</h2><p>好的，让我们言归正传。您到底需要做些什么才能把这件事做好？</p><h3>1. 设计要简洁且可伸缩</h3><p>您的图标即使在很小的尺寸下也需要能够立即识别。带有精细细节或大量文本的复杂Logo通常效果不佳。想想GitHub Octocat或Google Chrome漩涡的标志性简洁性。它们简单、独特，并且可以完美地缩放。</p><p><strong>观点：</strong> 不要仅仅缩小您的完整Logo。<a href="/zh/blog/favicon-vs-logo.html">您的网站图标不是您的Logo</a>，您的PWA图标也不是。简化，简化，再简化。Mzu favicondl可以帮助您生成各种尺寸，但核心设计需要是极简的。</p><h3>2. 拥抱可遮罩图标（真的，请务必这样做）</h3><p>这可以说是2026年Android用户最重要的PWA图标要求。Android引入了“自适应图标”，允许制造商对应用图标应用不同的形状（圆角矩形、圆形、水滴形等），从而在设备之间创建更一致的外观。</p><p><strong>可遮罩图标</strong>在设计时考虑了“安全区”。您的图标的重要部分（您的Logo、您的品牌标记）必须包含在一个中心圆内，周围留有填充。图标的外部部分可能会被操作系统的遮罩裁剪。</p><p>如果您不提供可遮罩图标，Android通常会缩小您现有的图标并将其放置在白色背景上，这看起来很糟糕并破坏了原生体验。要将图标声明为可遮罩，请在其清单条目中添加<code>"purpose": "maskable"</code>。</p><h3>3. 提供全面的尺寸范围</h3><p>虽然浏览器越来越智能，但提供良好范围的图标尺寸可以确保在所有设备和分辨率上实现最佳显示。以下是一套推荐的尺寸：</p><ul><li><strong>192x192px：</strong> 许多应用启动器的良好默认尺寸。</li><li><strong>512x512px：</strong> 对于启动画面和更高分辨率的显示器至关重要。这通常是您清单中所需的最大尺寸。</li><li><strong>其他尺寸：</strong> 包括144x144px、152x152px、384x384px以实现更广泛的兼容性。</li></ul><p>始终提供带有透明背景的PNG图像。<a href="/zh/blog/favicon-sizes-guide.html">我们的网站图标尺寸指南</a>详细介绍了各种情境下的具体尺寸。</p><h3>4. 使用带透明度的PNG（并考虑SVG）</h3><p><strong>PNG</strong>是PWA图标的主力。它支持透明度，这对于需要适应不同背景颜色（如深色模式或自定义主题）的图标至关重要。确保您的PNG图像具有透明背景，以避免那些难看的白色方块。</p><p><strong>SVG</strong>（可伸缩矢量图形）也因其分辨率独立性而受到关注。虽然尚未普遍支持所有PWA图标情境，但在您的清单中包含SVG图标（例如，<code>"type": "image/svg+xml"</code>）是一个明智的、面向未来的举动，特别是对于完全支持它的浏览器。<a href="/zh/blog/svg-favicon.html">SVG网站图标是现代方法</a>，这在可能的情况下也适用于PWA图标。</p><h3>5. 测试，测试，再测试！</h3><p>一旦您设置好图标，就必须进行测试。在各种设备上安装您的PWA：</p><ul><li>Android手机（如果可能，检查不同的启动器）。</li><li>iPhone/iPad（添加到主屏幕）。</li><li>Windows桌面（通过Edge或Chrome安装）。</li><li>ChromeOS设备。</li></ul><p>检查主屏幕、应用启动器、任务切换器和启动画面。它看起来清晰吗？背景透明吗？可遮罩图标在Android上表现正常吗？</p><p>Chrome的Lighthouse审计等工具也可以为您提供有关缺少清单图标的提示，但没有什么比真实世界的测试更有效。Mzu favicondl可以帮助您<a href="/zh/blog/check-website-favicon.html">检查您网站的网站图标设置</a>，包括跨平台的PWA图标。</p><h2>关于渐进式Web应用图标要求的最终思考</h2><p>正确处理渐进式Web应用图标要求可能看起来工作量很大，但对于用户体验和品牌认知度的巨大回报来说，这是一笔很小的投资。一个拥有完美集成图标的PWA感觉就像一个优质产品，而不仅仅是一个网站快捷方式。</p><p>通过专注于简洁性、提供一系列尺寸、利用透明度，以及至关重要地，实施可遮罩图标，您将确保您的PWA在每台设备上都真正闪耀。不要让配置不当的图标成为您出色的Web应用无法获得其应得的原生应用认可的原因。花点时间，把它做好，看着您的PWA真正地“宾至如归”。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>需要PWA图标？立即生成！</h3>
             <p>Mzu favicondl让您轻松创建完美的PWA图标，包括可遮罩版本，适用于所有平台。每次都能正确配置您的清单图标。</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -139,11 +148,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

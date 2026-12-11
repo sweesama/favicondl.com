@@ -202,7 +202,16 @@
 }</code></pre><p>这能确保安卓用户在将应用添加到主屏幕时，总是获取到正确的、带有缓存指纹的图标。</p><h2>生产环境常见避坑指南</h2><p>在本地配置这套东西通常只要五分钟，但在生产环境排查部署故障可能要花好几个小时。以下是上线时最容易翻车的地方。</p><ul><li><strong>Vite Ruby 迁移问题：</strong> 如果你的团队已经从 Propshaft 迁移到了 Vite Ruby，标准的 Rails 辅助方法将会失效。你必须将 <code>favicon_link_tag</code> 替换为 Vite 专属的方法，比如 <code>&lt;link rel='icon' href='&lt;%= vite_asset_path('images/icon.svg') %&gt;'&gt;</code>。</li><li><strong>硬编码 ERB 路径：</strong> 永远不要在布局文件中直接写 <code>&lt;link href='/assets/icon.svg'&gt;</code>。这在开发环境没问题，但在生产环境会报 404，因为它缺少编译后的哈希指纹。务必使用辅助方法。</li><li><strong>预编译遗漏：</strong> 如果你把资源放在了自定义子目录（比如 <code>app/assets/images/favicons/</code>），请确保 Propshaft 或 Sprockets 的配置追踪了该文件夹。否则，构建步骤会静默跳过你的图标。</li></ul><p>搞定 ruby on rails favicon 的关键在于理解静态文件和编译资源之间的平衡。把传统文件放在根目录，让资产管道处理现代格式，并用内置的辅助方法将它们串联起来。如果你厌倦了在日志里看到 <a href="/blog/favicon-404-error.html">favicon 404 错误</a>，这种混合策略能一劳永逸地解决问题。需要为 <code>app/assets</code> 生成精确尺寸的图标？查阅我们的 <a href="/blog/apple-touch-icon-sizes.html">Apple Touch Icon 尺寸指南</a>，避免让代码库变得臃肿。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Rails-Ready Favicons in Seconds" data-zh="秒级生成兼容 Rails 的图标" data-ja="Railsに最適なFaviconを数秒で生成" data-ko="Rails에 완벽한 파비콘을 몇 초 만에 생성하세요" data-es="Genera Favicons Listos para Rails en Segundos">Generate Rails-Ready Favicons in Seconds</h3>
             <p data-en="Stop fighting with image resizers. Mzu favicondl creates the perfect ICO, SVG, and Apple Touch Icons for your Rails asset pipeline instantly." data-zh="别再手动调整图片尺寸了。Mzu favicondl 为您的 Rails 资产管道瞬间生成完美的 ICO、SVG 和 Apple Touch 图标。" data-ja="画像のリサイズで悩むのはやめましょう。Mzu favicondlなら、Railsのアセットパイプラインに最適なICO、SVG、Apple Touch Iconを瞬時に作成できます。" data-ko="이미지 크기 조절로 씨름하지 마세요. Mzu favicondl이 Rails 어셋 파이프라인을 위한 완벽한 ICO, SVG 및 Apple Touch Icon을 즉시 생성합니다." data-es="Deja de pelear con redimensionadores de imágenes. Mzu favicondl crea los iconos ICO, SVG y Apple Touch perfectos para tu asset pipeline de Rails al instante.">Stop fighting with image resizers. Mzu favicondl creates the perfect ICO, SVG, and Apple Touch Icons for your Rails asset pipeline instantly.</p>
             <a href="/" class="cta-btn" data-en="Generate Favicons Now →" data-zh="立即生成图标 →" data-ja="今すぐFaviconを生成 →" data-ko="지금 파비콘 생성하기 →" data-es="Generar Favicons Ahora →">Generate Favicons Now →</a>
@@ -212,11 +221,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

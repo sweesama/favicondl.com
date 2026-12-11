@@ -122,7 +122,16 @@
 }</code></pre><p>这能确保安卓用户在将应用添加到主屏幕时，总是获取到正确的、带有缓存指纹的图标。</p><h2>生产环境常见避坑指南</h2><p>在本地配置这套东西通常只要五分钟，但在生产环境排查部署故障可能要花好几个小时。以下是上线时最容易翻车的地方。</p><ul><li><strong>Vite Ruby 迁移问题：</strong> 如果你的团队已经从 Propshaft 迁移到了 Vite Ruby，标准的 Rails 辅助方法将会失效。你必须将 <code>favicon_link_tag</code> 替换为 Vite 专属的方法，比如 <code>&lt;link rel='icon' href='&lt;%= vite_asset_path('images/icon.svg') %&gt;'&gt;</code>。</li><li><strong>硬编码 ERB 路径：</strong> 永远不要在布局文件中直接写 <code>&lt;link href='/assets/icon.svg'&gt;</code>。这在开发环境没问题，但在生产环境会报 404，因为它缺少编译后的哈希指纹。务必使用辅助方法。</li><li><strong>预编译遗漏：</strong> 如果你把资源放在了自定义子目录（比如 <code>app/assets/images/favicons/</code>），请确保 Propshaft 或 Sprockets 的配置追踪了该文件夹。否则，构建步骤会静默跳过你的图标。</li></ul><p>搞定 ruby on rails favicon 的关键在于理解静态文件和编译资源之间的平衡。把传统文件放在根目录，让资产管道处理现代格式，并用内置的辅助方法将它们串联起来。如果你厌倦了在日志里看到 <a href="/zh/blog/favicon-404-error.html">favicon 404 错误</a>，这种混合策略能一劳永逸地解决问题。需要为 <code>app/assets</code> 生成精确尺寸的图标？查阅我们的 <a href="/zh/blog/apple-touch-icon-sizes.html">Apple Touch Icon 尺寸指南</a>，避免让代码库变得臃肿。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>秒级生成兼容 Rails 的图标</h3>
             <p>别再手动调整图片尺寸了。Mzu favicondl 为您的 Rails 资产管道瞬间生成完美的 ICO、SVG 和 Apple Touch 图标。</p>
             <a href="/zh/" class="cta-btn">立即生成图标 →</a>
@@ -132,11 +141,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

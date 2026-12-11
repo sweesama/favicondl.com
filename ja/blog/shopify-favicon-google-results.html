@@ -102,7 +102,16 @@
 
         <div class="article-body"><p>ShopifyのFaviconがブラウザでは表示され、Google検索には表示されない場合、Shopifyの設定とGoogleの処理を分けて考えます。ShopifyもGoogleも、通常はShopify CDNが原因だとは説明しておらず、Googleは正確に48×48のPNGを必須としていません。</p><p>確認にはShopifyの<a href="https://help.shopify.com/en/manual/online-store/images/add-favicon">Favicon設定・トラブル対策</a>とGoogleの<a href="https://developers.google.com/search/docs/appearance/favicon-in-search">検索Favicon公式文書</a>を使います。</p><h2>1. 公開ストアで確認する</h2><p>Shopify管理画面で <strong>Online Store → Themes → Edit theme → Theme settings</strong> を開き、LogoまたはFaviconを選んで保存します。Shopifyによると、Theme Editorは管理画面の一部で公開ストアではないため、そこではFaviconが表示されません。</p><p>公開済みのストアを通常のブラウザタブで開いて確認してください。ストアへのFavicon追加にはBasic以上のプランが必要です。</p><h2>2. 公開ホームページと画像を確認する</h2><ul><li>ホームページのソースで <code>rel='icon'</code> を探す。</li><li>画像URLを直接開き、認証なしで画像が返ることを確認する。</li><li>正方形で、ストアを表す図柄か確認する。</li><li>修正後はURLを安定させる。</li></ul><p>Shopifyはテーマ設定用に16×16または32×32を理想とし、大きな画像は縮小される場合があります。Google検索は最小8×8、48×48より大きい画像を推奨します。用途が異なる説明であり、<code>theme.liquid</code>に専用48×48を必ず書くという意味ではありません。</p><h2>3. Googleの掲載条件を確認する</h2><p>Googlebotがホームページを、Googlebot-Imageが画像をクロールできる必要があります。ストアが公開され、<code>robots.txt</code>や認証でブロックされていないか確認します。</p><p>Shopifyの公式対策は、ストアのサイトマップをGoogleに送信することを案内しています。公開ストアで画像を確認した後、Google Search Consoleでホームページを検査してインデックス登録をリクエストします。</p><h2>4. 待機し、根拠のない修正を避ける</h2><p>処理には数日から数週間かかり、表示は保証されません。実際のレスポンスに問題がなければ、テーマコード変更、CDN削除、セキュリティ緩和、URL変更を行う必要はありません。</p><p>サイズの正確な説明は<a href="/ja/blog/google-favicon-requirements-48x48.html">Google Favicon 48×48は必須か推奨か</a>を参照してください。</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>今すぐShopifyのFaviconを検証</h3>
             <p>Mzu favicondlを使って、GooglebotがShopifyのFaviconを実際に認識できるか確認しましょう。CDNキャッシュの問題を修正し、SERP用の完璧な48x48 PNGを生成します。</p>
             <a href="/ja/" class="cta-btn">Faviconを確認 →</a>
@@ -112,11 +121,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -216,7 +216,16 @@ app.listen(3000, () =&gt; {
 &amp;lt;/head&amp;gt;</code></pre><p>El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> define <code>rel='icon'</code> como un enlace a un recurso externo, por lo que estas etiquetas indican a los navegadores una URL explícita para el icono.</p></li><li><h3>Verifica los archivos y el HTML generado</h3><p>Reinicia el servidor y solicita los dos archivos:</p><pre><code>curl -I http://localhost:3000/favicon.svg
 curl -I http://localhost:3000/favicon.ico</code></pre><p>Ambas solicitudes deberían devolver HTTP 200. Confirma que el código fuente de la página contiene las mismas rutas; si los archivos responden pero la pestaña sigue mostrando un aspecto incorrecto, consulta la <a href="/blog/favicon-not-showing.html">lista de resolución de problemas del favicon</a>.</p></li><li><h3>Publica las actualizaciones del icono de forma segura</h3><p>Cuando cambie el icono, actualiza la URL del HTML a <code>href='/favicon.svg?v=2'</code> e incrementa la versión en cada deployment. También puedes añadir un hash al nombre del archivo para evitar reutilizar la URL anterior; la <a href="/blog/favicon-cache-busting.html">guía de cache-busting</a> explica los trade-offs.</p></li></ol><h2>Errores comunes en Express</h2><ul><li><strong>Directorio incorrecto:</strong> los archivos en <code>src</code> no son públicos a menos que <code>express.static</code> apunte a ese directorio.</li><li><strong>Orden incorrecto:</strong> una ruta catch-all situada antes de <code>express.static</code> puede bloquear las solicitudes del icono.</li><li><strong>Solo una página:</strong> coloca los enlaces en el layout de EJS, Pug o HTML, no en una sola ruta.</li><li><strong>Despliegue en un subpath:</strong> una ruta root-relative como <code>/favicon.svg</code> puede no encontrarse si la app está montada bajo un prefijo; construye las URL a partir del public base path.</li></ul><h2>Conclusión</h2><p>Mantén alineados la ruta del asset, el middleware estático y los enlaces compartidos en el HTML. Así, todas las rutas de Express usarán el mismo favicon sin necesidad de un controlador dedicado para el icono.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Prepare your Express favicon files" data-zh="准备 Express 站点图标文件" data-ja="Express 用の favicon ファイルを作成" data-ko="Express용 favicon 파일 준비하기" data-es="Prepara los archivos favicon de Express">Prepare your Express favicon files</h3>
             <p data-en="Convert your brand mark into SVG, ICO, and PNG assets with Mzu favicondl, then deploy them from your Express public folder." data-zh="用 Mzu favicondl 将品牌标识转换为 SVG、ICO 和 PNG 文件，再部署到 Express 的 public 目录。" data-ja="Mzu favicondl でブランドマークを SVG、ICO、PNG に変換し、Express の public フォルダへ配置できるファイルを用意できます。" data-ko="Mzu favicondl로 브랜드 마크를 SVG, ICO, PNG로 변환해 Express public 폴더에 배포할 파일을 준비하세요." data-es="Convierte tu marca en SVG, ICO y PNG con Mzu favicondl, y despliega los archivos en la carpeta public de Express.">Convert your brand mark into SVG, ICO, and PNG assets with Mzu favicondl, then deploy them from your Express public folder.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -226,11 +235,15 @@ curl -I http://localhost:3000/favicon.ico</code></pre><p>Ambas solicitudes deber
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

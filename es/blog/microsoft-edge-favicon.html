@@ -122,7 +122,16 @@
 }</code></pre><p>Enlázalo en tu HTML: <code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code>. Si no estás seguro de cómo generar estos tamaños específicos, echa un vistazo a nuestra <a href="/es/blog/web-app-manifest-favicon.html">guía de favicon para web app manifest</a> para profundizar en los requisitos de las PWA.</p><h3>Paso 3: Optimización para la barra lateral de Edge</h3><p>La barra lateral de Edge es un enfoque masivo para Microsoft en 2026. Los usuarios anclan versiones móviles de los sitios aquí. Cuando se ancla, Edge busca primero el Apple Touch Icon (irónico, lo sé), y luego recurre al manifest.</p><p>Para garantizar que tu logo se vea nítido en la barra lateral de Edge con tema oscuro, proporciona un PNG de 180x180 de alto contraste.</p><pre><code>&lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png'&gt;</code></pre><p>Asegúrate de que este icono tenga un fondo sólido. Los fondos transparentes en la barra lateral de Edge a menudo resultan en logos invisibles si el usuario está en modo oscuro.</p><h3>Errores comunes con Edge</h3><ul><li><strong>La caché agresiva de Edge:</strong> Edge almacena en caché los favicons de forma más agresiva que casi cualquier otro navegador. Puedes actualizar tu HTML, refrescar 50 veces y seguir viendo el icono antiguo. Si te quedas atascado, necesitas forzar una <a href="/es/blog/favicon-cache-clear.html">limpieza de caché del favicon</a> eliminando físicamente el archivo SQLite de Favicons en tu carpeta local AppData, o añadir una cadena de consulta (<code>?v=2</code>) durante el desarrollo.</li><li><strong>Ignorar los requisitos de las SERP de Bing:</strong> Edge usa Bing por defecto. Bing requiere que tu favicon sea un múltiplo de 48px (ej. 48x48, 96x96) para mostrarse en los resultados de búsqueda. Si solo proporcionas un PNG de 32x32, Bing podría omitir tu icono silenciosamente.</li><li><strong>Depender de archivos ICO heredados:</strong> Aunque Edge todavía soporta <code>favicon.ico</code> por compatibilidad, depender de él para la integración con Windows es un error. Windows 11 y Edge estirarán un archivo ICO de 32x32 para que encaje en un mosaico del menú Inicio, resultando en una pesadilla pixelada.</li></ul><p>Tratar a Edge como una idea de último momento es dejar de lado la calidad. Configura tu SVG, prepara ese web manifest para la integración con Windows y asegúrate de que tu Apple Touch Icon esté listo para la barra lateral. Tus usuarios de Windows te lo agradecerán.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Perfecciona tu Favicon para Edge Hoy</h3>
             <p>Genera iconos enmascarables, web manifests y SVGs perfectos para Microsoft Edge y Windows en segundos con Mzu favicondl.</p>
             <a href="/es/" class="cta-btn">Generar Iconos para Edge Gratis →</a>
@@ -132,11 +141,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

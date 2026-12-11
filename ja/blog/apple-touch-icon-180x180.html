@@ -104,7 +104,16 @@
             <p>iPhoneのホーム画面にWebアプリを追加したとき、アイコンがぼやけてピクセルが割れたような残念な見た目になってしまった経験はありませんか？ その原因の多くは、apple touch icon 180x180の設定ミスか、そもそも設定自体が存在しないことです。私も昔はiOS向けに十数個の異なるPNGサイズを用意したfaviconパッケージをデプロイしていましたが、今思えば完全に時間の無駄でした。</p><p>2026年現在、知っておくべき現実はこれです。Apple Touch Iconに必要なファイルは1つだけです。<strong>apple touch icon 180x180</strong>のサイズが唯一の正解であり、iOSがこの単一ファイルを古いデバイス向けに自動で縮小し、最新のRetinaディスプレイ搭載機では高解像度として利用してくれます。</p><p>詳細な全体像については<a href="/ja/blog/apple-touch-icon-sizes.html">Apple Touch Icon Sizes Guide</a>で既に解説していますが、今回はなぜこの180pxのファイルだけが重要なのか、深く掘り下げていきます。</p><h2>apple touch icon 180x180とは何か？</h2><p>apple touch icon 180x180とは、ユーザーがあなたのWebサイトをホーム画面に追加した際にiOSで表示される正方形のPNGファイルです。Safariがショートカットを作成するとき、標準的なfaviconをそのまま流用するわけではありません。アプリアイコンとして機能する高解像度画像を具体的に探しに行きます。</p><p>Appleが180x180ピクセルというサイズを導入したのはiPhone 6 Plusの登場時です。現代のiPhoneは高DPIのRetinaディスプレイを搭載しているため、従来の32x32 faviconをアプリアイコンサイズまで拡大すると、輪郭がギザギザになった悪夢のような見た目になってしまいます。180ピクセルの正方形画像があれば、あらゆるiOSデバイスでくっきりとシャープに表示できる十分なピクセル密度が保証されます。</p><h3>iOSによる単一ファイルのスケーリング方法</h3><p>3x Retinaディスプレイを搭載していない古いiPhoneではどうなるのかと思うかもしれません。しかし、この仕組みは完全に自動化されています。例えば、iPhone 8（2x Retinaスケール）がアイコンを要求した場合、iOSはあなたの180x180 PNGを内部で120x120に自動縮小して処理します。</p><p>わざわざ152x152や120x120のファイルを個別に用意する必要はありません。Appleのレンダリングエンジンがダウンスケーリングを完璧にこなしてくれます。1つの大きなファイルを提供することで、ビルドプロセスをシンプルにし、ソース画像の品質を常に最高に保つことができます。</p><h2>ブランディングにおいてこのサイズが重要な理由</h2><p>第一印象は残酷なほど重要です。ユーザーがサイトをピン留めしたとき、真っ白な背景に小さな文字が一文字あるだけのアイコンが表示されたら、そのサイトは壊れているか信頼できないと判断されるでしょう。くっきりとしたapple touch icon 180x180ファイルを用意することで、Webアプリがネイティブアプリのように洗練された印象を与えます。</p><p>この点でGitHubは完璧な対応をしています。彼らのHTMLを確認すると、ホーム画面用アイコンとして綿密にデザインされた180x180 PNGが提供されていることがわかります。GitHubをホーム画面に追加すると、ホームページのぼやけたスクリーンショットではなく、おなじみのOctocatロゴが完璧な解像度で表示されます。</p><h3>低解像度のアイコンを提供する危険性</h3><p>以前、前任の開発者が57x57のアイコン（2010年当時のレガシーサイズ）を設定していたプロジェクトを引き継いだことがあります。iPhone 14 Proで確認すると、そのアイコンはまるで水彩画のようにぼやけていました。ピクセルが限界まで引き伸ばされており、ブランドロゴが全く読めない状態でした。180x180ファイルを提供するように修正したところ、一瞬で解決しました。</p><p>今日、180x180より小さい画像を提供すると、iOSはそれをアップスケールしなければなりません。ブラウザやOSはラスター画像の拡大が非常に苦手です。その結果、輪郭が柔らかくぼやけたアイコンになり、ユーザーのホーム画面上での視覚的な統一感を壊してしまいます。</p><h2>apple touch icon 180x180の実装方法</h2><p>このファイルをサイトに追加するのは驚くほど簡単です。HTMLのドキュメントヘッドにlinkタグを1行追加するだけです。基本的なiOSサポートのために、複雑なJavaScriptやmanifest設定は一切不要です。</p><p><code>&lt;head&gt;</code>タグ内に貼り付けるべき正確なHTMLはこれです：</p><pre><code>&lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png'&gt;</code></pre><p>ファイルはルートディレクトリに配置しましょう。技術的にはどこに置いても機能しますが、古いiOSバージョンがHTMLタグを無視した場合でも自動的にファイルを見つけられるよう、ルートに配置しておくのが最も安全です。</p><h3>完璧な180px正方形をデザインする</h3><p>会社の完全なロゴをそのまま180x180の正方形に縮小してはいけません。ロゴは通常横長であり、無理やり正方形に収めると小さすぎて読めなくなってしまいます。コアとなるマークを抽出する必要があります。</p><p>ファイル作成にあたっては以下のデザインルールを守ってください：</p><ul><li><strong>PNGフォーマットを使用:</strong> iOSはホーム画面アイコンにSVGをサポートしていません。ラスター化されたPNGを使用しなければなりません。</li><li><strong>キャンバスを埋める:</strong> 大きな透過枠を残さないでください。Appleが自動的に角を丸め、ドロップシャドウを追加してくれます。</li><li><strong>シンプルに保つ:</strong> ロゴに細かいテキストが含まれていると、縮小されたときに消えてしまいます。太いシェイプと高いコントラストを心がけてください。</li></ul><p>マークの抽出方法やぼやけた輪郭を避ける方法についての完全な解説は、<a href="/ja/blog/favicon-vs-logo.html">Favicon vs Logo Difference</a>ガイドを参照してください。ブラウザタブ向けのデザイン原則は、ホーム画面のアプリアイコンにおいてはさらに重要になります。</p><h2>2026年のベストプラクティス</h2><p>ビルドパイプラインで15種類ものiOSアイコンサイズを生成するのはやめましょう。レガシーな57x57、72x72、114x114のファイルは完全に無用の長物です。現代のiOSバージョンではこれらは完全に非推奨となっています。</p><p>2026年に向けた私の厳格な推奨事項は、apple touch icon 180x180ファイルを1つだけ生成することです。PNGを圧縮してファイルサイズを30KB未満に保ちましょう。Mzu favicondlを使えば、プロがどのように設定しているかを確認するため、任意のサイトから正確な180x180サイズのアイコンを抽出、検証、ダウンロードできます。</p><p>実装後は実際のiPhoneでテストしてください。サイトをホーム画面に追加し、ライトモードとダークモードの両方でアイコンがくっきりと表示されるか確認します。背景に溶け込んでしまう場合は、コントラストが低すぎます。</p><p>クリーンな単一の180x180 PNGをデプロイすることは、あなたが現代のデバイスがWebコンテンツをどのようにレンダリングするかを理解していることの証明です。これによりHTMLはスリムに保たれ、ユーザーには完璧なネイティブアプリ体験が提供されます。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>iOSアイコンの設定を確認</h3>
             <p>Mzu favicondl を使って、任意のウェブサイトから apple touch icon 180x180 をダウンロードして検査しましょう。ホーム画面アイコンがピクセルパーフェクトであることを確認してください。</p>
             <a href="/ja/" class="cta-btn">アイコンを抽出する →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

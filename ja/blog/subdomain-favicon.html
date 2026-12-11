@@ -118,7 +118,16 @@
 }</code></pre><p>これにより、HTMLをクリーンに保ちながら、プラットフォーム上の各テナントにパーソナライズされたブランディングを提供できます。</p><h2>避けるべき一般的な落とし穴</h2><ul><li><strong>CORS (Cross-Origin Resource Sharing):</strong> サブドメインが中央のCDN（<code>cdn.example.com</code> など）からアイコンを取得する場合、ブラウザがそれをブロックする可能性があります。正しいヘッダーを送信するようにCDNを設定する必要があります。正確なサーバー設定については、<a href="/ja/blog/favicon-cors.html">ファビコンのCORSエラー修正</a>に関するガイドをご覧ください。</li><li><strong>強力なブラウザキャッシュ:</strong> ブラウザはキャッシュされたファビコンを頑なに保持します。サブドメインのアイコンを更新しても変わらない場合、キャッシュの罠にはまっています。アセットのURLには常にバージョンクエリ文字列（<code>?v=2</code> など）を追加してください。詳しくは、<a href="/ja/blog/favicon-cache-busting.html">ファビコンのキャッシュクリアのベストプラクティス</a>をお読みください。</li><li><strong>レガシーなShortcut Icon:</strong> サブドメインで <code>rel='shortcut icon'</code> を絶対に使用しないでください。これはInternet Explorer時代の遺物であり、最新のブラウザは無視するか誤解します。<code>rel='icon'</code> を使用してください。</li></ul><p>サブドメインのアイコンを正しく設定するには数分の追加設定が必要ですが、それがWebアーキテクチャにもたらす洗練さは否定できません。白い四角形がブラウザのタブを台無しにするのを防ぎ、サブドメインにふさわしい独自のアイデンティティを与えましょう。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>サブドメイン用アイコンを高速生成</h3>
             <p>画像サイズの推測はもうやめましょう。Mzu favicondlを使えば、すべてのサブドメインに最適なSVGとPNGを数秒で作成できます。</p>
             <a href="/ja/" class="cta-btn">今すぐファビコンを作成 →</a>
@@ -128,11 +137,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

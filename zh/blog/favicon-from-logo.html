@@ -111,7 +111,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><p>注意，我们使用单引号，并保持路径相对于根目录的绝对路径。如果想深入了解为什么我们要这样构建，请查看我们的<a href="/zh/blog/website-icon-guide.html">网站图标完整指南</a>。</p><h2>需要避免的常见坑</h2><ul><li><strong>保留微小的标语：</strong>如果你的Logo上附带了“TM”或微小的“LLC”字样，删掉它。它渲染出来只会是一个模糊的灰色像素点。</li><li><strong>带着白色背景导出：</strong>除非你的品牌规范严格要求使用白色方块，否则始终使用透明背景导出基础SVG。让浏览器来处理标签页的颜色。</li><li><strong>忽略可遮罩图标（Maskable Icon）：</strong>如果你在构建PWA，Android会强制将你的图标裁剪成某种形状。确保你的内边距足够宽裕，以免核心图形被圆形遮罩切掉。</li></ul><p>从主Logo中提取Favicon不仅仅是调整大小——它是一个简化的过程。删掉文字，使用正方形画布，确保高对比度，然后让Mzu favicondl处理文件生成。你的浏览器标签页会立刻显得更加专业。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>一键从Logo生成你的Favicon</h3>
             <p>上传你简化后的SVG或PNG图形。我们将在几秒钟内为你生成完美的2026年标准图标组合（ICO、Apple Touch、Web Manifest）。</p>
             <a href="/zh/" class="cta-btn">制作你的Favicon →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

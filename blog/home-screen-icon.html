@@ -202,7 +202,16 @@
 }</code></pre><p>注意 <code>display: standalone</code> 这个属性。这就是那个能让用户从主屏幕打开你的网站时隐藏 URL 地址栏的魔法代码，让它拥有原生 App 的体验。</p><h3>第 3 步：在 HTML 中链接 Manifest</h3><p>你需要让 HTML 文档指向那个 manifest 文件。把它加在 Apple touch icon 标签的下面：</p><pre><code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><h2>需要避免的常见坑</h2><p>即使是资深开发者也经常在这里翻车。以下是我每周都会看到的错误：</p><ul><li><strong>在 iOS 上使用 SVG：</strong> Safari 至今仍未完全支持将 SVG 用作主屏幕图标。老老实实用 PNG 吧。阅读我们的 <a href="/blog/svg-favicon.html">SVG favicon 指南</a> 看看 SVG 真正该用在哪（提示：桌面端标签页）。</li><li><strong>忘记设置背景色：</strong> 如前所述，iOS 讨厌透明度。用你的品牌色填满 PNG 的背景。</li><li><strong>缓存噩梦：</strong> 如果你更新了图标，iOS 会死死抱住旧图标不放。在 HTML 的文件路径后面加上版本查询字符串（比如 <code>?v=2</code>）来强制更新。</li></ul><h2>测试你的配置</h2><p>别太相信桌面浏览器的开发者工具。测试“添加到主屏幕”图标的唯一真实方法是在真机上操作。</p><p>在 iPhone 上打开你的网站，点击分享按钮，选择“添加到主屏幕”。看看预览图标。如果是你那张清晰的 180x180 PNG，恭喜你搞定了。在 Android 设备上使用 Chrome 菜单做同样的操作。如果图标看起来有像素颗粒感，回去检查你的 manifest 路径。</p><p>别把这个过程搞得太复杂。在 2026 年，你只需要三个文件：一个标准的桌面图标，一个 180px 的 Apple Touch Icon，以及一个包含 Android 图标的 manifest。如果你需要从一张高清 Logo 中一次性生成这些确切的文件，把它扔进 Mzu favicondl，然后把输出的文件丢进你的根目录即可，它会自动处理好所有尺寸和格式。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Perfect Home Screen Icons Instantly" data-zh="一键生成完美的主屏幕图标" data-ja="完璧なホーム画面アイコンを瞬時に生成" data-ko="완벽한 홈 화면 아이콘 즉시 생성" data-es="Genera Íconos Perfectos para la Pantalla de Inicio al Instante">Generate Perfect Home Screen Icons Instantly</h3>
             <p data-en="Upload your logo once. Mzu favicondl automatically creates your Apple Touch Icon, Android Manifest, and standard favicons in seconds." data-zh="只需上传一次 Logo。Mzu favicondl 会在几秒钟内自动为您创建 Apple Touch Icon、Android Manifest 和标准的 Favicon。" data-ja="ロゴを一度アップロードするだけ。Mzu favicondlがApple Touch Icon、Android Manifest、標準のFaviconを数秒で自動生成します。" data-ko="로고를 한 번만 업로드하세요. Mzu favicondl이 Apple Touch Icon, Android Manifest 및 표준 파비콘을 몇 초 만에 자동 생성합니다." data-es="Sube tu logo una vez. Mzu favicondl crea automáticamente tu Apple Touch Icon, Android Manifest y favicons estándar en segundos.">Upload your logo once. Mzu favicondl automatically creates your Apple Touch Icon, Android Manifest, and standard favicons in seconds.</p>
             <a href="/" class="cta-btn" data-en="Generate Icons Free →" data-zh="免费生成图标 →" data-ja="無料でアイコンを生成 →" data-ko="무료로 아이콘 생성하기 →" data-es="Generar Íconos Gratis →">Generate Icons Free →</a>
@@ -212,11 +221,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

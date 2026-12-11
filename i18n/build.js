@@ -166,6 +166,93 @@ function addContextualToolLink($) {
   return false;
 }
 
+const BLOG_COMMERCIAL_COPY = {
+  en: {
+    title: 'Need Brand Kit API, Clearbit Replacement, or Embeds?',
+    desc: 'Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.',
+    ctaLabel: 'Get Free API Key (300 req/min) →',
+    brandKit: 'Brand Kit API',
+    clearbit: 'Clearbit Alternative',
+    embed: 'Embed Wall',
+    pricing: 'Pricing',
+  },
+  zh: {
+    title: '需要在代码里批量提取图标、品牌配色与 Logo？',
+    desc: '匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。',
+    ctaLabel: '免费领取 API Key（300 次/分）→',
+    brandKit: 'Brand Kit API',
+    clearbit: 'Clearbit 替代',
+    embed: '图标墙组件',
+    pricing: '定价与 Key',
+  },
+  ja: {
+    title: 'コードで Brand Kit API・Clearbit 代替・埋め込みを使う',
+    desc: '匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。',
+    ctaLabel: '無料 API キーを取得 (300回/分) →',
+    brandKit: 'Brand Kit API',
+    clearbit: 'Clearbit 代替',
+    embed: '埋め込みウィジェット',
+    pricing: '料金とキー',
+  },
+  ko: {
+    title: '코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기',
+    desc: '익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.',
+    ctaLabel: '무료 API 키 받기 (300회/분) →',
+    brandKit: 'Brand Kit API',
+    clearbit: 'Clearbit 대안',
+    embed: '임베드 위젯',
+    pricing: '요금제 및 키',
+  },
+  es: {
+    title: '¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?',
+    desc: 'Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.',
+    ctaLabel: 'Obtener clave API gratis (300 req/min) →',
+    brandKit: 'Brand Kit API',
+    clearbit: 'Alternativa a Clearbit',
+    embed: 'Muro Embed',
+    pricing: 'Precios y Clave',
+  },
+};
+
+function injectBlogCommercialLinks($, lang, article) {
+  $('[data-blog-commercial-cta], [data-blog-commercial-footer]').remove();
+  if (!article) return;
+
+  const copy = BLOG_COMMERCIAL_COPY[lang] || BLOG_COMMERCIAL_COPY.en;
+  const ctaHtml = `
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">${copy.title}</h3>
+            <p style="color: #334155;">${copy.desc}</p>
+            <a href="/pricing#free-key-form" class="cta-btn">${copy.ctaLabel}</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">${copy.brandKit} →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">${copy.clearbit} →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">${copy.embed} →</a>
+            </div>
+        </div>`;
+
+  const articleEl = $('article').first();
+  if (articleEl.length) {
+    const existingCta = articleEl.find('.cta-box').first();
+    if (existingCta.length) existingCta.before(ctaHtml);
+    else articleEl.append(ctaHtml);
+  }
+
+  const footerLinks = $('footer .flex.gap-6').first().length
+    ? $('footer .flex.gap-6').first()
+    : $('footer a[href="/blog/"], footer a[href$="/blog/"]').parent();
+  if (footerLinks.length) {
+    footerLinks.addClass('flex-wrap justify-center');
+    const linkClass = 'text-gray-500 hover:text-gray-900 text-sm transition-colors';
+    footerLinks.append(
+      `\n                <a href="/brand-kit-api" class="${linkClass}" data-blog-commercial-footer="1">${copy.brandKit}</a>` +
+      `\n                <a href="/clearbit-logo-alternative" class="${linkClass}" data-blog-commercial-footer="1">${copy.clearbit}</a>` +
+      `\n                <a href="/embed" class="${linkClass}" data-blog-commercial-footer="1">${copy.embed}</a>` +
+      `\n                <a href="/pricing#free-key-form" class="${linkClass}" data-blog-commercial-footer="1">${copy.pricing}</a>`
+    );
+  }
+}
+
 // ─── 语言切换器 HTML ──────────────────────────────
 const CLEAN_PAGE_PATHS = {
   'pricing.html': '/pricing',
@@ -692,6 +779,7 @@ function buildPage(html, lang, page, translations) {
 
   // 每个语言 URL 只输出对应语言正文，避免五份正文同时进入索引。
   localizeArticlePage($, article, lang, page);
+  injectBlogCommercialLinks($, lang, article);
 
   // 3. hreflang（先移除已有的，保证幂等）
   $('link[rel="alternate"][hreflang]').remove();
@@ -758,6 +846,7 @@ function patchEnglishPage(html, page) {
   if (article) {
     storeTranslationsAsTemplates($, page);
     addContextualToolLink($);
+    injectBlogCommercialLinks($, 'en', article);
     updateEnglishArticleLabels($, article);
     updateArticleJsonLd($, article, 'en', pageToPath(page));
     applyArticleIndexingPolicy($, article);

@@ -126,7 +126,16 @@
 }</code></pre><p><code>purpose</code> 값이 다르다면 manifest에 192x192 entry를 여러 개 가질 수 있습니다. 192px과 512px 사이즈 모두에 <code>any</code> 용도와 <code>maskable</code> 용도를 하나씩 만들어 두는 것을 권장합니다.</p><h3>Pitfall 2: 잘못된 MIME Type 제공</h3><p>데스크톱에서는 icon이 잘 로드되는데 모바일에서만 실패한다면, 서버 헤더를 확인해 보세요. 일부 엄격한 웹 서버는 PNG를 <code>image/png</code>가 아니라 <code>application/octet-stream</code>으로 제공하기도 합니다.</p><p>Android Chrome은 manifest 내의 MIME type에 대해 유독 깐깐합니다. JSON의 <code>type</code> 필드와 서버의 Content-Type header가 일치하지 않으면, OS가 조용히 icon을 거부합니다. Nginx나 Apache 설정에서 <code>.png</code> 파일이 올바르게 매핑되어 있는지 반드시 확인하세요.</p><h3>Pitfall 3: 디테일이 너무 많은 512px Icon 사용</h3><p>512x512 캔버스를 쓴다고 해서 회사의 모든 비전과 미션을 아이콘에 쑤셔 넣을 수 있는 건 아닙니다. Android가 512px icon을 알림이나 작은 바로가기로 축소할 때, 그 많은 디테일은 그냥 흙탕물처럼 뭉개집니다.</p><p>토스(Toss)나 카카오 같은 국내 앱들의 PWA icon을 보면 이해가 쉽습니다. 단순하고 대비가 강한 마크를 단색 배경 위에 배치합니다. splash screen에서 512px으로 보여질 때나 알림 바에서 48px로 축소되어 보여질 때나 완벽하게 선명하게 보이죠. 심플함이 핵심입니다.</p><h2>설정 검증하기</h2><p>배포하고 기도하지 마세요. manifest icon이 제대로 동작하는지 검증해야 합니다. Chrome DevTools를 열고 Application 탭으로 이동한 뒤, Manifest를 클릭하세요. 'Icons' 섹션 아래에 192px과 512px icon이 선명하게 렌더링된 것을 볼 수 있어야 합니다.</p><p>깨진 이미지 아이콘 없이 제대로 보인다면 성공입니다. 다른 사이트의 192px이나 512px icon을 빠르게 다운받아 여백 구조를 비교해 보고 싶다면, Mzu favicondl을 사용해 manifest 파일을 직접 가져와 비교해 볼 수 있습니다.</p><p>올바른 원본 파일만 있다면 web app manifest icon 192 512 설정은 10분이면 충분합니다. 찍기 없이 정확한 사이즈로 내보내고, 올바른 MIME type을 선언하세요. 그러면 여러분의 PWA도 모든 Android 기기에서 네이티브 앱처럼 보일 겁니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>완벽한 PWA 아이콘이 필요하신가요?</h3>
             <p>로고에서 정확한 192x192 및 512x512 PNG 아이콘을 몇 초 만에 생성하세요. 오늘 무료로 Mzu favicondl을 사용해보세요.</p>
             <a href="/ko/" class="cta-btn">아이콘 생성하기 →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

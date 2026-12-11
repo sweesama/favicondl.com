@@ -111,7 +111,16 @@
 &lt;/style&gt;</code></pre><p>最新のブラウザは、UIでアップロードしたレガシーな32x32 PNGよりも、SVGのlinkタグを優先します。これにより、古いブラウザ用のフォールバックとしてPNGを維持しつつ、高DPIディスプレイ上で鮮明なベクターアイコンを保証できます。動的な色の切り替えをマスターしたい場合は、<a href="/ja/blog/favicon-dark-mode.html">ファビコンのダークモードサポート</a>に関するガイドをご覧ください。</p><h2>避けるべきよくある落とし穴</h2><p>完璧な webflow favicon setup を行っても、問題が発生することがあります。開発者がよく陥る2つの一般的な問題を挙げます。</p><ul><li><strong>キャッシュの罠：</strong>サイトを公開したのに、タブにはまだ青いWが残っている。ブラウザはファビコンを非常に強力にキャッシュします（数週間残ることもあります）。パニックになってファイルを再アップロードしないでください。シークレットウィンドウでサイトを開くか、URLにクエリストリング（例：yoursite.com/?cache=1）を追加して、ブラウザに新しいアイコンを強制的に取得させてください。</li><li><strong>透明なWebclip：</strong>Webclip（Apple Touch Icon）の背景を透明にしてはいけません。iOSは透明な部分を自動的に真っ黒で塗りつぶします。ロゴが黒い背景用に特別にデザインされていない限り、これは非常に見栄えが悪くなります。256x256のWebclipファイルには、必ずベタ塗りの背景色を使用してください。</li></ul><h2>まとめ</h2><p>適切な webflow favicon setup は、一般的なテンプレートとプレミアムなWebアプリケーションの差を埋めるものです。WebflowのUI要件を満たすために基本ファイルをアップロードし、その後headコードにモダンなSVGスタックを注入することで、あらゆるデバイス、ブラウザ、カラースキームでブランドをシャープに見せることができます。3分かけてこれを正しく設定しましょう。ユーザーのブラウザタブが、きっと感謝してくれるはずです。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Webflow用ファビコンセットを数秒で生成</h3>
             <p>ぼやけた32x32の書き出しで悩むのはやめましょう。ロゴをアップロードするだけで、Mzu favicondlが完璧なWebclip、レガシーICO、モダンなSVGコードを生成します。</p>
             <a href="/ja/" class="cta-btn">Webflowファビコンを作成 →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

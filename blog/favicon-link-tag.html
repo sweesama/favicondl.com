@@ -117,7 +117,16 @@
 &lt;link rel='icon' href='/icon-dark.svg' type='image/svg+xml' media='(prefers-color-scheme: dark)'&gt;</code></pre><p>这告诉浏览器根据用户当前的主题动态切换图标。这是一个不需要任何 JavaScript 就能实现的巨大 UX 提升。</p><h2>常见的实现陷阱</h2><p>即便是资深开发者也经常在这些标签上栽跟头。以下是我在代码审查中最常看到的错误。</p><ul><li><strong>使用过时的 shortcut 属性：</strong> 你可能会看到一些老旧的教程推荐使用 <code>rel='shortcut icon'</code>。别再这么做了。这是一个被废弃的 IE 时代的 Hack。如果你想了解完整的历史，请阅读我们关于 <a href="/blog/shortcut-icon.html">为什么必须停止使用 shortcut icon</a> 的指南。</li><li><strong>错误的文件路径：</strong> 使用像 <code>href='icon.png'</code> 这样的相对路径会破坏你在子页面（例如 <code>/blog/post-name</code>）上的图标。请始终使用以斜杠开头的绝对路径。如果你在这方面遇到困难，请查看我们的 <a href="/blog/favicon-not-showing.html">favicon 不显示</a> 排障指南。</li><li><strong>缺少 manifest 文件：</strong> 虽然 link 标签处理了标签页和 iOS，但 Android 依赖于 Web App Manifest。你应该始终在图标标签旁边包含 <code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code>。</li></ul><p>手动编写这些标签很容易出现拼写错误。与其死记硬背确切的语法和 MIME 类型，不如使用 Mzu favicondl 上传你的 Logo。该工具将生成你需要粘贴到文档头部的确切的、生产级别的 HTML 代码块，确保在每台设备上都能完美兼容。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your HTML Link Tags Instantly" data-zh="立即生成你的 HTML Link 标签" data-ja="HTML linkタグを瞬時に生成" data-ko="HTML link 태그 즉시 생성" data-es="Genera tus Etiquetas HTML Link al Instante">Generate Your HTML Link Tags Instantly</h3>
             <p data-en="Stop writing meta tags by hand. Upload your image and let Mzu favicondl generate the perfect HTML code for SVG, PNG, and Apple Touch icons." data-zh="别再手写 meta 标签了。上传你的图片，让 Mzu favicondl 为你生成包含 SVG、PNG 和 Apple Touch 图标的完美 HTML 代码。" data-ja="メタタグを手作業で書くのはやめましょう。画像をアップロードするだけで、Mzu favicondlがSVG、PNG、Apple Touchアイコン用の完璧なHTMLコードを生成します。" data-ko="메타 태그를 직접 작성하지 마세요. 이미지를 업로드하면 Mzu favicondl이 SVG, PNG 및 Apple Touch 아이콘을 위한 완벽한 HTML 코드를 생성해 드립니다." data-es="Deja de escribir etiquetas meta a mano. Sube tu imagen y deja que Mzu favicondl genere el código HTML perfecto para iconos SVG, PNG y Apple Touch.">Stop writing meta tags by hand. Upload your image and let Mzu favicondl generate the perfect HTML code for SVG, PNG, and Apple Touch icons.</p>
             <a href="/" class="cta-btn" data-en="Generate Tags Free →" data-zh="免费生成标签 →" data-ja="無料でタグを生成 →" data-ko="무료로 태그 생성하기 →" data-es="Generar Etiquetas Gratis →">Generate Tags Free →</a>
@@ -127,11 +136,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

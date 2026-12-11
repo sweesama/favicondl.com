@@ -133,7 +133,16 @@ bundle exec jekyll serve</code></pre><p><code>_site/index.html</code>을 열어 
 &lt;link rel='apple-touch-icon' sizes='180x180' href='{{ '/assets/images/apple-touch-icon.png' | relative_url }}'&gt;</code></pre><p>La <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">especificación de HTML</a> define <code>rel='icon'</code> para un recurso de icono. Mantener los enlaces en el head permite que el navegador los descubra mientras analiza la página.</p></li><li><h3>Genera URLs compatibles con baseurl</h3><p>Establece <code>baseurl</code> en <code>_config.yml</code> para que coincida con la ruta de despliegue. Después, haz pasar todas las rutas de los iconos por el filtro <code>relative_url</code> de Jekyll. Este añade como prefijo la ruta base configurada, de modo que la plantilla funciona tanto en la raíz del dominio como bajo una subruta del proyecto. No codifiques de forma fija <code>href='/assets/images/favicon.svg'</code>, porque así se ignora esa subruta.</p></li><li><h3>Compila e inspecciona el sitio generado</h3><p>Ejecuta la compilación y el servidor local:</p><pre><code>bundle exec jekyll build
 bundle exec jekyll serve</code></pre><p>Abre <code>_site/index.html</code> y comprueba que cada enlace incluya la ruta base prevista. Comprueba que los tres archivos existan en <code>_site/assets/images/</code>. Para la previsualización, usa la URL compatible con baseurl que muestra Jekyll en lugar de suponer que el sitio empieza en <code>/</code>.</p></li><li><h3>Verifica la respuesta del despliegue</h3><p>Tras publicar, inspecciona el código fuente de la página y solicita directamente una URL de icono. La página debe hacer referencia a la ruta desplegada, y la solicitud del icono no debe devolver un 404. Si persiste el icono anterior, renombra el archivo o añade un parámetro de consulta como <code>favicon.svg?v=2</code>. La <a href="/blog/favicon-not-showing.html">guía para solucionar problemas del favicon</a> cubre las comprobaciones específicas de la caché.</p></li></ol><h2>Problemas habituales</h2><ul><li><strong>Editar archivos generados:</strong> los cambios en <code>_site/</code> desaparecen en la siguiente compilación.</li><li><strong>Ignorar <code>baseurl</code>:</strong> las rutas relativas a la raíz pueden solicitar el icono desde una ubicación incorrecta.</li><li><strong>Mantener enlaces duplicados:</strong> el icono del theme y el icono personalizado pueden competir. Elimina del <code>head</code> final el enlace que no quieras incluir.</li><li><strong>Colocar el marcado en el body:</strong> mueve los enlaces al include o layout del <code>head</code>.</li></ul><h2>Conclusión</h2><p>Con los assets en <code>assets/</code>, los enlaces en tu plantilla de <code>head</code> reutilizable y las URL generadas por <code>relative_url</code>, tu favicon de Jekyll pasará de source a production sin problemas. Para elegir el formato y consultar más ejemplos de etiquetas, lee la <a href="/blog/how-to-add-favicon-to-website.html">guía de favicon en HTML</a>.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Prepare a Jekyll favicon package" data-zh="准备 Jekyll favicon 文件" data-ja="Jekyll用のfaviconを作成" data-ko="Jekyll용 favicon 만들기" data-es="Prepara los favicon de tu sitio Jekyll">Prepare a Jekyll favicon package</h3>
             <p data-en="Use Mzu favicondl to convert one image into the SVG, ICO, and PNG assets referenced by your Jekyll head template." data-zh="使用 Mzu favicondl 将一张图片转换为 Jekyll head 模板所需的 SVG、ICO 和 PNG 资源。" data-ja="Mzu favicondlで、1つの画像からJekyllのheadテンプレートに必要なSVG、ICO、PNGを作成できます。" data-ko="Mzu favicondl로 이미지 하나에서 Jekyll head 템플릿에 필요한 SVG, ICO, PNG 파일을 준비하세요." data-es="Usa Mzu favicondl para crear los archivos SVG, ICO y PNG que necesita la plantilla head de tu sitio Jekyll.">Use Mzu favicondl to convert one image into the SVG, ICO, and PNG assets referenced by your Jekyll head template.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -143,11 +152,15 @@ bundle exec jekyll serve</code></pre><p>Abre <code>_site/index.html</code> y com
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

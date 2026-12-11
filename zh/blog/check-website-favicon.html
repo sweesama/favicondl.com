@@ -103,7 +103,16 @@
             <p>你刚部署了网站，图标在本地 Chrome 标签页里看起来很完美。但当你用 iPhone 打开时，它却是一个通用的灰色方块？或者更糟，Google 搜索结果在你的元数据旁边显示了一个破碎的图片链接。检查 Favicon 不仅仅是看一眼你当前的浏览器，而是要验证世界其他地方是如何看到你的品牌的。</p><h2>如何检查网站 Favicon 的实现情况</h2><p>执行 <strong>how to check website favicon</strong> 审计最可靠的方法是使用外部验证工具，而不是你自己的浏览器。众所周知，浏览器对 Favicon 的缓存非常顽固。你可能更新了 <code>favicon.ico</code>，但除非你强制清除缓存（这非常麻烦），否则你的浏览器可能会在数周内一直显示旧图标。</p><p>开始检查时，请访问 <strong>Mzu favicondl</strong>。将你的 URL 粘贴到检查器中。该工具不仅会寻找文件，还会解析你的 HTML <code>head</code> 部分，以查找针对不同平台的特定声明。它会检查标准的 ICO、高分辨率的 PNG 以及关键的 SVG 清单。</p><h3>审计时需要关注的关键点</h3><p>在审计网站时，请寻找以下专业设置的标志：</p><ul><li><strong>路径验证：</strong> 你是否使用了绝对路径？相对路径在子目录中可能会失效。</li><li><strong>格式支持：</strong> 网站是否提供了 <code>apple-touch-icon</code>？如果没有它，iOS 用户看到的将是首页的凌乱截图，而不是整洁的 Logo。</li><li><strong>清单同步：</strong> 如果你使用了 <code>site.webmanifest</code>，其中列出的图标必须与你的实际文件结构匹配。</li></ul><h2>专业审计技巧</h2><p>看看 <strong>GitHub</strong>。他们不只有一个图标；他们会根据环境甚至用户的通知状态提供不同版本的图标。如果你发现你的图标显示不正确，你应该阅读我们的 <a href="/zh/blog/favicon-not-showing.html">favicon 未显示</a> 指南来排查常见的路径错误。</p><p>我的专业建议是：不要再依赖根目录下的 <code>/favicon.ico</code> 自动回退了。虽然它对旧版浏览器有效，但现代 SEO 和移动端 UX 需要明确的声明。务必单独验证你的 <a href="/zh/blog/apple-touch-icon-guide.html">Apple Touch Icon</a>，因为它是网站审计中最常见的故障点。使用 Mzu favicondl 这样的工具可以确保你不会被浏览器缓存所误导。</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即审计您的 Favicon</h3>
             <p>不要让破碎的图标毁掉你的品牌。使用 Mzu favicondl 在几秒钟内检查并修复您的网站图标。</p>
             <a href="/zh/" class="cta-btn">检查 Favicon →</a>
@@ -113,11 +122,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

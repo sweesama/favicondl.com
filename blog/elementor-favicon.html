@@ -158,7 +158,16 @@
     echo '&lt;link rel=\'icon\' href=\'' . $icon_url . '\'&gt;';
 }, 1 );</code></pre><p>Elimina este fragmento tan pronto como un Site Icon nativo o el ajuste Favicon de Elementor empiece a generar el enlace. Dos implementaciones activas resuelven el mismo problema y crean otro problema de depuración.</p></li><li><h3>7. Verifica el archivo y borra las cachés obsoletas</h3><p>En las developer tools del navegador, abre el panel <strong>Network</strong>, recarga la página y busca la solicitud del icono. Confirma que devuelve <code>200</code>, que carga el archivo previsto y que envía un content type de imagen en lugar de una página de error HTML.</p><p>Cierra la pestaña anterior, abre la URL pública en una pestaña nueva o de incógnito y vuelve a comprobar el icono. Si todavía se muestra la imagen anterior, purga la caché de la página, la caché del CDN y la caché de cualquier plugin de optimización de Elementor antes de hacer otra prueba.</p></li></ol><h2>Problemas habituales</h2><ul><li><strong>Enlaces duplicados:</strong> WordPress Site Icon, Elementor Favicon, el theme y un fragmento personalizado pueden estar emitiendo todos los iconos. Mantén un único propietario activo y elimina los demás.</li><li><strong>Restos del theme o de plugins:</strong> busca en el código del theme y de los plugins <code>rel='shortcut icon'</code>, <code>rel='icon'</code> o <code>favicon.ico</code>. El output antiguo suele seguir presente después de sustituir el recurso visual.</li><li><strong>Ruta multimedia rota:</strong> evita pegar una URL del dominio de staging. Usa el elemento subido en Media Library o una ruta construida con <code>home_url()</code> para que el icono funcione después de una migración.</li><li><strong>Fuente visual incorrecta:</strong> si la pestaña muestra el archivo correcto, pero con otra forma, comprueba que todas las plantillas del theme usen el mismo valor global de Site Identity. De lo contrario, un logo específico de una página podría confundirse con el favicon.</li><li><strong>Confusión por la caché:</strong> los navegadores y los CDNs pueden conservar las respuestas antiguas del icono incluso después de que cambie el HTML. Usa la <a href="/blog/favicon-not-showing.html">lista de comprobación para solucionar problemas con el favicon</a> cuando una petición limpia siga mostrando un resultado incorrecto.</li></ul><h2>Conclusión</h2><p>La configuración más fiable del favicon de Elementor tiene un único propietario global: WordPress Site Editor para un block theme, o Elementor Site Settings cuando ese sea el control disponible. Sube un recurso cuadrado sencillo, inspecciona el head publicado y confirma que la petición del icono devuelve el archivo correcto.</p><p>A partir de ahí, cambiar el icono se vuelve predecible: sustituye el archivo en el mismo panel de ajustes, borra la caché correspondiente y prueba en una pestaña nueva.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Prepare a Clean Favicon Stack" data-zh="准备完整的 favicon 文件组" data-ja="用途に合わせた favicon ファイルを用意する" data-ko="꼼꼼한 favicon 파일 구성하기" data-es="Prepara un paquete de favicon completo">Prepare a Clean Favicon Stack</h3>
             <p data-en="Convert a square PNG or SVG into favicon formats with Mzu favicondl, then upload the right asset to Elementor or WordPress." data-zh="使用 Mzu favicondl 将方形 PNG 或 SVG 转换为 favicon 格式，再将合适的上传文件部署到 Elementor 或 WordPress。" data-ja="Mzu favicondlで正方形のPNGまたはSVGをfavicon形式に変換し、ElementorまたはWordPressへ適切なファイルをアップロードできます。" data-ko="Mzu favicondl로 정사각형 PNG 또는 SVG를 favicon 형식으로 변환한 뒤 Elementor나 WordPress에 적합한 파일을 업로드하세요." data-es="Convierte un PNG o SVG cuadrado en formatos favicon con Mzu favicondl y sube el archivo adecuado a Elementor o WordPress.">Convert a square PNG or SVG into favicon formats with Mzu favicondl, then upload the right asset to Elementor or WordPress.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -168,11 +177,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

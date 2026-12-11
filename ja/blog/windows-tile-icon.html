@@ -116,7 +116,16 @@
 &lt;meta name="msapplication-TileImage" content="/mstile-144x144.png"&gt;</code></pre><p>ここで<code>TileImage</code>は通常144x144pxのアイコンを指します。Mzu favicondlは、万が一のためにこのサイズも生成します。</p><h2>ステップ6：Windowsタイルアイコンをテストする</h2><p>すべてを実装したら、テストの時間です。ブラウザのキャッシュ（特にEdge/IE）をクリアし、サイトをスタートメニューやタスクバーにピン留めしてみてください。（問題が発生しましたか？<a href="/ja/blog/favicon-cache-clear.html">ファビコンキャッシュの強制クリア方法</a>のガイドが役立つかもしれません。）</p><p>さまざまなタイルサイズを確認し、すべてのアイコンが正しく表示され、選択した<code>TileColor</code>が見栄えが良いことを確認してください。避けるべき一般的な落とし穴</p><ul><li><strong>パスの誤り：</strong> <code>browserconfig.xml</code>（またはメタタグ）内の<code>src</code>属性が、正しい画像場所を指していることを再確認してください。ルートからの相対パスが通常最も安全です。</li><li><strong>サイズの不足：</strong> 1つか2つのサイズしか提供しない場合、Windowsはアイコンを他のタイル寸法に合わせて引き伸ばしたり、ピクセル化したりする可能性があります。常に推奨されるすべてのサイズを提供してください。</li><li><strong>タイル上の透明な背景：</strong> 標準のファビコンには最適ですが、Windowsタイル上の透明な背景は、多くの場合、黒、白、またはシステム定義の色にデフォルトで設定され、ブランドの<code>TileColor</code>と衝突する可能性があります。Windowsタイルには、単色背景の画像を使用することを検討してください。</li><li><strong>キャッシュの問題：</strong> Windowsとブラウザはこれらのアイコンを積極的にキャッシュします。アイコンを更新した場合、変更を見るためにはキャッシュをクリアし、ピン留めを解除してから再度ピン留めする必要があるかもしれません。</li></ul><p><strong>Windowsタイルアイコンのファビコン</strong>を正しく設定することは、認識されるプロフェッショナリズムとユーザーエクスペリエンスに大きな違いをもたらす小さな詳細です。これは、すべてのプラットフォームで一貫したブランド体験を提供し、あなたのウェブサイトがユーザーのデバイス上で一流の存在のように感じられるようにすることです。Windowsユーザーに汎用的な、ブランドロゴのないアイコンを残さないでください。彼らにふさわしい洗練された体験を提供しましょう。（完全な概要については、<a href="/ja/blog/favicon-best-practices.html">2026年のファビコンベストプラクティス</a>をご覧ください。）</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>すべてのファビコンを生成する必要がありますか？</h3>
             <p>Mzu favicondlは、Windowsタイル、Apple Touchアイコン、標準ブラウザファビコンなど、あらゆるデバイスに完璧なファビコンを数秒で作成します。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -126,11 +135,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

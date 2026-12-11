@@ -107,7 +107,16 @@
 }</code></pre><h3>3. CORS 策略太严</h3><p>如果你把 favicon 放在子域名或者专门的静态资源桶上，CORS 策略可能把它挡了。响应里没有正确的 <code>Access-Control-Allow-Origin</code> header，浏览器就不渲染 favicon。</p><p>掘金在这方面做得不错。他们的 SVG favicon 托管在独立的 CDN 域名上，但 CORS header 配好了，允许主域名拉取。想看大厂怎么处理的，去 inspect 掘金标签页图标的 network 请求，header 精准到位，图标秒加载，没有安全警告。</p><h2>2026 年怎么根治这个毛病</h2><p>别再指望手动清缓存了，这是打不赢的仗。你需要一套部署策略，让旧 favicon 根本没机会存活。</p><ul><li><strong>文件永远带版本号：</strong>把文件名改成 <code>favicon-20260115.ico</code>，或者用前面说的 query string 招数。</li><li><strong>同步更新 web manifest：</strong>如果你用了 <code>manifest.json</code>，里面的图标路径版本也要一起改。浏览器读 manifest 是独立于 HTML 的。</li><li><strong>部署时自动 purge CDN：</strong>在 CI/CD 流水线里加一步，build 成功后自动 purge favicon 缓存。</li></ul><p>上线前也要验证一下配置。用 Mzu favicondl 这种工具跑一下，确认服务端返回的 header 和文件类型没问题。</p><h2>别猜了，去验证</h2><p>favicon 清缓存后不显示，最烦的地方在于你以为是浏览器坏了，其实浏览器只是在执行服务端或自己 SQLite 库里的旧指令。</p><p>加 query string 强制下载，查 service worker，确认 CDN 和 MIME type。想看更全面的图标丢失排查，读这篇 <a href="/zh/blog/favicon-not-showing.html">favicon not showing</a> 指南。</p><p>如果你想跨平台验证图标配置，不用瞎猜，把 URL 丢进 Mzu favicondl 跑一下，用户看到什么你就看到什么。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即验证您的 Favicon 设置</h3>
             <p>不要再猜测图标丢失的原因。使用 Mzu favicondl 几秒钟内检查所有浏览器、设备和暗黑模式下的 Favicon。</p>
             <a href="/zh/" class="cta-btn">检查您的 Favicon →</a>
@@ -117,11 +126,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -122,7 +122,16 @@
 }</code></pre><p>이를 통해 Android 사용자가 앱을 홈 화면에 추가할 때 항상 올바르고 캐시 무효화가 적용된 아이콘을 얻을 수 있습니다.</p><h2>프로덕션 환경의 일반적인 함정</h2><p>로컬에서 이를 설정하는 데는 보통 5분밖에 걸리지 않지만, 프로덕션 배포 실패를 디버깅하는 데는 몇 시간이 걸릴 수 있습니다. 다음은 프로덕션 푸시 시 자주 발생하는 문제입니다.</p><ul><li><strong>Vite Ruby 마이그레이션:</strong> 팀이 Propshaft에서 Vite Ruby로 마이그레이션했다면 표준 Rails 헬퍼는 작동하지 않습니다. <code>favicon_link_tag</code>를 <code>&lt;link rel='icon' href='&lt;%= vite_asset_path('images/icon.svg') %&gt;'&gt;</code>와 같은 Vite 전용 헬퍼로 교체해야 합니다.</li><li><strong>하드코딩된 ERB 경로:</strong> 레이아웃 파일에 <code>&lt;link href='/assets/icon.svg'&gt;</code>를 직접 작성하지 마세요. 개발 환경에서는 작동하지만, 컴파일된 다이제스트 지문이 없기 때문에 프로덕션에서는 404 에러가 발생합니다. 항상 헬퍼를 사용하세요.</li><li><strong>사전 컴파일 누락:</strong> 어셋을 사용자 정의 하위 디렉토리(예: <code>app/assets/images/favicons/</code>)에 구성한 경우, Propshaft 또는 Sprockets 설정이 해당 폴더를 추적하고 있는지 확인하세요. 그렇지 않으면 빌드 단계에서 아이콘이 조용히 누락됩니다.</li></ul><p>ruby on rails favicon을 올바르게 설정하는 핵심은 정적 파일과 컴파일된 어셋 간의 균형을 이해하는 것입니다. 레거시 파일은 루트에 두고, 모던 포맷은 어셋 파이프라인이 처리하게 하며, 내장 헬퍼를 사용하여 이 모든 것을 연결하세요. 로그에 남는 <a href="/ko/blog/favicon-404-error.html">파비콘 404 에러</a>에 지쳤다면 이 하이브리드 접근법이 영구적인 해결책이 될 것입니다. <code>app/assets</code> 폴더를 위한 정확한 크기의 아이콘을 생성해야 하나요? 리포지토리가 비대해지는 것을 막으려면 <a href="/ko/blog/apple-touch-icon-sizes.html">Apple Touch Icon 크기 가이드</a>를 확인하세요.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Rails에 완벽한 파비콘을 몇 초 만에 생성하세요</h3>
             <p>이미지 크기 조절로 씨름하지 마세요. Mzu favicondl이 Rails 어셋 파이프라인을 위한 완벽한 ICO, SVG 및 Apple Touch Icon을 즉시 생성합니다.</p>
             <a href="/ko/" class="cta-btn">지금 파비콘 생성하기 →</a>
@@ -132,11 +141,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -102,7 +102,16 @@
 
         <div class="article-body"><p>Si el favicon de Shopify aparece en el navegador pero no en Google Search, separa la configuración de Shopify del procesamiento de Google. Ninguna de las dos empresas dice que la causa habitual sea el CDN de Shopify, y Google no exige un PNG exacto de 48×48.</p><p>Usa dos fuentes: la <a href="https://help.shopify.com/en/manual/online-store/images/add-favicon">guía de favicon de Shopify</a> y la <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">documentación de Google Search</a>.</p><h2>1. Comprueba la tienda publicada</h2><p>En Shopify abre <strong>Online Store → Themes → Edit theme → Theme settings</strong>, elige Logo o Favicon y guarda. Shopify indica que el favicon no aparece dentro del Theme Editor porque forma parte del panel de administración y no es la tienda pública.</p><p>Abre la tienda publicada en una pestaña normal. Para añadir favicon a la tienda se necesita el plan Basic o superior.</p><h2>2. Revisa la página y el archivo públicos</h2><ul><li>Busca el link <code>rel='icon'</code> en el código fuente de la página principal.</li><li>Abre la URL de imagen y confirma que es pública y devuelve una imagen.</li><li>Comprueba que es cuadrada y representa a la tienda.</li><li>Mantén estable la URL después de corregirla.</li></ul><p>Shopify considera ideal 16×16 o 32×32 para su ajuste de tema y puede reducir una imagen mayor. Google Search tiene otra guía: mínimo 8×8 y recomendación de superar 48×48. Son usos distintos y no obligan a insertar manualmente un archivo de 48×48 en <code>theme.liquid</code>.</p><h2>3. Comprueba la elegibilidad en Google</h2><p>Googlebot debe rastrear la página principal y Googlebot-Image el archivo. Confirma que la tienda es pública y que <code>robots.txt</code> o la autenticación no bloquean las URL.</p><p>La propia ayuda de Shopify recomienda enviar el sitemap a Google. Cuando el icono esté visible en la tienda pública, inspecciona la página principal en Google Search Console y solicita la indexación.</p><h2>4. Espera y evita arreglos sin pruebas</h2><p>El procesamiento puede tardar de varios días a varias semanas y la aparición no está garantizada. No edites el tema, purgues el CDN, reduzcas la seguridad ni cambies URL salvo que tus comprobaciones demuestren un problema real.</p><p>Consulta <a href="/es/blog/google-favicon-requirements-48x48.html">favicon 48×48 de Google: requisito o recomendación</a> para entender el tamaño correctamente.</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Verifica el Favicon de Shopify Ahora</h3>
             <p>Usa Mzu favicondl para comprobar si Googlebot puede ver tu favicon de Shopify. Soluciona problemas de caché CDN y genera el PNG 48x48 perfecto para SERPs.</p>
             <a href="/es/" class="cta-btn">Comprobar Favicon →</a>
@@ -112,11 +121,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

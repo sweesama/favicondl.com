@@ -172,7 +172,16 @@
 &lt;meta name="msapplication-TileImage" content="/mstile-144x144.png"&gt;</code></pre><p>请注意，这里的 <code>TileImage</code> 通常指向一个 144x144 像素的图标。Mzu favicondl 也会为您生成这个尺寸，以防万一。</p><h2>步骤 6：测试您的 Windows 磁贴图标</h2><p>完成所有实现后，是时候进行测试了。清除您的浏览器缓存（尤其是 Edge/IE），然后尝试将您的网站固定到“开始”菜单或任务栏。（遇到问题？我们关于<a href="/blog/favicon-cache-clear.html">如何强制清除 Favicon 缓存</a>的指南可能会有所帮助。）</p><p>检查不同的磁贴尺寸，确保所有图标都正确显示，并且您选择的 <code>TileColor</code> 看起来不错。</p><h2>要避免的常见陷阱</h2><ul><li><strong>路径不正确：</strong> 仔细检查 <code>browserconfig.xml</code>（或 meta 标签）中的 <code>src</code> 属性是否指向正确的图像位置。从根目录开始的相对路径通常是最安全的。</li><li><strong>缺少尺寸：</strong> 如果您只提供一两个尺寸，Windows 可能会拉伸或像素化您的图标以适应其他磁贴尺寸。始终提供所有推荐的尺寸。</li><li><strong>磁贴上的透明背景：</strong> 虽然对于标准 Favicon 来说很棒，但 Windows 磁贴上的透明背景通常会默认为黑色、白色或系统定义的颜色，这可能会与您品牌的 <code>TileColor</code> 冲突。对于 Windows 磁贴，请考虑使用带有纯色背景的图像。</li><li><strong>缓存问题：</strong> Windows 和浏览器会积极缓存这些图标。如果您更新了图标，可能需要清除缓存，取消固定，然后重新固定网站才能看到更改。</li></ul><p>正确设置您的 <strong>Windows 磁贴图标 Favicon</strong> 是一个细节，但它在感知到的专业性和用户体验方面会产生巨大影响。它关乎在所有平台上提供一致的品牌体验，让您的网站在用户的设备上感觉更像一个一流的应用程序。不要让您的 Windows 用户只看到一个通用的、没有品牌标识的图标；给他们应得的精致体验。（有关完整概述，请查看我们<a href="/blog/favicon-best-practices.html">2026 年的 Favicon 最佳实践</a>。）</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Need to Generate All Your Favicons?" data-zh="需要生成所有 Favicon 吗？" data-ja="すべてのファビコンを生成する必要がありますか？" data-ko="모든 파비콘을 생성해야 하나요?" data-es="¿Necesitas generar todos tus Favicons?">Need to Generate All Your Favicons?</h3>
             <p data-en="Mzu favicondl creates perfect favicons for every device, including Windows tiles, Apple Touch Icons, and standard browser favicons, in seconds." data-zh="Mzu favicondl 可在几秒钟内为包括 Windows 磁贴、Apple Touch Icons 和标准浏览器 Favicon 在内的所有设备创建完美的 Favicon。" data-ja="Mzu favicondlは、Windowsタイル、Apple Touchアイコン、標準ブラウザファビコンなど、あらゆるデバイスに完璧なファビコンを数秒で作成します。" data-ko="Mzu favicondl은 Windows 타일, Apple Touch 아이콘 및 표준 브라우저 파비콘을 포함한 모든 장치에 완벽한 파비콘을 몇 초 만에 생성합니다." data-es="Mzu favicondl crea favicons perfectos para cada dispositivo, incluyendo mosaicos de Windows, iconos táctiles de Apple y favicons de navegador estándar, en segundos.">Mzu favicondl creates perfect favicons for every device, including Windows tiles, Apple Touch Icons, and standard browser favicons, in seconds.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -182,11 +191,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

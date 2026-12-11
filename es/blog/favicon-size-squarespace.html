@@ -104,7 +104,16 @@
             <p>Acabas de subir tu nuevo y magnífico logo a Squarespace, actualizas tu navegador y el icono de la pestaña parece una mancha borrosa y pixelada. Si alguna vez te has preguntado por qué tu sitio se ve profesional en el escritorio pero muestra un desastre de baja resolución en la barra de pestañas de Safari, es probable que las dimensiones de tu imagen original estén peleando con el agresivo procesador de imágenes de la plataforma.</p><p>Conseguir el <strong>favicon size squarespace</strong> perfecto no es cuestión de adivinar. Requiere dimensiones específicas para sobrevivir a su red de entrega de contenido (CDN) sin perder la nitidez de los bordes.</p><h2>Qué archivo subir en el panel de Squarespace</h2><p>Técnicamente, Squarespace acepta cualquier cosa entre 100x100 y 300x300 píxeles. Te recomiendo encarecidamente que ignores el límite inferior y subas exactamente 300x300 píxeles. ¿Por qué? Pantallas Retina.</p><p>Fíjate en Stripe o GitHub. Ya no suben archivos heredados de 16x16. Utilizan imágenes originales nítidas y de alta resolución que se reducen con gracia. Cuando subes un PNG de 300x300, el CDN de Squarespace genera automáticamente los tamaños más pequeños necesarios para diferentes dispositivos sin destruir los píxeles.</p><h3>Requisitos previos para un icono nítido</h3><p>Antes de tocar el botón de subir, verifica que tu imagen cumpla con estas estrictas bases:</p><ul><li><strong>Formato:</strong> PNG (nunca JPEG, necesitas transparencia).</li><li><strong>Relación de aspecto:</strong> 1:1 (un cuadrado perfecto).</li><li><strong>Tamaño del archivo:</strong> Estrictamente por debajo de 100KB.</li></ul><h3>Paso a paso: Tamaño y subida</h3><p>Aquí tienes el flujo de trabajo exacto de desarrollador para asegurar que tu icono se mantenga nítido en todos los navegadores.</p><ol><li>Abre tu herramienta de diseño y crea un lienzo de 300x300 píxeles.</li><li>Centra tu logo, dejando un margen transparente del 10% alrededor de los bordes (la zona segura).</li><li>Exporta como un PNG estándar con la transparencia activada.</li><li>Comprime el archivo usando Mzu favicondl para eliminar metadatos innecesarios antes de subirlo.</li></ol><h3>Cómo procesa Squarespace tu archivo</h3><p>Si inspeccionas tu sitio publicado de Squarespace usando las DevTools de Chrome, verás cómo reescriben tu HTML:</p><pre><code>&lt;link rel='icon' href='https://images.squarespace-cdn.com/.../favicon.png?format=100w'&gt;</code></pre><p>Fíjate en ese parámetro <code>?format=100w</code>. Squarespace sirve dinámicamente una versión de 100 píxeles de ancho a los navegadores modernos. Si tu subida original fue de solo 32x32, su CDN intenta ampliarla, resultando en esa temida borrosidad.</p><h3>Errores comunes a evitar</h3><p>Subir imágenes que no son cuadradas es el error más común. Si subes un logo rectangular, Squarespace lo recortará o aplastará a la fuerza. Usa siempre un lienzo 1:1.</p><p>Otra trampa es ignorar el modo oscuro. Si tu logo es negro sólido con un fondo transparente, desaparecerá por completo para los usuarios con temas de navegador oscuros. Usa un contorno blanco o un color de fondo sólido. Para más detalles sobre esto, revisa nuestra guía sobre <a href="/es/blog/favicon-transparent-background.html">fondos transparentes</a>.</p><p>Si necesitas ayuda para navegar por los menús reales del panel de Squarespace para encontrar la pantalla de subida, revisa nuestra <a href="/es/blog/squarespace-favicon.html">guía completa de configuración de Squarespace</a>.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>¿Necesitas el icono perfecto de 300x300?</h3>
             <p>Redimensiona, comprime y optimiza tu logo para Squarespace en segundos con Mzu favicondl.</p>
             <a href="/es/" class="cta-btn">Optimizar para Squarespace →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

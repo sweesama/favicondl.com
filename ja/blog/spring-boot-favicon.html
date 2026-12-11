@@ -116,7 +116,16 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 }</code></pre><p><code>requestMatchers('/favicon.ico', '/icons/**').permitAll()</code> を追加することで、ユーザーがログインする前にブラウザがブランドアイコンを取得できるようになります。これは、ログインページ自体をプロフェッショナルに見せるために非常に重要です。</p><h2>避けるべきよくある落とし穴</h2><p>完璧なSpring設定を行っても、まだ表示が壊れていることがあります。よくある原因は以下の通りです：</p><ul><li><strong>強力なブラウザキャッシュ：</strong> ブラウザはfaviconを非常に強力にキャッシュします。Spring Securityの問題を修正しても、Chromeがまだ緑の葉っぱを表示しているかもしれません。変更を確認するには、強制的に<a href="/ja/blog/favicon-cache-clear.html">faviconのキャッシュをクリア</a>する必要があります。</li><li><strong>DispatcherServletの上書き：</strong> <code>DispatcherServlet</code> をデフォルトではなく <code>/</code> にマッピングした場合、誤ってSpringの静的リソース処理を無効にしてしまった可能性があります。カスタムルーティングがある場合は、<code>WebMvcConfigurer</code> を実装し、<code>addResourceHandlers</code> をオーバーライドしてください。</li></ul><p>Spring Bootでのfaviconのカスタマイズは、ルーティングとセキュリティ層があるため、静的なHTMLサイトよりも少し手間がかかります。しかし、あのデフォルトの葉っぱを取り除くことは、ローカルのJavaプロジェクトを本番環境対応のWebアプリケーションに変えるための第一歩なのです。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Spring Boot用のFaviconが必要ですか？</h3>
             <p>ロゴを完璧なマルチ解像度ICOやモダンなSVGに変換し、Spring Bootのstaticフォルダに配置しましょう。</p>
             <a href="/ja/" class="cta-btn">Spring Boot用に生成する →</a>
@@ -126,11 +135,15 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

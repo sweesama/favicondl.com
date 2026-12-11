@@ -114,7 +114,16 @@
 ]</code></pre><h2>実例：GitHubの対応方法</h2><p>GitHubを見てみましょう。彼らはユーザーアバターとUIアイコンを<code>avatars.githubusercontent.com</code>でホストしています。ネットワークリクエストを検査すると、これらすべてのアセットに対して明示的に<code>Access-Control-Allow-Origin: *</code>を送信していることがわかります。</p><p>なぜでしょうか？GitHubは動的なUI更新に大きく依存しているからです。CORSヘッダーを完璧に設定していなければ、それらの画像からピクセルデータを読み取ろうとするクライアント側スクリプトがブラウザタブのJavaScript実行をクラッシュさせてしまいます。彼らはこのサーバーヘッダーとHTMLの<code>crossorigin='anonymous'</code>属性を組み合わせることで、堅牢なセットアップを構築しています。</p><h2>予防策と私の個人的な意見</h2><p>何年もこれらの問題をデバッグしてきて、私には強い意見があります：<strong>メインのfavicon.icoはルートドメインに置いてください。</strong></p><ul><li>他のすべてにCDNを使用している場合でも、ハードコードされた<code>favicon.ico</code>を<code>https://yoursite.com/favicon.ico</code>に配置します。</li><li>レガシーツール、RSSリーダー、および一部の強力な企業ファイアウォールは、HTMLタグを完全に無視し、ルートファイルを盲目的にリクエストします。</li><li>そのファイルがCDN上にある場合、それらはファイルを見つけることができません。</li></ul><p>Webマニフェストや高解像度SVGなどの最新のアセットについては、上記のようにヘッダーを設定している限り、<a href="/ja/blog/favicon-cdn-hosting.html">CDNでホストする</a>ことは問題ありません。</p><h2>結論</h2><p>FaviconのCORSエラーは頭痛の種ですが、ブラウザのセキュリティモデルを理解すれば完全に予測可能です。リンクタグに<code>crossorigin</code>属性を追加し、CDNが<code>Access-Control-Allow-Origin</code>ヘッダーを送信することを確認し、フォールバックアイコンをルートドメインに保持してください。</p><p>小規模なプロジェクトでCDNの問題を完全に回避したい場合は、Mzu favicondlを使用して完全に最適化されたローカルアイコンのセットを生成してください。クロスオリジンの問題を解決する最善の方法は、同じオリジンにとどまることである場合もあります。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>CORSエラーを完全に回避する</h3>
             <p>Mzu favicondlで完全に最適化されたローカルFaviconパッケージを生成します。アイコンを同一オリジンに保ち、CORSエラーに二度と悩まされないようにしましょう。</p>
             <a href="/ja/" class="cta-btn">ローカルFaviconを生成 →</a>
@@ -124,11 +133,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

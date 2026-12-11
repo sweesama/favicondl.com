@@ -112,7 +112,16 @@
 &lt;/svg&gt;</code></pre><p>여기서 적용한 디테일에 주목하세요. 순수한 검은색(<code>#000000</code>)이나 순수한 흰색(<code>#ffffff</code>)을 사용하지 않았습니다. 순수한 검은색은 밝은 회색 탭에서 너무 강렬해 보일 수 있고, 순수한 흰색은 어두운 탭에서 약간의 빛 번짐 효과를 일으킬 수 있습니다. 대비를 살짝 부드럽게(<code>#111111</code> 및 <code>#eeeeee</code> 사용) 조정하면 훨씬 더 세련되고 전문적인 느낌을 줍니다.</p><h2>레거시 브라우저 및 특정 OS 요구 사항 처리</h2><p>동적 SVG가 최신 표준이긴 하지만 모든 플랫폼이 이를 완벽하게 해석하는 것은 아닙니다. 레거시 환경과 특정 운영체제 UI 요소를 위한 확실한 폴백(대체) 이미지가 여전히 필요합니다.</p><p>예를 들어, Apple은 전통적으로 고정된 탭(Pinned Tabs)에 대해 매우 구체적인 단색 구현을 요구해 왔습니다. 최신 Safari가 표준 SVG를 더 잘 지원하긴 하지만, 단색 아이콘이 모든 곳에서 인식되도록 하려면 HTML을 올바르게 구성해야 합니다. 정확한 사양은 <a href="/ko/blog/safari-pinned-tab-icon.html">Safari 고정 탭 아이콘</a> 가이드에서 확인할 수 있습니다.</p><h3>단색 아이콘 체크리스트</h3><p>새로운 단색 아이콘을 배포하기 전에 다음 체크리스트를 확인하세요.</p><ul><li><strong>16px 렌더링 확인:</strong> 화면에서 아이콘이 정확히 16x16 픽셀이 될 때까지 축소해 봅니다. 여전히 형태를 알아볼 수 있나요?</li><li><strong>양극단 테스트:</strong> 아이콘을 순수한 흰색 배경과 순수한 검은색 배경에 배치해 봅니다. CSS 미디어 쿼리가 제대로 작동하는지 확인하세요.</li><li><strong>폴백 검증:</strong> SVG 스타일을 해석하지 못하는 브라우저를 위해 정적인 32x32 PNG 폴백 파일이 생성되었는지 확인하세요.</li></ul><p>복잡한 다색 로고로 브라우저 UI와 싸우지 마세요. 브랜드를 핵심 실루엣으로 단순화하고, 반응형 SVG로 구현하며, Mzu favicondl을 사용하여 필요한 폴백 파일을 생성하세요. 사용자(그리고 복잡한 탭 표시줄)가 훨씬 더 편안한 경험을 하게 될 것입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>완벽한 단색 파비콘 생성하기</h3>
             <p>SVG를 업로드하면 Mzu favicondl이 100% 브라우저 호환성에 필요한 정확한 폴백 PNG 및 ICO 파일을 생성해 드립니다.</p>
             <a href="/ko/" class="cta-btn">무료로 파비콘 최적화하기 →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

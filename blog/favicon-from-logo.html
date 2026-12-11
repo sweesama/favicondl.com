@@ -147,7 +147,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><p>注意，我们使用单引号，并保持路径相对于根目录的绝对路径。如果想深入了解为什么我们要这样构建，请查看我们的<a href="/blog/website-icon-guide.html">网站图标完整指南</a>。</p><h2>需要避免的常见坑</h2><ul><li><strong>保留微小的标语：</strong>如果你的Logo上附带了“TM”或微小的“LLC”字样，删掉它。它渲染出来只会是一个模糊的灰色像素点。</li><li><strong>带着白色背景导出：</strong>除非你的品牌规范严格要求使用白色方块，否则始终使用透明背景导出基础SVG。让浏览器来处理标签页的颜色。</li><li><strong>忽略可遮罩图标（Maskable Icon）：</strong>如果你在构建PWA，Android会强制将你的图标裁剪成某种形状。确保你的内边距足够宽裕，以免核心图形被圆形遮罩切掉。</li></ul><p>从主Logo中提取Favicon不仅仅是调整大小——它是一个简化的过程。删掉文字，使用正方形画布，确保高对比度，然后让Mzu favicondl处理文件生成。你的浏览器标签页会立刻显得更加专业。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Favicon from Logo Instantly" data-zh="一键从Logo生成你的Favicon" data-ja="ロゴからファビコンを瞬時に生成" data-ko="로고에서 파비콘을 즉시 생성하세요" data-es="Genera tu Favicon desde un Logo al Instante">Generate Your Favicon from Logo Instantly</h3>
             <p data-en="Upload your simplified SVG or PNG. We'll generate the perfect 2026 stack (ICO, Apple Touch, Web Manifest) in seconds." data-zh="上传你简化后的SVG或PNG图形。我们将在几秒钟内为你生成完美的2026年标准图标组合（ICO、Apple Touch、Web Manifest）。" data-ja="簡略化したSVGまたはPNGをアップロードしてください。数秒で完璧な2026年スタック（ICO、Apple Touch、Web Manifest）を生成します。" data-ko="단순화된 SVG 또는 PNG를 업로드하세요. 완벽한 2026년 스택(ICO, Apple Touch, Web Manifest)을 몇 초 만에 생성해 드립니다." data-es="Sube tu SVG o PNG simplificado. Generaremos el stack perfecto de 2026 (ICO, Apple Touch, Web Manifest) en segundos.">Upload your simplified SVG or PNG. We'll generate the perfect 2026 stack (ICO, Apple Touch, Web Manifest) in seconds.</p>
             <a href="/" class="cta-btn" data-en="Make Your Favicon →" data-zh="制作你的Favicon →" data-ja="ファビコンを作成する →" data-ko="파비콘 만들기 →" data-es="Crea tu Favicon →">Make Your Favicon →</a>
@@ -157,11 +166,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

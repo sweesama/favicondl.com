@@ -112,7 +112,16 @@
 &lt;/svg&gt;</code></pre><p>Cuando el navegador analiza este SVG para la barra de pestañas, evalúa la media query <code>prefers-color-scheme</code> contra el tema actual de la UI del navegador, no contra el DOM de la página web. Esta es una distinción crítica. Incluso si tu sitio web fuerza un tema claro, si la UI de Chrome del usuario es oscura, el favicon renderizará la variante del modo oscuro.</p><h2>El desafío del tintado de Safari</h2><p>Safari introdujo el tintado de la barra de pestañas hace unos años, y cambió por completo cómo manejamos la estética de las pestañas. Si estableces un <code>&lt;meta name='theme-color' content='#ff0000'&gt;</code>, Safari vuelve roja toda la parte superior del navegador. Si tu favicon también es rojo, se vuelve completamente invisible.</p><p>Para solucionar esto, tu estrategia de coincidencia de colores debe tener en cuenta tus propios colores de tema. Siempre recomiendo definir una variable CSS en tu SVG que contraste fuertemente con tu color de tema declarado. Si el color de tu marca está muy saturado, tu favicon necesita un contorno blanco o gris claro para asegurar que resalte contra el cromo tintado del navegador.</p><h2>Mis reglas innegociables para 2026</h2><h3>1. Elimina los fondos blancos sólidos</h3><p>Nada grita 'amateur' más fuerte que un cuadrado blanco sólido posado en una elegante pestaña de navegador gris oscuro. A menos que tu logo sea literalmente una caja blanca, necesitas <a href="/es/blog/favicon-transparent-background.html">crear un fondo transparente para el favicon</a>. Deja que el color nativo de la pestaña del navegador fluya alrededor de la marca de tu logo. Se siente nativo y profesional.</p><h3>2. Evita los extremos hexadecimales puros</h3><p>Nunca uses <code>#000000</code> o <code>#ffffff</code> en tus SVGs de favicon. El negro puro se difumina en las pestañas grises estándar, y el blanco puro causa halación (un efecto de desenfoque brillante) en pantallas retina de alto DPI. En su lugar, usa un negro apagado (como <code>#1a1a1a</code>) y un blanco apagado (como <code>#f4f4f5</code>). Este sutil cambio mejora drásticamente el anti-aliasing en tamaños minúsculos de 16x16.</p><h3>3. Audita tu PWA Manifest</h3><p>La coincidencia de colores no es solo para las pestañas de escritorio. Cuando los usuarios instalan tu sitio en su pantalla de inicio de Android, el <code>background_color</code> y el <code>theme_color</code> en tu <code>site.webmanifest</code> dictan los colores de la pantalla de inicio y del selector de tareas. Asegúrate de que tus iconos enmascarables (maskable icons) contrasten fuertemente con estos valores JSON, o tu presencia móvil se verá turbia.</p><h2>Concluyendo tu configuración</h2><p>Deja de luchar contra la UI del navegador y empieza a coincidir con ella. Al aprovechar las media queries SVG y respetar las preferencias de tema a nivel de SO, garantizas que tu marca luzca pulida en todas partes. Si necesitas profundizar en el CSS exacto requerido para las configuraciones de modo nocturno, consulta nuestra guía profesional sobre <a href="/es/blog/favicon-dark-mode.html">soporte de modo oscuro para favicon</a>. Prueba tus iconos en diferentes entornos, abandona los PNG estáticos y deja que el navegador haga el trabajo pesado.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera SVGs dinámicos en segundos</h3>
             <p>Deja de pelear con las media queries de CSS. Usa Mzu favicondl para generar instantáneamente SVGs con colores coincidentes e iconos de respaldo perfectos.</p>
             <a href="/es/" class="cta-btn">Crea tu Favicon →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

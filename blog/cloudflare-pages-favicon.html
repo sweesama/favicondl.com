@@ -187,7 +187,16 @@
 &lt;link rel="manifest" href="/manifest.json"&gt;</code></pre><p>注意这里的顺序。我们把 SVG 放在最前面。现代浏览器会优先加载它并忽略后面的内容；旧版浏览器则会跳过 SVG，直接抓取 ICO。这是在保证兼容性的同时，避免页面加载臃肿的最优解。</p><h2>常见陷阱与避坑指南</h2><p>即使代码完全正确，问题也可能出在其他地方。最常见的问题就是缓存。Cloudflare 的缓存策略非常激进。如果你更新了图标但用户看到的还是旧的，别怀疑代码有 bug，那是 CDN 在作怪。</p><h3>缓存清除技巧 (Cache Buster)</h3><p>如果你部署了新图标却死活不更新，那就得强制浏览器去拉取新版本了。给文件路径加上查询字符串（Query String）。这是静态站点的标准操作。</p><pre><code>&lt;link rel="icon" type="image/svg+xml" href="/icon.svg?v=20260101"&gt;</code></pre><p>每次更新图片时，修改版本号。这招能“骗”过浏览器，让它以为这是一个新文件，从而立即绕过 Cloudflare 的边缘缓存。</p><h3>检查你的构建流程</h3><p>如果你用的是 React、Vue 或 Astro 这类框架，务必确认构建流程没有误删你的图标。有些构建工具在部署前会清理 <code>dist</code> 或 <code>build</code> 文件夹。请验证你的 <code>public</code> 文件夹内容是否被正确复制到了最终的输出目录。如果你用的是自定义构建脚本，确保里面包含了复制静态资源的 <code>copy</code> 命令。</p><h2>测试你的实现</h2><p>别只依赖本地预览。一定要部署到生产环境，用无痕模式测试。打开浏览器控制台，查看网络请求。你应该能看到 <code>icon.svg</code> 和 <code>favicon.ico</code> 返回 200 OK 状态。如果看到 404，请再次检查文件路径。</p><p>想要更彻底的审计？用 <a href="/">Mzu favicondl</a> 扫描你的在线 URL。它会精准告诉你哪些图标缺失、深色模式 SVG 是否有效，以及 Apple Touch Icon 尺寸是否正确。这能帮你省下在移动端调试数小时的宝贵时间。</p><p>在 Cloudflare Pages 上设置 <strong>favicon</strong> 并不需要搞神秘。通过基于文件的方案配合正确的 HTML 标签，你能确保站点在所有设备上都显得专业。别再让那个默认的火箭图标代表你的品牌了，从今天开始，掌控浏览器标签页上的品牌标识吧。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Perfect Favicon Now" data-zh="立即生成您的完美网站图标" data-ja="完璧なファビコンを今すぐ生成" data-ko="완벽한 파비콘을 지금 생성하세요" data-es="Genera tu favicon perfecto ahora">Generate Your Perfect Favicon Now</h3>
             <p data-en="Create optimized SVG, ICO, and PNG icons for your Cloudflare Pages site in seconds. Free and easy to use." data-zh="在几秒钟内为您的 Cloudflare Pages 站点创建优化的 SVG、ICO 和 PNG 图标。免费且易于使用。" data-ja="Cloudflare Pages サイト用の最適化された SVG、ICO、PNG アイコンを数秒で作成。無料で簡単に使用できます。" data-ko="Cloudflare Pages 사이트에 최적화된 SVG, ICO, PNG 아이콘을 몇 초 만에 생성하세요. 무료이며 사용하기 쉽습니다." data-es="Crea iconos SVG, ICO y PNG optimizados para tu sitio de Cloudflare Pages en segundos. Gratis y fácil de usar.">Create optimized SVG, ICO, and PNG icons for your Cloudflare Pages site in seconds. Free and easy to use.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -197,11 +206,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

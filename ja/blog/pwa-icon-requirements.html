@@ -129,7 +129,16 @@
 }</code></pre><p>この例は基本的な設定を示しています。最後のアイコンの<code>purpose</code>属性に注目してください。これは現代のAndroidデバイスにとってゲームチェンジャーであり、これについては後ほど詳しく説明します。</p><h3>Appleの例外：Apple Touchアイコン</h3><p>ウェブアプリマニフェストがほとんどのプラットフォームを処理する一方で、AppleのiOSには「ホーム画面に追加」アイコンのための独自の、わずかに異なるシステムがあります。PWAがiPhoneやiPadで完璧に見えるようにするには、HTMLの<code>&lt;head&gt;</code>に<a href="/ja/blog/apple-touch-icon-guide.html">Apple Touchアイコン</a>を含める必要があります。これらはマニフェストアイコンとは異なりますが、完全なクロスプラットフォーム体験のためには同様に重要です。</p><h2>2026年のプログレッシブウェブアプリアイコンのベストプラクティス</h2><p>さて、本題に入りましょう。これを正しく行うために、具体的に何をすればよいのでしょうか？</p><h3>1. シンプルさとスケーラビリティを考慮したデザイン</h3><p>アイコンは、たとえ小さなサイズでも瞬時に認識できる必要があります。細かいディテールや多くのテキストを含む複雑なロゴは、うまく表示されないことがほとんどです。GitHubのOctocatやGoogle Chromeの渦巻きのような象徴的なシンプルさを考えてみてください。それらはシンプルでユニークであり、美しくスケーリングします。</p><p><strong>意見：</strong> フルサイズのロゴを単に縮小するだけではいけません。<a href="/ja/blog/favicon-vs-logo.html">ファビコンはロゴではありません</a>し、PWAアイコンも同様です。簡素化、簡素化、さらに簡素化。Mzu favicondlは様々なサイズの生成を助けますが、核となるデザインは最小限である必要があります。</p><h3>2. マスク可能なアイコンを採用する（真剣に、そうしてください）</h3><p>これは、2026年のAndroidユーザーにとって最も重要なPWAアイコン要件と言えるでしょう。Androidは「アダプティブアイコン」を導入し、メーカーがアプリのアイコンに異なる形状（スクワークル、サークル、ティアドロップなど）を適用できるようにすることで、デバイス間での一貫した外観を実現しています。</p><p><strong>マスク可能なアイコン</strong>は、「セーフゾーン」を念頭に置いて設計されています。アイコンの重要な部分（ロゴ、ブランドマーク）は中央の円内に収められ、その周囲にはパディングが必要です。アイコンの外側の部分は、オペレーティングシステムのマスクによって切り取られる可能性があります。</p><p>マスク可能なアイコンを提供しない場合、Androidは既存のアイコンを縮小して白い背景に配置することが多く、これは見栄えが悪く、ネイティブ感を損ないます。アイコンをマスク可能として宣言するには、マニフェストのエントリに<code>"purpose": "maskable"</code>を追加します。</p><h3>3. 包括的なサイズの範囲を提供する</h3><p>ブラウザは賢くなっていますが、適切な範囲のアイコンサイズを提供することで、すべてのデバイスと解像度で最適な表示が保証されます。推奨されるセットは次のとおりです。</p><ul><li><strong>192x192px：</strong> 多くのアプリランチャーに適したデフォルトサイズです。</li><li><strong>512x512px：</strong> スプラッシュスクリーンや高解像度ディスプレイに不可欠です。これは通常、マニフェストで必要となる最大のサイズです。</li><li><strong>その他のサイズ：</strong> 幅広い互換性のために、144x144px、152x152px、384x384pxを含めます。</li></ul><p>これらのアイコンには、常に透明な背景を持つPNGを提供してください。<a href="/ja/blog/favicon-sizes-guide.html">当社のファビコンサイズガイド</a>では、さまざまな文脈での具体的な寸法について詳しく説明しています。</p><h3>4. 透明な背景のPNGを使用する（そしてSVGも検討する）</h3><p><strong>PNG</strong>はPWAアイコンの主力です。透明度をサポートしているため、ダークモードやカスタムテーマなど、異なる背景色に適応する必要があるアイコンにとって非常に重要です。醜い白い四角を避けるため、PNGには必ず透明な背景を持たせてください。</p><p><strong>SVG</strong>（Scalable Vector Graphics）も、その解像度独立性から注目を集めています。すべてのPWAアイコンの文脈で普遍的にサポートされているわけではありませんが、マニフェストにSVGアイコンを含めること（例：<code>"type": "image/svg+xml"</code>）は、特に完全にサポートしているブラウザにとって、賢明で将来性のある動きです。<a href="/ja/blog/svg-favicon.html">SVGファビコンは現代的なアプローチ</a>であり、これは可能な限りPWAアイコンにも適用されます。</p><h3>5. テスト、テスト、テスト！</h3><p>アイコンを設定したら、必ずテストする必要があります。さまざまなデバイスにPWAをインストールしてください。</p><ul><li>Androidスマートフォン（可能であれば、異なるランチャーで確認）。</li><li>iPhone/iPad（ホーム画面に追加）。</li><li>Windowsデスクトップ（EdgeまたはChrome経由でインストール）。</li><li>ChromeOSデバイス。</li></ul><p>ホーム画面、アプリランチャー、タスクスイッチャー、スプラッシュスクリーンを確認してください。鮮明に見えますか？背景は透明ですか？マスク可能なアイコンはAndroidで正しく動作していますか？</p><p>ChromeのLighthouse監査のようなツールも、不足しているマニフェストアイコンに関するヒントを与えてくれますが、実際のテストに勝るものはありません。Mzu favicondlは、<a href="/ja/blog/check-website-favicon.html">ウェブサイトのファビコン設定</a>（PWAアイコンを含む）をプラットフォーム間で確認するのに役立ちます。</p><h2>プログレッシブウェブアプリのアイコン要件に関する最終的な考察</h2><p>プログレッシブウェブアプリのアイコン要件を正しく設定することは、多くの作業のように思えるかもしれませんが、ユーザーエクスペリエンスとブランド認知度において絶大な効果をもたらす小さな投資です。完璧に統合されたアイコンを持つPWAは、単なるウェブサイトのショートカットではなく、プレミアムな製品のように感じられます。</p><p>シンプルさに焦点を当て、幅広いサイズを提供し、透明度を活用し、そして決定的に重要なマスク可能なアイコンを実装することで、PWAがあらゆるデバイスで真に輝くことを保証できます。適切に設定されていないアイコンが、あなたの素晴らしいウェブアプリがネイティブアプリとして認識されない理由にならないようにしてください。時間をかけて正しく設定し、PWAが本当に「自宅」のように感じられるのを見てください。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>PWAアイコンが必要ですか？今すぐ生成しましょう！</h3>
             <p>Mzu favicondlを使えば、マスク可能なバージョンを含む完璧なPWAアイコンを、あらゆるプラットフォーム向けに簡単に作成できます。マニフェストアイコンを毎回正しく設定しましょう。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -139,11 +148,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

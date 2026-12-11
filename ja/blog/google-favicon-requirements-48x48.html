@@ -103,7 +103,16 @@
         <div class="article-body"><p>「Google Favicon 48x48 要件」という検索語はよく使われますが、内容が誤って伝わることがあります。Googleの現行ルールは「正確に48×48のPNGを必ず使う」ではありません。</p><p><a href="https://developers.google.com/search/docs/appearance/favicon-in-search">Google検索公式文書</a>では、正方形で8×8ピクセル以上が必須、48×48より大きい画像が推奨されています。後者は推奨であり、固定サイズの必須条件ではありません。</p><h2>実際の要件</h2><ul><li>縦横比は1:1。</li><li>最小8×8、48×48より大きい画像を推奨。</li><li>有効なFavicon形式を使う。</li><li>Googlebotがホームページを、Googlebot-Imageが画像をクロールできる。</li><li>画像URLを安定させる。</li><li>hostnameで定義されるsiteごとに1つのFavicon。</li></ul><p>すべて満たしても表示は保証されません。条件を満たすことと実際の表示は別です。</p><h2>要件ではないもの</h2><p>公式文書には3KB上限、48×48 PNGの必須条件、web manifestへの48×48登録、manifest優先の固定順序はありません。これらをGoogleの規則として説明してはいけません。</p><p>64×64、96×96、または拡大可能な画像でも「48×48より大きい」という推奨を満たせます。安定して配信できる形式を選び、実際の小さい表示で確認してください。</p><h2>実用的な例</h2><pre><code>&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' sizes='any'&gt;
 &lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;</code></pre><p>これは実装例であり、Google向けの特別な順位対策ではありません。ホームページの有効な宣言、クロール可能なファイル、安定したURL、識別しやすい図柄が重要です。</p><h2>架空のグリッドではなく識別性を設計する</h2><p>細い線や小さな文字は検索画面で読みにくいため、単純化とコントラスト確認は有効です。ただし、クリック率向上を保証する根拠にはなりません。</p><p>公開後は<a href="/ja/blog/favicon-not-showing-google-results.html">Google Favicon確認リスト</a>でライブファイルを検査し、再クロールを依頼してください。処理には数日から数週間かかる場合があります。</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>48x48でfaviconを検証</h3>
             <p>Google検索結果で使用される48x48ピクセルサイズでfaviconをダウンロード・プレビュー。アイコンが鮮明で3KB以下であることを確認しましょう。</p>
             <a href="/ja/" class="cta-btn">faviconを確認 →</a>
@@ -113,11 +122,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

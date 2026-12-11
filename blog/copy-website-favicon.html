@@ -118,7 +118,16 @@ console.log(icon);</code></pre><p>これにより、絶対URLが即座に解決�
 console.log(icon);</code></pre><p>这会立刻输出解析后的绝对 URL。点击它，保存图片即可。</p><h2>复制图标时的常见陷阱</h2><p>把图标扒下来很简单，但盲目复用通常会出问题。小心以下几个坑：</p><ul><li><strong>相对路径：</strong> 如果你直接把 HTML 标签复制到本地项目中，像 <code>href='/favicon.svg'</code> 这样的路径会去你的 localhost 找文件，结果就是标签页一片空白。</li><li><strong>遗漏苹果图标：</strong> 标准的 <code>rel='icon'</code> 管不到 iOS 的主屏幕。你通常还得单独去搜刮 <code>rel='apple-touch-icon'</code>。</li><li><strong>SVG 媒体查询：</strong> 如果你复制了一个 SVG 格式的 favicon，注意它内部可能包含了针对暗黑模式的 CSS。如果你的测试环境不匹配，它可能会隐形。</li></ul><p>如果你需要手动处理好几个网站，那太浪费时间了。虽然控制台技巧偶尔用用很爽，但我开发 Mzu favicondl 就是为了自动化这个过程。它能解析目标 URL，处理所有路径，并为你打包好图标。</p><p>如果你想深入了解其他提取方法，可以看看我们关于<a href="/blog/how-to-download-favicon.html">从任意网站下载 favicon</a>的指南，或者了解为什么现代网站都在使用 <a href="/blog/svg-favicon.html">SVG favicon</a>。别再瞎猜 URL 了，老老实实去审查 DOM 吧。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Stop Digging Through HTML Tags" data-zh="别再手动翻找 HTML 标签了" data-ja="HTMLタグを探し回るのはやめましょう" data-ko="HTML 태그 뒤지기는 이제 그만" data-es="Deja de Escarbar en Etiquetas HTML">Stop Digging Through HTML Tags</h3>
             <p data-en="Use Mzu favicondl to instantly extract, convert, and download any website's complete favicon package in seconds." data-zh="使用 Mzu favicondl，只需几秒钟即可瞬间提取、转换并下载任何网站的完整 favicon 资源包。" data-ja="Mzu favicondlを使用すれば、数秒で任意のウェブサイトの完全なファビコンパッケージを抽出し、変換、ダウンロードできます。" data-ko="Mzu favicondl을 사용하여 몇 초 만에 모든 웹사이트의 전체 파비콘 패키지를 즉시 추출, 변환 및 다운로드하세요." data-es="Usa Mzu favicondl para extraer, convertir y descargar instantáneamente el paquete completo de favicons de cualquier sitio en segundos.">Use Mzu favicondl to instantly extract, convert, and download any website's complete favicon package in seconds.</p>
             <a href="/" class="cta-btn" data-en="Extract Favicons Now →" data-zh="立即提取 Favicon →" data-ja="今すぐファビコンを抽出 →" data-ko="지금 파비콘 추출하기 →" data-es="Extraer Favicons Ahora →">Extract Favicons Now →</a>
@@ -128,11 +137,15 @@ console.log(icon);</code></pre><p>这会立刻输出解析后的绝对 URL。点
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

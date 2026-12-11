@@ -162,7 +162,16 @@
 ]</code></pre><h2>真实案例：GitHub 是怎么做的</h2><p>看看 GitHub。他们将用户头像和 UI 图标托管在 <code>avatars.githubusercontent.com</code>。如果你检查他们的网络请求，会发现他们为所有这些资源显式发送了 <code>Access-Control-Allow-Origin: *</code>。</p><p>为什么？因为 GitHub 严重依赖动态 UI 更新。如果他们没有完美配置 CORS 头，任何试图从这些图片读取像素数据的客户端脚本都会导致浏览器标签页的 JS 执行崩溃。他们将这个服务端 Header 与 HTML 中的 <code>crossorigin='anonymous'</code> 属性结合，打造了无懈可击的方案。</p><h2>防范技巧与我的个人建议</h2><p>在排查了多年的此类问题后，我有一个非常坚定的观点：<strong>把主 <code>favicon.ico</code> 留在你的根域名下。</strong></p><ul><li>即使你把其他所有东西都放到了 CDN 上，也要在 <code>https://yoursite.com/favicon.ico</code> 放一个硬编码的图标。</li><li>老旧的工具、RSS 阅读器以及一些激进的企业防火墙会完全无视你的 HTML 标签，盲目地请求根目录文件。</li><li>如果那个文件在 CDN 上，它们就找不到。</li></ul><p>对于现代资源（如 Web Manifest 和高清 SVG），<a href="/blog/favicon-cdn-hosting.html">将它们托管在 CDN 上</a>是没问题的，前提是你要像上面那样配置好 Header。</p><h2>总结</h2><p>Favicon 跨域问题确实让人头疼，但只要你理解了浏览器的安全模型，一切都在掌控之中。在 link 标签中添加 <code>crossorigin</code> 属性，确保 CDN 发送了 <code>Access-Control-Allow-Origin</code> 头，并在根域名保留一个降级图标。</p><p>如果你在做小型项目，想彻底避开 CDN 的跨域烦恼，可以使用 Mzu favicondl 生成一套完美优化的本地图标。有时候，解决跨域问题的最好方法，就是保持同源。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Bypass CORS Issues Completely" data-zh="彻底告别跨域烦恼" data-ja="CORSエラーを完全に回避する" data-ko="CORS 문제를 완전히 우회하세요" data-es="Evita los Errores CORS por Completo">Bypass CORS Issues Completely</h3>
             <p data-en="Generate a fully optimized, local favicon package with Mzu favicondl. Keep your icons on the same origin and never see a CORS error again." data-zh="使用 Mzu favicondl 生成完美优化的本地图标包。将图标保持在同源，彻底告别控制台跨域报错。" data-ja="Mzu favicondlで完全に最適化されたローカルFaviconパッケージを生成します。アイコンを同一オリジンに保ち、CORSエラーに二度と悩まされないようにしましょう。" data-ko="Mzu favicondl로 완벽하게 최적화된 로컬 파비콘 패키지를 생성하세요. 아이콘을 동일한 출처에 유지하여 다시는 CORS 에러를 보지 마세요." data-es="Genera un paquete de favicons locales perfectamente optimizado con Mzu favicondl. Mantén tus iconos en el mismo origen y olvídate de los errores CORS.">Generate a fully optimized, local favicon package with Mzu favicondl. Keep your icons on the same origin and never see a CORS error again.</p>
             <a href="/" class="cta-btn" data-en="Generate Local Favicons →" data-zh="生成本地图标 →" data-ja="ローカルFaviconを生成 →" data-ko="로컬 파비콘 생성하기 →" data-es="Generar Favicons Locales →">Generate Local Favicons →</a>
@@ -172,11 +181,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

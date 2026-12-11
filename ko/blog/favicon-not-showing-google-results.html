@@ -102,7 +102,16 @@
 
         <div class="article-body"><p>브라우저 탭에서 파비콘이 정상적으로 보여도 Google 검색 결과에 반드시 표시되는 것은 아닙니다. 두 시스템은 별개이며, Google은 모든 가이드라인을 충족해도 표시를 보장하지 않는다고 명시합니다.</p><p>파일을 반복해서 바꾸기 전에 현재 <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">Google 검색 파비콘 공식 문서</a>(2026년 2월 4일 업데이트)에 따라 확인하세요.</p><h2>1. 홈페이지 선언 확인</h2><p>Google은 hostname별 홈페이지에서 파비콘 선언을 읽습니다. 다음과 같은 유효한 link가 있어야 합니다.</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre><p>URL은 상대 또는 절대 경로를 사용할 수 있습니다. 루트 상대 경로는 관리가 편할 뿐 순위 조건이 아닙니다. 렌더링된 DOM만 보지 말고 실제 공개 홈페이지 소스에서 유지할 URL을 확인하세요.</p><h2>2. 크롤링 접근과 응답 확인</h2><p>Googlebot은 홈페이지를, Googlebot-Image는 아이콘 파일을 크롤링할 수 있어야 합니다. <code>robots.txt</code>, 인증, 보안 규칙이 두 URL을 막지 않는지 확인합니다.</p><ul><li>아이콘 URL을 직접 열어 HTML 오류가 아닌 이미지가 반환되는지 확인합니다.</li><li>배포할 때마다 바꾸지 말고 URL을 안정적으로 유지합니다.</li><li>정사각형 이미지를 사용합니다. 최소는 8×8이며 48×48보다 큰 이미지를 권장합니다.</li><li>유효한 형식과 사이트를 대표하는 그림을 사용합니다.</li></ul><h2>3. 공식 요구사항과 추측 구분</h2><p>공식 문서에는 3KB 제한, 정확히 48×48 파일을 써야 한다는 조건, manifest 우선의 고정 탐색 순서가 없습니다. 근거 없는 주장에 맞춰 구성을 바꾸지 마세요. 아이콘이 없다는 사실만으로 CDN이나 WAF가 Googlebot을 막았다고 단정하지 말고 실제 응답을 확인해야 합니다.</p><p>브라우저 아이콘 자체가 깨졌다면 먼저 <a href="/ko/blog/favicon-not-showing.html">일반 파비콘 문제 해결 가이드</a>로 원본 문제를 해결하세요.</p><h2>4. 재크롤링 요청 후 기다리기</h2><p>공개 홈페이지를 수정한 뒤 Google Search Console URL 검사에서 홈페이지 색인 생성을 요청합니다. 재크롤링과 처리에는 며칠에서 몇 주가 걸릴 수 있습니다. 이 기간에 URL을 계속 바꾸지 마세요.</p><p>검증할 수 있는 것은 표시 자격입니다. 실제 표시 여부는 Google이 결정합니다.</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Google 지원 파비콘 생성</h3>
             <p>Mzu favicondl은 올바른 헤더로 완벽한 크기의 ICO 및 PNG 파일을 생성합니다. 아이콘이 Googlebot의 엄격한 검사를 통과할지 추측하는 것은 그만두세요.</p>
             <a href="/ko/" class="cta-btn">파비콘 생성하기 →</a>
@@ -112,11 +121,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

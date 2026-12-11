@@ -109,7 +109,16 @@
 &lt;meta name="theme-color" content="#ffffff"&gt;</code></pre></li><li><strong>注意：</strong> 你需要创建一个 <code>site.webmanifest</code> 文件（使用你的 Mzu favicondl 包中的文件）并将其上传到你的 Assets。有关这些特定图标的详细说明，请查看我们的指南：<a href="/zh/blog/apple-touch-icon-guide.html">Apple Touch Icon 完全设置指南</a> 和 <a href="/zh/blog/web-app-manifest-favicon.html">Web App Manifest Favicon 指南</a>。</li><li><strong>操作：</strong> 点击 <strong>保存</strong>。</li></ul><h2>常见问题</h2><ul><li><strong>缓存，缓存，还是缓存：</strong> 浏览器、CDN 甚至 Shopify 自己的系统都可能缓存旧的 favicon。如果它没有显示，请尝试隐身窗口、不同的浏览器，或者稍等片刻。有时它只是需要时间。（我们的 <a href="/zh/blog/favicon-not-showing.html">Favicon 不显示？</a> 文章是你的故障排除宝典。）</li><li><strong>不正确的文件路径：</strong> 在 <code>theme.liquid</code> 中手动添加链接时，请仔细检查 <code>{{ 'your-icon.png' | asset_url }}</code> 是否正确指向你上传到 Assets 的文件。这里的拼写错误意味着图标会损坏。</li><li><strong>缺少图标类型：</strong> 仅仅依赖 Shopify 的基本 favicon 上传意味着你错过了 iOS 主屏幕、Android PWA 的专用图标，以及潜在的深色模式支持（通常受益于 SVG favicon – <a href="/zh/blog/svg-favicon.html">SVG Favicon：现代方法</a>）。不要跳过高级步骤！</li></ul><h2>总结</h2><p>为你的 Shopify 商店进行完整的 favicon 设置不仅仅是一个复选框；它是你品牌数字形象的关键组成部分。从微小的浏览器标签页到顾客的主屏幕，一个完善的 favicon 能够增强信任和专业度。通过采取 Shopify 基本上传之外的几个额外步骤，你就能确保你的品牌在 2026 年的每个设备上都始终如一地闪耀。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>使用 Mzu favicondl 生成你的 Favicon</h3>
             <p>准备好让你的 Shopify 商店闪耀了吗？使用我们的免费在线 favicon 生成器，为所有设备创建完美的图标。</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -119,11 +128,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

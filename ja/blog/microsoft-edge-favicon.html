@@ -122,7 +122,16 @@
 }</code></pre><p>HTMLでリンクします：<code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code>。これらの特定サイズの生成方法がわからない場合は、PWA要件を深く掘り下げた<a href="/ja/blog/web-app-manifest-favicon.html">Web App Manifest Faviconガイド</a>をチェックしてください。</p><h3>ステップ3：Edgeサイドバーの最適化</h3><p>Edgeサイドバーは、2026年におけるMicrosoftの大きな注力分野です。ユーザーはモバイル版のサイトをここにピン留めします。ピン留めされると、EdgeはまずApple Touch Iconを探し（皮肉な話ですが）、次にマニフェストにフォールバックします。</p><p>ダークテーマのEdgeサイドバーでもロゴがシャープに見えるように、高コントラストの180x180 PNGを提供してください。</p><pre><code>&lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png'&gt;</code></pre><p>このアイコンには必ずベタ塗りの背景を持たせてください。Edgeサイドバーでの透明な背景は、ユーザーがダークモードにしているとロゴが見えなくなる原因によくなります。</p><h3>Edgeでよくある落とし穴</h3><ul><li><strong>強力すぎるEdgeキャッシュ：</strong> Edgeは他のどのブラウザよりも強力にFaviconをキャッシュします。HTMLを更新して50回リロードしても、古いアイコンが表示されることがあります。行き詰まった場合は、ローカルのAppDataフォルダにあるFavicons SQLiteファイルを物理的に削除して<a href="/ja/blog/favicon-cache-clear.html">Faviconキャッシュをクリア</a>するか、開発中はHTMLタグにキャッシュバスティングのクエリ文字列（<code>?v=2</code>）を追加する必要があります。</li><li><strong>Bing SERP要件の無視：</strong> EdgeのデフォルトはBingです。Bingは検索結果に表示するために、Faviconが48pxの倍数（例：48x48、96x96）であることを要求します。32x32のPNGしか提供しない場合、Bingはアイコンを無視する可能性があります。</li><li><strong>レガシーなICOファイルへの依存：</strong> Edgeは後方互換性のために<code>favicon.ico</code>をサポートしていますが、Windowsの統合をこれに頼るのは間違いです。Windows 11とEdgeは、スタートメニューのタイルに合わせるために32x32のICOファイルを無理やり引き伸ばし、ピクセルだらけの悪夢を生み出します。</li></ul><p>Edgeを後回しにすることは、製品の完成度を下げることになります。SVGを設定し、Windows統合のためのWebマニフェストを構成し、Apple Touch Iconがサイドバーに対応できるようにしましょう。Windowsユーザーはきっと感謝するはずです。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Edge用Faviconを今すぐ最適化</h3>
             <p>Mzu favicondlを使えば、EdgeやWindows向けのMaskableアイコン、Webマニフェスト、完璧なSVGを数秒で生成できます。</p>
             <a href="/ja/" class="cta-btn">無料でEdgeアイコンを生成 →</a>
@@ -132,11 +141,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

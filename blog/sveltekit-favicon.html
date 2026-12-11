@@ -147,7 +147,16 @@
 &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;</code></pre><p>注意顺序。浏览器是从上到下读取的。如果浏览器支持 SVG，就会使用它；如果不支持，则回退到 PNG。这对于确保你的 <strong>favicon for sveltekit app</strong> 在所有设备上都清晰锐利至关重要。</p><h3>Apple Touch Icon 的硬性要求</h3><p>iOS 系统出了名的严格。如果你不提供 <code>apple-touch-icon.png</code>，Safari 就会抓取你页面的一张模糊截图作为图标，这看起来非常不专业。请在你的 <code>static</code> 文件夹中放置一个 180x180 的 PNG 图片。SvelteKit 会自动在 <code>/apple-touch-icon.png</code> 路径下提供它。</p><p>别忘了检查你的 <code>manifest.json</code>。它需要指向 Android 设备正确的图标路径。如果你不确定尺寸要求，请参考我们的 <a href="/blog/favicon-sizes-guide.html">Favicon 尺寸指南</a>，那里有 2026 年的最新标准。</p><h2>常见陷阱与解决方案</h2><p>即使文件都放对了，问题也可能发生。最常见的问题是缓存。浏览器非常喜欢激进地缓存 favicon。你可能已经在 <code>static</code> 目录更新了图标，但浏览器显示的依然是旧图。</p><h3>强制清除缓存</h3><p>如果你看到的是旧图标，尝试强制刷新。在 Windows/Linux 上，按 <code>Ctrl + Shift + R</code>；在 Mac 上，按 <code>Cmd + Shift + R</code>。如果这招不管用，你需要通过在 <code>app.html</code> 的链接标签中添加版本查询字符串来“击碎”缓存。</p><pre><code>&lt;link rel="icon" type="image/png" href="/favicon.png?v=2026" /&gt;</code></pre><p>更改版本号会强制浏览器请求新文件。这是生产环境中的标准做法。</p><h3>控制台中的 404 错误</h3><p>检查你的浏览器控制台。如果你看到 <code>/favicon.ico</code> 的 404 错误，说明 <code>static</code> 文件夹中缺少该文件。即使你有 <code>favicon.png</code>，某些浏览器默认仍会请求 <code>/favicon.ico</code>。务必提供一个 ICO 文件或一个名为该名称的 PNG 文件来消除这些错误。</p><p>另一个问题是文件大小。如果你的 SVG 过于复杂，可能会导致标签页渲染缓慢。简化你的路径。使用像 <strong>Mzu favicondl</strong> 这样的工具在部署前优化 SVG 代码。轻量级的图标能瞬间加载，让你的应用感觉更流畅。</p><h2>关于 SvelteKit 图标的最终建议</h2><p>只要尊重基于文件的结构，设置 <strong>favicon for sveltekit app</strong> 其实非常简单。除非你有非常具体的动态需求，否则不要把它复杂化，去折腾自定义构建插件。坚持使用 <code>static</code> 文件夹，采用标准文件名，让 SvelteKit 去处理那些繁重的工作。</p><p>记住，你的 favicon 是用户在拥挤的标签栏中看到的第一个东西。它代表了品牌的可靠性。花点时间调整好对比度，确保它在浅色和深色模式下都表现出色。用户会注意到这种差异，即使他们说不清具体原因。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Perfect Favicons for Your SvelteKit App" data-zh="为您的 SvelteKit 应用生成完美图标" data-ja="SvelteKit アプリに最適なファビコンを生成" data-ko="SvelteKit 앱에 완벽한 퍼비콘 생성" data-es="Genera Favicons Perfectos para tu App SvelteKit">Generate Perfect Favicons for Your SvelteKit App</h3>
             <p data-en="Convert your logo to the exact formats SvelteKit needs. Optimize for dark mode and mobile instantly with Mzu favicondl." data-zh="将您的徽标转换为 SvelteKit 所需的精确格式。使用 Mzu favicondl 立即针对暗色模式和移动设备进行优化。" data-ja="ロゴを SvelteKit が必要な正確な形式に変換します。Mzu favicondl でダークモードとモバイルを即座に最適化しましょう。" data-ko="로고를 SvelteKit 이 필요한 정확한 형식으로 변환하세요. Mzu favicondl 로 다크 모드와 모바일을 즉시 최적화하세요." data-es="Convierte tu logotipo a los formatos exactos que necesita SvelteKit. Optimiza para modo oscuro y móvil al instante con Mzu favicondl.">Convert your logo to the exact formats SvelteKit needs. Optimize for dark mode and mobile instantly with Mzu favicondl.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -157,11 +166,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -112,7 +112,16 @@
             <p>你刚刚为你的网站推送了一个全新的、完美优化的 favicon。你满怀期待地刷新页面……结果呢？旧图标还在。更糟糕的是，显示的是一个通用的灰色方块。听起来很熟悉吗？这是经典的网页开发难题，十有八九，罪魁祸首不是你的代码，而是顽固的浏览器和 CDN 缓存，它们拒绝放弃旧版本。（请注意，这与你的 favicon 完全不显示的情况不同——如果遇到那种情况，请查看我们的指南：<a href="/blog/favicon-not-showing.html">7 个常见的 Favicon 问题及修复方法</a>。）</p><p>那么，你该如何强制进行 <strong>favicon 缓存清理</strong>，让那个闪亮的新图标显示出来呢？</p><h2>快速修复：彻底清除缓存</h2><p>摆脱旧图标最快的方法通常是硬刷新。在大多数浏览器中，这通过 <code>Ctrl + Shift + R</code>（Windows/Linux）或 <code>Cmd + Shift + R</code>（macOS）实现。这会告诉浏览器重新下载页面上的<i>所有内容</i>，忽略其本地缓存。</p><p>如果这不起作用，你需要手动清除浏览器的缓存。这更具侵略性，但通常是必要的。</p><ul>  <li><strong>Chrome：</strong>设置 &gt; 隐私和安全 &gt; 清除浏览数据 &gt; 勾选“缓存的图片和文件” &gt; 清除数据。</li>  <li><strong>Firefox：</strong>选项 &gt; 隐私与安全 &gt; Cookie 和站点数据 &gt; 清除数据... &gt; 勾选“缓存的网页内容” &gt; 清除。</li>  <li><strong>Safari：</strong>Safari &gt; 偏好设置 &gt; 高级 &gt; 勾选“在菜单栏中显示开发菜单” &gt; 开发 &gt; 清空缓存。</li></ul><p>清除后，最好重启浏览器。这通常能解决你本地机器上的问题。</p><h2>Favicon 为什么会卡住：缓存的困境</h2><p>Favicon 坚持旧版本的原因很简单，就是缓存。浏览器、CDN 甚至操作系统（例如桌面快捷方式）都会积极缓存 favicon，因为它们体积小，很少更改，并且几乎在每次页面加载时都会被请求。缓存可以加快速度，但当你<i>希望</i>更新立即显示时，它就成了麻烦。想象一下 GitHub 更改了其标志性的 Octocat；如果你的浏览器没有清除缓存，你可能很长时间都会看到旧的图标。</p><h2>预防未来的 Favicon 缓存问题</h2><p>虽然清除缓存解决了眼前的问题，但采取预防措施可以省去很多麻烦。我的首选策略是<strong>缓存清除 (cache-busting)</strong>。</p><p>当你更新 favicon 时，只需在其 HTML 中的 URL 后附加一个版本查询参数：</p><pre><code>&lt;link rel="icon" href="/favicon.ico?v=20260315"&gt;</code></pre><p>每次更新 favicon 时，更改 <code>v=</code> 的值（例如，日期或版本号）。浏览器会将其视为一个“新”的 URL，并获取新的文件，从而绕过其缓存。这简单、有效且得到广泛支持。</p><p>对于更高级的设置，请确保你的服务器发送适当的 HTTP 缓存头。在开发过程中，你可能为 favicon 设置 <code>Cache-Control: no-cache</code>。在生产环境中，较长的 <code>max-age</code> 是可以的，但请记住在更新时使用缓存清除。Mzu favicondl 可以帮助你生成所有必要的 favicon 大小和格式，为你的缓存策略奠定坚实基础。（有关更多信息，请查看我们的<a href="/blog/favicon-best-practices.html">2026 年 Favicon 最佳实践</a>。）</p><h2>别让旧图标困扰你的浏览器标签页</h2><p>让你的 favicon 可靠地更新有时感觉就像在与章鱼搏斗。但通过理解浏览器缓存并实施简单的缓存清除技术，你可以确保你的品牌在浏览器标签页中的形象始终是新鲜和准确的。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Need a Fresh Favicon?" data-zh="需要一个新的 Favicon？" data-ja="新しいファビコンが必要ですか？" data-ko="새로운 파비콘이 필요하신가요?" data-es="¿Necesitas un Favicon Fresco?">Need a Fresh Favicon?</h3>
             <p data-en="Generate perfect favicons for all devices with Mzu favicondl, free." data-zh="使用 Mzu favicondl 免费为所有设备生成完美的 favicon。" data-ja="Mzu favicondlで、あらゆるデバイスに最適なファビコンを無料で生成しましょう。" data-ko="Mzu favicondl로 모든 기기에 완벽한 파비콘을 무료로 생성하세요." data-es="Genera favicons perfectos para todos los dispositivos con Mzu favicondl, gratis.">Generate perfect favicons for all devices with Mzu favicondl, free.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

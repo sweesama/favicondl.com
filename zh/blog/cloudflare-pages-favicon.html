@@ -119,7 +119,16 @@
 &lt;link rel="manifest" href="/manifest.json"&gt;</code></pre><p>注意这里的顺序。我们把 SVG 放在最前面。现代浏览器会优先加载它并忽略后面的内容；旧版浏览器则会跳过 SVG，直接抓取 ICO。这是在保证兼容性的同时，避免页面加载臃肿的最优解。</p><h2>常见陷阱与避坑指南</h2><p>即使代码完全正确，问题也可能出在其他地方。最常见的问题就是缓存。Cloudflare 的缓存策略非常激进。如果你更新了图标但用户看到的还是旧的，别怀疑代码有 bug，那是 CDN 在作怪。</p><h3>缓存清除技巧 (Cache Buster)</h3><p>如果你部署了新图标却死活不更新，那就得强制浏览器去拉取新版本了。给文件路径加上查询字符串（Query String）。这是静态站点的标准操作。</p><pre><code>&lt;link rel="icon" type="image/svg+xml" href="/icon.svg?v=20260101"&gt;</code></pre><p>每次更新图片时，修改版本号。这招能“骗”过浏览器，让它以为这是一个新文件，从而立即绕过 Cloudflare 的边缘缓存。</p><h3>检查你的构建流程</h3><p>如果你用的是 React、Vue 或 Astro 这类框架，务必确认构建流程没有误删你的图标。有些构建工具在部署前会清理 <code>dist</code> 或 <code>build</code> 文件夹。请验证你的 <code>public</code> 文件夹内容是否被正确复制到了最终的输出目录。如果你用的是自定义构建脚本，确保里面包含了复制静态资源的 <code>copy</code> 命令。</p><h2>测试你的实现</h2><p>别只依赖本地预览。一定要部署到生产环境，用无痕模式测试。打开浏览器控制台，查看网络请求。你应该能看到 <code>icon.svg</code> 和 <code>favicon.ico</code> 返回 200 OK 状态。如果看到 404，请再次检查文件路径。</p><p>想要更彻底的审计？用 <a href="/zh/">Mzu favicondl</a> 扫描你的在线 URL。它会精准告诉你哪些图标缺失、深色模式 SVG 是否有效，以及 Apple Touch Icon 尺寸是否正确。这能帮你省下在移动端调试数小时的宝贵时间。</p><p>在 Cloudflare Pages 上设置 <strong>favicon</strong> 并不需要搞神秘。通过基于文件的方案配合正确的 HTML 标签，你能确保站点在所有设备上都显得专业。别再让那个默认的火箭图标代表你的品牌了，从今天开始，掌控浏览器标签页上的品牌标识吧。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成您的完美网站图标</h3>
             <p>在几秒钟内为您的 Cloudflare Pages 站点创建优化的 SVG、ICO 和 PNG 图标。免费且易于使用。</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -129,11 +138,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

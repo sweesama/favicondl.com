@@ -112,7 +112,16 @@
 &lt;/svg&gt;</code></pre><p>Guarda esto como <code>favicon.svg</code> y enlázalo en tu HTML. Cuando el navegador cambia al modo oscuro, el SVG cambia instantáneamente de gris oscuro a un blanco roto, manteniendo un ratio de contraste perfecto.</p><h3>Paso 4: La estrategia de fallback universal</h3><p>No todos los navegadores soportan favicons SVG (te estoy mirando a ti, versiones antiguas de Safari). Todavía necesitas un archivo PNG o ICO de respaldo. Como los PNG no pueden usar media queries de CSS, necesitas un diseño único que pase la prueba de contraste tanto en fondos claros como oscuros.</p><p>Mi técnica favorita es el 'trazo protector'. Añade un trazo blanco semitransparente de 1px o 2px (como <code>rgba(255, 255, 255, 0.8)</code>) alrededor de tu icono oscuro. En una pestaña clara, el trazo es invisible. En una pestaña oscura, el trazo actúa como un halo, creando un límite nítido que pasa el requisito de contraste de 3:1.</p><p>Alternativamente, puedes colocar tu logo transparente dentro de una píldora o cuadrado de color sólido con esquinas redondeadas. Solo asegúrate de que ese color de fondo contraste bien tanto con <code>#F1F3F4</code> como con <code>#202124</code>. Si quieres coincidir perfectamente con el encabezado de tu sitio, lee nuestra guía sobre <a href="/es/blog/favicon-color-matching.html">cómo emparejar el esquema de color del favicon</a>.</p><h3>Errores comunes a evitar</h3><p>Nunca uses negro puro (<code>#000000</code>) o blanco puro (<code>#FFFFFF</code>) para tus iconos dinámicos. Los colores puros causan fatiga visual en las pantallas OLED modernas y a menudo chocan con los sutiles degradados que usan los navegadores para las pestañas activas. Cíñete a los negros y blancos rotos.</p><p>Además, evita depender de líneas finas e intrincadas. Una línea de 1px podría pasar la prueba matemática del ratio de contraste, pero cuando se reduce a 16x16 píxeles en la pestaña de un navegador, el antialiasing la difuminará en un desastre borroso.</p><p>Una vez que tengas tu SVG de alto contraste y tu PNG de respaldo listos, puedes pasarlos por Mzu favicondl para generar los tamaños exactos y los formatos ICO que tu servidor necesita. Una pestaña visible es una pestaña en la que se hace clic; no dejes que un mal contraste oculte tu arduo trabajo.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera favicons de alto contraste al instante</h3>
             <p>Sube tu SVG o PNG. Mzu favicondl procesa automáticamente tus iconos para una visibilidad perfecta en las pestañas.</p>
             <a href="/es/" class="cta-btn">Optimiza tu favicon →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

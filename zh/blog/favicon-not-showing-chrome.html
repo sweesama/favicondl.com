@@ -104,7 +104,16 @@
             <p>你刚刚部署了网站更新。新 Logo 看起来棒极了。你检查了 Firefox——完美；Safari——非常清晰。然后你打开 Chrome，映入眼帘的却还是那个嘲讽般的灰色地球默认图标。如果你也遇到了 Favicon 在其他浏览器正常，唯独在 Chrome 中不显示的问题，别怀疑自己。Chrome 处理网站图标的方式确实与其他浏览器不同。</p><p>现在最快的修复方法是什么？完全绕过 Chrome 的缓存记忆。</p><h2>10秒快速修复：缓存破坏 (Cache Busting)</h2><p>别再费劲让你的客户去清理浏览器缓存了。Chrome 的 Favicon 缓存出了名的顽固。相反，你应该在 HTML 中的 Favicon URL 后面追加一个版本号查询参数。</p><pre><code>&lt;link rel='icon' href='/favicon.svg?v=2' type='image/svg+xml'&gt;</code></pre><p>当 Chrome 看到 <code>?v=2</code> 时，它会将其视为一个全新的文件并立即重新获取。像 Stripe 这样的公司正是使用这种策略，确保在实时和测试模式之间切换时，控制台图标能瞬间更新。</p><h2>为什么我的 Favicon 唯独在 Chrome 中不显示？</h2><p>如果版本号技巧奏效了，说明你遇到了 Chrome 的强缓存。如果没用，那就是结构性问题。以下是底层到底发生了什么。</p><h3>隐藏的 SQLite 数据库</h3><p>与标准的图片或 CSS 文件不同，Chrome 并不把 Favicon 存储在常规的浏览器磁盘缓存中。它将图标存储在硬盘上一个专门的、隐藏的 SQLite 数据库文件中（通常位于 <code>User Data/Default/Favicons</code> 目录下）。</p><p>这就是为什么硬刷新（Cmd+Shift+R 或 Ctrl+F5）对标签页图标往往毫无作用。浏览器清除了页面资源，但完全没有触碰 SQLite 数据库。虽然你可以手动<a href="/zh/blog/favicon-cache-clear.html">强制清除 Favicon 缓存</a>，但指望用户去这么做体验太差了。</p><h3>Localhost 与 file:// 协议陷阱</h3><p>直接把静态 HTML 文件拖进 Chrome 里测试？你的 Favicon 肯定加载不出来。出于安全考虑，Chrome 会故意拦截 <code>file://</code> URL 上的 Favicon 请求，以防止本地文件探测。</p><p>要在本地看到你的图标，你必须使用 Vite、Live Server 或简单的 Python HTTP 服务器，通过 <code>http://localhost</code> 来提供站点服务。</p><h3>严格的 SVG 解析</h3><p>Chrome 对格式错误的 SVG 毫不留情。Safari 可能会渲染一个缺少 XML 命名空间的 SVG，但 Chrome 会默默丢弃它，并退回到默认的地球图标。</p><p>如果你使用的是 SVG 图标，请在文本编辑器中打开该文件。它必须包含 <code>xmlns</code> 属性。如果缺少该属性，Chrome 会直接拒绝该文件。</p><h2>2026年 Chrome 如何排定 Favicon 优先级</h2><p>Chrome 并不是简单地从上到下读取 HTML 并选择第一个图标。它有一套特定的层级规则。如果你有冲突的标签，Chrome 可能会选择一个你甚至忘了链接的损坏文件。</p><table><thead><tr><th>格式</th><th>Chrome 优先级</th><th>常见失败原因</th></tr></thead><tbody><tr><td>Web Manifest</td><td>最高</td><td>相对路径解析错误</td></tr><tr><td>SVG</td><td>高</td><td>缺少 xmlns 属性</td></tr><tr><td>PNG</td><td>中</td><td>sizes 属性不正确</td></tr><tr><td>ICO (根目录)</td><td>最低</td><td>ICO 容器损坏</td></tr></tbody></table><ul><li><strong>Web App Manifest：</strong> Chrome 会很早检查 <code>manifest.json</code>。如果你的 manifest 中有一个损坏的图标路径，Chrome 可能会优先处理这个失败的请求，而无视完全合法的 HTML 标签。</li><li><strong>SVG 优于 PNG：</strong> 只要 SVG 是有效的，Chrome 更倾向于使用现代矢量格式而不是 PNG。</li><li><strong>隐式根目录请求：</strong> 即使你什么都没定义，Chrome 也会在后台悄悄请求 <code>/favicon.ico</code>。</li></ul><h2>打造无懈可击的 Chrome 配置</h2><p>要停止与 Chrome 搏斗，你需要一个没有任何歧义的配置。</p><h3>1. 清理你的 HTML</h3><p>删除旧标签。你不再需要 <code>rel='shortcut icon'</code> 了。Chrome 会忽略 'shortcut' 部分，但它可能导致解析冲突。使用标准、干净的 HTML。如果你不确定它应该长什么样，可以从我们的 <a href="/zh/blog/favicon-html-code.html">Favicon HTML 代码示例</a> 指南中获取准确的代码片段。</p><h3>2. 审查你的 Manifest</h3><p>打开 Chrome 开发者工具，导航到 Application 面板，然后点击 Manifest。查看 Icons 部分。有红色的错误提示吗？如果 Chrome 无法在这里解析路径，你的 PWA 和标签页图标就会遭殃。</p><h3>3. 生成正确的文件</h3><p>手动编写这些路径并调整图片大小纯粹是浪费开发时间。你需要一个有效的 SVG、一个作为后备的 PNG，以及一个为旧版企业级 Chrome 准备的格式正确的 ICO 文件。</p><p>我们开发 Mzu favicondl 就是为了解决这个头疼的问题。你上传 Logo，我们生成 2026 年 Chrome、Safari 和 Firefox 所期望的精确文件栈和 HTML 代码片段。再也不用猜测为什么标签页是空白的了。</p><p>Chrome 的强缓存和严格解析使其成为 Favicon 部署中最令人沮丧的浏览器。始终使用查询字符串进行更新，在本地使用真正的 HTTP 服务器提供文件，并验证你的 SVG。修复这三点，那个灰色的地球图标就会永远消失。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>别再和 Chrome 缓存作斗争了</h3>
             <p>一键生成 Chrome 2026 完美支持的 SVG、PNG 和 ICO 文件栈。格式精准，自带缓存破坏方案。</p>
             <a href="/zh/" class="cta-btn">生成 Chrome 兼容的 Favicon →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -128,7 +128,16 @@
 }</code></pre><h3>ステップ1：アイコンを正しく定義する</h3><p><code>icons</code> 配列が最も重要な部分です。<code>purpose: 'maskable'</code> という記述に注目してください。2026年ではこれは必須です。Androidはアイコンを丸や四角など様々な形で表示します。マスカブルアイコンを提供しないと、ロゴの周りに不格好な余白が強制的に追加されてしまいます。マスカブルアイコンは、切り抜かれてもロゴが欠けないように周囲に十分な余白を持たせる必要があります。</p><h3>ステップ2：HTMLでマニフェストをリンクする</h3><p>ブラウザに設定ファイルの場所を教える必要があります。HTMLの <code>&lt;head&gt;</code> 内に以下の行を追加してください：</p><pre><code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><p>このタグは、文字コードやビューポートの設定のすぐ後に置くのがベストです。ブラウザができるだけ早くマニフェストを読み込めるようにするためです。他のタグとの兼ね合いについては、<a href="/ja/blog/favicon-best-practices.html">2026年のFaviconベストプラクティス</a> を参照してください。</p><h3>よくある落とし穴</h3><ul><li><strong>末尾のカンマ:</strong> JSONは非常に厳格です。配列の最後に余計なカンマがあると、多くのブラウザで読み込みに失敗します。</li><li><strong>MIMEタイプ:</strong> サーバーが <code>.webmanifest</code> ファイルを <code>application/manifest+json</code> として返しているか確認してください。</li><li><strong>パスの指定:</strong> <code>src</code> には常に <code>/</code> から始まる絶対パスを使用することをお勧めします。</li></ul><p><strong>favicon site.webmanifest</strong> の設定は細かい作業に見えるかもしれませんが、プロフェッショナルな製品とそうでないものを分けるのは、まさにこうしたディテールです。Mzu favicondl のようなツールを使えば、面倒なリサイズ作業を自動化し、本来のコーディングに集中できます。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Webマニフェスト用アイコンを数秒で生成</h3>
             <p>手動で画像サイズを変更する時間を無駄にしないでください。Mzu favicondl を使って、プロジェクトに最適な高解像度アイコンとすぐに使える site.webmanifest を作成しましょう。</p>
             <a href="/ja/" class="cta-btn">今すぐアイコンを生成 →</a>
@@ -138,11 +147,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

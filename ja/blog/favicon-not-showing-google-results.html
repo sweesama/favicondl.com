@@ -102,7 +102,16 @@
 
         <div class="article-body"><p>ブラウザのタブでFaviconが正しく表示されても、Google検索に表示されるとは限りません。両者は別の仕組みです。Googleは表示の可否を判断し、すべてのガイドラインを満たしても表示は保証されないと明記しています。</p><p>ファイルを何度も差し替える前に、現在の<a href="https://developers.google.com/search/docs/appearance/favicon-in-search">Google検索Favicon公式文書</a>（2026年2月4日更新）に沿って確認してください。</p><h2>1. ホームページの宣言を確認する</h2><p>GoogleはhostnameごとのホームページからFavicon宣言を読み取ります。次のような有効なlinkが必要です。</p><pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre><p>URLは相対でも絶対でも構いません。ルート相対パスは管理しやすいだけで、ランキング条件ではありません。レンダリング後のDOMだけでなく、公開中のホームページのソースを確認してください。</p><h2>2. クロール許可とレスポンスを確認する</h2><p>Googlebotがホームページを、Googlebot-Imageが画像ファイルをクロールできる必要があります。<code>robots.txt</code>、認証、セキュリティ規則でブロックしていないか確認します。</p><ul><li>画像URLを直接開き、HTMLエラーではなく画像が返ることを確認する。</li><li>デプロイごとにURLを変えず、安定させる。</li><li>正方形を使う。最小は8×8で、48×48より大きい画像が推奨される。</li><li>有効な形式と、サイトを表す図柄を使う。</li></ul><h2>3. 要件と推測を分ける</h2><p>この公式文書には3KB上限、48×48ファイルの必須条件、manifest優先の固定順序はありません。根拠のない前提で構成を変更しないでください。表示されないことだけを理由にCDNやWAFを疑うのではなく、実際のレスポンスを確認します。</p><p>タブのアイコン自体が壊れている場合は、先に<a href="/ja/blog/favicon-not-showing.html">一般的なFaviconトラブル対策</a>で修正してください。</p><h2>4. 再クロールを依頼して待つ</h2><p>公開中のホームページを修正したら、Google Search ConsoleのURL検査でホームページのインデックス登録をリクエストします。再クロールと処理には数日から数週間かかる場合があります。その間にURLを何度も変えないでください。</p><p>確認できるのは掲載条件を満たしているかどうかです。実際の表示はGoogleの判断です。</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Google対応のファビコンを生成</h3>
             <p>Mzu favicondlは、適切なヘッダーを持つ完璧なサイズのICOおよびPNGファイルを作成します。Googlebotの厳しいチェックを通過するか推測するのはやめましょう。</p>
             <a href="/ja/" class="cta-btn">ファビコンを生成 →</a>
@@ -112,11 +121,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

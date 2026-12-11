@@ -113,7 +113,16 @@
 &lt;/head&gt;</code></pre><h2>브라우저가 body의 tag를 무시하는 이유</h2><p>HTML 스펙에 명확하게 정의되어 있습니다: <code>&lt;link&gt;</code> 요소는 <code>&lt;head&gt;</code>에 속합니다. 최신 브라우저들은 잘못된 HTML에 대해 관대하게 동작하지만, body 안에서 resource link를 만나면 parser 동작이 예측 불가능해집니다.</p><h3>Parser가 body 렌더링을 중단</h3><p>브라우저의 HTML parser가 body 안에서 <code>&lt;link&gt;</code> tag를 발견하면, 보통 이 tag를 head로 강제로 올려버립니다. 하지만 JavaScript 프레임워크가 페이지 로드 후 동적으로 tag를 주입하는 경우, 브라우저가 아이콘의 재요청을 트리거하지 않을 수 있습니다. 탭이 그냥 빈 상태로 남는 거죠.</p><h3>Flash of Unstyled Content (FOUC)</h3><p>favicon link가 늦게 파싱되면, 브라우저가 아이콘 다운로드 전에 탭을 먼저 렌더링해버릴 수 있습니다. 아이콘이 나타나기 전에 빈 탭이 잠깐 깜빡이는 현상이 발생합니다. 사용자 경험 측면에서 꽤 어색해 보입니다.</p><h2>실제 사례: GitHub는 어떻게 처리할까</h2><p>GitHub의 소스 코드를 한번 보세요. 모든 아이콘 관련 로직을 철저하게 <code>&lt;head&gt;</code> 안에 모아두었습니다. 구형 브라우저용 ICO fallback, 최신 브라우저용 SVG, 그리고 Apple Touch Icon까지 전부 head 안에 선언합니다. 이 tag들을 DOM 여기저기에 흩어놓지 않습니다. 엄격한 배치가 렌더링 레이스 컨디션을 방지한다는 걸 알고 있기 때문입니다. 우리도 이 방식을 따르는 게 좋습니다.</p><h2>2026년을 위한 예방 가이드</h2><p>프레임워크 개발자들이 component 기반 레이아웃을 사용하다 보니 이런 실수를 자주 합니다. 이 문제를 원천 차단하는 방법은 다음과 같습니다:</p><ul><li><strong>프레임워크 metadata API 활용:</strong> Next.js, Remix, Astro 모두 전용 metadata export 기능을 제공합니다. layout component에 직접 tag를 넣는 대신 이 기능들을 사용하세요. App Router 방식은 저희 <a href="/ko/blog/nextjs-favicon.html">Next.js favicon 가이드</a>를 참고하시면 됩니다.</li><li><strong>DOM 감사:</strong> Mzu favicondl로 사이트를 검증해보세요. 참고용 구현체가 필요하다면 <a href="/ko/blog/how-to-download-favicon.html">favicon을 다운로드</a>해서 주요 사이트들이 head를 어떻게 구성하는지 직접 확인할 수 있습니다.</li><li><strong>정적 아이콘에 React Helmet 사용 중단:</strong> 2026년 기준 JavaScript로 정적 favicon tag를 주입하는 건 안티 패턴입니다. head에 raw HTML로 직접 선언하세요.</li></ul><p>아이콘은 있을 자리에 두세요. head는 metadata를 위한 공간이고, body는 content를 위한 공간입니다. 이 경계를 지키면 브라우저 탭이 항상 완벽하게 렌더링됩니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Favicon 설정 확인</h3>
             <p>Mzu favicondl을 사용하여 모든 브라우저와 기기에서 favicon 구현을 다운로드, 변환 및 확인하세요.</p>
             <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
@@ -123,11 +132,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

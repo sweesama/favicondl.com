@@ -172,7 +172,16 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 }</code></pre><p>通过添加 <code>requestMatchers('/favicon.ico', '/icons/**').permitAll()</code>，你允许浏览器在用户登录之前就获取你的品牌图标。这对于让登录页面本身看起来更专业至关重要。</p><h2>常见问题排查</h2><p>即使 Spring 配置完美，图标可能还是显示不出来。以下是常见的背锅侠：</p><ul><li><strong>激进的浏览器缓存：</strong> 浏览器对 favicon 的缓存非常顽固。你可能已经修好了 Spring Security 的问题，但 Chrome 还在显示那片绿叶。你需要强制进行<a href="/blog/favicon-cache-clear.html">清除 favicon 缓存</a>才能看到变化。</li><li><strong>DispatcherServlet 覆盖：</strong> 如果你把 <code>DispatcherServlet</code> 映射到了 <code>/</code> 而不是默认路径，你可能不小心禁用了 Spring 的静态资源处理。如果你有自定义路由，确保实现 <code>WebMvcConfigurer</code> 并重写 <code>addResourceHandlers</code>。</li></ul><p>由于路由和安全层的存在，自定义 Spring Boot 的 favicon 确实比纯静态 HTML 网站要多费点心思。但干掉那片默认的绿叶，是你将本地 Java 项目转变为生产级 Web 应用的第一步。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Need a Spring Boot Favicon?" data-zh="需要生成 Spring Boot 兼容的图标？" data-ja="Spring Boot用のFaviconが必要ですか？" data-ko="Spring Boot용 Favicon이 필요하신가요?" data-es="¿Necesitas un Favicon para Spring Boot?">Need a Spring Boot Favicon?</h3>
             <p data-en="Convert your logo into the perfect multi-resolution ICO and modern SVG stack for your Spring Boot static folder." data-zh="将您的 Logo 转换为完美的多分辨率 ICO 和现代 SVG 组合，直接放入 Spring Boot 的 static 文件夹中。" data-ja="ロゴを完璧なマルチ解像度ICOやモダンなSVGに変換し、Spring Bootのstaticフォルダに配置しましょう。" data-ko="로고를 완벽한 다중 해상도 ICO 및 최신 SVG 스택으로 변환하여 Spring Boot static 폴더에 바로 적용하세요." data-es="Convierte tu logo en un ICO multiresolución perfecto y un stack SVG moderno para tu carpeta static de Spring Boot.">Convert your logo into the perfect multi-resolution ICO and modern SVG stack for your Spring Boot static folder.</p>
             <a href="/" class="cta-btn" data-en="Generate for Spring Boot →" data-zh="为 Spring Boot 生成图标 →" data-ja="Spring Boot用に生成する →" data-ko="Spring Boot용 생성하기 →" data-es="Generar para Spring Boot →">Generate for Spring Boot →</a>
@@ -182,11 +191,15 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

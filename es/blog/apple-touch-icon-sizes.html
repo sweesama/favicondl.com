@@ -106,7 +106,16 @@
 &lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png'&gt;</code></pre><p>Esa sola línea reemplaza lo que solían ser seis líneas de código. Ahorra ancho de banda, limpia tu HTML y satisface a todos los dispositivos iOS del mercado. Si quieres profundizar en la ubicación exacta del HTML, revisa nuestra <a href="/es/blog/apple-touch-icon-guide.html">guía completa de configuración para Apple Touch Icons</a>.</p><h2>Tamaños Históricos vs. El Estándar de 2026</h2><p>Para entender por qué podemos descartar los tamaños antiguos, mira cómo ha evolucionado el hardware de Apple. Aquí hay un desglose de los requisitos legacy frente a lo que realmente enviamos hoy.</p><table><thead><tr><th>Dispositivo Objetivo</th><th>Tamaño Legacy</th><th>Acción en 2026</th></tr></thead><tbody><tr><td>iPhones antiguos (@2x)</td><td>120x120</td><td>Ignorar (iOS reduce los 180px)</td></tr><tr><td>iPads antiguos (@2x)</td><td>152x152</td><td>Ignorar (iOS reduce los 180px)</td></tr><tr><td>iPad Pro (@2x)</td><td>167x167</td><td>Ignorar (iOS reduce los 180px)</td></tr><tr><td>iPhone Pro moderno (@3x)</td><td>180x180</td><td><strong>Requerido</strong></td></tr></tbody></table><h2>Reglas de Diseño para tu Icono de 180x180</h2><p>Acertar con las dimensiones es solo la mitad de la batalla. iOS trata estos iconos de manera diferente a los favicons estándar del navegador. Si simplemente redimensionas tu logo estándar, probablemente se verá roto en la pantalla de inicio de un iPhone.</p><ul><li><strong>Cero Transparencia:</strong> iOS no soporta fondos transparentes para los iconos de la pantalla de inicio. Si subes un PNG transparente, Apple llenará agresivamente el espacio vacío con negro sólido. Usa siempre un color de fondo sólido.</li><li><strong>Sin Esquinas Redondeadas:</strong> No redondees previamente las esquinas de tu imagen. Sube un cuadrado perfecto. iOS aplica automáticamente su característica máscara 'squircle' sobre tu diseño. Si lo redondeas previamente, terminarás con esquinas doblemente redondeadas muy raras.</li><li><strong>Respeta la Zona Segura:</strong> Debido a que Apple aplica esa máscara, cualquier logo colocado demasiado cerca del borde será cortado. Mantén tu gráfico principal centrado y deja unos 20 a 30 píxeles de relleno en todos los lados.</li></ul><h3>¿Qué Pasa con los Tamaños de Android?</h3><p>Un error común que veo en los desarrolladores es intentar usar el Apple Touch Icon para dispositivos Android. Aunque las versiones más antiguas de Android podrían haber recurrido al icono de Apple, el Android moderno depende completamente del Web App Manifest.</p><p>Android requiere un icono de 192x192 y otro de 512x512. No intentes forzar a tu icono de Apple de 180x180 a hacer doble trabajo aquí. Mantenlos separados. Puedes leer más sobre los requisitos de Android en nuestra <a href="/es/blog/pwa-icon-requirements.html">guía de requisitos de iconos PWA</a>.</p><h2>Deja de Complicar tus Iconos</h2><p>Perdemos demasiado tiempo persiguiendo resoluciones legacy perfectas al píxel. La web ha avanzado, y los navegadores son más inteligentes que hace una década.</p><p>Genera un único PNG de alta calidad de 180x180. Asegúrate de que tenga un fondo sólido, mantén el logo centrado y enlázalo en tu <code>&lt;head&gt;</code>. Si no quieres lidiar con Photoshop o Figma para obtener el relleno exacto, simplemente suelta tu logo en Mzu favicondl. Nosotros manejamos automáticamente las zonas seguras, eliminamos la transparencia y escupimos el archivo exacto de 180x180 que iOS espera, junto con tus favicons web estándar.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera el Icono 180x180 Perfecto</h3>
             <p>Deja de adivinar el relleno y las zonas seguras. Sube tu logo y deja que Mzu favicondl cree el Apple Touch Icon exacto que iOS espera.</p>
             <a href="/es/" class="cta-btn">Crear Icono Apple →</a>
@@ -116,11 +125,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

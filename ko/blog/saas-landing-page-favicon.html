@@ -104,7 +104,16 @@
 &lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;
 &lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>파일명과 속성은 실제 배포 파일과 일치해야 합니다. <a href="https://html.spec.whatwg.org/dev/links.html#link-type-icon">HTML 표준</a>은 icon 관계와 <code>sizes</code>의 의미를 설명하고, Apple의 <a href="https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html">Web Clip 문서</a>는 touch icon 설정을 설명합니다.</p><h2>가장 작은 화면을 기준으로 디자인하기</h2><h3>워드마크보다 심볼을 사용하기</h3><p>전체 제품명은 브라우저 탭에서 읽기 어렵습니다. 로고에서 가장 단순하고 구별되는 형태를 선택한 뒤 16×16과 32×32 픽셀로 확인하세요. 윤곽이 무너지면 해상도를 높이기 전에 디테일부터 줄여야 합니다.</p><h3>밝은 UI와 어두운 UI 모두 확인하기</h3><p>투명 배경의 어두운 그림은 어두운 탭 바에서 사라질 수 있고, 너무 밝은 그림은 밝은 UI에서 보이지 않을 수 있습니다. 두 환경을 모두 테스트하세요. 한 파일로 대비를 유지하기 어렵다면 검증된 SVG 색상 처리를 고려할 수 있습니다. 자세한 내용은 <a href="/ko/blog/favicon-dark-mode.html">다크 모드 파비콘 가이드</a>를 참고하세요.</p><h3>URL을 안정적으로 유지하기</h3><p>같은 URL에서 이미지만 교체하면 브라우저나 크롤러 캐시에 이전 이미지가 남을 수 있습니다. 디자인이 실제로 바뀌었을 때는 명확한 버전 URL을 사용하고 링크 선언을 한 번 업데이트하는 방법이 관리하기 쉽습니다.</p><h2>Google 검색에는 별도의 표시 조건이 있습니다</h2><p>브라우저 탭에서 정상적으로 보인다고 검색 결과에서 같은 아이콘이 사용되는 것은 아닙니다. Google의 현재 안내는 정사각형이며 최소 8×8 픽셀이어야 하고, 48×48 픽셀보다 큰 이미지를 권장하며, 홈페이지와 아이콘 파일을 모두 크롤링할 수 있어야 한다고 설명합니다. 조건을 만족해도 표시가 보장되지는 않습니다.</p><p><a href="https://developers.google.com/search/docs/appearance/favicon-in-search">Google 검색 파비콘 공식 문서</a>를 기준으로 삼고 URL을 안정적으로 유지하세요. “48×48보다 큰 이미지 권장”을 “모든 브라우저가 정확히 48×48을 요구한다”로 바꾸면 안 됩니다.</p><h2>확인 체크리스트</h2><ul><li>아이콘 URL을 직접 열어 성공 응답과 실제 이미지가 반환되는지 확인합니다.</li><li>페이지 소스에 선언한 모든 파일이 실제로 존재하는지 확인합니다.</li><li>일반 탭, 필요한 경우 홈 화면 저장, 밝고 어두운 테마를 테스트합니다.</li><li>큰 원본 로고가 아니라 작은 크기에서 식별성을 판단합니다.</li><li>배포 후 캐시와 검색 크롤러가 갱신될 시간을 둡니다.</li></ul><p>기존 사이트의 파일을 먼저 확인하려면 <a href="/ko/blog/how-to-download-favicon.html">파비콘 다운로드 가이드</a>에서 시작할 수 있습니다. 선언과 실제 파일이 일치하는 작은 세트가 서로 맞지 않는 대형 패키지보다 낫습니다.</p></div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>파비콘 확인 또는 다운로드</h3>
             <p>웹사이트 주소를 입력해 공개된 파비콘 파일을 확인한 뒤 자신의 설정을 조정하세요.</p>
             <a href="/ko/" class="cta-btn">웹사이트 확인 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

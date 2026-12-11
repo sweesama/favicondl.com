@@ -129,7 +129,16 @@
 }</code></pre><p>注意，我们也在 manifest JSON 内部附加了版本字符串。Android Chrome 以缓存 manifest 图标而臭名昭著，所以这一步绝对不能省略。</p><h3>5. 部署静默的根目录后备文件</h3><p>即使你不在 HTML 中链接它，旧版浏览器、RSS 阅读器和一些企业级网络爬虫也会盲目地请求 <code>https://yoursite.com/favicon.ico</code>。如果你不提供它，你的服务器日志将会被 404 错误塞满。</p><p>使用 Mzu favicondl 生成一个多分辨率的 ICO 文件（包含 16x16 和 32x32 尺寸），并将其直接放入你的根目录。不要在 HTML 中链接它。就让它静静地躺在那里，供需要的爬虫和旧系统使用。</p><h2>常见迁移陷阱</h2><p>即使有了一份可靠的清单，边缘情况也可能毁掉你的部署。当心这些陷阱。</p><p><strong>忽略暗黑模式：</strong> 你的新深色 Logo 在白色背景上可能看起来棒极了，但在 Safari 的深色标签页中会完全消失。确保你的 SVG favicon 包含 CSS 媒体查询（<code>@media (prefers-color-scheme: dark)</code>）以动态切换颜色。</p><p><strong>忘记子域名：</strong> 如果你的主营销网站在 <code>yoursite.com</code>，而你的应用在 <code>app.yoursite.com</code>，确保迁移也覆盖了这些环境。子域名在浏览器中维护着自己的 favicon 缓存。</p><p>迁移品牌的浏览器图标不必是一场令人沮丧的猜谜游戏。通过审查旧标签、生成精简的现代图标栈并强制执行严格的缓存清除，你的新 Logo 将在所有设备上瞬间生效。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>轻松完成 Favicon 迁移</h3>
             <p>几秒钟内生成完美的 2026 图标栈。Mzu favicondl 自动为您创建 SVG、Apple Touch 和 Manifest 文件。</p>
             <a href="/zh/" class="cta-btn">立即生成图标 →</a>
@@ -139,11 +148,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

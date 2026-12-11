@@ -104,7 +104,16 @@
             <p>안드로이드 크롬에서 웹사이트를 열었을 때, 탭 전환 화면에서 내 사이트만 흐릿한 사각형으로 표시되는 것을 본 적이 있나요? 데스크톱에서는 완벽해 보였던 아이콘이 고해상도 모바일 화면에서는 픽셀이 깨져 보이기 일쑤입니다. 2026년 현재, <strong>favicon for android chrome</strong> 설정은 단순히 ICO 파일을 루트에 넣는 것 이상의 작업이 필요합니다.</p><p><strong>Google</strong>의 유튜브나 검색 페이지를 보면 브라우저 주소창 색상이 브랜드와 일치하고 아이콘이 매우 선명한 것을 알 수 있습니다. 이는 단순한 우연이 아니라 정교한 설정의 결과입니다.</p><h2>안드로이드 크롬을 위한 3단계 전략</h2><p>전문적인 모바일 경험을 위해 다음 세 가지가 필수입니다.</p><h3>1. 192x192 PNG 아이콘</h3><p>안드로이드 크롬의 '골든 사이즈'는 192x192입니다. 이 사이즈는 최신 스마트폰의 고밀도 디스플레이에서도 선명함을 유지합니다. <a href="/ko/">Mzu favicondl</a>과 같은 도구를 사용하여 투명한 PNG 형식으로 준비하세요.</p><h3>2. 웹 앱 매니페스트(Web App Manifest)</h3><p><code>manifest.json</code> 파일은 안드로이드가 아이콘을 어떻게 처리할지 알려주는 뇌와 같습니다. 특히 <code>purpose: maskable</code> 설정은 필수입니다. 이 설정이 없으면 아이콘이 제조사마다 다른 모양(원형, 사각형 등)으로 잘릴 때 보기 흉해질 수 있습니다. <a href="/ko/blog/maskable-icon.html">마스커블 아이콘 가이드</a>에서 더 자세한 내용을 확인해 보세요.</p><h3>3. 테마 컬러(Theme Color) 메타 태그</h3><p><code>&lt;meta name='theme-color' content='#브랜드색상'&gt;</code> 태그를 사용하면 브라우저 상단 바 색상이 변경됩니다. 이는 웹사이트가 하나의 독립된 앱처럼 느껴지게 만드는 마법 같은 효과를 줍니다.</p><h2>주의사항: 캐시 문제</h2><p>안드로이드 크롬은 파비콘 캐시가 매우 강력합니다. 아이콘을 바꿨는데도 적용되지 않는다면 파일명 뒤에 <code>?v=2</code>와 같은 버전을 붙여보세요. 여전히 문제가 있다면 <a href="/ko/blog/favicon-not-showing-chrome.html">크롬 파비콘 미출력 해결 가이드</a>를 참고하시기 바랍니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>지금 바로 안드로이드 아이콘 생성하기</h3>
             <p>Mzu favicondl을 사용하여 안드로이드 크롬에 최적화된 192x192 PNG와 매니페스트를 몇 초 만에 만들어보세요.</p>
             <a href="/ko/" class="cta-btn">생성 시작하기 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -111,7 +111,16 @@
 &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;</code></pre><p>順序に注意してください。ブラウザは上から下に読み込みます。SVG がサポートされていればそれを使用し、そうでなければ PNG にフォールバックします。これは、あらゆるデバイスで <strong>favicon for sveltekit app</strong> が鮮明に表示されるために不可欠です。</p><h3>Apple Touch Icon の要件</h3><p>iOS は非常に厳格です。<code>apple-touch-icon.png</code> を提供しないと、Safari はページのぼやけたスクリーンショットを代わりに取得してしまいます。これはプロフェッショナルではありません。<code>static</code> フォルダに 180x180 の PNG を配置してください。SvelteKit はこれを <code>/apple-touch-icon.png</code> として自動的に配信します。</p><p><code>manifest.json</code> も忘れずに確認してください。Android デバイス用の正しいアイコンパスを指している必要があります。サイズがわからない場合は、2026 年の基準をまとめた <a href="/ja/blog/favicon-sizes-guide.html">Favicon Sizes Guide</a> を参照してください。</p><h2>一般的な落とし穴と解決策</h2><p>正しいファイルがあっても、問題は発生します。最も一般的な問題はキャッシュです。ブラウザはファビコンを過剰にキャッシュする傾向があります。<code>static</code> でアイコンを更新しても、ブラウザが古いものを表示し続けることがあります。</p><h3>キャッシュの強制クリア</h3><p>古いアイコンが表示される場合は、ハードリフレッシュを試みてください。Windows/Linux では <code>Ctrl + Shift + R</code>、Mac では <code>Cmd + Shift + R</code> を押します。それでもダメな場合は、<code>app.html</code> のリンクタグにバージョンクエリ文字列を追加してキャッシュを破棄する必要があります。</p><pre><code>&lt;link rel="icon" type="image/png" href="/favicon.png?v=2026" /&gt;</code></pre><p>バージョン番号を変更することで、ブラウザに新しいファイルの取得を強制します。これは本番環境における標準的なプラクティスです。</p><h3>コンソールでの 404 エラー</h3><p>ブラウザのコンソールを確認してください。<code>/favicon.ico</code> に対して 404 エラーが表示される場合、<code>static</code> フォルダからファイルが欠落していることを意味します。<code>favicon.png</code> があっても、一部のブラウザはデフォルトで <code>/favicon.ico</code> をリクエストします。エラーを消すには、必ず ICO ファイル、またはその名前の PNG を用意してください。</p><p>もう一つの課題はファイルサイズです。SVG が複雑な場合、タブでの描画が遅くなることがあります。パスを簡素化してください。デプロイ前に <strong>Mzu favicondl</strong> などのツールを使って SVG コードを最適化しましょう。軽量なアイコンは瞬時に読み込まれ、アプリの動作を軽快に感じさせます。</p><h2>SvelteKit のアイコンに関する最終的な考察</h2><p>ファイルベースの構造を尊重すれば、<strong>favicon for sveltekit app</strong> の設定は straightforward です。非常に特殊な動的な要件がない限り、カスタムビルドプラグインで複雑化しないでください。<code>static</code> フォルダにファイルを置き、標準的なファイル名を使用し、SvelteKit に重労働を任せるのが正解です。</p><p>覚えておいてください。ファビコンは、混雑したタブバーでユーザーが最初に目にするものです。それはあなたのブランドの信頼性を象徴しています。コントラストを適切に調整し、ライトモードとダークモードの両方で美しく見えるように時間をかけて調整しましょう。ユーザーは、その理由を言語化できなくても、その違いに気づくはずです。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>SvelteKit アプリに最適なファビコンを生成</h3>
             <p>ロゴを SvelteKit が必要な正確な形式に変換します。Mzu favicondl でダークモードとモバイルを即座に最適化しましょう。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

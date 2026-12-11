@@ -157,7 +157,16 @@ function versioned_favicon_injection() {
 }</code></pre><p>当 Chrome 看到 <code>?v=1.2</code> 时，会将其视为全新文件并立即下载。</p><h4>3. 修复站点 Logo 区块同步</h4><p>如果你使用的是现代区块主题（如 Twenty Twenty-Four），请检查你的站点编辑器。进入“外观 &gt; 编辑器”。</p><p>点击头部模板并选中“站点 Logo”区块。在右侧的区块设置中，寻找“用作站点图标”的开关。如果它是关闭的，WordPress 可能会忽略你上传的图片。打开它，保存模板，然后清除缓存。</p><h4>4. 检查上传目录权限</h4><p>有时问题不在代码，而在服务器配置。如果你的 <code>wp-content/uploads</code> 文件夹权限过于严格（比如 <code>700</code> 而不是 <code>755</code>），浏览器可能会被拒绝读取图片文件。</p><ul><li>按 F12 打开浏览器开发者工具。</li><li>进入 Network（网络）面板并刷新。</li><li>如果你的 favicon URL 返回 403 Forbidden 错误，请通过 FTP 修改文件夹权限。</li></ul><h3>预防未来的图标灾难</h3><p>不要再指望 WordPress 能把一张 512x512 的大图完美缩放成 16x16 的清晰图标了。内置的 PHP 缩放算法优先考虑速度而非质量，结果往往是模糊不清的标签页图标。</p><p>相反，应该在上传前准备好资源。使用专业工具创建 <a href="/blog/multi-size-favicon-ico.html">多尺寸 favicon ICO</a> 和可缩放的 SVG。这能确保你的品牌在任何屏幕上都清晰锐利。</p><p>如果想深入了解站点图标的通用机制，可以查看我们的 <a href="/blog/favicon-wordpress.html">WordPress 添加 Favicon 指南</a>。但只要你坚持使用上述的手动注入方法，就几乎再也不用为标签页图标丢失而烦恼了。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Fix Your WordPress Favicon Today" data-zh="立即修复你的 WordPress 图标" data-ja="WordPressのFaviconを今すぐ修正" data-ko="지금 워드프레스 파비콘을 수정하세요" data-es="Arregla tu Favicon de WordPress Hoy">Fix Your WordPress Favicon Today</h3>
             <p data-en="Stop relying on WordPress to resize your images. Generate a crisp, multi-size favicon package that works on every browser with Mzu favicondl." data-zh="别再依赖 WordPress 自动缩放图片了。使用 Mzu favicondl 生成清晰、多尺寸的图标包，完美适配所有浏览器。" data-ja="WordPressの自動リサイズに頼るのはやめましょう。Mzu favicondlで、すべてのブラウザで鮮明に表示されるマルチサイズFaviconを生成します。" data-ko="워드프레스의 이미지 리사이즈에 의존하지 마세요. Mzu favicondl로 모든 브라우저에서 선명하게 보이는 다중 크기 파비콘을 생성하세요." data-es="Deja de depender de WordPress para redimensionar tus imágenes. Genera un paquete de favicons nítido y de múltiples tamaños con Mzu favicondl.">Stop relying on WordPress to resize your images. Generate a crisp, multi-size favicon package that works on every browser with Mzu favicondl.</p>
             <a href="/" class="cta-btn" data-en="Generate WordPress Favicons →" data-zh="生成 WordPress 图标 →" data-ja="WordPress Faviconを生成 →" data-ko="워드프레스 파비콘 생성하기 →" data-es="Generar Favicons para WP →">Generate WordPress Favicons →</a>
@@ -167,11 +176,15 @@ function versioned_favicon_injection() {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

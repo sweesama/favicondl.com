@@ -185,7 +185,16 @@ export default defineConfig({
   ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
 ]</code></pre><p>Esto le indica a VitePress que inyecte la etiqueta link en el <code>&lt;head&gt;</code> de cada página. El <code>href</code> debe comenzar con una barra (<code>/</code>) porque el archivo se sirve desde la raíz.</p><h2>Paso 3: Verifica tu favicon</h2><p>Después de configurar, ejecuta tu servidor de desarrollo (<code>npm run docs:dev</code> o <code>yarn docs:dev</code>) y abre tu sitio en un navegador. Revisa la pestaña: tu favicon debería aparecer. Si no es así, prueba una recarga forzada (Ctrl+F5 o Cmd+Shift+R) para saltar la caché.</p><p>Para producción, compila tu sitio (<code>npm run docs:build</code>) e inspecciona el HTML generado en <code>.vitepress/dist</code>. Busca tu etiqueta <code>&lt;link rel="icon"&gt;</code> en la sección <code>&lt;head&gt;</code>.</p><h2>Errores comunes</h2><ul><li><strong>Ruta de archivo incorrecta:</strong> Si colocas el favicon en <code>docs/public</code> en lugar de la raíz del proyecto <code>public</code>, no se copiará. Usa siempre el directorio raíz <code>public</code>.</li><li><strong>Falta la barra inicial:</strong> Usar <code>href: 'favicon.ico'</code> (sin barra) puede causar problemas en rutas anidadas. Usa siempre <code>/favicon.ico</code>.</li><li><strong>Caché del navegador:</strong> Los navegadores almacenan en caché los favicons de forma agresiva. Después de actualizar, borra la caché o usa un nombre de archivo diferente (por ejemplo, <code>favicon-v2.ico</code>) para forzar una actualización. Para más información sobre problemas de caché, consulta nuestra <a href="/blog/favicon-not-showing.html">lista de verificación para favicons que no se muestran</a>.</li><li><strong>Soporte de SVG:</strong> Aunque los favicons SVG son ampliamente compatibles, algunos navegadores antiguos pueden no mostrarlos. Considera proporcionar un fallback PNG o ICO. Aprende más en nuestra <a href="/blog/svg-favicon.html">guía de favicons SVG</a>.</li></ul><h2>Conclusión</h2><p>Configurar un favicon en VitePress es sencillo una vez que sabes dónde colocar el archivo y cómo configurar las etiquetas head. Siguiendo estos pasos, te aseguras de que tu sitio tenga un aspecto profesional en las pestañas del navegador, los marcadores y los resultados de búsqueda. Recuerda probar en diferentes navegadores y borrar la caché cuando hagas cambios. Para una solución completa de favicon, considera usar <a href="/">Mzu favicondl</a> para generar todos los tamaños y formatos necesarios.</p><h2>Verifica los requisitos documentados</h2><p>La <a href="https://vite.dev/guide/assets.html#the-public-directory">documentación del directorio público de Vite</a> explica cómo se copian los recursos de la ruta raíz sin transformación.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your VitePress Favicon" data-zh="生成你的 VitePress Favicon" data-ja="VitePress ファビコンを生成" data-ko="VitePress 파비콘 생성하기" data-es="Genera tu favicon para VitePress">Generate Your VitePress Favicon</h3>
             <p data-en="Create a perfect favicon for your VitePress site with Mzu favicondl. Generate ICO, PNG, and SVG in one click." data-zh="使用 Mzu favicondl 为你的 VitePress 站点创建完美的 favicon。一键生成 ICO、PNG 和 SVG。" data-ja="Mzu favicondl で VitePress サイトに最適なファビコンを作成しましょう。ICO、PNG、SVG をワンクリックで生成できます。" data-ko="Mzu favicondl로 VitePress 사이트에 완벽한 파비콘을 만드세요. ICO, PNG, SVG를 한 번의 클릭으로 생성합니다." data-es="Crea un favicon perfecto para tu sitio VitePress con Mzu favicondl. Genera ICO, PNG y SVG con un solo clic.">Create a perfect favicon for your VitePress site with Mzu favicondl. Generate ICO, PNG, and SVG in one click.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -195,11 +204,15 @@ export default defineConfig({
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

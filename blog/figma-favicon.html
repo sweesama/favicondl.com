@@ -157,7 +157,16 @@
 ├── favicon-192.png
 └── apple-touch-icon.png</code></pre><p>En un proyecto empaquetado, esa ubicación puede ser <code>public/</code>, <code>static/</code> u otra carpeta de assets configurada. Copia también los archivos al output del build si tu pipeline de despliegue no procesa automáticamente esa carpeta.</p></li><li><h3>7. Verifica la respuesta en vivo</h3><p>Para una vista previa estática, ejecuta <code>python3 -m http.server 8000</code> desde la carpeta que contiene <code>index.html</code> y abre <code>http://localhost:8000</code>. Esto comprueba la misma ruta HTTP que usará tu servidor y evita el comportamiento de las URL file://.</p><p>Abre DevTools, selecciona <strong>Network</strong> y filtra por <code>favicon</code>. Confirma que cada archivo solicitado responde correctamente y se abre como una imagen. Revisa la pestaña del navegador, un marcador y una pestaña recién abierta, en lugar de confiar en una sola vista almacenada en caché. Si el icono falta o está obsoleto, usa la <a href="/blog/favicon-not-showing.html">lista de comprobación para resolver problemas con el favicon</a> antes de cambiar el diseño.</p></li></ol><h2>Errores comunes</h2><ul><li><strong>Exportar el logo completo.</strong> Un favicon necesita un único símbolo reconocible, no un wordmark ni el logotipo horizontal completo.</li><li><strong>Usar detalles finos.</strong> Las líneas muy finas, el texto diminuto y los colores con poco contraste desaparecen a 16 × 16 píxeles. Simplifica el diseño maestro en lugar de intentar resolver el problema retocando una exportación rasterizada.</li><li><strong>Mezclar formatos y nombres.</strong> Un PNG con el sufijo <code>.ico</code> sigue siendo un PNG. Genera el contenedor ICO en lugar de simplemente renombrarlo.</li><li><strong>Publicar en la carpeta equivocada.</strong> Un archivo situado en un directorio de origen puede que nunca se copie al sitio desplegado. Prueba la URL pública final.</li><li><strong>Depender únicamente del SVG.</strong> Mantén formatos de fallback en ICO o PNG para los entornos que no puedan renderizar el SVG.</li><li><strong>Ignorar el icono móvil.</strong> El Apple touch icon es un asset separado; exportar la imagen de una pestaña de escritorio no lo crea.</li></ul><h2>Conclusión</h2><p>Tu archivo de Figma ahora tiene una ruta clara hacia producción: diseña un componente cuadrado, exporta los designs master en PNG y SVG, genera los formatos de fallback, publícalos y decláralos en el head de la página. Mantén editable el componente de origen para que los futuros cambios de marcaasinsistan de un único asset controlado.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Create Your Favicon Set with Mzu favicondl" data-zh="用 Mzu favicondl 生成 favicon 套装" data-ja="Mzu favicondl で favicon セットを作成" data-ko="Mzu favicondl로 favicon 세트 만들기" data-es="Crea tu conjunto de favicons con Mzu favicondl">Create Your Favicon Set with Mzu favicondl</h3>
             <p data-en="Convert a Figma PNG or SVG into ICO and PNG files, then add them to your site with the correct paths." data-zh="将 Figma 导出的 PNG 或 SVG 转换为 ICO 和 PNG 文件，再使用正确路径添加到网站。" data-ja="Figmaで書き出したPNGやSVGをICO・PNGファイルに変換し、正しいパスでWeb.Good Sitesへ追加できます。" data-ko="Figma에서 내보낸 PNG 또는 SVG를 ICO와 PNG 파일로 변환한 뒤 올바른 경로로 사이트에 추가하세요." data-es="Convierte un PNG o SVG de Figma en archivos ICO y PNG, y añádelos a tu sitio con las rutas correctas.">Convert a Figma PNG or SVG into ICO and PNG files, then add them to your site with the correct paths.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -167,11 +176,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

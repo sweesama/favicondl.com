@@ -122,7 +122,16 @@
 }</code></pre><p>これにより、Androidユーザーがアプリをホーム画面に追加する際、常に正しいキャッシュバスティングされたアイコンを取得できるようになります。</p><h2>本番環境でのよくある落とし穴</h2><p>ローカルでの設定は通常5分で終わりますが、本番環境でのデプロイエラーのデバッグには何時間もかかることがあります。本番環境へのプッシュ時によく起こる問題は以下の通りです。</p><ul><li><strong>Vite Rubyへの移行：</strong> チームがPropshaftからVite Rubyに移行した場合、標準のRailsヘルパーは機能しなくなります。<code>favicon_link_tag</code> を <code>&lt;link rel='icon' href='&lt;%= vite_asset_path('images/icon.svg') %&gt;'&gt;</code> のようなVite固有のヘルパーに置き換える必要があります。</li><li><strong>ハードコードされたERBパス：</strong> レイアウトファイルに <code>&lt;link href='/assets/icon.svg'&gt;</code> と直接書かないでください。開発環境では動きますが、コンパイル済みのハッシュがないため本番環境では404になります。必ずヘルパーを使用してください。</li><li><strong>プリコンパイルの漏れ：</strong> アセットをカスタムサブディレクトリ（例：<code>app/assets/images/favicons/</code>）に整理している場合、PropshaftやSprocketsの設定がそのフォルダを追跡しているか確認してください。そうしないと、ビルドステップでアイコンが静かにスキップされてしまいます。</li></ul><p>ruby on rails favicon を正しく設定する鍵は、静的ファイルとコンパイル済みアセットのバランスを理解することです。レガシーファイルはルートに置き、モダンフォーマットはアセットパイプラインに任せ、組み込みのヘルパーを使ってすべてを結びつけます。ログに記録される <a href="/ja/blog/favicon-404-error.html">faviconの404エラー</a> にうんざりしているなら、このハイブリッドアプローチで永久に解決できます。<code>app/assets</code> フォルダ用に正確なサイズのアイコンを生成したい場合は、リポジトリの肥大化を防ぐために <a href="/ja/blog/apple-touch-icon-sizes.html">Apple Touch Icon サイズガイド</a> をチェックしてください。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Railsに最適なFaviconを数秒で生成</h3>
             <p>画像のリサイズで悩むのはやめましょう。Mzu favicondlなら、Railsのアセットパイプラインに最適なICO、SVG、Apple Touch Iconを瞬時に作成できます。</p>
             <a href="/ja/" class="cta-btn">今すぐFaviconを生成 →</a>
@@ -132,11 +141,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

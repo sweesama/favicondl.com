@@ -114,7 +114,16 @@
 ]</code></pre><h2>실제 사례: GitHub의 처리 방식</h2><p>GitHub를 살펴보겠습니다. 그들은 사용자 아바타와 UI 아이콘을 <code>avatars.githubusercontent.com</code>에서 호스팅합니다. 네트워크 요청을 검사해 보면 이러한 모든 에셋에 대해 명시적으로 <code>Access-Control-Allow-Origin: *</code>을 전송하는 것을 볼 수 있습니다.</p><p>왜 그럴까요? GitHub는 동적 UI 업데이트에 크게 의존하기 때문입니다. CORS 헤더를 완벽하게 구성하지 않으면 해당 이미지에서 픽셀 데이터를 읽으려는 클라이언트 측 스크립트가 브라우저 탭의 JavaScript 실행을 중단시킵니다. 그들은 이 서버 헤더를 HTML의 <code>crossorigin='anonymous'</code> 속성과 결합하여 완벽한 설정을 만듭니다.</p><h2>예방 팁 및 개인적인 의견</h2><p>수년간 이러한 문제를 디버깅해 온 결과, 저는 확고한 의견을 가지고 있습니다: <strong>기본 favicon.ico는 루트 도메인에 유지하세요.</strong></p><ul><li>다른 모든 것에 CDN을 사용하더라도 <code>https://yoursite.com/favicon.ico</code>에 하드코딩된 <code>favicon.ico</code>를 배치하세요.</li><li>레거시 도구, RSS 리더 및 일부 강력한 기업 방화벽은 HTML 태그를 완전히 무시하고 루트 파일을 맹목적으로 요청합니다.</li><li>해당 파일이 CDN에 있으면 찾을 수 없습니다.</li></ul><p>웹 매니페스트 및 고해상도 SVG와 같은 최신 에셋의 경우, 위와 같이 헤더를 구성하는 한 <a href="/ko/blog/favicon-cdn-hosting.html">CDN에서 호스팅</a>해도 괜찮습니다.</p><h2>결론</h2><p>파비콘 CORS 교차 출처 문제는 골칫거리지만, 브라우저의 보안 모델을 이해하면 완전히 예측 가능합니다. 링크 태그에 <code>crossorigin</code> 속성을 추가하고, CDN이 <code>Access-Control-Allow-Origin</code> 헤더를 전송하는지 확인하고, 루트 도메인에 폴백 아이콘을 유지하세요.</p><p>소규모 프로젝트에서 CDN 문제를 완전히 피하고 싶다면 Mzu favicondl을 사용하여 완벽하게 최적화된 로컬 아이콘 세트를 생성하세요. 때로는 교차 출처 문제를 해결하는 가장 좋은 방법은 동일한 출처에 머무르는 것입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>CORS 문제를 완전히 우회하세요</h3>
             <p>Mzu favicondl로 완벽하게 최적화된 로컬 파비콘 패키지를 생성하세요. 아이콘을 동일한 출처에 유지하여 다시는 CORS 에러를 보지 마세요.</p>
             <a href="/ko/" class="cta-btn">로컬 파비콘 생성하기 →</a>
@@ -124,11 +133,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

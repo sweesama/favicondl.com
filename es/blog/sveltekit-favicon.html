@@ -111,7 +111,16 @@
 &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;</code></pre><p>Observa el orden. Los navegadores leen de arriba a abajo. Si el SVG es soportado, lo usa. Si no, recurre al PNG. Esto es crucial para asegurar que tu <strong>favicon para app sveltekit</strong> se vea nítido en todos los dispositivos.</p><h3>El requisito del Apple Touch Icon</h3><p>iOS es notoriamente estricto. Si no proporcionas un <code>apple-touch-icon.png</code>, Safari tomará una captura borrosa de tu página. Esto se ve poco profesional. Coloca un PNG de 180x180 en tu carpeta <code>static</code>. SvelteKit lo servirá en <code>/apple-touch-icon.png</code> automáticamente.</p><p>No olvides verificar tu <code>manifest.json</code> también. Necesita apuntar a las rutas de icono correctas para dispositivos Android. Si no estás seguro de los tamaños, consulta nuestra <a href="/es/tamanos-de-favicon.html">Favicon Sizes Guide</a> para los estándares de 2026.</p><h2>Errores comunes y soluciones</h2><p>Incluso con los archivos correctos, las cosas pueden salir mal. El problema más común es la caché. A los navegadores les encanta cachear favicons agresivamente. Puedes actualizar tu icono en <code>static</code>, pero el navegador sigue mostrando el antiguo.</p><h3>Fuerza un limpieza de caché</h3><p>Si ves el icono antiguo, intenta una recarga forzada. En Windows/Linux, presiona <code>Ctrl + Shift + R</code>. En Mac, presiona <code>Cmd + Shift + R</code>. Si eso falla, necesitas romper la caché añadiendo una cadena de consulta de versión a tu etiqueta de enlace en <code>app.html</code>.</p><pre><code>&lt;link rel="icon" type="image/png" href="/favicon.png?v=2026" /&gt;</code></pre><p>Cambiar el número de versión fuerza al navegador a solicitar el nuevo archivo. Esta es una práctica estándar en entornos de producción.</p><h3>Errores 404 en la consola</h3><p>Revisa la consola de tu navegador. Si ves un error 404 para <code>/favicon.ico</code>, significa que falta el archivo en la carpeta <code>static</code>. Incluso si tienes un <code>favicon.png</code>, algunos navegadores aún solicitan <code>/favicon.ico</code> por defecto. Siempre proporciona un archivo ICO o un PNG con ese nombre específico para silenciar los errores.</p><p>Otro problema es el tamaño del archivo. Si tu SVG es complejo, podría renderizarse lentamente en la pestaña. Simplifica tus rutas. Usa herramientas como <strong>Mzu favicondl</strong> para optimizar el código SVG antes del despliegue. Un icono ligero carga instantáneamente, haciendo que tu app se sienta más ágil.</p><h2>Reflexiones finales sobre iconos en SvelteKit</h2><p>Configurar un <strong>favicon para app sveltekit</strong> es sencillo si respetas la estructura basada en archivos. No lo compliques con plugins de build personalizados a menos que tengas un requisito dinámico muy específico. Quédate con la carpeta <code>static</code>, usa nombres de archivo estándar y deja que SvelteKit haga el trabajo pesado.</p><p>Recuerda, tu favicon es lo primero que ven los usuarios en una barra de pestañas abarrotada. Representa la fiabilidad de tu marca. Tómate el tiempo para lograr el contraste correcto y asegúrate de que se vea bien tanto en modo claro como oscuro. Tus usuarios notarán la diferencia, incluso si no pueden articular por qué.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera Favicons Perfectos para tu App SvelteKit</h3>
             <p>Convierte tu logotipo a los formatos exactos que necesita SvelteKit. Optimiza para modo oscuro y móvil al instante con Mzu favicondl.</p>
             <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

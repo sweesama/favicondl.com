@@ -104,7 +104,16 @@
             <h2>Safariピン留めタブアイコンの作成方法</h2><p>Safariでタブをピン留めしたとき、美しくデザインしたファビコンがなぜか地味な灰色の文字に変わってしまう、と不思議に思ったことはありませんか？それはあなただけではありません。これはバグではなく、特別な種類のアイコンを必要とする「仕様」なのです。</p><p><strong>Safariピン留めタブアイコン</strong>は、AppleがUIをクリーンで一貫性のあるものに保つために使用する、ユニークな単色のSVGファイルです。これは、標準の<code>favicon.ico</code>や、iOSのホーム画面ブックマークに使われる<a href="/ja/blog/apple-touch-icon-guide.html">Apple Touch Icon</a>とは全くの別物です。</p><p>あなたのアイコンがSafariの特別なピン留めタブクラブに入るために着用しなければならない、特別なユニフォームのようなものだと考えてください。その作り方を説明します。</p><h3>前提条件</h3><p>始める前に、2つのものが必要です：</p><ol><li>あなたのロゴのベクター版（SVG、AI、またはEPS形式）。</li><li>ウェブサイトのHTML <code>&lt;head&gt;</code>セクションにアクセスして、コードを一行追加する権限。</li></ol><h3>ステップ1：単色SVGを準備する</h3><p>SafariはSVGファイル内の色をすべて無視します。Safariが気にするのは形だけです。あなたの仕事は、シルエットとして機能する、クリーンで単色のベクターシェイプを提供することです。</p><p>まず、Figma、Sketch、Adobe Illustratorなどのベクターエディタでロゴを開きます。テキスト、グラデーション、複数の色をすべて削除してください。必要なのは、単一の塗りつぶされたシェイプです。ロゴが複雑な場合は、簡略化する必要があります。優れたピン留めタブアイコンは、優れたアプリアイコンと同様に、一目で認識できるものです。詳しくは、<a href="/ja/blog/favicon-vs-logo.html">ファビコンとロゴの違い</a>に関するガイドをご覧ください。</p><p>次に、シェイプの塗りつぶし色を黒（<code>#000000</code>）に設定します。Safariはこれを独自の色やあなたが指定したテーマカラーで上書きしますが、黒に設定しておくのが確実な慣例です。</p><p>最後に、ファイルをSVGとして書き出します。SVGに<code>viewBox</code>属性があり、不要なメタデータが含まれていないことを確認してください（SVGOMGのようなツールは、これをクリーンアップするのに最適です）。</p><h3>ステップ2：HTMLリンクタグを追加する</h3><p>次に、Safariに新しいアイコンの場所を教える必要があります。HTMLドキュメントの<code>&lt;head&gt;</code>タグ内に、以下のコード行を追加してください：</p><pre><code>&lt;link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"&gt;</code></pre><p>各部分を解説します：</p><ul><li><code>rel="mask-icon"</code>: これが、このアイコンがSafariのピン留めタブ用であることを示す特別な属性です。標準のファビコンリンクではありません。</li><li><code>href="/safari-pinned-tab.svg"</code>: あなたのSVGファイルへのパスです。このように命名し、サイトのルートディレクトリに置くのがベストプラクティスです。</li><li><code>color="#5bbad5"</code>: あなたのブランドのプライマリカラーです。Safariは、タブにカーソルを合わせたり、アクティブになったりしたときに、この色でアイコンを色付けします。Safariのダークテーマとライトテーマの両方でコントラストが良くなる色を選びましょう。</li></ul><p>Stripeの実装を見てみましょう。彼らはクリーンでシンプルなロゴマークをSVGとして使用し、color属性を彼らのシグネチャーカラーである紫（<code>#635bff</code>）に設定しています。この小さなディテールが、いかにブランディングを強化するかの完璧な例です。</p><h3>ステップ3：アップロードとテスト</h3><p>新しく作成した<code>safari-pinned-tab.svg</code>を、<code>href</code>属性で指定した場所にWebサーバーへアップロードします。公開されたら、Safariでサイトを開き、タブを右クリックして「タブをピン留め」を選択します。</p><p>くっきりとした単色のアイコンが表示されるはずです。表示されない場合でも、慌てないでください。原因はキャッシュであることが多いです。</p><h2>よくある落とし穴と解決策</h2><p>これを正しく設定するのは、時々少し厄介なことがあります。開発者が遭遇するいくつかの一般的な問題を紹介します。</p><p><strong>1. アイコンがぼやけた塊に見える</strong><br>これは通常、SVGが詳細すぎることを意味します。ピン留めタブのアイコンは非常に小さいため、複雑な線や小さな隙間はただの塊になってしまいます。ベクターエディタに戻り、シェイプを簡略化してください。大胆でシンプルに考えることが重要です。</p><p><strong>2. Safariが古いアイコン（または文字）を表示し続ける</strong><br>Safariはファビコンのキャッシュに非常に積極的です。ブラウザのキャッシュをクリアするだけではうまくいかないことがあります。強制的に更新するには、<code>Safari &gt; 設定 &gt; プライバシー &gt; Webサイトデータを管理</code>に進み、あなたのサイトを見つけて削除する必要があるかもしれません。これは面倒ですが、Safariにアイコンを再取得させる最も確実な方法です。</p><p><strong>3. 色が間違っている</strong><br>SafariはSVGファイル内で定義された色を無視することを忘れないでください。Safariが唯一注意を払う色は、<code>&lt;link&gt;</code>タグの<code>color</code>属性で設定した色です。その16進コードを再確認してください！</p><p>Safariピン留めタブアイコンの設定は、小さいながらも意味のある配慮です。これは、あらゆるプラットフォームでのユーザー体験を大切にしていることを示し、プロフェッショナルなファビコンパッケージを完成させます。一度これを見てしまうと、これをおろそかにしているサイトが気になって仕方なくなる、そんなディテールのひとつです。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>ファビコンを完璧に仕上げる準備はできましたか？</h3>
             <p>推測はやめて、作成を始めましょう。Mzu favicondlは、Safariピン留めタブアイコンを含む、すべてのブラウザとデバイスに必要なすべてのアイコンを生成します。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

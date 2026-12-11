@@ -148,7 +148,16 @@
 &lt;/svg&gt;</code></pre><p>純黒（<code>#000000</code>）は明るいグレーのタブで強く見え、純白（<code>#ffffff</code>）は暗いタブで滲むことがあります。これはタブ用SVGの話です。mask-iconの図形は、Appleの文書どおり100%の黒にします。表示色は<code>color</code>属性で指定します。</p><h3>背景は透明にする</h3><p>色を塗らない部分は透明にします。白や写真の背景を残すと、暗いタブでは白い四角になります。mask-iconも monochrome も、形以外は透明です。</p><h3>形は単純にする</h3><p>重なった色や細かい紋章は、1色にすると塊になります。文字は入れません。一番太いシルエットだけを残します。内部の線は、16pxまで縮めても残る太さ（目安として2px以上）にします。形を削る手順は<a href="/ja/blog/favicon-design-tips.html">一般的なFaviconデザインのヒント</a>も参照してください。</p><h3>コントラストを確認する</h3><p>タブ用SVGは、白背景と黒背景の両方に置いて、形が消えないかを見ます。マニフェストの monochrome は別です。仕様上、赤・緑・青は捨てられ、アルファだけが残ります。不透明なグレーで濃淡を描いても、そのグレーは色として残りません。薄い部分が必要なら、グレーの塗りではなく透明度で抜きます。</p><p>公開中のページが今どのURLを返しているかは、<a href="/ja/">ファビコン取得ツール</a>で確認できます。自分の画像から各サイズのPNGやICOを書き出す場合は、<a href="/ja/tools.html">ツール</a>の画像→ファビコンを使います。単色のSVGそのものを自動で描く機能ではありません。</p><h2>2026年に単色アイコンが勝つ理由</h2><p>GitHubを見てみましょう。彼らのOctocatロゴは非常に詳細ですが、Faviconは純粋な単色のシルエットです。OSをダークモードに切り替えると、アイコンは黒から白へ反転します。背景の四角形に頼らず、失われる細部も少なくなります。</p><p>使える色が1つしかない場合、陰影やグラデーションで形を定義できません。幾何学とネガティブスペース（余白）に頼る必要があります。タブが細くなっても、太い形の方が残りやすい、というのがこの選択の理由です。</p><p>OSやブラウザがタブの色を変えると、フルカラーのロゴは背景とぶつかりやすくなります。タブ用の単色SVGは、作者が決めた1色を暗い画面用に切り替えられます。ただし、その切り替えは mask-icon の<code>color</code>属性や、マニフェストの monochrome が選ぶ色とは別の仕組みです。</p><h2>モノクロFaviconデザインのコア原則</h2><h3>詳細よりシルエット</h3><p>アイコンは、単一の形状として認識できる必要があります。ロゴが重なり合う色に依存している場合は、特定のモノクロバリアントを描く必要があります。テキストを外し、一番太く、一番わかりやすい形に絞ります。</p><h3>ネガティブスペースの習得</h3><p>色が1つしかないため、透明度が2番目の色になります。内部の形は、太く意図的な切り抜きで作ります。細い線は、低解像度ではアンチエイリアスがかかり灰色の塊になります。</p><h3>厳密なピクセルグリッドの配置</h3><p>単色では、にじんだ縁が目立ちます。ベクターの点は16×16または32×32のグリッドに載せます。2つのピクセルの間に置いた直線は、鋭い線ではなく、ぼやけた灰色として描かれることがあります。</p><h2>入れる前の確認</h2><p>新しい単色アイコンを置く前に、この3点を見ます。</p><ul><li><strong>16pxで見る：</strong>画面上で16×16ピクセルになるまで縮小します。まだ形がわかりますか。</li><li><strong>白と黒の両方：</strong>純白と純黒の背景に置きます。タブ用SVGのメディアクエリが、意図した1色に切り替わっているかを確認します。</li><li><strong>PNGの予備：</strong>SVGのスタイルを読まない環境用に、静止した32×32のPNGも残します。検索結果用のICOまたはPNGも別です。</li></ul><h2 id="faq">単色アイコンのよくある質問</h2><h3>単色アイコンとは何ですか？</h3><p>形を1色のシルエットで表すアイコンです。タブ用の単色SVG、Safariのmask-icon、マニフェストの purpose "monochrome" は、見た目が似ていても色の決め方が違います。</p><h3>Safariのmask-iconは今も必要ですか？</h3><p>新しいSafariでは必須ではありません。mask-iconはピン留めタブ用の古い仕組みで、Appleの案内はアーカイブにあります。通常のファビコンがあれば、現行のタブ表示には足ります。</p><h3>単色アイコンはどうやって作りますか？</h3><p>背景を透明にし、単純な形を1色で描きます。タブ用SVGは fill を1色にします。mask-iconの図形は100%黒のSVGです。マニフェストでは黒く不透明な形と透明な背景にし、purpose を "monochrome" と書きます。細い線は16pxで潰れやすいので避けます。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>サイトのファビコンURLを確認する</h3>
             <p>公開中のページが返しているアイコンのURLは、ホームページのファビコン取得ツールで確認できます。ドメインを貼ると、見つかったアイコンを表示します。</p>
             <a href="/ja/" class="cta-btn">ファビコンを取得する →</a>
@@ -158,11 +167,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

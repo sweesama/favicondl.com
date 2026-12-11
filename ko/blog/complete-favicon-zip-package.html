@@ -126,7 +126,16 @@
 }</code></pre><p>필요한 정확한 크기와 그 이유에 대해 더 자세히 알고 싶다면 <a href="/ko/blog/favicon-sizes-guide.html">favicon 크기 가이드</a>를 확인하세요. 16x16부터 512x512까지 모든 치수를 설명하여 각 파일의 역할을 정확히 알 수 있습니다.</p><h2>Zip 패키지 사용 모범 사례</h2><p>완전한 패키지를 가지고 있다고 해서 설정하고 잊어버려도 되는 것은 아닙니다. 올바르게 배포해야 합니다. 많은 개발자들이 파일의 압축을 풀고 <code>/assets/images/</code> 같은 하위 폴더에 넣은 다음 왜 작동하지 않는지 의아해하는 것을 보았습니다. 브라우저는 기본적으로 루트 디렉토리에서 특정 파일 이름을 찾습니다. 루트에 유지하세요.</p><h3>파일을 루트 레벨에 유지</h3><p>favicon 파일을 깊은 디렉토리 구조에 묻지 마세요. <code>site.webmanifest</code>가 <code>/android-chrome-192x192.png</code>를 참조하는 경우, 해당 파일은 도메인의 절대 루트에서 접근 가능해야 합니다. 하위 폴더로 이동하면 manifest와 HTML의 모든 경로를 수동으로 업데이트해야 하므로, 미리 패키징된 번들의 목적이 무의미해집니다.</p><h3>캐시 무효화 전략 확인</h3><p>Favicon은 브라우저에 의해 적극적으로 캐시됩니다. 내년에 로고를 업데이트하고 새로운 완전한 favicon zip 패키지를 생성하더라도, 재방문 사용자는 여전히 이전 아이콘을 보게 됩니다. 파일 경로에 버전 쿼리 문자열을 추가하여 새로 고침을 강제해야 합니다. HTML을 <code>&lt;link rel='icon' href='/favicon.svg?v=2'&gt;</code>로 변경하면 브라우저가 새 파일을 가져옵니다. 이에 대한 자세한 내용은 <a href="/ko/blog/favicon-cache-busting.html">favicon 캐시 무효화 모범 사례</a> 가이드에서 사용자 세션을 중단하지 않고 탭 업데이트를 강제하는 정확한 전략을 다룹니다.</p><h3>패키지 내용 검증</h3><p>배포하기 전에 zip 파일을 열고 파일을 확인하세요. 다크 모드를 위해 설계한 경우 SVG 파일에 실제로 다크 모드 미디어 쿼리가 포함되어 있는지 확인하세요. <code>browserconfig.xml</code>이 올바른 타일 색상을 가리키는지 확인하세요. 좋은 패키지 생성기가 이를 처리하지만, 다시 확인하는 것이 좋습니다. 컨테이너 포맷에 대해 더 알아보려면 <a href="/ko/blog/ico-file-format.html">ICO 파일 포맷</a>에 대한 기사를 참조하여 내부에서 어떻게 작동하는지 이해할 수 있습니다.</p><h2>수동 크기 조정에 시간 낭비하지 마세요</h2><p>필요한 모든 크기와 포맷을 수동으로 생성하는 것은 개발자 시간의 엄청난 낭비입니다. 이미지 편집기를 열고, 15개의 다른 PNG를 내보내고, 수동으로 ICO 컨테이너를 만들고, JSON manifest를 작성하고, 파일 이름을 잘못 입력하지 않았기를 바라는 대신, 몇 초 만에 완전한 favicon zip 패키지를 출력하는 도구를 사용할 수 있습니다. 선택은 명확합니다. Mzu favicondl은 소스 SVG 또는 고해상도 PNG를 가져와 2026년 브라우저에 필요한 정확한 번들을 생성하여 무거운 작업을 처리합니다.</p><p>소스 이미지를 가져와 Mzu favicondl을 통해 실행하고, 결과 zip 패키지를 루트 디렉토리에 배포하세요. 브라우저 탭, iOS 홈스크린, Android PWA, Windows 타일이 모두 의도한 대로 표시될 것입니다. 더 이상 빈 사각형은 없습니다. 더 이상 흐릿한 아이콘은 없습니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>지금 favicon 패키지 생성하기</h3>
             <p>로고를 업로드하고 모든 크기, 형식, 구성 파일이 포함된 완전한 favicon zip 패키지를 몇 초 만에 받으세요.</p>
             <a href="/ko/" class="cta-btn">패키지 생성 →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

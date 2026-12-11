@@ -128,7 +128,16 @@
 }</code></pre><p>標準アイコンとmaskableアイコンの両方を提供することで、ユーザーのUI設定に関わらず、あなたのブランドを完璧に表示する柔軟性をOSに与えることができます。（プロのヒント：実際には<code>"purpose": "any maskable"</code>を使用してそれらを組み合わせることもできますが、パディングをより細かく制御するために、私たちはファイルを分けることを好みます）。</p><h2>ステップ3: HTMLでマニフェストをリンクする</h2><p>JSONファイルと画像の準備ができたら、ブラウザにそれらの場所を教える必要があります。HTMLドキュメントの<code>&lt;head&gt;</code>に次の行を追加してください。</p><pre><code>&lt;link rel="manifest" href="/manifest.json"&gt;</code></pre><p>待ってください、これだけですか？いえ、完全ではありません。マニフェストはAndroidとPWAを処理しますが、Safariのためには依然として<code>apple-touch-icon</code>が必要です。その特定の要件に関する詳細については、<a href="/ja/blog/apple-touch-icon-guide.html">Apple Touch Iconの完全なセットアップガイド</a>をご覧ください。この2つのシステムが連携して、モバイル市場全体をカバーします。</p><h2>ステップ4: テストと検証</h2><p>コードが綺麗に見えるからといって、機能すると決めつけないでください。Chromeでサイトを開き、F12キーを押してDevToolsを開き、<strong>Application</strong>タブに移動します。左のサイドバーで<strong>Manifest</strong>をクリックします。Chromeはマニフェストが見つかったか、アイコンが正しいサイズか、さらにはmaskableアイコンのセーフゾーンのプレビューまで表示してくれます。</p><table><thead><tr><th>アイコンサイズ</th><th>主な使用例</th><th>必須？</th></tr></thead><tbody><tr><td>192x192</td><td>Androidホーム画面アイコン</td><td>はい</td></tr><tr><td>512x512</td><td>PWAスプラッシュスクリーン</td><td>はい</td></tr><tr><td>任意 (SVG)</td><td>スケーラブルなUI要素</td><td>推奨</td></tr></tbody></table><h2>避けるべき一般的な落とし穴</h2><p>Mzu favicondlで私たちが最も頻繁に目にする問題の1つは、<strong>キャッシュの問題</strong>です。ブラウザは<code>manifest.json</code>ファイルを非常に積極的にキャッシュします。アイコンを更新しても、ファイル名やマニフェストの内容を変更しないと、ユーザーは何週間も更新に気づかないかもしれません。ブランドのリフレッシュをプッシュする場合は、常にバージョニング（例：<code>icon-192x192.png?v=2</code>）を使用してください。</p><p>もう1つの間違いは、<code>theme_color</code>を軽視することです。このプロパティはマニフェストに影響を与えるだけでなく、モバイルブラウザにアドレスバーとシステムステータスバーを何色で描画するかを伝えます。もしアイコンがダークブルーなのに<code>theme_color</code>が白の場合、ホーム画面からアプリへの遷移がちぐはぐで洗練されていない印象を与えます。</p><p>最後に、パスが正しいことを確認してください。マニフェストファイル内の相対パスは、HTMLページからではなく、<strong>マニフェストファイルの場所</strong>を基準とします。特に深いURL構造を持つサイトでは、混乱を避けるために常にルート相対パス（<code>/</code>で始まる）を使用することをお勧めします。</p><p>Web App Manifestのfaviconを設定することは、ルートに<code>favicon.ico</code>を置くだけだった昔と比べると、少し手間がかかるように感じるかもしれません。しかし、その見返りは、世界で最も人気のあるモバイルオペレーティングシステム上でのプロフェッショナルで、ネイティブアプリのような存在感です。10分かけて正しく設定しましょう。ユーザーは、なぜあなたのサイトが競合よりもずっと良く見えるのか、その理由を正確には説明できなくても、その違いに気づくはずです。</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Ready to Generate Your Manifest Icons?</h3>
             <p>Create perfect 192x192 and 512x512 icons for your manifest in seconds with Mzu favicondl.</p>
             <a href="/ja/" class="cta-btn">Generate Icons Now →</a>
@@ -138,11 +147,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

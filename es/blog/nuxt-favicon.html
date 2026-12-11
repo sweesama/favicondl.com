@@ -121,7 +121,16 @@
 ]</code></pre><p>Esto le dice al navegador que verifique la preferencia del sistema del usuario y cargue el icono apropiado automáticamente. Es un pequeño detalle que hace que tu app se sienta nativa y pulida.</p><h2>Errores comunes y cómo evitarlos</h2><p>Incluso con la config correcta, las cosas pueden salir mal. El problema más frecuente es el error '404 Not Found' en la consola de tu navegador. Esto suele ocurrir porque la ruta es incorrecta. Recuerda, los archivos en <code>public</code> se sirven en la raíz. Si pones <code>favicon.ico</code> en <code>public/icons</code>, la URL se convierte en <code>/icons/favicon.ico</code>, y tu config debe coincidir exactamente con esa ruta.</p><p>Otra trampa es el problema de 'el favicon no se actualiza'. Si has cambiado tu código pero la pestaña sigue mostrando el icono antiguo, limpia la caché de tu navegador o usa una recarga forzada (Cmd+Shift+R en Mac, Ctrl+Shift+R en Windows). A veces, el servidor de desarrollo de Nuxt cachéa la carpeta <code>public</code> de forma agresiva. Reiniciar el servidor de desarrollo suele solucionar esto.</p><p>Si estás construyendo una PWA, también necesitas configurar el <code>web-app-manifest</code>. El favicon en el manifiesto debe coincidir con el de tu HTML head. Consulta nuestra guía sobre <a href="/es/blog/web-app-manifest-favicon.html">Web App Manifest Favicon Guide</a> para asegurar que tus iconos de pantalla de inicio en Android e iOS sean consistentes con el icono de tu pestaña del navegador.</p><h2>¿Por qué este enfoque gana en 2026?</h2><p>Usar los metadatos basados en archivos en <code>nuxt.config.ts</code> es superior a la edición manual de HTML porque mantiene tu configuración DRY (Don't Repeat Yourself). Si tienes múltiples páginas con diferentes meta tags, la configuración global del icono asegura la consistencia en toda la aplicación sin saturar tus componentes.</p><p>Además, este método funciona perfectamente con el SSR (Server-Side Rendering) de Nuxt. El servidor inyecta las etiquetas link correctas en el head del HTML antes de enviar la respuesta al cliente. Esto significa que los motores de búsqueda y los scrapers de redes sociales ven tu icono inmediatamente, mejorando tu SEO y las vistas previas de compartir en redes sociales.</p><p>No dejes que un icono genérico arruine la primera impresión de tu marca. Tómate cinco minutos para generar un SVG limpio, colócalo en tu carpeta <code>public</code> y actualiza tu config. Tus usuarios notarán la diferencia en la pestaña del navegador.</p><p>¿Necesitas generar el icono perfecto a partir de tu logo? Usa <a href="/es/">Mzu favicondl</a> para crear archivos SVG e ICO optimizados al instante. Es la forma más rápida de tener tus assets listos para el pipeline de Nuxt.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera tu favicon perfecto ahora</h3>
             <p>Convierte tu logotipo en archivos ICO, PNG y SVG optimizados en segundos. Listo para la implementación en Nuxt.</p>
             <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
@@ -131,11 +140,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

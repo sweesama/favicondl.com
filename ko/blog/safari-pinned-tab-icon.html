@@ -104,7 +104,16 @@
             <h2>Safari 고정 탭 아이콘 만드는 방법</h2><p>Safari에서 탭을 고정했을 때, 멋지게 디자인한 파비콘이 왜 지루한 회색 글자로 변하는지 궁금해한 적 있으신가요? 여러분만 겪는 문제가 아닙니다. 이건 버그가 아니라, 특별한 종류의 아이콘을 요구하는 '기능'입니다.</p><p><strong>Safari 고정 탭 아이콘</strong>은 Apple이 UI를 깔끔하고 일관성 있게 유지하기 위해 사용하는 독특한 흑백 SVG 파일입니다. 이는 일반적인 <code>favicon.ico</code>나 iOS 홈 화면 북마크에 사용되는 <a href="/ko/blog/apple-touch-icon-guide.html">Apple Touch Icon</a>과는 완전히 다릅니다.</p><p>여러분의 아이콘이 Safari의 특별한 고정 탭 클럽에 들어가기 위해 입어야 하는 특별한 유니폼이라고 생각하시면 됩니다. 만드는 방법을 알려드리겠습니다.</p><h3>사전 준비물</h3><p>시작하기 전에 두 가지가 필요합니다:</p><ol><li>로고의 벡터 버전 (SVG, AI, 또는 EPS 형식).</li><li>웹사이트의 HTML <code>&lt;head&gt;</code> 섹션에 접근하여 코드 한 줄을 추가할 수 있는 권한.</li></ol><h3>1단계: 흑백 SVG 준비하기</h3><p>Safari는 SVG 파일 안의 모든 색상을 무시합니다. 오직 모양에만 신경 씁니다. 여러분의 역할은 실루엣으로 작동할 수 있는 깨끗하고 단색인 벡터 모양을 제공하는 것입니다.</p><p>먼저 Figma, Sketch, 또는 Adobe Illustrator와 같은 벡터 편집기에서 로고를 엽니다. 텍스트, 그라데이션, 여러 색상을 모두 제거하세요. 단일하고 속이 꽉 찬 모양이 필요합니다. 로고가 복잡하다면 단순화해야 합니다. 좋은 고정 탭 아이콘은 좋은 앱 아이콘처럼 즉시 알아볼 수 있어야 합니다. 이에 대한 자세한 내용은 <a href="/ko/blog/favicon-vs-logo.html">파비콘과 로고의 차이점</a>에 대한 가이드를 참조하세요.</p><p>다음으로, 모양의 채우기 색상을 검은색(<code>#000000</code>)으로 설정합니다. Safari는 이 색상을 자체 색상이나 여러분이 지정한 테마 색상으로 덮어쓰지만, 검은색으로 설정하는 것이 확실한 관례입니다.</p><p>마지막으로, 파일을 SVG로 내보냅니다. SVG에 <code>viewBox</code> 속성이 있고 불필요한 메타데이터가 없는지 확인하세요. (SVGOMG와 같은 도구는 이를 정리하는 데 아주 좋습니다).</p><h3>2단계: HTML 링크 태그 추가하기</h3><p>이제 Safari에게 새 아이콘이 어디에 있는지 알려줘야 합니다. HTML 문서의 <code>&lt;head&gt;</code> 태그 안에 다음 코드 한 줄을 추가하세요:</p><pre><code>&lt;link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"&gt;</code></pre><p>하나씩 살펴보겠습니다:</p><ul><li><code>rel="mask-icon"</code>: 이 아이콘이 Safari 고정 탭용임을 식별하는 특별한 속성입니다. 일반적인 파비콘 링크가 아닙니다.</li><li><code>href="/safari-pinned-tab.svg"</code>: SVG 파일의 경로입니다. 파일 이름을 이렇게 지정하고 사이트의 루트 디렉토리에 두는 것이 가장 좋습니다.</li><li><code>color="#5bbad5"</code>: 브랜드의 기본 색상입니다. Safari는 탭 위에 마우스를 올리거나 탭이 활성화될 때 이 색상으로 아이콘을 칠합니다. Safari의 어두운 테마와 밝은 테마 모두에서 대비가 좋은 색상을 선택하세요.</li></ul><p>Stripe의 구현 사례를 살펴보세요. 그들은 깔끔하고 단순한 로고 마크를 SVG로 사용하고 color 속성을 그들의 시그니처 색상인 보라색(<code>#635bff</code>)으로 설정했습니다. 이 작은 디테일이 어떻게 브랜딩을 강화하는지 보여주는 완벽한 예입니다.</p><h3>3단계: 업로드 및 테스트</h3><p>새로 만든 <code>safari-pinned-tab.svg</code> 파일을 <code>href</code> 속성에서 지정한 위치의 웹 서버에 업로드합니다. 업로드 후 Safari에서 사이트를 열고, 탭을 마우스 오른쪽 버튼으로 클릭한 다음 "탭 고정"을 선택하세요.</p><p>선명한 흑백 아이콘이 나타나야 합니다. 만약 보이지 않더라도 당황하지 마세요. 캐시가 원인인 경우가 많습니다.</p><h2>흔한 문제점과 해결 방법</h2><p>이 작업을 제대로 하는 것이 때로는 까다로울 수 있습니다. 개발자들이 자주 겪는 몇 가지 일반적인 문제를 소개합니다.</p><p><strong>1. 아이콘이 흐릿한 덩어리처럼 보입니다</strong><br>이는 보통 SVG가 너무 상세하다는 의미입니다. 고정 탭 아이콘은 매우 작기 때문에, 복잡한 선이나 작은 간격은 그냥 덩어리로 합쳐져 보입니다. 벡터 편집기로 돌아가 모양을 단순화하세요. 대담하고 단순하게 생각해야 합니다.</p><p><strong>2. Safari가 여전히 이전 아이콘(또는 글자)을 보여줍니다</strong><br>Safari는 파비콘 캐싱에 있어서 악명이 높습니다. 브라우저 캐시를 지우는 것만으로는 항상 해결되지 않습니다. 강제로 새로고침하려면 <code>Safari &gt; 설정 &gt; 개인정보 보호 &gt; 웹사이트 데이터 관리</code>로 이동하여 해당 사이트를 찾아 제거해야 할 수도 있습니다. 번거롭지만 Safari가 아이콘을 다시 가져오도록 하는 가장 확실한 방법입니다.</p><p><strong>3. 색상이 잘못되었습니다</strong><br>기억하세요, Safari는 SVG 파일 자체에 정의된 모든 색상을 무시합니다. Safari가 신경 쓰는 유일한 색상은 <code>&lt;link&gt;</code> 태그의 <code>color</code> 속성에서 설정한 색상뿐입니다. 해당 헥스 코드를 다시 확인하세요!</p><p>Safari 고정 탭 아이콘을 설정하는 것은 작지만 의미 있는 디테일입니다. 이는 모든 플랫폼에서 사용자 경험을 중요하게 생각한다는 것을 보여주며, 전문적인 파비콘 패키지를 완성합니다. 일단 이 디테일을 보고 나면, 이를 소홀히 한 사이트들이 눈에 거슬리게 되는 그런 요소 중 하나입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>파비콘을 완벽하게 만들 준비가 되셨나요?</h3>
             <p>더 이상 추측하지 말고 직접 만들어보세요. Mzu favicondl은 Safari 고정 탭 아이콘을 포함하여 모든 브라우저와 기기에 필요한 모든 아이콘을 생성합니다.</p>
             <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -109,7 +109,16 @@
 &lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;</code></pre><p>これは実装例であり、Google向けの特別な順位対策ではありません。ホームページの有効な宣言、クロール可能なファイル、安定したURL、識別しやすい図柄が重要です。</p><h2>架空のグリッドではなく識別性を設計する</h2><p>細い線や小さな文字は検索画面で読みにくいため、単純化とコントラスト確認は有効です。ただし、クリック率向上を保証する根拠にはなりません。</p><p>公開後は<a href="/blog/favicon-not-showing-google-results.html">Google Favicon確認リスト</a>でライブファイルを検査し、再クロールを依頼してください。処理には数日から数週間かかる場合があります。</p></template><template data-article-lang="zh"><p>“Google Favicon 48x48 要求”是常见搜索词，但经常被错误转述。Google 当前的规则并不是“必须上传一张恰好 48×48 的 PNG”。</p><p>根据 <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">Google 搜索官方文档</a>，Favicon 必须是正方形且至少 8×8 像素；官方建议使用大于 48×48 的图片，以便在不同界面中保持清晰。这是建议，不是精确尺寸的强制要求。</p><h2>Google 真正要求什么</h2><ul><li>图片宽高比必须是 1:1。</li><li>最低 8×8 像素，建议大于 48×48。</li><li>使用有效的 Favicon 格式。</li><li>Googlebot 能抓取首页，Googlebot-Image 能抓取图标。</li><li>图标 URL 应保持稳定。</li><li>一个 site 只支持一个 Favicon；这里的 site 按 hostname 定义。</li></ul><p>即使全部符合，Google 仍可能选择不显示。符合规则代表“有资格”，不代表“保证展示”。</p><h2>Google 没有要求什么</h2><p>同一份官方文档没有规定 3KB 上限、强制 48×48 PNG、必须在 web manifest 中声明 48×48，也没有公布 manifest 优先的固定抓取顺序。这些都不应被写成 Google 规则。</p><p>64×64、96×96 或可缩放图标都可以满足“大于 48×48”的建议。应选择网站能够稳定提供的格式，并在真实的小尺寸下检查辨识度。</p><h2>一套实用配置</h2><pre><code>&lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' sizes='any'&gt;
 &lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;</code></pre><p>这只是实现示例，不是特殊的 Google 排名配方。真正重要的是首页有有效声明、文件能被抓取、URL 稳定、图形清楚可辨。</p><h2>为辨识度设计，不要迷信虚构的网格</h2><p>小文字和细线在搜索界面中很难辨认，因此简化图形和检查对比度是合理建议；但不能据此声称一定提高点击率。</p><p>部署后使用<a href="/blog/favicon-not-showing-google-results.html">Google Favicon 验证清单</a>检查线上文件并请求重新抓取。Google 提醒，处理可能需要数天到数周。</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Verify Your Favicon at 48x48" data-zh="验证你的 48x48 Favicon" data-ja="48x48でfaviconを検証" data-ko="48x48에서 favicon을 검증하세요" data-es="Verifica tu favicon a 48x48">Verify Your Favicon at 48x48</h3>
             <p data-en="Download and preview your website favicon at the exact 48x48 pixel size Google uses for search results. Ensure your icon is crisp and under 3KB." data-zh="下载并预览你的网站 favicon，以 Google 搜索结果使用的 48x48 像素尺寸进行验证。确保图标清晰且小于 3KB。" data-ja="Google検索結果で使用される48x48ピクセルサイズでfaviconをダウンロード・プレビュー。アイコンが鮮明で3KB以下であることを確認しましょう。" data-ko="Google 검색결과에 사용되는 48x48 픽셀 크기로 favicon을 다운로드하고 미리보기. 아이콘이 선명하고 3KB 이하인지 확인하세요." data-es="Descarga y previsualiza tu favicon a 48x48 píxeles, el tamaño exacto que Google usa en resultados de búsqueda. Asegura que sea nítido y menor a 3KB.">Download and preview your website favicon at the exact 48x48 pixel size Google uses for search results. Ensure your icon is crisp and under 3KB.</p>
             <a href="/" class="cta-btn" data-en="Check Your Favicon →" data-zh="检查你的 Favicon →" data-ja="faviconを確認 →" data-ko="favicon 확인하기 →" data-es="Revisa tu favicon →">Check Your Favicon →</a>
@@ -119,11 +128,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

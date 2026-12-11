@@ -104,7 +104,16 @@
             <p>かつて、たった一つのロゴを16x16、32x32、48x48、180x180、そして512x512に手動でリサイズする作業に午後を費やし、最後にApple Touch Iconを忘れていたことに気づいた経験はありませんか？私はあります。あれは本当に面倒で、ミスが多く、率直に言って開発者の時間の無駄です。</p><p><strong>Favicon Package Generator</strong>はこの問題を解決します。1つのソース画像から、ブラウザのタブに表示される小さなfaviconから、PWAのスプラッシュ画面用の大きなアイコンまで、あなたのサイトに必要なすべてのアイコンファイルを生成します。もう手動でGIMPを操作する必要はありません。サイズを忘れたかどうか悩む必要もありません。</p><h2>Favicon Package Generatorの本当の役割</h2><p>これは、サイトのアイデンティティのためのビルドツールだと考えてください。高解像度の画像（理想的にはSVGまたは512x512のPNG）を入力すると、<code>favicon.ico</code>（複数のサイズが埋め込まれたもの）、<code>apple-touch-icon.png</code>、<code>icon-192.png</code>、<code>icon-512.png</code>、そして<code>site.webmanifest</code>ファイルを含む完全なファイルセットを生成します。</p><p>さらに、必要なHTMLタグも生成してくれます。それをあなたの<code>&lt;head&gt;</code>にコピー＆ペーストするだけです。それで完了です。手動でタグを書いたり、どの<code>rel</code>属性を使うべきか推測する必要はもうありません。</p><h3>2026年にこれが必要な理由</h3><p>現代のブラウザとデバイスは、信じられないほど多くのアイコンサイズを要求します。Chromeは「ホーム画面に追加」機能のために192x192と512x512を必要とします。SafariはApple Touch Iconとして180x180を要求します。レガシーブラウザはまだ16x16の<code>favicon.ico</code>を要求します。1つでも欠けると、あなたのサイトはどこかで壊れて見えます。</p><p>例えば、GitHubは<strong>faviconパッケージ</strong>を提供しており、少なくとも6つの異なるアイコンファイルが含まれています。彼らはそれぞれを手動でリサイズしていません。あなたもそうするべきではありません。</p><h2>Mzu favicondlのPackage Generatorを使い始める</h2><p>Mzu favicondlは単なるダウンローダーではありません。優れたfaviconパッケージジェネレーターでもあります。以下は、私がすべてのプロジェクトで現在使用しているワークフローです：</p><ol><li>高解像度のソース画像（SVGまたは512x512のPNGが最適）をアップロードします。</li><li>出力形式（ICO、PNG、Web Manifest）を選択します。</li><li>生成を実行します。ツールが必要なすべてのサイズを作成し、ZIPファイルにまとめます。</li><li>提供されたHTMLスニペットをサイトの<code>&lt;head&gt;</code>にコピーします。</li></ol><p>これで、多くても3分です。画像エディタで費やす20分と比較すれば、その差は明らかです。</p><h3>注目すべき主要機能</h3><p>すべてのジェネレーターが同じというわけではありません。優れたものと平凡なものを分けるポイントはここにあります：</p><ul><li><strong>マルチ解像度ICO対応</strong>: <code>favicon.ico</code>ファイルには16x16、32x32、48x48のフレームが含まれている必要があります。一部のツールは単一サイズのICOしか生成せず、高DPI画面ではぼやけて見えます。</li><li><strong>Web Manifest生成</strong>: 適切なジェネレーターは、正しいパスとサイズを持つ<code>site.webmanifest</code>ファイルを作成します。これはPWAにとって必須です。</li><li><strong>Apple Touch Icon</strong>: 180x180のPNGを出力する必要があります。これを省略するツールもあり、その場合、あなたのサイトはiPhone上で無地の白い四角形のように見えます。</li><li><strong>ダークモード対応</strong>: 最高のジェネレーターは現在、ダークモード用の別のSVGを作成する機能をサポートしています。これは2026年のベストプラクティスです。詳細は<a href="/ja/blog/favicon-dark-mode.html">faviconダークモードガイド</a>をご覧ください。</li></ul><h3>プロのヒント：SVGから始める</h3><p>可能であれば、ソース画像としてSVGを使用してください。ベクターアイコンは、ピクセル化することなくすべてのサイズに完璧にスケーリングします。512x512のPNGでも機能しますが、SVGを使用すると、最も正確に仕上げるのが難しい16x16でも鮮明な結果が得られます。</p><p>私はこれを苦い経験から学びました。最初のプロジェクトでは256x256のPNGをソースとして使用しました。16x16の出力はぼやけた mess でした。SVGに切り替えることで全てが解決しました。</p><h2>実例：Stripeの取り組み</h2><p>Stripeのfaviconパッケージは模範的です。彼らはマルチ解像度のICO、Apple Touch Icon、そしてWeb Manifestを提供しています。ブラウザのタブアイコンは一目でそれとわかります。シンプルでコントラストの高い「S」が16x16で機能し、512x512まで美しくスケーリングします。</p><p>彼らはこれを手動リサイズで達成したのではありません。ジェネレーターを使用し、出力をテストし、反復改善しました。あなたもMzu favicondlで同じことができます。</p><h2>避けるべきよくある落とし穴</h2><p>ジェネレーターを使っても、ミスを犯す可能性はあります。以下は私が最も頻繁に見かける間違いです：</p><ul><li><strong>低解像度のソースを使用する</strong>: 48x48のソース画像からは、決して良い512x512のアイコンは生成されません。少なくとも512x512またはSVGから始めてください。</li><li><strong>マニフェストを忘れる</strong>: <code>site.webmanifest</code>がないと、Androidユーザーはホーム画面にアイコンを表示できません。ジェネレーターはこれを自動的に作成する必要があります。</li><li><strong>Apple Touch Iconをスキップする</strong>: iOSのSafariは<code>favicon.ico</code>を無視します。180x180のPNGを含めないと、あなたのサイトはiPhoneでプロフェッショナルでない印象を与えます。</li></ul><p>パッケージに含めるべきものの完全なチェックリストについては、<a href="/ja/blog/favicon-best-practices.html">faviconベストプラクティスガイド</a>をご覧ください。</p><h2>まとめ</h2><p>Favicon Package Generatorは贅沢品ではありません。真剣なウェブプロジェクトにとって必須のツールです。時間を節約し、エラーを排除し、すべてのデバイスとブラウザでブランドが一貫して見えるようにします。</p><p>手動でアイコンをリサイズするのはやめましょう。ジェネレーターを使用し、出力をテストし、プロジェクトの本当に重要な部分に進んでください。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>今すぐFaviconパッケージを生成</h3>
             <p>1つの画像をアップロードするだけで、ICO、PNG、Web Manifestを含む必要なすべてのfaviconサイズを取得できます。無料で高速。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

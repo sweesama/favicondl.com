@@ -191,7 +191,16 @@
   name: mkdocs
   favicon: img/favicon.png</code></pre><p>Esto le indica a MkDocs que incluya la etiqueta <code>&lt;link&gt;</code> correspondiente en el head del HTML. El comportamiento exacto depende del theme, pero la mayoría sigue este patrón.</p><h2>Paso 3: añade un favicon.ico de respaldo (opcional)</h2><p>Algunos navegadores, especialmente los más antiguos, solicitan <code>/favicon.ico</code> de forma predeterminada. Para evitar un error 404, coloca un archivo <code>favicon.ico</code> en la raíz del directorio <code>docs/</code>. MkDocs lo copiará a la raíz del sitio generado.</p><p>Puedes crear un archivo ICO a partir de tu PNG usando un conversor en línea o una herramienta como ImageMagick. Para ver los pasos detallados, consulta nuestra guía sobre <a href="/blog/png-to-ico.html">conversión de PNG a ICO</a>.</p><h2>Paso 4: Compila y verifica</h2><p>Ejecuta <code>mkdocs build</code> o <code>mkdocs serve</code> para generar tu sitio. Ábrelo en un navegador y comprueba la pestaña. Deberías ver tu favicon. Si no aparece, inspecciona el código fuente de la página para confirmar que la etiqueta <code>&lt;link rel='icon'&gt;</code> está presente y apunta a la ruta correcta.</p><p>Para una comprobación más detallada, usa las herramientas de desarrollo del navegador: ve a la pestaña Network y busca la solicitud del favicon. Un estado 200 indica que se está cargando correctamente.</p><h2>Problemas comunes</h2><ul><li><strong>Ruta de archivo incorrecta:</strong> La ruta en <code>mkdocs.yml</code> es relativa al directorio <code>docs/</code>. Si colocas el favicon en <code>docs/img/favicon.png</code>, usa <code>img/favicon.png</code>.</li><li><strong>Anulación del tema:</strong> Si usas un tema personalizado, es posible que tengas que añadir manualmente la etiqueta link en tu plantilla. Consulta la documentación de tu tema.</li><li><strong>Caché:</strong> Los navegadores almacenan los favicons de forma agresiva. Después de actualizarlo, haz una recarga forzada (Ctrl+F5) o borra la caché. Para saber más, consulta <a href="/blog/favicon-cache-clear.html">cómo limpiar la caché del favicon</a>.</li><li><strong>ICO ausente:</strong> Si no proporcionas un <code>favicon.ico</code>, algunos navegadores mostrarán un 404 en la consola. No es crítico, pero puedes evitarlo.</li></ul><h2>Conclusión</h2><p>Añadir un favicon a MkDocs es sencillo cuando sabes dónde colocar el archivo y cómo configurar el tema. Con los pasos anteriores, tu sitio de documentación tendrá un acabado profesional que ayudará a los usuarios a identificar tu pestaña al instante. Recuerda probar en distintos navegadores y mantener razonables los tamaños de tus archivos favicon para no perjudicar el rendimiento.</p><h2>Comprueba los requisitos documentados</h2><p>El HTML Standard define <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> como la relación de enlace para un icono que representa la página actual.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Need a Favicon for Your MkDocs Site?" data-zh="需要为你的 MkDocs 站点准备 favicon 吗？" data-ja="MkDocs サイト用の favicon が必要ですか？" data-ko="MkDocs 사이트에 사용할 favicon이 필요하신가요?" data-es="¿Necesitas un favicon para tu sitio MkDocs?">Need a Favicon for Your MkDocs Site?</h3>
             <p data-en="Generate a perfect favicon in seconds with Mzu favicondl. Free, fast, and compatible with all browsers." data-zh="使用 Mzu favicondl 在几秒钟内生成完美的 favicon。免费、快速，兼容所有浏览器。" data-ja="Mzu favicondl で完璧な favicon を数秒で生成。無料で高速、すべてのブラウザに対応。" data-ko="Mzu favicondl로 몇 초 만에 완벽한 favicon을 생성하세요. 무료이며 빠르고 모든 브라우저와 호환됩니다." data-es="Genera un favicon perfecto en segundos con Mzu favicondl. Gratis, rápido y compatible con todos los navegadores.">Generate a perfect favicon in seconds with Mzu favicondl. Free, fast, and compatible with all browsers.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -201,11 +210,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

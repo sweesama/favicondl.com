@@ -108,7 +108,16 @@
 &lt;link rel='alternate icon' href='/favicon.ico' sizes='16x16 32x32'&gt;</code></pre><h2>避けるべき一般的な落とし穴</h2><p>経験豊富な開発者でさえ、ここで失敗することがあります。最適化プロセス中に注意すべき点をいくつか挙げます。</p><h3>透明背景のグリッチ</h3><p>カラーパレットを8ビットに減らす際は、最適化ツールがアルファチャンネルを保持していることを確認してください。強力すぎる圧縮ツールは、半透明のピクセルを不自然な白や黒のハロ（輪郭）に変換してしまうことがあります。常に明るい背景と暗い背景の両方で16x16アイコンをプレビューしてください。</p><h3>ルートリクエストの無視</h3><p>HTMLでICOファイルを宣言していなくても、ブラウザはサーバーのルートから<code>/favicon.ico</code>を盲目的にリクエストします。ファイルが存在しない場合、サーバーのログは404エラーで埋め尽くされます。そこに巨大な未最適化ファイルを置けば、帯域幅の無駄遣いになります。HTMLタグに関係なく、最適化された15KB未満のICOファイルは常にルートディレクトリに配置してください。</p><h2>スマートな解決策</h2><p>コマンドラインツールを使って手動でサイズを変更し、圧縮し、ICOファイルをパッケージ化するのは面倒です。あなたの時間はもっと別のことに使うべきです。Mzu favicondlは、この最適化パイプライン全体を自動的に処理します。ソース画像をアップロードすると、不要なサイズを取り除き、強力なパレット圧縮を適用して、2026年のパフォーマンス基準に完全に調整されたICOファイルを出力します。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>数秒でFavicon ICOを最適化</h3>
             <p>帯域幅の無駄遣いはやめましょう。Mzu favicondlを使って不要なデータを削ぎ落とし、完璧なサイズで超高速なICOファイルを生成しましょう。</p>
             <a href="/ja/" class="cta-btn">無料でICOを最適化 →</a>
@@ -118,11 +127,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

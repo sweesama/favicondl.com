@@ -147,7 +147,16 @@
 &lt;link rel='icon' href='/favicon.ico' sizes='any'&gt;
 &lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>Los nombres y atributos deben coincidir con los archivos que publicas. El <a href="https://html.spec.whatwg.org/dev/links.html#link-type-icon">estándar HTML</a> explica la relación icon y el atributo <code>sizes</code>. La <a href="https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html">documentación de Web Clip de Apple</a> describe el touch icon.</p><h2>Diseña para la superficie más pequeña</h2><h3>Usa un símbolo, no el nombre completo</h3><p>El nombre completo del producto suele resultar ilegible en una pestaña. Empieza por la forma más sencilla y distintiva del logotipo y revísala a 16×16 y 32×32 píxeles. Si la silueta se pierde, elimina detalle antes de aumentar la resolución.</p><h3>Comprueba interfaces claras y oscuras</h3><p>Un dibujo oscuro y transparente puede desaparecer en una barra oscura; uno demasiado claro puede perderse en una interfaz clara. Prueba ambos entornos. Si un único archivo no conserva el contraste, considera un tratamiento SVG bien probado; la <a href="/blog/favicon-dark-mode.html">guía de favicon para modo oscuro</a> explica esa opción.</p><h3>Mantén estable la URL</h3><p>Sustituir la imagen bajo la misma URL puede dejar una versión antigua en la caché del navegador o del rastreador. Cuando el diseño cambie de verdad, usa una URL versionada y actualiza la etiqueta una sola vez.</p><h2>Google Search aplica reglas distintas</h2><p>Que el icono aparezca en la pestaña no garantiza que se muestre igual en los resultados de búsqueda. La guía actual de Google exige una imagen cuadrada de al menos 8×8 píxeles, recomienda una mayor de 48×48 y requiere que la página principal y el archivo sean rastreables. También indica que la aparición no está garantizada.</p><p>Usa la <a href="https://developers.google.com/search/docs/appearance/favicon-in-search">documentación oficial de favicons en Google Search</a> como fuente y conserva una URL estable. No conviertas la recomendación de superar 48×48 en la afirmación falsa de que todos los navegadores exigen exactamente 48×48.</p><h2>Lista de comprobación</h2><ul><li>Abre directamente la URL del icono y confirma que devuelve una imagen correctamente.</li><li>Revisa el código fuente y comprueba que existen todos los archivos declarados.</li><li>Prueba una pestaña normal, un acceso guardado si es relevante y los temas claro y oscuro.</li><li>Evalúa el icono a tamaño pequeño, no solo el logotipo original.</li><li>Tras publicar, da tiempo a que se actualicen las cachés y los rastreadores.</li></ul><p>Para inspeccionar primero los archivos de un sitio existente, consulta la <a href="/blog/how-to-download-favicon.html">guía para descargar favicons</a>. Un conjunto pequeño, coherente y verificado es mejor que un paquete grande cuyas declaraciones no coinciden con los archivos.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Inspect or Download a Favicon" data-zh="检查或下载网站 Favicon" data-ja="Faviconを確認・ダウンロード" data-ko="파비콘 확인 또는 다운로드" data-es="Inspecciona o descarga un favicon">Inspect or Download a Favicon</h3>
             <p data-en="Enter a website address to inspect the favicon files it exposes before you change your own setup." data-zh="输入网站地址，先查看它公开了哪些 Favicon 文件，再调整你自己的配置。" data-ja="サイトのURLを入力し、公開されているFaviconファイルを確認してから設定を調整できます。" data-ko="웹사이트 주소를 입력해 공개된 파비콘 파일을 확인한 뒤 자신의 설정을 조정하세요." data-es="Introduce una dirección web para revisar los archivos de favicon que expone antes de cambiar tu configuración.">Enter a website address to inspect the favicon files it exposes before you change your own setup.</p>
             <a href="/" class="cta-btn" data-en="Check a Website →" data-zh="检查一个网站 →" data-ja="サイトを確認 →" data-ko="웹사이트 확인 →" data-es="Comprobar un sitio →">Check a Website →</a>
@@ -157,11 +166,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

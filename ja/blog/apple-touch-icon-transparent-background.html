@@ -104,7 +104,16 @@
             <p>透過背景の完璧なPNGをApple Touch Icon用にアップロードしたのに、デスクトップでは綺麗に見えるのに、iPhoneのSafariでロゴの周りに白い四角が表示されてしまう。まるで白い紙にシールを貼ったみたいに。私も経験があります。正しく設定したはずなのに、なぜ？というフラストレーション、よくわかります。修正方法は思ったより簡単で、アイコンをデザインし直す必要はありません。</p><h2>クイックフィックス：正しいHTMLタグを追加する</h2><p><strong>apple touch icon transparent background</strong>が白い四角で表示される最も一般的な原因は、iOS Safariがデフォルトのアイコンにフォールバックしていることです。おそらく<code>rel='apple-touch-icon'</code>タグが不足しているか、間違ったサイズを使用しています。必要なHTMLはこれだけです：</p><pre><code>&lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon-180x180.png'&gt;</code></pre><p>たった1行です。<code>sizes='180x180'</code>属性がiOSにこの特定のファイルを使用するよう指示します。これがないと、Safariがアイコンを無視して白いプレースホルダーを表示する可能性があります。</p><h3>なぜ180x180なのか？</h3><p>Appleは最新のiPhone（iPhone 6s以降）に180x180ピクセルを推奨しています。古いデバイスでも問題なくフォールバックします。複数のサイズを生成する場合は、<a href="/ja/blog/apple-touch-icon-sizes.html">Apple Touch Icon Sizes Guide</a>をご覧ください。しかし、正直なところ180x180でほぼすべてをカバーできます。</p><h2>根本原因：なぜ透過が壊れるのか</h2><p>正しいHTMLを設定しても、白い背景が表示されることがあります。本当の原因は次の3つです：</p><ul><li><strong>iOSのキャッシュが強力すぎる。</strong> iPhoneのSafariはアイコンをSQLiteデータベースに保存します。以前に白い背景のバージョンをアップロードした場合、iOSはそれを記憶しています。Safariのキャッシュをクリアするか、ファイル名を変更する必要があります。</li><li><strong>PNGが本当に透過していない。</strong> 一部の画像エディタは、透過領域を不透明度0の白いピクセルとして保存します。iOSはそれを白としてレンダリングします。Mzu favicondlのようなツールを使用して、PNGのアルファチャンネルを確認してください。</li><li><strong>JPGやPNG以外の形式を使用している。</strong> iOSはApple Touch IconにPNGのみをサポートしています。JPGは常に不透明な背景を持ちます。</li></ul><h3>PNGの透過性を確認する方法</h3><p>ブラウザでアイコンを開いてください。チェッカーボードパターンが表示されれば、透過性は問題ありません。白やグレーのベタ塗り背景が表示される場合、PNGに問題があります。デザインツールから「透明度」にチェックを入れて再エクスポートしてください。</p><h2>予防のヒント：白い四角を永久に防ぐ</h2><p>一度修正したら、再発させたくないですよね。私が実践している方法をご紹介します：</p><h3>Apple Touch IconにSVGを使う（はい、動作します）</h3><p>iOS 14以降はApple Touch IconにSVGをサポートしています。SVGは透過性をネイティブに処理するため、白い四角やアルファチャンネルの問題は発生しません。タグは次の通りです：</p><pre><code>&lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.svg' type='image/svg+xml'&gt;</code></pre><p>私は6ヶ月前に自分のサイトでSVGに切り替えましたが、問題はゼロです。唯一の注意点は、古いiOSバージョン（iOS 13以下）はSVGを無視することです。PNGのフォールバックを用意しておきましょう。</p><h3>キャッシュバスティング：ファイル名を変更する</h3><p>アイコンを更新するたびに、ファイル名を変更してください。<code>apple-touch-icon.png</code>の代わりに<code>apple-touch-icon-v2.png</code>を使用します。これにより、iOSはキャッシュされた白い背景のバージョンではなく、新しいファイルをダウンロードするようになります。</p><h3>実機でテストする</h3><p>シミュレーターを信用しないでください。サイトをiPhoneのホーム画面に追加して、アイコンを確認してください。白い四角が表示されれば、すぐにわかります。完全なチェックリストについては、<a href="/ja/blog/apple-touch-icon-guide.html">Apple Touch Icon Complete Setup Guide</a>をご覧ください。</p><h2>'precomposed'属性はどうする？</h2><p>古いチュートリアルでは<code>rel='apple-touch-icon-precomposed'</code>を推奨しているものがあります。これはiOS 6以前のもので、アイコンに光沢効果を追加するためのものでした。現代のiOSはこれを無視します。使用しないでください。単なる無駄です。白い四角の問題は、ほとんどの場合、タグの欠落、古いアイコンのキャッシュ、または透過性のないPNGが原因です。これら3つを修正すれば、アイコンはすべてのiPhoneでネイティブに見えるようになります。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Apple Touch Icon をすぐに修正</h3>
             <p>Mzu favicondl を使って、透明背景の完璧な Apple Touch Icon を生成。白い四角も手間もありません。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

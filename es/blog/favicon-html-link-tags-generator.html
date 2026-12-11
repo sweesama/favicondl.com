@@ -108,7 +108,16 @@
 &lt;meta name='theme-color' content='#ffffff'&gt;</code></pre><p>Pegas esto directamente en el <code>&lt;head&gt;</code> de tu documento HTML. Cero edición manual. Las rutas cuadran a la perfección con los archivos que vienen dentro del ZIP descargado.</p><h2>Características clave de un generador pro</h2><p>No todos los generadores nacen iguales. Las herramientas básicas solo redimensionan un PNG y listo. Una herramienta profesional como Mzu favicondl te da control granular sobre el output.</p><h3>Soporte para Maskable Icons</h3><p>Android usa maskable icons para que todas las apps cuadren visualmente en la home screen. Si tu generador no soporta safe-zone padding, tu logo será recortado en forma de círculo. Mzu favicondl gestiona esto automáticamente, asegurando que tu icono sobrevive al clipping del SO.</p><h3>Generación automática del Manifest</h3><p>Las PWAs modernas exigen un web app manifest. El generador te construye el archivo <code>site.webmanifest</code>, enlazando todos los PNGs generados y definiendo las propiedades de display correctas. Nunca más tendrás que escribir arrays de JSON para iconos a mano.</p><h3>Empaquetado de ICO legacy</h3><p>Incluso en 2026, Windows y los navegadores antiguos siguen esperando un archivo ICO. El generador empaqueta un ICO multi-resolución (16x16, 32x32 y 48x48) dentro del bundle. Esto evita esos molestos errores 404 en los logs de tu servidor.</p><h2>Pro tips para un markup de favicon perfecto</h2><p>Usar el generador es fácil, pero unos cuantos pro tips harán que tu implementación sea a prueba de balas.</p><ul><li><strong>Usa siempre SVG como fuente:</strong> Si rasterizas un logo vectorial a un PNG de 512x512 antes de subirlo, pierdes calidad. Sube el SVG puro para que el generador escale matemáticamente los paths para cada tamaño requerido.</li><li><strong>Verifica tus rutas:</strong> El HTML generado asume que pondrás los assets en tu directorio raíz. Si usas una carpeta de assets estáticos como <code>/assets/img/</code>, haz un find-and-replace rápido en el HTML generado antes de pegarlo.</li><li><strong>Prueba el SVG en dark mode:</strong> No confíes a ciegas en el output. Abre el SVG generado en un editor de texto para verificar que el bloque <code>@media (prefers-color-scheme: dark)</code> está presente y que el contraste es legible.</li></ul><h3>Ejemplo real: Cabify</h3><p>Mira el código fuente de la home de Cabify. No usan un simple PNG. Sirven un favicon en SVG súper optimizado que cambia de color según el tema de tu SO. Además, declaran múltiples tamaños de Apple Touch Icon en su header para asegurar iconos nítidos en la home screen de cualquier dispositivo iOS. Un generador replica esta misma estrategia de nivel enterprise para tus proyectos sin que tengas que invertir horas de ingeniería.</p><h2>Deja de escribir los head tags a mano</h2><p>Escribir el markup de favicons a mano es una reliquia del pasado. Es propenso a errores, tedioso y inevitablemente termina en iconos que faltan en dispositivos oscuros. Usando un favicon HTML link tags generator, le delegas toda la matriz de tamaños y formatos a una máquina que de verdad disfruta haciendo ese trabajo. Sube tu archivo fuente, copia el output y vuelve a programar funcionalidades reales.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera Tus Etiquetas Favicon Ahora</h3>
             <p>Deja de perder tiempo calculando tamaños. Sube tu imagen y obtén las etiquetas link HTML perfectas en segundos.</p>
             <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
@@ -118,11 +127,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

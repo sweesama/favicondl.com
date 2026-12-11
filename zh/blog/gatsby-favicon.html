@@ -123,7 +123,16 @@
 )</code></pre><h2>常见坑点</h2><p>即使有了这些工具，也可能出问题。以下是生产环境中最常见的三个坑：</p><ul><li><strong>缓存陷阱：</strong> 浏览器对 Favicon 的缓存非常顽固。如果你更新了图标但没看到变化，通常需要 <a href="/zh/blog/favicon-cache-clear.html">强制清理 Favicon 缓存</a>。</li><li><strong>路径错误：</strong> 在插件配置中，<code>icon</code> 路径是相对于项目根目录的，而不是 <code>src</code> 文件夹。</li><li><strong>透明度问题：</strong> 如果你的源图标背景色与浏览器的深色模式冲突，图标可能会“消失”。务必在亮色和暗色主题下都测试一下。</li></ul><p>归根结底，Favicon 是你网站在标签页上的“脸面”。花十分钟配置好 <code>gatsby-plugin-manifest</code>，能让你的网站从“业余项目”瞬间提升到“专业品牌”的档次。如果你需要快速生成高分辨率源图，<strong>Mzu favicondl</strong> 可以帮你轻松搞定。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成你的 Gatsby Favicon</h3>
             <p>需要为 Gatsby 插件准备 512x512 的高分辨率 PNG？使用 Mzu favicondl 秒级搞定。</p>
             <a href="/zh/" class="cta-btn">开始生成 →</a>
@@ -133,11 +142,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

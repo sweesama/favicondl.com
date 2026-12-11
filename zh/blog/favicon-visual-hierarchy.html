@@ -116,7 +116,16 @@
 &lt;/svg&gt;</code></pre><p>注意通知圆圈上的<code>stroke='#ffffff'</code>。这2像素的白色边框创造了负空间，在主Logo和次要角标之间强制进行了物理隔离。这防止了两个形状互相渗透，确保角标能在视觉层级中跳脱出来。</p><h3>4. 内边距的作用</h3><p>内边距是决定比例的无形力量。许多开发者的错误在于把Logo一直推到16x16网格的边缘。这会让图标显得拥挤，在视觉上令人压抑。反之，内边距太大又会让你的主体形状缩成一个小点。最佳的平衡点是：在主体形状周围留下精确的1到2像素的透明内边距。</p><h2>下次开发时的最佳实践</h2><p>建立强大的视觉层级不需要设计学位。它需要的是克制和简化的意愿。</p><ul><li><strong>眯眼测试：</strong>把画布缩小到16x16，然后对着显示器眯起眼睛。如果你不能立刻认出核心形状，继续简化它。</li><li><strong>干掉文字：</strong>字母是极其复杂的形状。除非你的Logo就是单个粗体字母（比如维基百科的'W'），否则删掉Favicon里所有的文字。</li><li><strong>利用负空间：</strong>正如上面SVG代码展示的，使用粗边框在重叠元素之间雕刻出空间。</li><li><strong>在真实环境中测试：</strong>不要在巨大的白色画板上审查你的图标。把它放到深色模式的浏览器标签页里，挨着其他五个图标一起看。</li></ul><p>如果你需要根据用户操作通过代码动态控制这些状态，可以看看我们的<a href="/zh/blog/dynamic-favicon-javascript.html">动态Favicon JavaScript指南</a>，了解如何实时渲染角标。</p><h2>最后的打磨</h2><p>网站图标往往是用户对你Web应用的第一印象。一个模糊、过于复杂的图标透着一股业余的气息。而一个清晰、结构良好、焦点明确的图标则告诉用户：你非常在乎细节。</p><p>别再瞎猜你的图标在浏览器里会是什么样了。剔除噪音，专注于单一的主导形状，并使用Mzu favicondl这样的工具为你需要的每个平台生成精确优化的尺寸。你的用户的眼睛会感谢你的。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立刻优化你的Favicon层级</h3>
             <p>生成清晰、高对比度的Favicon，让你的网站在任何浏览器标签页中脱颖而出。</p>
             <a href="/zh/" class="cta-btn">生成完美图标 →</a>
@@ -126,11 +135,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

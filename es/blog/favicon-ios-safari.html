@@ -111,7 +111,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><h3>4. Configura el Web Manifest</h3><p>Históricamente, Apple ha ignorado el web manifest, pero en 2026, iOS Safari lo respeta para las Aplicaciones Web Progresivas (PWA). Si un usuario añade tu sitio a su pantalla de inicio, Safari comprobará el manifest en busca de definiciones de iconos. Puedes leer nuestra <a href="/es/blog/web-app-manifest-favicon.html">guía completa de favicon para web app manifest</a> para profundizar, pero como mínimo, incluye un icono de 192x192 y 512x512 en tu archivo <code>site.webmanifest</code>.</p><h2>Errores comunes en iOS Safari</h2><p>Incluso con el código correcto, las cosas pueden salir mal. Aquí están los errores más comunes que veo cometer a los desarrolladores:</p><h3>Usar la etiqueta Precomposed</h3><p>Hace años, los desarrolladores usaban <code>apple-touch-icon-precomposed</code> para evitar que iOS añadiera un brillo a sus iconos. Apple eliminó ese efecto de brillo allá por iOS 7. Si todavía tienes la etiqueta precomposed en tu HTML, bórrala. Es peso muerto y obliga a Safari a procesar etiquetas redundantes.</p><h3>Ignorar las zonas seguras</h3><p>Al diseñar tu PNG de 180x180, no empujes tu logotipo hasta los bordes. iOS aplica una máscara de rectángulo redondeado a tu icono en la cuadrícula de Favoritos. Si tu logotipo toca el borde del lienzo, las esquinas se cortarán. Mantén tu arte principal centrado dentro de una zona segura de unos 120x120 píxeles.</p><h3>Caché agresiva</h3><p>Safari almacena los iconos en caché de forma muy agresiva. Si actualizas tu <code>apple-touch-icon.png</code>, es posible que no veas el cambio en tu iPhone durante días. Para forzar una actualización durante el desarrollo, añade una cadena de consulta a la URL de tu recurso (por ejemplo, <code>href='/apple-touch-icon.png?v=2'</code>) o borra completamente los datos de sitios web de Safari.</p><h2>El camino más rápido</h2><p>Redimensionar imágenes manualmente, eliminar la transparencia y escribir el JSON para un web manifest es tedioso. Tienes cosas mejores que construir. Te recomiendo pasar tu logotipo de alta resolución por Mzu favicondl. Maneja automáticamente el requisito de fondo opaco para iOS, genera el tamaño exacto de 180x180 y emite la pila HTML limpia que necesitas.</p><p>Configura tus iconos correctamente y tu aplicación web se sentirá instantáneamente como un ciudadano de primera clase en cada iPhone.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Genera favicons perfectos para iOS Safari al instante</h3>
             <p>Deja de pelear con fondos opacos y redimensionamiento manual. Deja que Mzu favicondl genere el Apple Touch Icon de 180x180 exacto y el código HTML que necesitas para iOS Safari.</p>
             <a href="/es/" class="cta-btn">Optimizar para iOS Safari →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
                 <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
                 <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
-            </div>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

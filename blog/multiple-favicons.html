@@ -202,7 +202,16 @@ export const metadata = {
 };</code></pre><p>Next.js 会自动为 <code>/dashboard</code> 下的任何路由注入这些特定的标签，从而覆盖根布局中定义的全局图标。这是在 React 应用中处理多页面 Favicon 最干净的方法。</p><h2>需要避免的常见陷阱</h2><ul><li><strong>激进的浏览器缓存：</strong> 你部署了新的页面专属图标，但 Chrome 顽固地显示旧的全局 Logo。浏览器对 Favicon 的缓存非常激进。为了在开发期间解决这个问题，请在图标路径后附加一个查询字符串（例如 <code>href='/icons/dashboard/icon.svg?v=2'</code>）。如果仍然卡住，请阅读我们关于如何强制<a href="/blog/favicon-cache-clear.html">清除 Favicon 缓存</a>的指南。</li><li><strong>Web App Manifest 冲突：</strong> 你的 <code>site.webmanifest</code> 文件定义了用户将网站安装为 PWA 时使用的图标。与 HTML 标签不同，Manifest 通常是全局的。如果用户安装了你的控制台，Android 可能仍然使用根 Manifest 中定义的营销图标。建议根据路由提供动态 Manifest，或者为应用部分使用独立的 <code>&lt;link rel='manifest' href='/dashboard.webmanifest'&gt;</code> 标签。</li><li><strong>用 JavaScript 把问题复杂化：</strong> 我经常看到开发者编写复杂的 React <code>useEffect</code> 钩子来操作 DOM 并在路由更改时切换图标。除非你在构建实时的通知角标，否则不要这样做。对于基于静态路由的图标，请依赖框架的原生元数据 API 或服务端渲染的 HTML。它更快、更可靠，并且不会在页面加载时引起视觉闪烁。</li></ul><p>为每个页面设置不同的图标只需要大约十分钟的配置时间，但它能在应用的整个生命周期内为用户节省数小时在标签页中寻找的时间。使用 Mzu favicondl 生成特定的图标集，整理好文件夹，剩下的就交给 HTML 吧。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Multiple Icon Sets in Seconds" data-zh="秒级生成多套专属图标" data-ja="複数のアイコンセットを数秒で生成" data-ko="몇 초 만에 여러 아이콘 세트 생성하기" data-es="Genera múltiples conjuntos de iconos en segundos">Generate Multiple Icon Sets in Seconds</h3>
             <p data-en="Stop resizing images manually. Use Mzu favicondl to generate perfect SVG, PNG, and Apple Touch Icons for every route of your app." data-zh="别再手动调整图片尺寸了。使用 Mzu favicondl 为你应用的每个路由生成完美的 SVG、PNG 和 Apple Touch 图标。" data-ja="手動での画像リサイズはもう不要です。Mzu favicondlを使って、アプリの各ルートに最適なSVG、PNG、Apple Touch Iconを生成しましょう。" data-ko="수동으로 이미지 크기를 조절하지 마세요. Mzu favicondl을 사용하여 앱의 모든 라우트에 완벽한 SVG, PNG 및 Apple Touch 아이콘을 생성하세요." data-es="Deja de redimensionar imágenes manualmente. Usa Mzu favicondl para generar iconos SVG, PNG y Apple Touch perfectos para cada ruta de tu app.">Stop resizing images manually. Use Mzu favicondl to generate perfect SVG, PNG, and Apple Touch Icons for every route of your app.</p>
             <a href="/" class="cta-btn" data-en="Create Your Icons Free →" data-zh="免费创建你的图标 →" data-ja="無料でアイコンを作成 →" data-ko="무료로 아이콘 만들기 →" data-es="Crea tus iconos gratis →">Create Your Icons Free →</a>
@@ -212,11 +221,15 @@ export const metadata = {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

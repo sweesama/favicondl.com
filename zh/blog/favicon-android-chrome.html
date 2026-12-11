@@ -120,7 +120,16 @@
 }</code></pre><p>如果你想深入了解为什么“可遮罩图标”是救星，可以查看我们的 <a href="/zh/blog/maskable-icon.html">可遮罩图标大师指南</a>。</p><h3>3. Theme Color 元标签</h3><p>这是 Android Chrome 的“秘密武器”。你见过浏览器地址栏颜色随网站改变吗？那就是 <code>theme-color</code> 的功劳。它让浏览器看起来像是应用的一部分，极大地提升了用户体验的质感。</p><h2>实施步骤</h2><ol><li><strong>准备素材：</strong> 创建 192x192 和 512x512（用于启动页）的 PNG。</li><li><strong>引用 Manifest：</strong> 在 HTML <code>&lt;head&gt;</code> 中添加 <code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code>。</li><li><strong>添加移动端专用标签：</strong> 即使有 manifest，Chrome 也喜欢直接的 link 标签：<code>&lt;link rel='icon' type='image/png' sizes='192x192' href='/android-icon-192x192.png'&gt;</code>。</li><li><strong>设置主题色：</strong> 添加 <code>&lt;meta name='theme-color' content='#你的颜色'&gt;</code>。</li></ol><h2>常见陷阱</h2><p>最大的问题是 Chrome 的缓存。它对图标的缓存非常顽固。如果你更新了图标但手机上没变化，通常是因为内部 SQLite 数据库没更新。建议在链接后加上版本号（如 <code>?v=2</code>）。如果图标完全不显示，请参考我们的 <a href="/zh/blog/favicon-not-showing-chrome.html">Chrome 图标不显示排查指南</a>。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成您的 Android 图标</h3>
             <p>使用 Mzu favicondl，几秒钟内即可为 Android Chrome 创建完美的 192x192 PNG 和 manifest 文件。</p>
             <a href="/zh/" class="cta-btn">开始生成 →</a>
@@ -130,11 +139,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

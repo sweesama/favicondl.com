@@ -106,7 +106,16 @@
 &lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>감사 중 <code>rel='shortcut icon'</code>을 발견하면 즉시 삭제하세요. 이는 Internet Explorer 5 시절의 유물이며 최신 HTML 사양에 위배됩니다.</p><h3>2. 다크 모드 대비 테스트</h3><p>GitHub의 브라우저 탭을 살펴보세요. OS를 다크 모드로 전환하면 검은색 Octocat 로고가 흰색으로 반전됩니다. 어두운 로고를 사용하면서 SVG 미디어 쿼리를 사용하지 않는다면, 절반의 사용자에게는 아이콘이 완전히 보이지 않게 됩니다.</p><p>감사에는 반드시 시스템 테마 전환이 포함되어야 합니다. 어두운 회색 Chrome 탭에서 로고가 사라진다면 SVG 파일에 <code>@media (prefers-color-scheme: dark)</code> 블록을 업데이트해야 합니다. 고대비 아이콘은 사용성을 위한 필수 조건입니다.</p><h3>3. iOS 홈 화면 검증</h3><p>Apple은 아이콘에 관해서는 악명이 높을 정도로 고집이 셉니다. 아름답고 확장 가능한 SVG를 무시하고 오직 <code>apple-touch-icon</code> 선언만 찾습니다.</p><p>iOS 감사 기준:</p><ul><li>이미지가 정확히 180x180 픽셀입니까?</li><li>배경이 단색입니까? (iOS는 투명한 픽셀을 검은색으로 변환하여 디자인을 망치는 경우가 많습니다).</li><li>파일이 루트 디렉토리에서 폴백으로 제공되고 있습니까?</li></ul><h3>4. Google Search Console (SEO) 감사</h3><p>Google은 모바일 및 데스크톱 검색 결과 옆에 파비콘을 표시합니다. 아이콘이 누락되거나 품질이 낮으면 자연 클릭률(CTR)에 심각한 악영향을 미칩니다.</p><p>감사 단계: 서버 로그에서 <code>Googlebot-Image</code>의 요청을 확인하세요. Googlebot이 아이콘 경로를 가져올 때 404 또는 리디렉션 루프가 발생하면 검색 결과에 일반적인 지구본 아이콘이 표시됩니다. 크롤러가 아이콘에 접근할 수 있고 크기가 적절한지(48px의 배수) 확인하세요.</p><h2>Mzu favicondl로 감사 자동화하기</h2><p>6개의 다른 브라우저와 기기에서 이 작업을 수동으로 수행하는 것은 매우 번거롭습니다. 저는 이 체크리스트의 고된 작업을 자동화하기 위해 Mzu favicondl을 사용합니다.</p><p>HTML을 파싱하고 매니페스트 파일을 확인하는 맞춤형 스크립트를 작성하는 대신, 도구에 URL을 입력하기만 하면 됩니다. 사이트의 모든 아이콘 선언을 즉시 추출하고 2026년 최신 브라우저 표준에 맞춰 검증합니다.</p><p>SVG에 적절한 <code>viewBox</code>가 없거나, ICO 파일이 비대하거나, Apple Touch Icon에 투명도가 있는 경우 Mzu favicondl이 즉시 경고를 표시합니다. 단순히 무엇이 잘못되었는지 알려주는 것에 그치지 않고, 감사를 통과하는 데 필요한 정확히 수정된 파일을 생성하고 다운로드할 수 있게 해줍니다.</p><h2>감사 통과를 위한 프로 팁</h2><p>코드가 완벽하더라도 브라우저의 강력한 캐싱 때문에 시각적 감사에 실패할 수 있습니다. 브라우저는 파비콘을 생명줄처럼 꽉 쥐고 놓지 않습니다.</p><p>파일을 업데이트했는데도 여전히 이전 로고가 보인다면 강제로 새로고침을 해야 합니다. 링크 태그에 <code>?v=2</code>와 같은 쿼리 문자열 매개변수를 사용하세요. 이 골치 아픈 문제에 대해 더 자세히 알고 싶다면 <a href="/ko/blog/favicon-cache-busting.html">파비콘 캐시 무효화 모범 사례</a> 가이드를 확인하세요.</p><p>마지막으로 PWA(Progressive Web App) 매니페스트를 잊지 마세요. 감사에서 <code>site.webmanifest</code>가 누락된 것으로 나타나면 Android Chrome은 마스커블 아이콘을 표시하는 방법을 알 수 없습니다. 정확한 매니페스트 크기를 설정하려면 <a href="/ko/blog/favicon-best-size-2026.html">2026년 최적의 파비콘 크기</a> 스택에 대한 글을 읽어보세요.</p><p>파비콘을 다른 중요한 UI 요소와 똑같이 취급하세요. 이 체크리스트를 통해 사이트를 감사하고, 경고를 수정하여 브라우저 탭에서 여러분의 자리를 당당히 차지하세요.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>파비콘 감사 즉시 통과하기</h3>
             <p>Mzu favicondl에 URL을 입력하여 누락된 파일과 대비 문제를 감지하고, 단 몇 초 만에 완벽한 2026년 표준 아이콘 세트를 생성하세요.</p>
             <a href="/ko/" class="cta-btn">무료로 사이트 감사하기 →</a>
@@ -116,11 +125,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

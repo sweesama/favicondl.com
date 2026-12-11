@@ -107,7 +107,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><p>古代の<code>rel='shortcut icon'</code>属性を使用していないことに注意してください。これはInternet Explorer 5の遺物であり、最新のブラウザでは完全に無視されます。標準の<code>icon</code>を使用してください。</p><h2>避けるべき一般的な落とし穴</h2><h3>キャッシュの悪夢</h3><p>新しいファイルをアップロードしてページを更新したのに、古いアイコンがまだ表示されている。慌てないでください。ブラウザは帯域幅を節約するためにFaviconを積極的にキャッシュします。<a href="/ja/blog/favicon-cache-clear.html">Faviconキャッシュの強制クリア</a>に関する完全なガイドを読むことができますが、開発中の最も簡単な修正方法は、<code>href='/favicon.svg?v=2'</code>のようにHTMLリンクにクエリ文字列を追加することです。</p><h3>フルロゴの使用</h3><p>これはジュニア開発者のポートフォリオで頻繁に見かけます。彼らは自分の姓名全体を16x16ピクセルの正方形に詰め込もうとします。バーコードのように見えます。グラフィックの簡素化についてさらにアドバイスが必要な場合は、<a href="/ja/blog/make-favicon-from-image.html">画像からFaviconを作成する</a>ガイドをご覧ください。</p><p>ブラウザタブの存在感を後回しにするのはやめましょう。鮮明で適切にパディングされたアイコンは、ユーザーとの即座の信頼を築きます。ロゴを用意し、テキストを取り除き、ジェネレーターにかけてください。5分もかかりません。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Faviconを作成する準備はできましたか？</h3>
             <p>ロゴをアップロードして、Mzu favicondlに完璧な最新アイコンスタックを数秒で生成させましょう。</p>
             <a href="/ja/" class="cta-btn">無料でFaviconを作成 →</a>
@@ -117,11 +126,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

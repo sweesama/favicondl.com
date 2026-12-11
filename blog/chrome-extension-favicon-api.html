@@ -245,7 +245,16 @@
   img.src = 'default-icon.png'; // o un data URI
 };</code></pre><p>También puedes utilizar un icono genérico de globo como alternativa.</p><h2>Problemas habituales</h2><ul><li><strong>Errores de permisos:</strong> Si olvidas el permiso <code>favicon</code>, la imagen no se cargará. Comprueba siempre el manifest.</li><li><strong>Codificación de URL:</strong> Usa siempre <code>encodeURIComponent</code> en el parámetro <code>pageUrl</code> para evitar URLs rotas.</li><li><strong>Límites de tamaño:</strong> El parámetro <code>size</code> acepta valores de hasta 64. Los tamaños mayores pueden ignorarse o reducirse.</li><li><strong>Restricciones de origen cruzado:</strong> La API de favicon funciona con cualquier URL, pero si muestras iconos en un content script, asegúrate de que la CSP de la página permita las imágenes de la extensión.</li><li><strong>Manifest V2:</strong> El permiso <code>favicon</code> no está disponible en Manifest V2. Si todavía usas V2, considera migrar.</li></ul><p>Para obtener más detalles sobre los formatos de favicon y las mejores prácticas, consulta nuestra guía sobre <a href="/blog/favicon-best-practices.html">mejores prácticas de favicon</a>.</p><h2>Conclusión</h2><p>La API de favicon para extensiones de Chrome es una forma sencilla de añadir contexto visual a la interfaz de tu extensión. Siguiendo estos pasos, puedes obtener y mostrar iconos de sitios sin dependencias externas. Recuerda que debes probarla con distintas URLs y gestionar los errores de forma adecuada. Si necesitas generar o convertir favicons para tus propios proyectos, prueba <a href="/">Mzu favicondl</a> para obtener resultados rápidos y fiables.</p><h2>Comprueba los requisitos documentados</h2><p>El estándar HTML define <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> como la relación de enlace para un icono que representa la página actual.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Need favicons for your extension?" data-zh="需要为你的扩展获取 favicon 吗？" data-ja="拡張機能用のfaviconが必要ですか？" data-ko="확장 프로그램에 필요한 파비콘을 찾고 계신가요?" data-es="¿Necesitas favicons para tu extensión?">Need favicons for your extension?</h3>
             <p data-en="Generate and convert favicons in all sizes with Mzu favicondl. Free and fast." data-zh="使用 Mzu favicondl 免费快速生成和转换各种尺寸的 favicon。" data-ja="Mzu favicondlで様々なサイズのfaviconを無料で迅速に生成・変換できます。" data-ko="Mzu favicondl로 모든 크기의 파비콘을 무료로 빠르게 생성하고 변환하세요." data-es="Genera y convierte favicons en todos los tamaños con Mzu favicondl. Gratis y rápido.">Generate and convert favicons in all sizes with Mzu favicondl. Free and fast.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -255,11 +264,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

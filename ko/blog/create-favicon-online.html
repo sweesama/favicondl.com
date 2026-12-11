@@ -107,7 +107,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><p>오래된 <code>rel='shortcut icon'</code> 속성을 사용하지 않는다는 점에 유의하세요. 이것은 Internet Explorer 5의 유물이며 최신 브라우저에서는 완전히 무시됩니다. 표준 <code>icon</code>을 고수하세요.</p><h2>피해야 할 일반적인 함정</h2><h3>캐싱의 악몽</h3><p>새 파일을 업로드하고 페이지를 새로 고쳤는데도 이전 아이콘이 여전히 표시됩니다. 당황하지 마세요. 브라우저는 대역폭을 절약하기 위해 파비콘을 공격적으로 캐시합니다. <a href="/ko/blog/favicon-cache-clear.html">파비콘 캐시 강제 지우기</a>에 대한 전체 가이드를 읽을 수 있지만, 개발 중 가장 빠른 해결책은 <code>href='/favicon.svg?v=2'</code>처럼 HTML 링크에 쿼리 문자열을 추가하는 것입니다.</p><h3>전체 로고 사용</h3><p>주니어 개발자 포트폴리오에서 이 문제를 끊임없이 봅니다. 그들은 16x16 픽셀 정사각형에 자신의 전체 이름과 성을 쑤셔 넣으려고 합니다. 바코드처럼 보입니다. 그래픽 단순화에 대한 더 많은 조언이 필요하다면 <a href="/ko/blog/make-favicon-from-image.html">이미지로 파비콘 만들기</a> 가이드를 확인하세요.</p><p>브라우저 탭의 존재감을 나중에 생각할 문제로 취급하지 마세요. 선명하고 패딩이 잘 된 아이콘은 사용자와의 즉각적인 신뢰를 구축합니다. 로고를 가져와 텍스트를 제거하고 생성기를 통해 실행하세요. 5분도 채 걸리지 않습니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>파비콘을 만들 준비가 되셨나요?</h3>
             <p>로고를 업로드하고 Mzu favicondl이 몇 초 만에 완벽한 최신 아이콘 스택을 생성하도록 하세요.</p>
             <a href="/ko/" class="cta-btn">무료 파비콘 만들기 →</a>
@@ -117,11 +126,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

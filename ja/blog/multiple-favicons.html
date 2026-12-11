@@ -122,7 +122,16 @@ export const metadata = {
 };</code></pre><p>Next.jsは、<code>/dashboard</code>配下の任意のルートに対してこれらの特定のタグを自動的に注入し、ルートレイアウトで定義されたグローバルアイコンを上書きします。これは、Reactアプリケーションでページごとに複数のFaviconを処理する最もクリーンな方法です。</p><h2>避けるべきよくある落とし穴</h2><ul><li><strong>強力なブラウザキャッシュ:</strong> ページ固有の新しいアイコンをデプロイしたのに、Chromeが頑なに古いグローバルロゴを表示することがあります。ブラウザはFaviconを強力にキャッシュします。開発中にこれを修正するには、アイコンのパスにクエリ文字列を追加します（例：<code>href='/icons/dashboard/icon.svg?v=2'</code>）。それでも解決しない場合は、<a href="/ja/blog/favicon-cache-clear.html">Faviconキャッシュをクリア</a>する方法のガイドをお読みください。</li><li><strong>Web App Manifestの競合:</strong> <code>site.webmanifest</code>ファイルは、ユーザーがサイトをPWAとしてインストールする際に使用されるアイコンを定義します。HTMLタグとは異なり、マニフェストは通常グローバルです。ユーザーがダッシュボードをインストールした場合、Androidはルートマニフェストで定義されたマーケティングアイコンを使い続ける可能性があります。ルートに基づいて動的なマニフェストを配信するか、アプリセクション用に別の<code>&lt;link rel='manifest' href='/dashboard.webmanifest'&gt;</code>タグを使用してください。</li><li><strong>JavaScriptでの複雑化:</strong> ルートの変更時にDOMを操作してアイコンを入れ替えるために、複雑なReactの<code>useEffect</code>フックを書いている開発者を見かけます。リアルタイムの通知バッジを構築しているのでない限り、これはやめましょう。静的なルートベースのアイコンについては、フレームワークのネイティブなメタデータAPIまたはサーバーサイドレンダリングされたHTMLに依存してください。その方が高速で信頼性が高く、ページ読み込み時の視覚的なちらつきも発生しません。</li></ul><p>ページごとに異なるアイコンを設定するのは10分程度の構成作業ですが、アプリのライフサイクル全体で、ユーザーがタブを探すイライラを何時間も節約できます。Mzu favicondlで特定のアイコンセットを生成し、フォルダを整理して、あとはHTMLに任せましょう。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>複数のアイコンセットを数秒で生成</h3>
             <p>手動での画像リサイズはもう不要です。Mzu favicondlを使って、アプリの各ルートに最適なSVG、PNG、Apple Touch Iconを生成しましょう。</p>
             <a href="/ja/" class="cta-btn">無料でアイコンを作成 →</a>
@@ -132,11 +141,15 @@ export const metadata = {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

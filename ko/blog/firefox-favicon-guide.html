@@ -113,7 +113,16 @@
 &lt;/svg&gt;</code></pre><p>이것이 Firefox가 진정으로 빛나는 부분입니다. Gecko 엔진은 이 내장된 CSS를 완벽하게 실행하여 아이콘이 사용자의 운영 체제 테마에 즉시 적응하도록 보장합니다.</p><h2>Firefox 파비콘 모범 사례</h2><ul><li><strong>XML 검증:</strong> SVG에 올바른 네임스페이스 속성이 있고 닫히지 않은 태그가 없는지 확인하세요.</li><li><strong>단색 배경 제거:</strong> 컨테이너 탭 때문에 로고 주변의 단색 흰색 사각형은 아마추어처럼 보입니다. 로고가 깔끔하게 떠 있도록 <a href="/ko/blog/favicon-transparent-background.html">투명한 배경의 파비콘을 생성</a>해야 합니다.</li><li><strong>2KB 이하 유지:</strong> Firefox는 탭을 렌더링하기 전에 이 XML을 파싱해야 합니다. CPU 사이클 낭비를 피하기 위해 벡터 경로를 단순화하세요.</li><li><strong>항상 ICO 제공:</strong> SVG가 완벽하더라도 엣지 케이스를 위해 다중 크기 ICO 폴백을 제공하세요.</li></ul><p>벡터 파일이 Mozilla의 엄격한 파서를 통과하도록 만드는 데 어려움을 겪고 있다면 Mzu favicondl을 사용할 수 있습니다. 저희 도구는 필요한 ICO 폴백을 생성하는 동시에 파일이 Firefox의 요구 사항을 충족하도록 자동으로 정리(Sanitize)합니다.</p><p>Firefox를 위한 구축에는 방대한 HTML 태그 블록이 필요하지 않습니다. 정확성만 있으면 됩니다. Mozilla의 브라우저에 깔끔하고 유효한 <a href="/ko/blog/svg-favicon.html">SVG 파비콘</a>과 확실한 폴백을 제공하면 브라우저 탭이 완벽하게 선명해 보일 것입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>지금 파이어폭스 파비콘을 수정하세요</h3>
             <p>Mozilla의 엄격한 파서를 통과하는 완벽한 형식의 SVG 및 ICO 폴백을 몇 초 만에 생성하세요.</p>
             <a href="/ko/" class="cta-btn">파이어폭스 아이콘 생성 →</a>
@@ -123,11 +132,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

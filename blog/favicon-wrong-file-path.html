@@ -132,7 +132,16 @@
 &lt;link rel='icon' href='/assets/favicon.ico'&gt;</code></pre><p>开头那个斜杠 (<code>/</code>) 会强制浏览器去请求 <code>https://yoursite.com/assets/favicon.ico</code>，不管用户是在首页闲逛，还是在你博客目录第三层里翻旧文，这个路径都能精准命中。（别小看这个斜杠，2026 年了，还有无数开发者在这上面白白烧掉几百个小时的排查时间。）</p><h2>路径解析为什么会挂掉</h2><p>路径解析不是什么黑魔法，它就是纯粹的字符串匹配。当浏览器在 <code>/blog/post-1/</code> 这个页面遇到 <code>href='images/icon.png'</code> 时，它拼出来的实际请求路径是 <code>/blog/post-1/images/icon.png</code>。如果你的 images 文件夹其实安安静静躺在根目录下，那这个请求必然 404。</p><h3>Static Build 的坑</h3><p>如果你在用 Next.js 或者 Vite 这类现代框架，打包后的产物结构跟本地开发环境可能完全不一样。框架打包时往往会把静态资源塞进 <code>/dist/</code> 或者 <code>/_next/static/</code> 目录里。如果你在代码里硬编码了一个根目录路径，以为打包后还在原地，那生产环境必挂无疑。</p><h3>Linux 服务器的大小写敏感问题</h3><p>macOS 和 Windows 文件系统默认对大小写不敏感，但 Linux 服务器是敏感的。如果你本地文件命名是 <code>Favicon.ico</code>，部署到 Ubuntu 服务器上请求的是 <code>favicon.ico</code>，直接 404 没商量。这种低级错误我们天天见，文件名全小写保平安。</p><h3>MIME Type 配置缺失</h3><p>有时候路径明明对了，服务器却不知道怎么返回这个文件。<code>.ico</code> 文件需要正确的 MIME Type。如果你的服务器把它当成 <code>text/plain</code> 扔给浏览器，浏览器是不认的。检查一下你的 Nginx 或者 Apache 配置，确保对 <code>.ico</code> 文件声明了 <code>image/x-icon</code>。</p><h2>看看大厂是怎么搞的</h2><p>扒一下 GitHub 的源码看看，人家用的就是绝对根路径。他们绝不依赖相对路径解析，因为用户随时可能从 <code>/github/docs</code> 这种深层链接切进来。直接用 <code>href='/favicon.ico'</code>，保证浏览器闭着眼都能找到文件。而且每次更新图标时，他们还会在路径后面加上 Cache-busting 的 query string，确保用户不会看到浏览器缓存的旧 Logo。</p><h2>2026 年防坑指南</h2><p>别再靠猜来定位文件了。用下面这几条规则把你的 favicon 工作流标准化：</p><ul><li><strong>坚持使用根相对路径：</strong> <code>href</code> 必须以斜杠开头。</li><li><strong>文件名全小写：</strong> 把服务器当成大小写敏感的，哪怕你的本地开发机不是。</li><li><strong>核对 Build 产物：</strong> 打包后看一眼 <code>dist</code> 目录，文件到底在不在 HTML 声明的那个路径下。</li><li><strong>测试深层链接：</strong> 别只看首页，随便点进一个深层级页面确认路径能否正常解析。</li></ul><p>如果你正在做网站迁移或重构，路径出错的概率几乎是 100%。跟着我们的 <a href="/blog/favicon-migration-checklist.html">favicon 迁移避坑清单</a> 走一遍，赶在用户发现之前把死链揪出来。想深入了解图标彻底加载不出来的原因，可以看看我们整理的 <a href="/blog/favicon-404-error.html">favicon 404 错误排查指南</a>。</p><p>路径报错这事儿虽然枯燥但避无可避。补上斜杠，检查大小写，核对打包产物。搞定这些，你标签页上那个折腾了半天的图标就能亮起来了。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Verify Your Favicon Path in Seconds" data-zh="几秒钟内验证您的 Favicon 路径" data-ja="Favicon のパスを数秒で確認" data-ko="몇 초 만에 Favicon 경로 확인" data-es="Verifica la Ruta de tu Favicon en Segundos">Verify Your Favicon Path in Seconds</h3>
             <p data-en="Stop guessing if your icon is loading. Use Mzu favicondl to check your site's favicon implementation and catch broken paths instantly." data-zh="不要再猜测图标是否加载。使用 Mzu favicondl 检查您网站的 favicon 实现，立即发现断开的路径。" data-ja="アイコンが読み込まれているか推測するのはやめましょう。Mzu favicondl を使ってサイトの favicon 実装を確認し、壊れたパスを即座に見つけましょう。" data-ko="아이콘이 로드되는지 추측하지 마세요. Mzu favicondl로 사이트의 favicon 구현을 확인하고 끊어진 경로를 즉시 찾아내세요." data-es="Deja de adivinar si tu icono carga. Usa Mzu favicondl para revisar la implementación de tu favicon y detectar rutas rotas al instante.">Stop guessing if your icon is loading. Use Mzu favicondl to check your site's favicon implementation and catch broken paths instantly.</p>
             <a href="/" class="cta-btn" data-en="Check Your Favicon →" data-zh="检查您的 Favicon →" data-ja="Favicon を確認 →" data-ko="Favicon 확인하기 →" data-es="Revisa tu Favicon →">Check Your Favicon →</a>
@@ -142,11 +151,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

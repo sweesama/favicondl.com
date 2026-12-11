@@ -111,7 +111,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><h3>4. 配置 Web Manifest</h3><p>苹果过去常常无视 web manifest，但在 2026 年，iOS Safari 已经开始尊重渐进式 Web 应用（PWA）的这一标准。如果用户将你的网站添加到主屏幕，Safari 会检查 manifest 中的图标定义。你可以阅读我们完整的 <a href="/zh/blog/web-app-manifest-favicon.html">web app manifest favicon 指南</a>深入了解，但至少，请在你的 <code>site.webmanifest</code> 文件中包含 192x192 和 512x512 的图标。</p><h2>常见的 iOS Safari 踩坑点</h2><p>即使代码写对了，也可能会出问题。以下是我看到开发者最常犯的错误：</p><h3>使用 Precomposed 标签</h3><p>多年前，开发者使用 <code>apple-touch-icon-precomposed</code> 来阻止 iOS 给他们的图标添加高光效果。苹果早在 iOS 7 就移除了那个高光效果。如果你的 HTML 中还有 precomposed 标签，删掉它。这是无用的负担，只会强迫 Safari 处理多余的标签。</p><h3>忽略安全区</h3><p>在设计 180x180 PNG 时，不要把你的 Logo 撑满边缘。iOS 会在个人收藏网格中对你的图标应用圆角矩形遮罩。如果你的 Logo 碰到了画布边缘，边角就会被切掉。将你的核心图形保持在中心大约 120x120 像素的安全区内。</p><h3>激进的缓存</h3><p>Safari 缓存图标非常激进。如果你更新了 <code>apple-touch-icon.png</code>，你可能好几天都无法在 iPhone 上看到变化。为了在开发期间强制刷新，在你的资源 URL 后面加上查询字符串（例如 <code>href='/apple-touch-icon.png?v=2'</code>），或者彻底清除你的 Safari 网站数据。</p><h2>最快的解决方案</h2><p>手动调整图片大小、移除透明度并为 web manifest 编写 JSON 是一件繁琐的事。你应该把时间花在开发核心业务上。我建议将你的高清 Logo 传到 Mzu favicondl。它会自动处理 iOS 的不透明背景要求，生成精确的 180x180 尺寸，并输出你需要的干净 HTML 代码栈。</p><p>把图标设置好，你的 Web 应用在每台 iPhone 上都会瞬间显得高级感十足。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>一键生成完美的 iOS Safari 图标</h3>
             <p>别再手动去底色和调尺寸了。让 Mzu favicondl 为你生成 iOS Safari 所需的精确 180x180 图标和 HTML 代码。</p>
             <a href="/zh/" class="cta-btn">优化 iOS Safari 图标 →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

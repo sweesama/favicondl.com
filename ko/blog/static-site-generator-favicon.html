@@ -123,7 +123,16 @@ module.exports = {
 &lt;link rel="manifest" href="/site.webmanifest" /&gt;</code></pre><p>순서가 중요합니다. 브라우저는 위에서 아래로 읽습니다. PNG 를 먼저 넣으면 SVG 가 무시될 수 있습니다. 항상 확장성과 다크 모드 기능을 갖춘 SVG 를 최우선으로 하세요.</p><h2>아이콘을 망치는 흔한 함정들</h2><p>올바른 설정을 했음에도 문제가 발생할 수 있습니다. 가장 빈번한 문제는 캐싱입니다. 정적 사이트는 정의상 정적입니다. favicon 을 변경해도 캐시를 지우지 않으면 사용자는 몇 주 동안 예전 아이콘을 보게 됩니다. 이것이 우리가 매니페스트에 버전 쿼리 스트링을 추가하거나 빌드 타임 해시를 사용하는 이유입니다.</p><p>또 다른 함정은 콘솔의 <code>404</code> 에러입니다. 브라우저가 <code>/favicon.ico</code> 를 요청하는데 <code>/favicon.svg</code> 만 있다면 로그에 노이즈가 발생합니다. 치명적이지는 않지만 전문성이 떨어집니다. 깔끔한 콘솔을 원한다면 적어도 <code>.ico</code> 폴백을 확보하세요.</p><p>마지막으로 <code>robots.txt</code> 를 확인하세요. 일부 공격적인 SEO 플러그인이 favicon 을 포함한 이미지 파일 접근을 차단하기도 합니다. Google Search Console 에 아이콘이 표시되지 않는다면, <code>robots.txt</code> 가 실수로 <code>/favicon.ico</code> 경로를 차단하고 있는지 확인하세요.</p><h2>이 접근 방식이 승리하는 이유</h2><p>자산 생성과 빌드 로직을 분리함으로써 유연성을 얻습니다. 전체 사이트를 다시 빌드하지 않고도 SVG 를 다크 모드 변형으로 교체할 수 있습니다. HTML 을 건드리지 않고도 매니페스트를 업데이트할 수 있습니다. 이것이 <strong>favicon for static site generators</strong> 를 처리하는 전문가적인 방법입니다.</p><p>사이트가 템플릿처럼 보이게 두지 마세요. 자산의 주도권을 잡으세요. 가지고 있는 로고에서 완벽한 아이콘 세트를 생성해야 한다면, 크기 조정과 포맷 변환이라는 고된 작업을 처리할 <a href="/ko/" class="btn">Mzu favicondl</a> 을 사용하세요. 그런 다음 위 단계를 따라 해당 파일을 SSG 에 연결하세요. 사용자들이 그 차이를 즉시 알아차릴 것입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>완벽한 파비콘 세트를 지금 생성하세요</h3>
             <p>크기를 추측하지 마세요. Mzu favicondl 을 사용하여 모든 정적 사이트 생성기에 최적화된 SVG, ICO 및 PNG 파일을 생성하세요.</p>
             <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
@@ -133,11 +142,15 @@ module.exports = {
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

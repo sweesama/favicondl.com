@@ -111,7 +111,16 @@
 &lt;/style&gt;</code></pre><p>现代浏览器会优先读取SVG link标签，而不是你在UI中上传的传统32x32 PNG。这保证了在高DPI显示器上能呈现锐利的矢量图标，同时保留PNG作为老旧浏览器的降级方案。如果你想掌握动态颜色切换的技巧，可以查看我们的<a href="/zh/blog/favicon-dark-mode.html">favicon深色模式支持指南</a>。</p><h2>需要避免的常见坑</h2><p>即使有了完美的 webflow favicon setup，也可能会出岔子。以下是我看到开发者最常踩的两个坑：</p><ul><li><strong>缓存陷阱：</strong>你发布了网站，但那个蓝色的W还在标签页里嘲笑你。浏览器对favicon的缓存非常激进——有时会长达几周。不要惊慌，也不要重新上传文件。在无痕窗口中打开你的网站，或者在URL后面加上查询字符串（例如 yoursite.com/?cache=1）来强制浏览器获取新图标。</li><li><strong>透明的Webclip：</strong>你的Webclip（Apple Touch Icon）绝不能有透明背景。iOS会自动用纯黑色填充任何透明区域。除非你的Logo本来就是设计放在黑色方块上的，否则这看起来会非常糟糕。256x256的Webclip文件一定要用纯色背景。</li></ul><h2>总结</h2><p>一个专业的 webflow favicon setup 能抹平普通模板和高级Web应用之间的差距。通过上传基础文件来满足Webflow的UI要求，然后在head代码中注入现代的SVG方案，你可以确保你的品牌在任何设备、浏览器和颜色主题下都显得锐利专业。花三分钟把这个设置好——你的用户的浏览器标签页会感谢你的。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>秒级生成你的Webflow Favicon全套图标</h3>
             <p>别再纠结于模糊的32x32导出了。上传你的Logo，让Mzu favicondl为你生成完美的Webclip、传统ICO以及适用于Webflow的现代SVG代码。</p>
             <a href="/zh/" class="cta-btn">创建 Webflow Favicon →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

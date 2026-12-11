@@ -104,7 +104,16 @@
             <p>休日の個人開発で、こだわり抜いたSVGアイコンをようやく完成させたとします。プロジェクトフォルダに放り込んで、ローカルの開発環境を立ち上げても……ブラウザのタブにはデフォルトのアイコンが表示されたまま。もしあなたが<strong>favicon not showing on localhost</strong>の問題に直面しているなら、それはあなただけではありません。日本の開発者コミュニティでもよく見かけるあるあるトラブルです。</p><p>ローカル開発サーバーの面倒な癖の話をする前に、まずはアイコンを即座に表示させる方法を解決しましょう。</p><h2>即効解決策：相対パスではなく絶対パスを使う</h2><p>メインのHTMLファイル、あるいはレイアウトテンプレートを開いて、faviconの<code>link</code>タグを探してください。<code>href='favicon.ico'</code>や<code>href='./favicon.png'</code>のような記述になっていたら、それが原因です。ViteやWebpack Dev Server、Djangoのrunserverなどのローカル開発サーバーでは、ネストされたルートからページを提供することが多く、相対パスが壊れてしまうケースが頻発します。</p><p>Webルートからの絶対パスを使うようにタグを変更してみましょう。</p><pre><code>&lt;link rel='icon' href='/favicon.ico' type='image/x-icon' /&gt;</code></pre><p>先頭のスラッシュが魔法のような役割を果たします。現在表示しているサブルートに関わらず、サーバーのルート（例：<code>http://localhost:3000/favicon.ico</code>）を見るようにブラウザに指示します。ブラウザをリロードすれば、アイコンが表示されるはずです。</p><h2>なぜLocalhostでfaviconが壊れるのか</h2><p>もしこの解決策でも上手くいかない場合、ローカル環境が静的アセットをどのように配信しているかを確認する必要があります。Localhostは少し厄介な存在です。本番サーバーの模倣ですが、標準的なキャッシュの挙動をスキップしたり、MIMEタイプを異なる形で処理したりすることがあります。</p><h3>1. Base URLのルーティングの罠</h3><p>ダッシュボードアプリを開発していて、<code>http://localhost:3000/users/profile</code>を開いているとします。HTMLで<code>href='favicon.ico'</code>と指定していると、ブラウザは現在のパスにそのまま追加してリクエストを送信します。つまり、<code>http://localhost:3000/users/profile/favicon.ico</code>を要求するのです。サーバーは404を返し、タブは空白のままになります。これはローカルでアイコンが表示されない最も一般的な理由であり、ローカルルーティング時にのみ発生するため、一般的な<a href="/ja/blog/favicon-wrong-file-path.html">file path errors</a>とは明確に異なります。</p><h3>2. 静的ファイルミドルウェアの欠如</h3><p>ExpressやDjangoのようなフレームワークでは、ローカル開発時に静的ファイルの配信がデフォルトで無効になっていることがあります。サーバーが画像の場所を認識できていない状態です。アイコンを含む静的ディレクトリを配信するよう、フレームワークに明示的に指示する必要があります。</p><h3>3. ブラウザの過剰なキャッシュ</h3><p>ブラウザはfaviconを非常に強力にキャッシュします。本当にしつこいレベルです。パスを修正しても、ChromeやFirefoxは古い「アイコンなし」の状態を手放そうとしません。パスが正しいはずなのにタブが空白のままなら、強制リロードを試みましょう。ChromeならDevToolsを開き、リロードボタンを右クリックして「Empty Cache and Hard Reload」を選択します。頑固なキャッシュのクリアについて詳しくは、<a href="/ja/blog/favicon-cache-clear.html">favicon cache clearing</a>のガイドを参照してください。</p><h2>プロはどのようにローカルアイコンを扱っているのか</h2><p>StripeやGitHubのようなメガ企業がローカル開発環境をどう構築しているか見てみましょう。彼らは魔法に頼っていません。ビルドツールを使って完全なfaviconパッケージを生成し、絶対パスを自動的に注入しています。GitHubは特にダークモード対応に最適化されたSVG faviconをルートの静的ディレクトリから配信しています。</p><p>あなたも同じようにすべきです。単一のICOファイルをプロジェクトルートに手動でドラッグ＆ドロップするのはやめましょう。ツールを使って必要なすべてのサイズとフォーマットを生成し、publicディレクトリに配置して、ルートから参照するようにしてください。</p><h2>今後のLocalheadachesを防ぐために</h2><p>ローカル開発のタブを綺麗に保つための簡単なチェックリストを紹介します：</p><ul><li><strong>常にルート絶対パスを使用する：</strong><code>./favicon.svg</code>ではなく<code>/favicon.svg</code>を使いましょう。</li><li><strong>静的フォルダを確認する：</strong>ビルドツール（ViteやNext.jsなど）がアイコンフォルダを出力ディレクトリに確実にコピーしているか確認しましょう。</li><li><strong>MIMEタイプをチェックする：</strong>SVGを配信する場合、ローカルサーバーがプレーンテキストではなく<code>image/svg+xml</code>を送信していることを確認しましょう。</li><li><strong>キャッシュバスターを使う：</strong>開発中はfaviconパスに<code>?v=2</code>のようなクエリ文字列を追加して、ブラウザに最新バージョンを強制的にフェッチさせましょう。</li></ul><p>ローカルでアイコンが表示されない問題は、開発サーバーがファイルをルーティングする仕組みを理解するだけで解決します。絶対パスを使い、頑固なブラウザキャッシュをクリアし、静的ミドルウェアを確認しましょう。これでブラウザタブもプロフェッショナルな見た目になります。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>完全な Favicon パッケージを生成</h3>
             <p>アイコンの手動リサイズはもう終わり。Mzu favicondl を使って必要なすべてのサイズとフォーマットをワンクリックで生成。public フォルダに配置して、今日すぐローカルホストのタブを修正しましょう。</p>
             <a href="/ja/" class="cta-btn">無料で試す →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

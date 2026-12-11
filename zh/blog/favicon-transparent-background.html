@@ -104,7 +104,16 @@
             <p>没有什么比深色模式浏览器标签页上那个突兀的白色方块更让人出戏的了。如果你发现自己的网站图标在深色模式下像个廉价的贴纸，那说明你的背景透明度处理出了问题。</p><h2>为什么在 2026 年透明度至关重要</h2><p>到 2026 年，用户在浅色和深色系统主题之间切换已是常态。一个<strong>透明背景的 Favicon</strong> 能确保你的品牌标志完美融入 UI，无论是 Chrome 标签页还是 Safari 的固定标签。以 <strong>GitHub</strong> 为例，他们的 Octocat 标志是一个完美的剪影，利用 Alpha 通道透明度，在任何背景下都能保持专业感。</p><h3>准备工作</h3><p>你需要一个矢量格式（SVG）或带有 Alpha 通道的原始 PNG 图标。千万不要用 JPEG，因为它不支持透明度，只会给你留下那个讨厌的白底。</p><h2>制作透明 Favicon 的步骤</h2><p>1. <strong>准备源文件。</strong> 在设计工具中打开你的 Logo，确保画布是正方形（如 512x512）。删除任何包含纯色填充的“背景”图层。</p><p>2. <strong>简化形状。</strong> Favicon 非常小。如果你的 Logo 线条太细或渐变太复杂，在深色标签页上可能会“隐身”。我建议如果 Logo 主要是黑色的，可以加一个 1px 的浅色描边，以确保在 <a href="/zh/blog/favicon-dark-mode.html">Favicon 深色模式</a>下的可见性。</p><p>3. <strong>导出为 SVG。</strong> 这是我在 2026 年的首选推荐。SVG 体积小、无限缩放，且原生支持透明。如果必须使用位图，请导出为 32 位 PNG 以保留透明通道。</p><p>4. <strong>转换与优化。</strong> 使用 <strong>Mzu favicondl</strong> 这样的工具生成所需的特定尺寸。虽然 SVG 很棒，但你仍需要一个传统的 <code>favicon.ico</code> 来兼容旧环境。我们的工具能确保在 <a href="/zh/blog/png-to-ico.html">PNG 转 ICO</a> 的过程中完美保留透明度。</p><h2>应避免的常见坑</h2><p>最常见的错误是“伪透明”——即图像像素里自带了灰白格图案。如果你把文件上传后看到的是格子背景，那它就不是透明的。务必通过在浏览器中切换系统主题来测试你的图标。</p><p>另一个陷阱是忽略了 <a href="/zh/blog/apple-touch-icon-guide.html">Apple Touch Icon</a>。虽然标准 Favicon 应该透明，但 iOS 其实更喜欢有实色背景的主屏幕图标，以避免在用户壁纸上显示效果不佳。建议标签页图标保持透明，但给 Apple 图标加个实色底。</p><h2>总结</h2><p>坚持使用 SVG 作为你的主要 Favicon 格式。这是实现专业<strong>透明背景 Favicon</strong> 最干净的方式，无需担心锯齿或模糊。都 2026 年了，别再让那个白方块毁了你的设计。</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即制作你的透明 Favicon</h3>
             <p>使用 Mzu favicondl 转换、调整大小并优化你的图标，在所有设备上呈现完美的透明效果。</p>
             <a href="/zh/" class="cta-btn">开始生成 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -134,7 +134,16 @@
 &lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&gt;
 &lt;link rel='apple-touch-icon' href='/apple-touch-icon.png'&gt;</code></pre><p>Nota: Safari en macOS también puede solicitar <code>/favicon.ico</code> desde la raíz aunque especifiques un PNG. Mantén un <code>favicon.ico</code> válido en el directorio raíz como alternativa.</p><h3>2. Formato no compatible o archivo corrupto</h3><p>Safari admite ICO, PNG y SVG (desde Safari 12). Sin embargo, el SVG debe ser XML bien formado: una sola etiqueta sin cerrar hará que Safari lo ignore. Si utilizas un SVG, valídalo con un analizador XML. Para una compatibilidad más amplia, usa PNG o ICO.</p><h3>3. Caché en el servidor o en el nivel del CDN</h3><p>Si acabas de actualizar el favicon, es posible que Safari esté sirviendo una copia obsoleta desde su caché o tu CDN. Añade una query string de versión a la URL (por ejemplo, <code>favicon.png?v=2</code>) para invalidar la caché. Para profundizar, consulta nuestra guía sobre <a href="/blog/favicon-cache-clear.html">cómo vaciar la caché del favicon en Safari</a>.</p><h3>4. Falta el icono en la pantalla de inicio de iOS</h3><p>En iPhone y iPad, el icono de la pantalla de inicio procede de <code>apple-touch-icon</code>, no del favicon habitual. Si falta, iOS muestra una captura de pantalla o un cuadrado gris. Asegúrate de vincular un PNG de 180×180 con <code>rel='apple-touch-icon'</code>.</p><h2>Consejos de prevención</h2><ul><li>Incluye siempre un <code>favicon.ico</code> en tu directorio raíz.</li><li>Usa rutas absolutas para los iconos y evitar problemas de enrutamiento.</li><li>Prueba en Safari después de vaciar la caché; no des por hecho que se actualizará automáticamente.</li><li>Para una configuración completa, sigue nuestra <a href="/blog/favicon-ios-safari.html">guía del favicon en iOS Safari</a>.</li></ul><p>La mayoría de los problemas con el favicon en Safari se deben a la caché, una ruta incorrecta o un archivo no válido. Prueba primero la solución rápida y después verifica el HTML y los formatos de los archivos. Con una configuración correcta, tu icono aparecerá de forma fiable en las pestañas, los marcadores y los favoritos.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate a Safari-Ready Favicon" data-zh="生成 Safari 兼容的 Favicon" data-ja="Safari対応のFaviconを生成" data-ko="Safari 호환 Favicon 생성" data-es="Genera un Favicon compatible con Safari">Generate a Safari-Ready Favicon</h3>
             <p data-en="Create ICO, PNG, and Apple Touch icons in one click with Mzu favicondl. Ensure your favicon works everywhere, including Safari." data-zh="使用 Mzu favicondl 一键生成 ICO、PNG 和 Apple Touch 图标。确保你的 favicon 在所有地方（包括 Safari）都能正常显示。" data-ja="Mzu favicondlでICO、PNG、Apple Touchアイコンをワンクリックで作成。Safariを含むすべての環境でfaviconが正しく表示されるようにしましょう。" data-ko="Mzu favicondl로 ICO, PNG, Apple Touch 아이콘을 한 번의 클릭으로 생성하세요. Safari를 포함한 모든 곳에서 favicon이 제대로 표시되도록 하세요." data-es="Crea iconos ICO, PNG y Apple Touch con un clic usando Mzu favicondl. Asegúrate de que tu favicon funcione en todas partes, incluido Safari.">Create ICO, PNG, and Apple Touch icons in one click with Mzu favicondl. Ensure your favicon works everywhere, including Safari.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -144,11 +153,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

@@ -111,7 +111,16 @@
 }</code></pre><p>この関数を <code>App.vue</code> の <code>watch</code> 内で呼び出します。未読メッセージがある場合に <code>/favicon.svg</code> を <code>/favicon-notification.svg</code> に切り替えるだけで、Web アプリがネイティブのデスクトップアプリのような高級感を持ち始めます。</p><h2>よくある落とし穴</h2><p>最も多い間違いは、<code>./favicon.ico</code> のような相対パスを使用することです。Vue Router で <code>/user/settings/profile</code> のような深い階層のパスを使用している場合、相対パスだとブラウザは <code>/user/settings/favicon.ico</code> を探しに行ってしまい、エラーになります。必ずスラッシュから始まる絶対パス (<code>/favicon.ico</code>) を使用してください。</p><p>また、Android の「ホーム画面に追加」を考慮するなら <code>manifest.json</code> も忘れてはいけません。これがないと、Android ではサイトの汎用的なスクリーンショットがアイコンとして表示されてしまい、非常に素人っぽく見えてしまいます。</p><p>結局のところ、ファビコンはあなたのブランドの最小の大使です。Vue で正しく設定するのに 5 分もかかりませんが、ユーザーが混雑したブラウザタブを見たときにその効果は発揮されます。シンプルに保ち、public フォルダを活用し、2026 年のベストプラクティスである SVG を常に提供しましょう。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>Vue Favicon を数秒で作成</h3>
             <p>サイズや形式で悩むのはもうやめましょう。Mzu favicondl は、2026 年の完璧な Vue 設定に必要なすべてのファイルを生成します。</p>
             <a href="/ja/" class="cta-btn">今すぐ生成 →</a>
@@ -121,11 +130,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

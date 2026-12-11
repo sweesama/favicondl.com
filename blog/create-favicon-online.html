@@ -127,7 +127,16 @@
 &lt;link rel='manifest' href='/site.webmanifest'&gt;</code></pre><p>注意，我们没有使用古老的<code>rel='shortcut icon'</code>属性。那是IE5时代的遗物，现代浏览器完全无视它。老老实实用标准的<code>icon</code>就行了。</p><h2>需要避免的常见坑</h2><h3>缓存噩梦</h3><p>你上传了新文件，刷新了页面，结果旧图标还在。别慌。浏览器为了节省带宽，对Favicon的缓存极其激进。你可以阅读我们的<a href="/blog/favicon-cache-clear.html">强制清除Favicon缓存指南</a>，但在开发阶段最快的解决办法是在HTML链接后面加个查询字符串，比如<code>href='/favicon.svg?v=2'</code>。</p><h3>使用完整的Logo</h3><p>我经常在初级开发者的个人主页上看到这个问题。他们试图把自己的全名塞进一个16x16像素的方块里。看起来就像个条形码。如果你需要关于简化图形的更多建议，可以看看我们关于<a href="/blog/make-favicon-from-image.html">如何从图片制作Favicon</a>的指南。</p><p>别再把浏览器标签页的视觉体验当成儿戏了。一个清晰、内边距合理的图标能立刻建立用户的信任。拿起你的Logo，删掉文字，用生成器跑一遍，这花不了你五分钟。</p>
         </template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Ready to Create Your Favicon?" data-zh="准备好制作你的Favicon了吗？" data-ja="Faviconを作成する準備はできましたか？" data-ko="파비콘을 만들 준비가 되셨나요?" data-es="¿Listo para crear tu Favicon?">Ready to Create Your Favicon?</h3>
             <p data-en="Upload your logo and let Mzu favicondl generate the perfect modern icon stack in seconds." data-zh="上传你的Logo，让Mzu favicondl在几秒钟内为你生成完美的现代图标组合。" data-ja="ロゴをアップロードして、Mzu favicondlに完璧な最新アイコンスタックを数秒で生成させましょう。" data-ko="로고를 업로드하고 Mzu favicondl이 몇 초 만에 완벽한 최신 아이콘 스택을 생성하도록 하세요." data-es="Sube tu logo y deja que Mzu favicondl genere la pila de iconos moderna perfecta en segundos.">Upload your logo and let Mzu favicondl generate the perfect modern icon stack in seconds.</p>
             <a href="/" class="cta-btn" data-en="Create Favicon Free →" data-zh="免费制作Favicon →" data-ja="無料でFaviconを作成 →" data-ko="무료 파비콘 만들기 →" data-es="Crear Favicon Gratis →">Create Favicon Free →</a>
@@ -137,11 +146,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

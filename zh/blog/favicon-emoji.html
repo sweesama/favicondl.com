@@ -104,7 +104,16 @@
             <p>在开发内部仪表盘或侧边项目（side project）时，为了一个 16x16 的小方块去专门打开 Photoshop 简直是折磨。直接用 <strong>favicon emoji</strong> 是最聪明的做法，既省事又能让你的浏览器标签页一眼就能被认出来。</p><p>虽然像 <strong>GitHub</strong> 这样的大厂会精心设计每一个像素，但在 2026 年，很多开发者在本地开发环境会用 🛠️ 这种 Emoji 来区分生产环境。这不仅是偷懒，更是为了提高开发效率。</p><h3>SVG Emoji 实现方案</h3><p>我个人的建议是：永远优先选择 SVG 方案。它不需要你额外上传文件，一行代码就能搞定。这种方法在现代浏览器中表现完美。</p><p><strong>第一步：选择你的 Emoji</strong><br>选一个符合你项目气质的 Emoji（比如 🚀、🔥 或 💻），然后复制它。</p><p><strong>第二步：编写 SVG 代码</strong><br>我们需要把 Emoji 包装在一个简单的 SVG 结构里。核心是 <code>&lt;text&gt;</code> 标签。代码模板如下：</p><pre><code>&lt;link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🚀&lt;/text&gt;&lt;/svg&gt;"&gt;</code></pre><p><strong>第三步：插入 HTML</strong><br>将这行代码粘贴到 HTML 的 <code>&lt;head&gt;</code> 标签中。保存并刷新，你的标签页图标就变样了。</p><h3>常见坑点</h3><p>你需要注意 <strong>系统渲染差异</strong>。Emoji 在 macOS 和 Windows 上的长相是不一样的。在 Mac 上看起来圆润可爱的图标，在 Windows 上可能变得非常生硬。如果你的品牌对视觉统一性要求极高，建议参考我们的 <a href="/zh/blog/svg-favicon.html">SVG Favicon 教程</a> 改用矢量图形。</p><p>此外，缓存也是个麻烦事。如果你更换了 Emoji 但图标没变，通常需要强制刷新浏览器。想了解更多细节，可以查看我们的 <a href="/zh/blog/favicon-best-practices.html">Favicon 最佳实践指南</a>。</p><p>当你觉得 Emoji 不够正式时，可以使用 <strong>Mzu favicondl</strong> 快速将图片转换为标准的图标包。</p>
         </div>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成完美的 Favicon</h3>
             <p>不仅仅需要 Emoji？使用 Mzu favicondl 为所有设备快速创建专业的图标。</p>
             <a href="/zh/" class="cta-btn">免费尝试 Mzu favicondl →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

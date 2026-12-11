@@ -112,7 +112,16 @@
             <p>如果你曾经翻看过 Nginx 或 Apache 的服务器日志，发现满屏都是 <code>/favicon.ico</code> 的 404 错误，那么你已经领教到了 Web 标准“历史遗留问题”的威力。即使你在 HTML 中定义了一个精美的高分辨率 PNG 图标，浏览器（尤其是各种爬虫）仍然会习惯性地去你的根目录寻找那个特定的旧格式文件。这就是每个开发者最终都会遇到的 <strong>ico vs png favicon</strong> 之争。</p><p>这不仅仅是文件后缀的选择，更关乎浏览器如何处理资源优先级以及对旧系统的兼容性。我们不能再把 ICO 仅仅看作一种图片格式，而应该把它看作一个专门的“容器”。以下是它们在 2026 年技术环境下的真实对比。</p><h2>技术细节对比</h2><table><thead><tr><th>特性</th><th>ICO (Windows 图标)</th><th>PNG (便携式网络图形)</th></tr></thead><tbody><tr><td><strong>结构</strong></td><td>容器（一个文件内含多种尺寸）</td><td>单一图像层</td></tr><tr><td><strong>透明度</strong></td><td>二元或 8 位（边缘可能有锯齿）</td><td>全 8 位 Alpha 通道（平滑渐变）</td></tr><tr><td><strong>浏览器支持</strong></td><td>全兼容 (从 IE6 到 Chrome 最新版)</td><td>现代兼容 (IE11+ 及所有现代浏览器)</td></tr><tr><td><strong>性能</strong></td><td>较重（因为包含多个尺寸层）</td><td>轻量且高度优化</td></tr><tr><td><strong>自动发现</strong></td><td>支持（浏览器会自动请求 /favicon.ico）</td><td>不支持（必须在 HTML 中声明）</td></tr></tbody></table><h3>ICO 的“容器”秘密</h3><p>大多数开发者把 <code>.ico</code> 当成 <code>.jpg</code> 一样处理，但它实际上是一个资源容器。一个 <code>favicon.ico</code> 文件可以（也应当）包含多个分辨率——通常是 16x16、32x32 和 48x48 像素。这就是为什么一个 ICO 文件可能有 15KB，而 PNG 只有 1KB 的原因。当浏览器需要桌面快捷方式图标时，它会提取 48px 的版本；而在标签页上则使用 16px 版本。如果你想深入了解为什么这些尺寸如此重要，可以参考我们的 <a href="/blog/favicon-sizes-guide.html">Favicon 尺寸指南</a>。</p><h3>为什么设计师更偏爱 PNG</h3><p>在视觉表现力上，PNG 完胜。由于 PNG 支持 Alpha 透明度，当用户切换到深色模式标签页或使用自定义操作系统主题时，你的图标边缘不会出现难看的“白色像素”或锯齿。虽然 ICO 理论上也支持 Alpha 透明，但许多旧工具生成的 ICO 往往只有二元透明（要么完全透明，要么完全不透明），看起来就像 1998 年的像素画。</p><h2>什么时候该用哪种格式？</h2><p>事实上，你不应该只选一个。在 2026 年，专业的做法是“混合部署”。但如果非要二选一，逻辑如下：</p><p><strong>在以下情况使用 PNG：</strong><br>你追求现代化的性能和高 DPI（Retina）显示效果。PNG 更容易生成，体积更小，在移动设备上非常清晰。大多数现代框架（如 Vite 或 Next.js）默认使用 PNG，因为它能完美适配构建流水线。如果你只有高分辨率素材，可以使用 <a href="/blog/png-to-ico.html">PNG 转 ICO</a> 工具轻松生成备份文件。</p><p><strong>在以下情况使用 ICO：</strong><br>你需要照顾那些“笨拙”的客户端。这包括 RSS 阅读器、某些旧版企业浏览器以及特定的 SEO 爬虫。这些工具根本不会解析 HTML 里的 <code>&lt;link&gt;</code> 标签，它们只会直接访问 <code>yourdomain.com/favicon.ico</code>。如果文件不存在，就会报错。就这么简单。</p><h2>真实案例：GitHub</h2><p>看看 <strong>GitHub</strong> 的做法。他们从不二选一。如果你检查源代码，会发现他们使用 SVG 作为主标签页图标（为了无限缩放），但他们的根目录依然保留了一个 <code>favicon.ico</code>。为什么？因为当你把网站存为书签或在某些旧环境下保存时，系统往往会默认寻找 ICO 格式。他们用 SVG 负责“美”，用 ICO 负责“稳”。</p><h2>2026 年的最终建议</h2><p>别再把这看作是“非黑即白”的选择。行业标准已经转向了兼顾质量与兼容性的多格式策略。这是目前最完美的方案：</p><ul><li><strong>一个 SVG favicon：</strong> 适配现代浏览器和深色模式切换。</li><li><strong>一个 180x180 的 PNG：</strong> 专门给 Apple Touch Icons 使用。</li><li><strong>一个 32x32 的 ICO：</strong> 放在根目录，作为所有其他情况的静默兜底。</li></ul><p>通过使用 <strong>Mzu favicondl</strong>，你可以一键生成这些变体，而不需要在 Photoshop 里手动调整。我们的目标是确保你的品牌无论是在 5K 显示器还是旧终端上都能清晰可见。遵循 <a href="/blog/favicon-best-practices.html">favicon 最佳实践</a> 意味着你要补齐所有短板，这样你的服务器日志里就再也不会出现烦人的 404 报错了。</p><p>现实情况是：PNG 是更好的图片格式，但 ICO 是更好的“网络公民”。在代码里用 PNG，但在服务器里留一个 ICO。你的服务器日志（以及你的用户）会感谢你的。</p>
         </template>
 
-<div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Generate Your Perfect Favicon Pack" data-zh="生成完美的 Favicon 资源包">Generate Your Perfect Favicon Pack</h3>
             <p data-en="Don't choose between ICO and PNG. Get both, plus SVG and Apple Touch Icons, in one click with Mzu favicondl." data-zh="别再纠结 ICO 还是 PNG 了。使用 Mzu favicondl，一键获取包含 ICO、PNG、SVG 和 Apple Touch 图标的完整资源包。">Don't choose between ICO and PNG. Get both, plus SVG and Apple Touch Icons, in one click with Mzu favicondl.</p>
             <a href="/" class="cta-btn" data-en="Start Generating Now →" data-zh="立即开始生成 →">Start Generating Now →</a>
@@ -122,11 +131,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

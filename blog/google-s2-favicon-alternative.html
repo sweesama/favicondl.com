@@ -191,7 +191,16 @@ def icon_candidates(page_url, discovered_hrefs):
 <p>La respuesta alojada no garantiza que la versión sea completa, esté actualizada o sea vectorial. La disponibilidad y la frescura de la caché quedan fuera de tu control, así que trátala como una fuente que puedes sustituir. Para consultar el comportamiento del endpoint y una comparación más detallada de formatos, consulta <a href="/blog/duckduckgo-favicon-api.html">DuckDuckGo favicon API vs alternatives</a>.</p>
 <h3>Usa Mzu favicondl para la descarga y la conversión manual</h3><p>Usa Mzu favicondl para extracciones puntuales, entregas de diseño o un flujo de trabajo pequeño basado en revisiones, donde alguien selecciona el candidato. Convertir el PNG, SVG o ICO elegido es sencillo, pero la búsqueda automatizada de alto volumen tiene otros requisitos.</p><p>Por ejemplo, un equipo puede exportar un SVG para navegadores modernos, un PNG o ICO de respaldo para una gama más amplia de clientes y un Apple touch icon para las pantallas de inicio. Esto favorece una selección deliberada frente a una caché proxy opaca.</p><h2>Recomendación</h2><p>Elige según el nivel de control que necesites y no mediante un ranking universal:</p><ol><li><strong>Tu propio dominio:</strong> publica el icono en una URL estable, decláralo mediante un enlace de icono y evita cambios innecesarios. Esta es la opción relevante para la elegibilidad en Google Search.</li><li><strong>Un directorio de iconos de terceros:</strong> usa primero el descubrimiento directo para obtener el SVG o el recurso raster previsto por quien publica el sitio.</li><li><strong>Un fallback alojado:</strong> usa S2 para vistas previas parametrizadas por tamaño o DuckDuckGo para un fallback orientado a ICO. Ofrece soporte para ambos sin convertir ninguno en la opción principal.</li><li><strong>Un sistema sensible a la privacidad o sin conexión:</strong> omite los servicios de terceros y obtiene el icono desde el origen o mediante un flujo de trabajo local.</li></ol><p>Almacena la caché por dominio canónico, guarda el tipo de recurso y la fecha de descarga, valida cada archivo y mantén un fallback neutral. Esos detalles importan más que el hostname que proporciona el icono.</p><h2>Conclusión</h2><p>La mejor alternativa al servicio de faviconos de Google, S2, depende de la tarea: S2 para velocidad, DuckDuckGo para otro fallback alojado, descubrimiento directo para precisión y control, y Mzu favicondl para la descarga y conversión manual. En producción, los recursos alojados por quien publica el sitio deberían ser la opción predeterminada; los servicios externos deben permanecer como fallbacks sustituibles. Para mejorar la visibilidad en Google Search, publica tu propio icono en lugar de convertirlo en un proxy.</p></template>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
             <h3 data-en="Find the right favicon source" data-zh="选择合适的 favicon 来源" data-ja="適切なfaviconソースを選ぶ" data-ko="적합한 favicon 소스 선택하기" data-es="Encuentra la fuente de favicon adecuada">Find the right favicon source</h3>
             <p data-en="Use Mzu favicondl to download and convert selected favicon assets into ICO, PNG, SVG, and Apple touch icons." data-zh="使用 Mzu favicondl 下载并转换选定的 favicon，生成 ICO、PNG、SVG 和 Apple touch icon。" data-ja="Mzu favicondlで選んだfaviconをダウンロードし、ICO、PNG、SVG、Apple touch iconに変換できます。" data-ko="Mzu favicondl로 선택한 favicon을 다운로드하고 ICO, PNG, SVG, Apple touch icon으로 변환하세요." data-es="Usa Mzu favicondl para descargar y convertir los favicons elegidos a ICO, PNG, SVG y Apple touch icons.">Use Mzu favicondl to download and convert selected favicon assets into ICO, PNG, SVG, and Apple touch icons.</p>
             <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
@@ -201,11 +210,15 @@ def icon_candidates(page_url, discovered_hrefs):
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
                 <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
                 <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
-            </div>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

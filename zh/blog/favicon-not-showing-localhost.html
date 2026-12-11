@@ -104,7 +104,16 @@
             <p>折腾了半天，终于给个人项目画好了一个炫酷的 SVG icon。满心欢喜地丢进项目目录，启动本地 dev server，结果呢？浏览器标签页上赫然挂着一个空白默认图标。遇到 <strong>favicon not showing on localhost</strong> 这种糟心事，你不是一个人。几乎每个开发者在职业生涯里都会撞上这堵墙。</p><p>在深究本地开发服务器那些奇葩的机制之前，咱们先把这个搞定。</p><h2>快速修复：绝对路径秒杀相对路径</h2><p>打开你的主 HTML 文件或者 layout 模板，找到 favicon 的 <code>link</code> 标签。如果写的是 <code>href='favicon.ico'</code> 或者 <code>href='./favicon.png'</code> 这种相对路径，破案了，这就是罪魁祸首。Vite、Webpack Dev Server 甚至是 Django 的 runserver，在处理嵌套路由时，相对路径很容易直接失效。</p><p>把它改成指向 web root 的绝对路径：</p><pre><code>&lt;link rel='icon' href='/favicon.ico' type='image/x-icon' /&gt;</code></pre><p>最前面那个斜杠就是破局的关键。它告诉浏览器：无论你现在浏览的是哪个子路由，都直接去服务器根目录找这个文件（比如 <code>http://localhost:3000/favicon.ico</code>）。刷新一下浏览器，你的 icon 应该就乖乖出现了。</p><h2>为什么 Localhost 总是搞坏你的 Favicon</h2><p>如果上面的速效救心丸没管用，咱们就得深挖一下本地环境是怎么处理静态资源的了。Localhost 是个很神奇的东西，它模拟了线上服务器，却经常在缓存策略或 MIME types 处理上搞出一些幺蛾子。</p><h3>1. Base URL 路由陷阱</h3><p>假设你在写一个后台管理项目，当前正停留在 <code>http://localhost:3000/users/profile</code> 这个页面。如果你的 HTML 里写的是 <code>href='favicon.ico'</code>，浏览器会傻乎乎地把它拼接到当前路径后面，去请求 <code>http://localhost:3000/users/profile/favicon.ico</code>。服务器自然返回 404，标签页也就一直空白。这是本地 icon 丢失最常见的原因，它和常规的 <a href="/zh/blog/favicon-wrong-file-path.html">file path errors</a> 有本质区别，因为它只在本地路由匹配时才会发作。</p><h3>2. 静态文件中间件没开</h3><p>在 Express 或 Django 这类框架里，出于性能考虑，本地开发模式下静态文件服务有时候是默认关闭的。你的服务器压根不知道去哪找这张图片。你必须手动在框架里声明，把存放 icon 的静态目录给暴露出去。</p><h3>3. 浏览器丧心病狂的缓存</h3><p>浏览器对 favicon 的缓存简直到了走火入魔的地步。真的，就算你修好了路径，Chrome 和 Firefox 经常还会死抱着之前那个“找不到图标”的状态不放。如果你确定路径没问题但标签页还是空白，强制刷新一下。在 Chrome 里，打开 DevTools，右键点击刷新按钮，选择“清空缓存并硬性重新加载”。想更深入地对付这种顽固缓存，可以看看我们整理的 <a href="/zh/blog/favicon-cache-clear.html">favicon cache clearing</a> 指南。</p><h2>大厂是怎么处理本地 Icon 的</h2><p>看看 Stripe 或者 GitHub 这种大厂怎么搞本地开发环境的。人家从来不靠玄学。他们用构建工具自动生成一整套 favicon 资源包，并自动注入绝对路径。GitHub 就专门用了一个经过高度优化的 SVG favicon 来支持暗黑模式，并且稳稳地挂在静态根目录下。</p><p>你也该这么干。别再手动把单个 ICO 文件往项目根目录里拖了。用工具把所有需要的尺寸和格式都生成好，扔进 public 目录，然后从 root 开始引用它们。</p><h2>预防未来的 Localhost 头疼问题</h2><p>这里有一份速查清单，能让你本地开发的标签页永远保持清爽：</p><ul><li><strong>坚持使用根绝对路径：</strong>老老实实写 <code>/favicon.svg</code>，别用 <code>./favicon.svg</code>。</li><li><strong>检查静态文件夹：</strong>确保你的构建工具（比如 Vite 或 Next.js）真的把你的 icon 目录复制到了输出目录里。</li><li><strong>核对 MIME types：</strong>如果你用的是 SVG，确保本地服务器发送的是 <code>image/svg+xml</code> 而不是纯文本。</li><li><strong>用 cache-buster 搞定缓存：</strong>在开发阶段，给 favicon 路径加上类似 <code>?v=2</code> 的查询字符串，强制浏览器去拉最新版本。</li></ul><p>搞定本地 icon 丢失的问题，说白了就是摸清你的 dev server 是怎么路由文件的。用绝对路径，清掉顽固缓存，检查静态资源中间件。你的浏览器标签页终于能看起来专业点了。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>生成完整的 Favicon 包</h3>
             <p>停止手动调整图标尺寸。使用 Mzu favicondl 一键生成所有必需的尺寸和格式，放入 public 文件夹，立即修复本地标签页图标。</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

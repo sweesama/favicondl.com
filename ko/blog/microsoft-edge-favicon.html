@@ -122,7 +122,16 @@
 }</code></pre><p>HTML에 연결하세요: <code>&lt;link rel='manifest' href='/site.webmanifest'&gt;</code>. 특정 크기를 생성하는 방법을 모르겠다면, PWA 요구 사항을 심도 있게 다룬 <a href="/ko/blog/web-app-manifest-favicon.html">웹 앱 매니페스트 파비콘 가이드</a>를 확인하세요.</p><h3>3단계: Edge 사이드바 최적화</h3><p>Edge 사이드바는 2026년 Microsoft의 핵심 포커스입니다. 사용자들은 모바일 버전의 사이트를 여기에 고정합니다. 고정될 때 Edge는 먼저 Apple Touch Icon을 찾고(아이러니하죠), 그다음 매니페스트로 폴백합니다.</p><p>어두운 테마의 Edge 사이드바에서도 로고가 선명하게 보이도록 하려면 고대비의 180x180 PNG를 제공하세요.</p><pre><code>&lt;link rel='apple-touch-icon' sizes='180x180' href='/apple-touch-icon.png'&gt;</code></pre><p>이 아이콘은 반드시 단색 배경을 가져야 합니다. Edge 사이드바에서 투명한 배경은 사용자가 다크 모드일 때 로고가 보이지 않게 만드는 원인이 됩니다.</p><h3>Edge의 흔한 함정들</h3><ul><li><strong>공격적인 Edge 캐시:</strong> Edge는 거의 모든 다른 브라우저보다 파비콘을 공격적으로 캐시합니다. HTML을 업데이트하고 50번을 새로고침해도 여전히 옛날 아이콘이 보일 수 있습니다. 막혔다면 로컬 AppData 폴더의 Favicons SQLite 파일을 물리적으로 삭제하여 <a href="/ko/blog/favicon-cache-clear.html">파비콘 캐시를 강제 삭제</a>하거나, 개발 중에는 HTML 태그에 캐시 무효화 쿼리 문자열(<code>?v=2</code>)을 추가해야 합니다.</li><li><strong>Bing SERP 요구 사항 무시:</strong> Edge의 기본값은 Bing입니다. Bing은 검색 결과에 표시하기 위해 파비콘이 48px의 배수(예: 48x48, 96x96)일 것을 요구합니다. 32x32 PNG만 제공하면 Bing이 아이콘을 조용히 누락시킬 수 있습니다.</li><li><strong>레거시 ICO 파일에 의존:</strong> Edge가 하위 호환성을 위해 여전히 <code>favicon.ico</code>를 지원하지만, Windows 통합을 위해 이에 의존하는 것은 실수입니다. Windows 11과 Edge는 시작 메뉴 타일에 맞추기 위해 32x32 ICO 파일을 강제로 늘려 픽셀이 깨지는 악몽을 초래합니다.</li></ul><p>Edge를 나중에 생각할 문제로 치부하는 것은 완성도를 떨어뜨리는 일입니다. SVG를 설정하고, Windows 통합을 위한 웹 매니페스트를 구성하며, 사이드바를 위해 Apple Touch Icon을 준비하세요. Windows 사용자들이 감사해할 것입니다.</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>지금 Edge 파비콘을 완벽하게 만드세요</h3>
             <p>Mzu favicondl을 사용하여 Microsoft Edge 및 Windows용 마스커블 아이콘, 웹 매니페스트, 완벽한 SVG를 몇 초 만에 생성하세요.</p>
             <a href="/ko/" class="cta-btn">Edge 아이콘 무료 생성 →</a>
@@ -132,11 +141,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
                 <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
                 <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
-            </div>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

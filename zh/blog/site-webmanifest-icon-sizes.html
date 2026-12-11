@@ -126,7 +126,16 @@
 }</code></pre><p>注意 <code>purpose</code> 字段，它告诉系统该怎么用这个文件。如果省略它，浏览器会默认按 <code>any</code> 处理，这会导致你的 maskable icon 被当成普通图标展示，四周带着一大圈尴尬的 padding。</p><h2>常见踩坑点</h2><p>代码写对了，该出问题还是出问题。下面是几个最常见的翻车现场。</p><h3>用单个 'any maskable' 图标糊弄</h3><p>有些开发者为了省那几 KB 的体积，只声明一个 <code>"purpose": "any maskable"</code> 的图标。千万别这么干。Maskable icon 自带 padding，如果浏览器拿同一个文件去渲染标准 <code>any</code> 图标，你的 logo 在桌面启动器里就会小得可怜。必须拆分成独立文件。</p><h3>无视安全区</h3><p>设计了个绝美的 512x512 图标，直接传上去当 maskable 用。结果系统一刀切成圆形，logo 的一半直接没了。做 maskable icons 时，核心图案必须控制在画布中心 80% 的区域（即安全区）内。</p><h3>sizes 属性和实际尺寸对不上</h3><p>文件实际是 512x512 像素，但你在 manifest 里写了 <code>"sizes": "192x192"</code>，Android 直接懵逼。系统是优先认 manifest 声明的，不会去管实际文件尺寸。一定要核对好字符串和图片的真实分辨率。</p><h2>大厂是怎么做的</h2><p>看看 GitHub 的 PWA 就知道了。人家根本没塞十几个不同尺寸的 PNG 进去，就只放了标准的 192、512，外加一个专门的 maskable 版本。这就是目前的最佳实践。不信你自己开 DevTools 看看他们的 manifest 文件。</p><p>想研究其他网站的图标策略，可以用 Mzu favicondl 把它们的 manifest 配置抓下来分析，省得你去一堆压缩过的 HTML 里扒拉。</p><h2>总结</h2><p>别再傻乎乎地生成一堆图标文件了。你的 site webmanifest icon sizes 数组里只需要三项：192x192、512x512，以及一个 512x512 的 maskable 版本。保持配置干净，守住安全区，你的 PWA 在各种设备上都能拥有原生应用般的质感。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>立即生成你的 Manifest 图标</h3>
             <p>别再猜测尺寸。使用 Mzu favicondl 几秒钟内从单张图片生成完美的 192x192、512x512 和 maskable 图标。</p>
             <a href="/zh/" class="cta-btn">免费试用 →</a>
@@ -136,11 +145,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
                 <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
                 <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
-            </div>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>

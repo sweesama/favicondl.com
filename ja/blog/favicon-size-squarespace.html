@@ -104,7 +104,16 @@
             <p>Squarespaceに美しい新しいロゴをアップロードし、ブラウザを更新した瞬間、タブのアイコンがぼやけたピクセルの塊になっていてガッカリしたことはありませんか？デスクトップではプロフェッショナルに見えるサイトが、Safariのタブバーでは低解像度の悲惨な状態になるのは、ソース画像のサイズがプラットフォームの強力な画像処理エンジンと相性が悪いからです。</p><p>最適な <strong>favicon size squarespace</strong> を見つけるのは当てずっぽうではいけません。CDNの圧縮を生き抜き、エッジのシャープさを保つための正確な寸法が必要です。</p><h2>2026年にSquarespaceが求める理想的なサイズ</h2><p>技術的には、Squarespaceは100x100から300x300ピクセルまでのサイズを受け入れます。しかし、私は下限を無視して、正確に300x300ピクセルをアップロードすることを強くお勧めします。理由はRetinaディスプレイです。</p><p>StripeやGitHubを見てください。彼らはもはや16x16の古いファイルをアップロードしていません。きれいに縮小される、鮮明で高解像度なソース画像を使用しています。300x300のPNGをアップロードすると、SquarespaceのCDNはピクセルを破壊することなく、さまざまなデバイスに必要な小さなサイズを自動的に生成します。</p><h3>鮮明なタブアイコンのための前提条件</h3><p>アップロードボタンを押す前に、画像が以下の厳格な基準を満たしているか確認してください：</p><ul><li><strong>フォーマット：</strong> PNG（透明度が必要なためJPEGは絶対NG）。</li><li><strong>アスペクト比：</strong> 1:1（完全な正方形）。</li><li><strong>ファイルサイズ：</strong> 厳密に100KB未満。</li></ul><h3>ステップバイステップ：サイズ調整とアップロード</h3><p>すべてのブラウザでアイコンをシャープに保つための正確なワークフローは以下の通りです。</p><ol><li>デザインツールを開き、300x300ピクセルのキャンバスを作成します。</li><li>ロゴを中央に配置し、端の周りに10%の透明な余白（セーフゾーン）を残します。</li><li>透明度を有効にした標準PNGとしてエクスポートします。</li><li>アップロードする前に、Mzu favicondlを使用してファイルを圧縮し、不要なメタデータを削除します。</li></ol><h3>Squarespaceによるファイル処理の裏側</h3><p>公開されたSquarespaceサイトをChromeのDevToolsで検査すると、HTMLがどのように書き換えられているかがわかります：</p><pre><code>&lt;link rel='icon' href='https://images.squarespace-cdn.com/.../favicon.png?format=100w'&gt;</code></pre><p>この <code>?format=100w</code> パラメータに注目してください。Squarespaceは最新のブラウザに対して、動的に100ピクセル幅のバージョンを提供します。もし元のアップロードが32x32しかなかった場合、CDNはそれを拡大しようとし、結果としてあの恐ろしいぼやけが生じるのです。</p><h3>避けるべきよくある落とし穴</h3><p>正方形以外の画像をアップロードするのは最もよくある間違いです。長方形のロゴをアップロードすると、Squarespaceは強制的に切り取るか押しつぶします。常に1:1のキャンバスを使用してください。</p><p>もう一つの罠はダークモードの無視です。ロゴが透明な背景に真っ黒な場合、ダークテーマを使用しているユーザーには完全に見えなくなります。白いアウトラインを追加するか、単色の背景を使用してください。詳細については、<a href="/ja/blog/favicon-transparent-background.html">透明背景のガイド</a>をご覧ください。</p><p>実際のSquarespaceのダッシュボードでアップロード画面を見つける方法については、完全な<a href="/ja/blog/squarespace-favicon.html">Squarespaceセットアップガイド</a>を確認してください。</p>
         </div>
 
-        <div class="cta-box">
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
             <h3>完璧な300x300アイコンが必要ですか？</h3>
             <p>Mzu favicondlを使って、数秒でSquarespace用のロゴをリサイズ、圧縮、最適化しましょう。</p>
             <a href="/ja/" class="cta-btn">Squarespace用に最適化 →</a>
@@ -114,11 +123,15 @@
     <footer class="py-8 px-6 border-t border-gray-100">
         <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
-            <div class="flex gap-6">
+            <div class="flex gap-6 flex-wrap justify-center">
                 <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
                 <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
                 <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
-            </div>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
         </div>
     </footer>
     <script src="/blog/blog.js?v=20260211"></script>
