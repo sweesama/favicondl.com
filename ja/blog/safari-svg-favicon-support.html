@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafariでSVG faviconは使える？対応確認ガイド</title>
+    <meta name="description" content="SafariでSVG faviconが使えるかを、HTML標準の範囲、表示先ごとの違い、検証手順から確認します。タブアイコンとApple Touch Iconの違いも整理します。">
+    <meta name="keywords" content="Safari SVG favicon, SVG favicon support, Safari favicon, favicon fallback">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/safari-svg-favicon-support.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/safari-svg-favicon-support.html">
+    <meta property="og:title" content="SafariでSVG faviconは使える？対応確認ガイド">
+    <meta property="og:description" content="SafariでSVG faviconが使えるかを、HTML標準の範囲、表示先ごとの違い、検証手順から確認します。タブアイコンとApple Touch Iconの違いも整理します。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="SafariでSVG faviconは使える？対応確認ガイド">
+    <meta name="twitter:description" content="SafariでSVG faviconが使えるかを、HTML標準の範囲、表示先ごとの違い、検証手順から確認します。タブアイコンとApple Touch Iconの違いも整理します。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SafariでSVG faviconは使える？対応確認ガイド",
+  "description": "SafariでSVG faviconが使えるかを、HTML標準の範囲、表示先ごとの違い、検証手順から確認します。タブアイコンとApple Touch Iconの違いも整理します。",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/safari-svg-favicon-support.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/safari-svg-favicon-support.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/safari-svg-favicon-support.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/safari-svg-favicon-support.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/safari-svg-favicon-support.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/safari-svg-favicon-support.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">SafariでSVG faviconは使える？対応確認ガイド</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">safari</span><time class="text-sm text-gray-400">2026-12-13</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">SafariでSVG faviconは使える？対応確認ガイド</h1>
+        </header>
+
+        <div class="article-body"><p>有効な SVG アイコンを宣言していても、Safari に何が表示されるのかは一概には判断できません。<strong>Safari SVG favicon support</strong>には、標準に準拠した宣言と、特定の Safari バージョンが特定の表示先で実際にそのアイコンを選択するかどうかという、2つの層があります。</p>
+<h2>Safari SVG favicon support が実際に意味すること</h2>
+<p>HTML の层面上、ページアイコンは <code>rel='icon'</code> でリンクされたリソースです。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard はこの関係を定義しています</a>が、Safari の互換性表ではありません。したがって、实用的なサポート確認では、認識、取得、デコード、選択、表示をそれぞれ切り分ける必要があります。</p>
+<p>この区別は、よくある誤診を防ぎます。<code>/favicon.svg</code> を直接開いて Safari が SVG をドキュメントとして表示できることを確認できても、Safari がそのファイルをページの favicon として選択したとは限りません。</p>
+<p>通常のページアイコンは、Apple Touch Icon や pinned-tab icon と同じアセットではありません。それぞれ統合先の目的が異なるため、Safari のタブで正しく表示されたことを、iOS のホーム画面ショートカットが適切に表示されることの証明として使うべきではありません。</p>
+<h2>この区別が重要な理由</h2>
+<p>ドキュメントが SVG を宣言しているのに、タブには PNG が表示されているとします。その結果だけでは、Safari が SVG を拒否したのか、別の候補を選択したのか、キャッシュ済みのアイコンを再利用したのかを判断できません。「SVG はサポートされていない」と結論づけるには情報が不足しています。</p>
+<p>逆の誤認も同じくらい誤解を招きます。SVG が表示されたことは、ある Safari 環境において、ある表示先でその SVG が選択されたことを証明するにすぎません。すべての Safari バージョン、ブックマーク一覧、pinned tab、ホーム画面への追加フローで同じ動作になることを示すものではありません。</p>
+<p>本番環境では、この違いを踏まえて、raster 形式の候補を用意することは SVG が失敗したことの証ではなく、<strong>耐障害性を高める選択</strong>と捉えるべきです。スケーラブルなアートワークを維持しながら、Safari にもう1つ使えるアイコンソースを提供します。</p>
+<h2>Safari が SVG favicon を受け取る仕組み</h2>
+<p>宣言はドキュメントの head 内に記述します。<code>href</code> は URL として解決されるため、ルート相対パスとドキュメント相対パスは、ネストしたページでは別のファイルを指すことがあります。パス指定の誤りが、形式の問題のように見えることもあるため注意が必要です。</p>
+<pre><code>&amp;lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&amp;gt;
+&amp;lt;link rel='icon' type='image/png' sizes='32x32' href='/favicon-32.png'&amp;gt;</code></pre><p><code>type</code>の値は、想定されるメディアタイプを示すものにすぎず、マークアップで不適切なレスポンスを修正することはできません。ファイルは<code>image/svg+xml</code>として配信し、HTMLのフォールバックではなく実際のSVGを返し、最終的なリソースが不明確になるリダイレクトは避けてください。</p>
+<p>SVGは外部依存のない自己完結型にし、<code>viewBox</code>を指定してください。pathや基本図形は拡大・縮小しても崩れにくい一方、外部依存があるとアイコンの検証が難しくなり、移植性も低下します。</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827'&amp;gt;&amp;lt;/rect&amp;gt;
+  &amp;lt;circle cx='16' cy='16' r='7' fill='#ffffff'&amp;gt;&amp;lt;/circle&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<p>複数のアイコンを宣言した場合、マークアップは候補を列挙するだけで、Safariが最終的にどの候補を表示するかまでは示しません。完全なフォールバック構成については、<a href="/ja/blog/svg-favicon-png-fallback.html">SVG favicon with PNG fallback</a>を参照してください。</p>
+<h2>失敗原因を切り分ける検証ワークフロー</h2>
+<ol>
+<li>描画されたドキュメントのheadを確認します。SVGのlinkが、共有テンプレートやローカルビルドだけでなく、実際にテスト中のページにも存在することを確認してください。</li>
+<li>解決後のSVG URLにリクエストを送ります。レスポンスが成功しているか、Content-Typeが<code>image/svg+xml</code>か、意図せずHTMLが返っていないかをチェックします。</li>
+<li>SVGを直接開き、XMLとして検証します。この手順ではデコードを確認できますが、faviconの選択までは検証できません。</li>
+<li>ステージング環境では、SVGのlinkだけにしてからテストし、その後PNGの候補を復元します。この2つの状態を比較すると、SVG自体の問題と候補選択の問題を切り分けやすくなります。</li>
+<li>サポート対象のSafariについて、各バージョンとインターフェースで同じ検証を繰り返します。「Safari」だけではテスト対象を正確に示せないため、macOSまたはiOSのバージョンも記録してください。</li>
+</ol>
+<p>判断の根拠にするのはタグの存在ではなく、描画結果です。以下の表では、結論の範囲を限定して示します。</p><table><thead><tr><th>結果</th><th>確認できること</th><th>確認できないこと</th></tr></thead><tbody><tr><td>SVGを直接開ける</td><td>ファイルに到達でき、デコード可能であること</td><td>Safariがそれをfaviconとして選択したこと</td></tr><tr><td>SVGがタブに表示される</td><td>その環境でタブ用のアイコンとしてSVGが選択されたこと</td><td>他のバージョンや表示環境での挙動</td></tr><tr><td>PNGが表示される</td><td>SafariがPNGの候補を表示したこと</td><td>SVGがサポートされていないこと</td></tr><tr><td>アイコンが表示されない</td><td>アイコン表示までの経路のどこかで失敗したこと</td><td>正確な原因</td></tr></tbody></table>
+<p>結果が表示されない、または古いままの場合は、<a href="/ja/blog/favicon-not-showing-safari.html">Safariのfaviconトラブルシューティング</a>に進んでください。パス、レスポンス、cacheの確認方法を扱っており、すべての症状をSVG形式の問題として扱うことはありません。</p>
+<h2>Safariでも安全な構成にするためのベストプラクティス</h2>
+<ul>
+<li><code>rel='icon'</code>と<code>type='image/svg+xml'</code>を指定して、SVGを明示的に宣言します。</li>
+<li>有効で自己完結型のSVGを、安定したURLから配信します。</li>
+<li>Safariでの安定性が重要な場合はPNGの候補も残します。このfallbackは推奨事項であり、HTMLの要件ではありません。</li>
+<li>タブアイコンにホーム画面用の役割まで担わせるのではなく、Apple Touch Iconを別途用意します。</li>
+<li>デザインを刷新するときはassetのファイル名を変更し、cacheの挙動を整理しやすくしてから再テストします。</li>
+</ul>
+<p>1つのタブで成功しただけで、普遍的なサポートを主張しないでください。Safariのバージョン、OS、表示インターフェースを含む小さなテストマトリクスを作成すれば、根拠のある主張ができます。</p>
+<h2>実務上の結論</h2>
+<p>HTMLの定義にはページアイコンを宣言する手段がありますが、すべてのSafariバージョンとインターフェースで何が選択されるかまでは保証されません。SafariのSVG faviconサポートは、恒久的な「対応／非対応」の二者択一ではなく、検証すべき事項として扱ってください。</p>
+<p>整ったSVGを用意し、正しく配信し、PNGの候補も残したうえで、访问者が利用しているSafari環境をテストします。そうすれば、拡張性の高いアートワークを使いながら、1つの形式にすべてのアイコン表示面を担わせる必要がなくなります。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>Safari対応faviconを用意しますか？</h3>
+            <p>Mzu favicondlでアイコンファイルを準備・変換し、最終的な設定をSafariで確認しましょう。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safari SVG Favicon Support: What Developers Must Know</title>
+    <meta name="description" content="Learn how Safari handles SVG favicons, where the HTML standard stops, and how to verify tab icons without confusing them with Apple touch or pinned-tab assets.">
+    <meta name="keywords" content="Safari SVG favicon, SVG favicon support, Safari favicon, favicon fallback">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/safari-svg-favicon-support.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/safari-svg-favicon-support.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/safari-svg-favicon-support.html">
+    <meta property="og:title" content="Safari SVG Favicon Support: What Developers Must Know">
+    <meta property="og:description" content="Learn how Safari handles SVG favicons, where the HTML standard stops, and how to verify tab icons without confusing them with Apple touch or pinned-tab assets.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Safari SVG Favicon Support: What Developers Must Know">
+    <meta name="twitter:description" content="Learn how Safari handles SVG favicons, where the HTML standard stops, and how to verify tab icons without confusing them with Apple touch or pinned-tab assets.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Safari SVG Favicon Support: What Developers Must Know",
+  "description": "Learn how Safari handles SVG favicons, where the HTML standard stops, and how to verify tab icons without confusing them with Apple touch or pinned-tab assets.",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/safari-svg-favicon-support.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/safari-svg-favicon-support.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/safari-svg-favicon-support.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/safari-svg-favicon-support.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/safari-svg-favicon-support.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/safari-svg-favicon-support.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Safari SVG Favicon Support: What Developers Must Know" data-zh="Safari 支持 SVG favicon 吗？开发者验证指南" data-ja="SafariでSVG faviconは使える？対応確認ガイド" data-ko="Safari SVG favicon 지원 확인 가이드" data-es="Soporte de favicon SVG en Safari: guía práctica">Safari SVG Favicon Support: What Developers Must Know</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">safari</span><time class="text-sm text-gray-400">2026-12-13</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Safari SVG Favicon Support: What Developers Must Know" data-zh="Safari 支持 SVG favicon 吗？开发者验证指南" data-ja="SafariでSVG faviconは使える？対応確認ガイド" data-ko="Safari SVG favicon 지원 확인 가이드" data-es="Soporte de favicon SVG en Safari: guía práctica">Safari SVG Favicon Support: What Developers Must Know</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>A site can declare a valid SVG icon and still leave you wondering what Safari will display. <strong>Safari SVG favicon support</strong> has two layers: a standards-compliant declaration and actual selection by a particular Safari version in a particular interface.</p>
+<h2>What Safari SVG favicon support actually means</h2>
+<p>At the HTML level, a page icon is a resource linked with <code>rel='icon'</code>. The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard defines that relationship</a>, but it is not a Safari compatibility table. A useful support check therefore separates recognition, fetching, decoding, selection, and display.</p>
+<p>That distinction prevents a common mistake. Opening <code>/favicon.svg</code> directly shows that the server returns an SVG that Safari can display as a document; it does not show that Safari chose the file as the page's favicon.</p>
+<p>An ordinary page icon is also not the same asset as an Apple Touch Icon or a pinned-tab icon. Those integrations have different purposes, so success in a Safari tab should not be used as proof that an iOS home-screen shortcut will look right.</p>
+<h2>Why the distinction matters</h2>
+<p>Suppose a tab shows a PNG while the document also declares an SVG. That result alone cannot tell you whether Safari rejected the SVG, selected another candidate, or reused a cached icon. “SVG is unsupported” is too broad a diagnosis.</p>
+<p>The reverse mistake is just as misleading. A visible SVG proves that one Safari environment selected it for one surface; it does not establish identical behavior in every Safari version, bookmark list, pinned tab, or home-screen flow.</p>
+<p>For production, this makes a raster candidate a <strong>resilience choice</strong> rather than an admission that SVG failed. You keep scalable artwork while giving Safari another usable icon source.</p>
+<h2>How Safari receives an SVG favicon</h2>
+<p>The declaration belongs in the document head. Its <code>href</code> is resolved as a URL, so a root-relative path and a document-relative path can point to different files on nested pages. (A path mistake can masquerade as a format problem.)</p>
+<pre><code>&amp;lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&amp;gt;
+&amp;lt;link rel='icon' type='image/png' sizes='32x32' href='/favicon-32.png'&amp;gt;</code></pre>
+<p>The <code>type</code> value labels the intended media type, but markup cannot repair a bad response. Serve the file as <code>image/svg+xml</code>, return the actual SVG rather than an HTML fallback, and avoid redirects that obscure the final resource.</p>
+<p>Keep the SVG self-contained and give it a <code>viewBox</code>. Paths and basic shapes scale cleanly; external dependencies make the icon harder to validate and less portable.</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827'&amp;gt;&amp;lt;/rect&amp;gt;
+  &amp;lt;circle cx='16' cy='16' r='7' fill='#ffffff'&amp;gt;&amp;lt;/circle&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<p>When you declare more than one icon, the markup describes candidates; it does not show which candidate Safari ultimately displays. For the complete fallback pattern, see <a href="/blog/svg-favicon-png-fallback.html">SVG favicon with PNG fallback</a>.</p>
+<h2>A verification workflow that isolates the failure</h2>
+<ol>
+<li>Inspect the rendered document head. Confirm that the SVG link exists on the page being tested, not only in a shared template or local build.</li>
+<li>Request the resolved SVG URL. Check for a successful response, the <code>image/svg+xml</code> content type, and no accidental HTML response.</li>
+<li>Open the SVG directly and validate its XML. This checks decoding, but it does not test favicon selection.</li>
+<li>On staging, test the SVG link alone, then restore the PNG candidate. Comparing those two states helps separate an SVG problem from candidate selection.</li>
+<li>Repeat in each Safari version and interface you support. Record the macOS or iOS version too, because “Safari” alone is not a precise test target.</li>
+</ol>
+<p>Use the rendered result as evidence, not the presence of a tag. The table below keeps the conclusions narrow.</p>
+<table><thead><tr><th>Result</th><th>What it establishes</th><th>What it does not establish</th></tr></thead><tbody><tr><td>SVG opens directly</td><td>The file is reachable and decodable</td><td>Safari selected it as a favicon</td></tr><tr><td>SVG appears in a tab</td><td>That environment selected SVG for the tab</td><td>Behavior in other versions or surfaces</td></tr><tr><td>PNG appears</td><td>Safari displayed the PNG candidate</td><td>SVG is unsupported</td></tr><tr><td>No icon appears</td><td>Something in the chain failed</td><td>The exact cause</td></tr></tbody></table>
+<p>If the result is missing or stale, move to <a href="/blog/favicon-not-showing-safari.html">Safari favicon troubleshooting</a>. It covers path, response, and cache checks without treating every symptom as an SVG-format problem.</p>
+<h2>Best practices for a Safari-safe stack</h2>
+<ul>
+<li>Declare the SVG explicitly with <code>rel='icon'</code> and <code>type='image/svg+xml'</code>.</li>
+<li>Serve a valid, self-contained SVG from a stable URL.</li>
+<li>Keep a PNG candidate when Safari resilience matters; the fallback is a recommendation, not an HTML requirement.</li>
+<li>Use a separate Apple Touch Icon for the home-screen job instead of expecting the tab icon to cover it.</li>
+<li>Change the asset filename when shipping a redesign so cache behavior is easier to reason about, then retest.</li>
+</ul>
+<p>Do not build a universal support claim from one successful tab. A small test matrix with Safari version, operating system, and interface gives you a claim you can actually defend.</p>
+<h2>The practical answer</h2>
+<p>The HTML definition gives us a way to declare a page icon, but it does not guarantee what every Safari version and interface will choose. Treat Safari SVG favicon support as something to verify, not a single permanent yes-or-no checkbox.</p>
+<p>Ship a clean SVG, serve it correctly, retain a PNG candidate, and test the Safari environments your visitors use. That gives you scalable artwork without making one format responsible for every icon surface.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>网站即使声明了有效的 SVG 图标，Safari 最终会显示什么仍然可能让人拿不准。<strong>Safari 对 SVG favicon 的支持</strong>包含两层含义：声明是否符合标准，以及特定 Safari 版本在特定界面中是否真的选中并显示它。</p>
+<h2>Safari 的 SVG favicon 支持究竟指什么</h2>
+<p>在 HTML 层面，页面图标是通过 <code>rel='icon'</code> 关联的资源。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard 定义了这种关联关系</a>，但它并不是 Safari 的兼容性对照表。因此，判断支持情况时，应分别检查 Safari 能否识别声明、获取资源、解码图像、选择候选图标，以及最终如何显示。</p>
+<p>区分这些环节，可以避免一个常见误区。直接打开 <code>/favicon.svg</code>，只能说明服务器返回了一个 Safari 能够作为文档显示的 SVG；这并不能证明 Safari 已将该文件选作页面 favicon。</p>
+<p>普通页面图标也不同于 Apple Touch Icon 或 pinned-tab icon。这些集成方式各有用途，因此 Safari 标签页中的图标显示正常，不能用来证明 iOS 主屏幕快捷方式也会呈现正确。</p>
+<h2>为什么必须区分这些情况</h2>
+<p>假设文档声明了 SVG，但标签页显示的是 PNG。仅凭这一结果，无法判断 Safari 是拒绝了 SVG、选择了另一个候选图标，还是复用了缓存中的图标。把问题笼统归因于“不支持 SVG”，结论就过于宽泛。</p>
+<p>反过来也会产生误导。能看到 SVG，只能证明某个 Safari 环境在某个界面中选中了它；这并不代表所有 Safari 版本、书签列表、pinned tab 或主屏幕流程都会有一致表现。</p>
+<p>在生产环境中，提供一个位图候选图标是一种<strong>提升稳健性的选择</strong>，并不等于承认 SVG 失败了。这样既保留了可缩放的图形，也为 Safari 提供了另一个可用的图标来源。</p>
+<h2>Safari 如何获取 SVG favicon</h2>
+<p>图标声明应放在文档的 head 中。其 <code>href</code> 会按 URL 解析，因此在嵌套页面上，根相对路径与文档相对路径可能指向不同文件。（路径错误也可能表现得像格式问题。）</p>
+<pre><code>&amp;lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&amp;gt;
+&amp;lt;link rel='icon' type='image/png' sizes='32x32' href='/favicon-32.png'&amp;gt;</code></pre><p><code>type</code> 的值只是标明预期的媒体类型，标记本身无法补救错误的响应。应以 <code>image/svg+xml</code> 提供文件，返回真正的 SVG 内容，而不是 HTML 回退页；同时避免因重定向而难以确定最终资源。</p>
+<p>让 SVG 保持自包含，并设置 <code>viewBox</code>。路径和基本图形在缩放时能够保持清晰；外部依赖会让图标更难验证，也会降低其可移植性。</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827'&amp;gt;&amp;lt;/rect&amp;gt;
+  &amp;lt;circle cx='16' cy='16' r='7' fill='#ffffff'&amp;gt;&amp;lt;/circle&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<p>声明多个图标时，标记只是列出了候选图标，并不能说明 Safari 最终会显示哪一个。完整的回退方案请参阅<a href="/blog/svg-favicon-png-fallback.html">带 PNG 回退的 SVG favicon</a>。</p>
+<h2>隔离故障的验证流程</h2>
+<ol>
+<li>检查浏览器渲染后的文档 head。确认被测试页面中确实存在 SVG 链接，而不只是出现在共享模板或本地构建中。</li>
+<li>请求解析后的 SVG URL。检查响应是否成功、Content-Type 是否为 <code>image/svg+xml</code>，以及是否意外返回了 HTML。</li>
+<li>直接打开 SVG 并验证其 XML。这可以检查解码是否正常，但不能测试 favicon 的选择过程。</li>
+<li>在 staging 环境中，先单独测试 SVG 链接，再恢复 PNG 候选图标。比较这两种状态，有助于区分 SVG 本身的问题与候选图标的选择问题。</li>
+<li>在你支持的每个 Safari 版本和界面环境中重复测试。同时记录 macOS 或 iOS 版本，因为只写“Safari”并不是一个足够精确的测试目标。</li>
+</ol>
+<p>应把实际渲染结果当作证据，而不是仅凭标签是否存在来判断。下表将结论限定在证据所支持的范围内。</p><table><thead><tr><th>结果</th><th>能说明什么</th><th>不能说明什么</th></tr></thead><tbody><tr><td>SVG 可以直接打开</td><td>文件可访问且能够被解码</td><td>Safari 选择了它作为 favicon</td></tr><tr><td>SVG 出现在标签页中</td><td>当前环境为该标签页选择了 SVG</td><td>其他版本或界面中的表现</td></tr><tr><td>显示的是 PNG</td><td>Safari 显示了 PNG 候选图标</td><td>SVG 不受支持</td></tr><tr><td>没有显示图标</td><td>图标加载链路中某个环节出了问题</td><td>具体原因</td></tr></tbody></table>
+<p>如果图标没有出现，或者仍然显示旧版本，可以继续查看 <a href="/blog/favicon-not-showing-safari.html">Safari favicon 故障排查</a>。该文会检查路径、响应和缓存，而不会把所有症状都归因于 SVG 格式问题。</p>
+<h2>兼顾 Safari 的稳妥做法</h2>
+<ul>
+<li>使用 <code>rel='icon'</code> 和 <code>type='image/svg+xml'</code> 明确声明 SVG。</li>
+<li>通过稳定的 URL 提供有效且自包含的 SVG。</li>
+<li>如果需要提高 Safari 下的可靠性，可以保留一个 PNG 候选图标；这是建议，并非 HTML 的强制要求。</li>
+<li>为添加到主屏幕这一场景单独提供 Apple Touch Icon，不要指望标签页图标同时承担这项任务。</li>
+<li>重新设计图标时一并修改资源文件名，这样更容易分析缓存行为，然后再重新测试。</li>
+</ul>
+<p>不要因为某个标签页里成功显示了 SVG，就断言它 universally supported。建立一个小型测试矩阵，记录 Safari 版本、操作系统和界面，才能得出经得起验证的结论。</p>
+<h2>实际结论</h2>
+<p>HTML 定义提供了声明页面图标的方式，但无法保证每个 Safari 版本和界面都会选择哪一种图标。Safari 是否支持 SVG favicon，应当通过实际验证来确认，而不能当成一个永久有效的支持或不支持选项。</p>
+<p>提供干净的 SVG，正确配置响应，同时保留 PNG 候选图标，并测试访问者实际使用的 Safari 环境。这样既能使用可缩放的图形，也不必让某一种格式承担所有图标场景。</p></template>
+        <template data-article-lang="ja"><p>有効な SVG アイコンを宣言していても、Safari に何が表示されるのかは一概には判断できません。<strong>Safari SVG favicon support</strong>には、標準に準拠した宣言と、特定の Safari バージョンが特定の表示先で実際にそのアイコンを選択するかどうかという、2つの層があります。</p>
+<h2>Safari SVG favicon support が実際に意味すること</h2>
+<p>HTML の层面上、ページアイコンは <code>rel='icon'</code> でリンクされたリソースです。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard はこの関係を定義しています</a>が、Safari の互換性表ではありません。したがって、实用的なサポート確認では、認識、取得、デコード、選択、表示をそれぞれ切り分ける必要があります。</p>
+<p>この区別は、よくある誤診を防ぎます。<code>/favicon.svg</code> を直接開いて Safari が SVG をドキュメントとして表示できることを確認できても、Safari がそのファイルをページの favicon として選択したとは限りません。</p>
+<p>通常のページアイコンは、Apple Touch Icon や pinned-tab icon と同じアセットではありません。それぞれ統合先の目的が異なるため、Safari のタブで正しく表示されたことを、iOS のホーム画面ショートカットが適切に表示されることの証明として使うべきではありません。</p>
+<h2>この区別が重要な理由</h2>
+<p>ドキュメントが SVG を宣言しているのに、タブには PNG が表示されているとします。その結果だけでは、Safari が SVG を拒否したのか、別の候補を選択したのか、キャッシュ済みのアイコンを再利用したのかを判断できません。「SVG はサポートされていない」と結論づけるには情報が不足しています。</p>
+<p>逆の誤認も同じくらい誤解を招きます。SVG が表示されたことは、ある Safari 環境において、ある表示先でその SVG が選択されたことを証明するにすぎません。すべての Safari バージョン、ブックマーク一覧、pinned tab、ホーム画面への追加フローで同じ動作になることを示すものではありません。</p>
+<p>本番環境では、この違いを踏まえて、raster 形式の候補を用意することは SVG が失敗したことの証ではなく、<strong>耐障害性を高める選択</strong>と捉えるべきです。スケーラブルなアートワークを維持しながら、Safari にもう1つ使えるアイコンソースを提供します。</p>
+<h2>Safari が SVG favicon を受け取る仕組み</h2>
+<p>宣言はドキュメントの head 内に記述します。<code>href</code> は URL として解決されるため、ルート相対パスとドキュメント相対パスは、ネストしたページでは別のファイルを指すことがあります。パス指定の誤りが、形式の問題のように見えることもあるため注意が必要です。</p>
+<pre><code>&amp;lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&amp;gt;
+&amp;lt;link rel='icon' type='image/png' sizes='32x32' href='/favicon-32.png'&amp;gt;</code></pre><p><code>type</code>の値は、想定されるメディアタイプを示すものにすぎず、マークアップで不適切なレスポンスを修正することはできません。ファイルは<code>image/svg+xml</code>として配信し、HTMLのフォールバックではなく実際のSVGを返し、最終的なリソースが不明確になるリダイレクトは避けてください。</p>
+<p>SVGは外部依存のない自己完結型にし、<code>viewBox</code>を指定してください。pathや基本図形は拡大・縮小しても崩れにくい一方、外部依存があるとアイコンの検証が難しくなり、移植性も低下します。</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827'&amp;gt;&amp;lt;/rect&amp;gt;
+  &amp;lt;circle cx='16' cy='16' r='7' fill='#ffffff'&amp;gt;&amp;lt;/circle&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<p>複数のアイコンを宣言した場合、マークアップは候補を列挙するだけで、Safariが最終的にどの候補を表示するかまでは示しません。完全なフォールバック構成については、<a href="/blog/svg-favicon-png-fallback.html">SVG favicon with PNG fallback</a>を参照してください。</p>
+<h2>失敗原因を切り分ける検証ワークフロー</h2>
+<ol>
+<li>描画されたドキュメントのheadを確認します。SVGのlinkが、共有テンプレートやローカルビルドだけでなく、実際にテスト中のページにも存在することを確認してください。</li>
+<li>解決後のSVG URLにリクエストを送ります。レスポンスが成功しているか、Content-Typeが<code>image/svg+xml</code>か、意図せずHTMLが返っていないかをチェックします。</li>
+<li>SVGを直接開き、XMLとして検証します。この手順ではデコードを確認できますが、faviconの選択までは検証できません。</li>
+<li>ステージング環境では、SVGのlinkだけにしてからテストし、その後PNGの候補を復元します。この2つの状態を比較すると、SVG自体の問題と候補選択の問題を切り分けやすくなります。</li>
+<li>サポート対象のSafariについて、各バージョンとインターフェースで同じ検証を繰り返します。「Safari」だけではテスト対象を正確に示せないため、macOSまたはiOSのバージョンも記録してください。</li>
+</ol>
+<p>判断の根拠にするのはタグの存在ではなく、描画結果です。以下の表では、結論の範囲を限定して示します。</p><table><thead><tr><th>結果</th><th>確認できること</th><th>確認できないこと</th></tr></thead><tbody><tr><td>SVGを直接開ける</td><td>ファイルに到達でき、デコード可能であること</td><td>Safariがそれをfaviconとして選択したこと</td></tr><tr><td>SVGがタブに表示される</td><td>その環境でタブ用のアイコンとしてSVGが選択されたこと</td><td>他のバージョンや表示環境での挙動</td></tr><tr><td>PNGが表示される</td><td>SafariがPNGの候補を表示したこと</td><td>SVGがサポートされていないこと</td></tr><tr><td>アイコンが表示されない</td><td>アイコン表示までの経路のどこかで失敗したこと</td><td>正確な原因</td></tr></tbody></table>
+<p>結果が表示されない、または古いままの場合は、<a href="/blog/favicon-not-showing-safari.html">Safariのfaviconトラブルシューティング</a>に進んでください。パス、レスポンス、cacheの確認方法を扱っており、すべての症状をSVG形式の問題として扱うことはありません。</p>
+<h2>Safariでも安全な構成にするためのベストプラクティス</h2>
+<ul>
+<li><code>rel='icon'</code>と<code>type='image/svg+xml'</code>を指定して、SVGを明示的に宣言します。</li>
+<li>有効で自己完結型のSVGを、安定したURLから配信します。</li>
+<li>Safariでの安定性が重要な場合はPNGの候補も残します。このfallbackは推奨事項であり、HTMLの要件ではありません。</li>
+<li>タブアイコンにホーム画面用の役割まで担わせるのではなく、Apple Touch Iconを別途用意します。</li>
+<li>デザインを刷新するときはassetのファイル名を変更し、cacheの挙動を整理しやすくしてから再テストします。</li>
+</ul>
+<p>1つのタブで成功しただけで、普遍的なサポートを主張しないでください。Safariのバージョン、OS、表示インターフェースを含む小さなテストマトリクスを作成すれば、根拠のある主張ができます。</p>
+<h2>実務上の結論</h2>
+<p>HTMLの定義にはページアイコンを宣言する手段がありますが、すべてのSafariバージョンとインターフェースで何が選択されるかまでは保証されません。SafariのSVG faviconサポートは、恒久的な「対応／非対応」の二者択一ではなく、検証すべき事項として扱ってください。</p>
+<p>整ったSVGを用意し、正しく配信し、PNGの候補も残したうえで、访问者が利用しているSafari環境をテストします。そうすれば、拡張性の高いアートワークを使いながら、1つの形式にすべてのアイコン表示面を担わせる必要がなくなります。</p></template>
+        <template data-article-lang="ko"><p>사이트가 올바른 SVG 아이콘을 선언해도 Safari에 무엇이 표시되는지는 별도로 확인해야 합니다. <strong>Safari의 SVG favicon 지원</strong>은 표준을 준수하는 선언과 특정 Safari 버전이 특정 인터페이스에서 실제로 선택하는 동작이라는 두 가지 층위로 나뉩니다.</p>
+<h2>Safari의 SVG favicon 지원이 실제로 의미하는 것</h2>
+<p>HTML 수준에서 페이지 아이콘은 <code>rel='icon'</code>으로 연결된 리소스입니다. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard는 이 관계를 정의</a>하지만, 이는 Safari 호환성 표가 아닙니다. 따라서 유용한 지원 확인은 인식, 리소스 가져오기, 디코딩, 선택, 표시를 각각 구분해야 합니다.</p>
+<p>이러한 구분은 흔한 실수를 방지합니다. <code>/favicon.svg</code>를 직접 열었을 때 서버가 SVG를 반환하고 Safari가 이를 문서로 표시할 수 있다는 사실은 확인할 수 있습니다. 하지만 Safari가 해당 파일을 페이지의 favicon으로 선택했다는 것은 증명하지 않습니다.</p>
+<p>일반 페이지 아이콘은 Apple Touch Icon이나 pinned-tab icon과도 같은 리소스가 아닙니다. 이러한 통합 방식은 목적이 다르므로, Safari 탭에서 정상적으로 표시된다는 사실만으로 iOS 홈 화면 바로 가기가 올바르게 보이리라고 판단해서는 안 됩니다.</p>
+<h2>왜 이 차이가 중요할까</h2>
+<p>탭에는 PNG가 표시되는데 문서에는 SVG도 선언되어 있다고 가정해 보겠습니다. 이 결과만으로는 Safari가 SVG를 거부했는지, 다른 후보를 선택했는지, 캐시된 아이콘을 재사용했는지 알 수 없습니다. “SVG는 지원되지 않는다”는 진단은 너무 광범위합니다.</p>
+<p>반대 방향의 실수도 마찬가지로 오해를 부릅니다. SVG가 보인다는 것은 특정 Safari 환경이 특정 표시 영역에서 SVG를 선택했다는 사실만 증명합니다. 모든 Safari 버전, 북마크 목록, pinned tab 또는 홈 화면 추가 과정에서 동일하게 동작한다는 뜻은 아닙니다.</p>
+<p>운영 환경에서 raster 후보를 두는 것은 SVG가 실패했다는 인정이 아니라 <strong>문제에 대비하기 위한 선택</strong>입니다. 확장 가능한 아트워크를 그대로 유지하면서 Safari에 사용할 수 있는 또 다른 아이콘 소스를 제공하는 방식입니다.</p>
+<h2>Safari가 SVG favicon을 받는 방식</h2>
+<p>선언은 문서의 head에 위치합니다. <code>href</code>는 URL로 해석되므로 root-relative path와 document-relative path는 하위 페이지에서 서로 다른 파일을 가리킬 수 있습니다. (경로 실수가 형식 문제처럼 보일 수도 있습니다.)</p>
+<pre><code>&amp;lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&amp;gt;
+&amp;lt;link rel='icon' type='image/png' sizes='32x32' href='/favicon-32.png'&amp;gt;</code></pre><p><code>type</code> 값은 의도한 미디어 유형을 명시하지만, 마크업만으로 잘못된 응답을 바로잡을 수는 없습니다. 파일은 <code>image/svg+xml</code>로 제공해야 하며, HTML fallback이 아닌 실제 SVG를 반환하고 최종 리소스를 파악하기 어렵게 만드는 리디렉션은 피해야 합니다.</p>
+<p>SVG는 외부 의존성 없이 자체적으로 완결되도록 만들고 <code>viewBox</code>를 지정합니다. Path와 기본 도형은 깔끔하게 확대·축소되지만, 외부 의존성이 있으면 아이콘을 검증하기 어려워지고 이식성도 떨어집니다.</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827'&amp;gt;&amp;lt;/rect&amp;gt;
+  &amp;lt;circle cx='16' cy='16' r='7' fill='#ffffff'&amp;gt;&amp;lt;/circle&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<p>아이콘을 두 개 이상 선언하면 마크업은 여러 후보를 설명할 뿐, Safari가 최종적으로 어떤 후보를 표시하는지는 알려주지 않습니다.完整的 fallback 구성은 <a href="/blog/svg-favicon-png-fallback.html">PNG fallback을 포함한 SVG favicon</a>에서 확인할 수 있습니다.</p>
+<h2>실패 원인을 분리하는 검증 워크플로</h2>
+<ol>
+<li>렌더링된 문서의 head를 확인합니다. SVG link가 공유 템플릿이나 로컬 빌드에만 존재하는 것이 아니라 실제로 테스트하는 페이지에 있는지 확인합니다.</li>
+<li>최종적으로 결정된 SVG URL을 요청합니다. 응답이 성공하는지, Content-Type이 <code>image/svg+xml</code>인지, 의도치 않게 HTML이 반환되지 않는지 확인합니다.</li>
+<li>SVG를 직접 열어 XML을 검증합니다. 이 단계에서는 디코딩을 확인할 수 있지만 favicon 선택 과정까지 테스트할 수는 없습니다.</li>
+<li>staging 환경에서 SVG link만 남겨 테스트한 뒤 PNG 후보를 다시 복원합니다. 두 상태를 비교하면 SVG 자체의 문제와 후보 선택 문제를 구분하는 데 도움이 됩니다.</li>
+<li>지원하는 모든 Safari 버전과 인터페이스에서 반복합니다. “Safari”만으로는 정확한 테스트 대상을 특정할 수 없으므로 macOS 또는 iOS 버전도 함께 기록합니다.</li>
+</ol>
+<p>태그가 존재하는지가 아니라 렌더링된 결과를 근거로 판단해야 합니다. 아래 표에서는 결론을 필요한 범위로만 제한합니다.</p><table><thead><tr><th>결과</th><th>확인할 수 있는 사실</th><th>확인할 수 없는 사실</th></tr></thead><tbody><tr><td>SVG가 직접 열림</td><td>파일에 접근할 수 있고 디코딩 가능함</td><td>Safari가 이를 favicon으로 선택함</td></tr><tr><td>SVG가 탭에 표시됨</td><td>해당 환경에서 탭 아이콘으로 SVG를 선택함</td><td>다른 버전이나 다른 표시 영역에서의 동작</td></tr><tr><td>PNG가 표시됨</td><td>Safari가 PNG 후보를 표시함</td><td>SVG가 지원되지 않음</td></tr><tr><td>아이콘이 표시되지 않음</td><td>일련의 과정 중 어딘가에서 실패함</td><td>정확한 원인</td></tr></tbody></table>
+<p>결과가 없거나 최신 상태가 아니라면 <a href="/blog/favicon-not-showing-safari.html">Safari favicon 문제 해결</a>을 확인하세요. 모든 증상을 SVG 형식 문제로 단정하지 않고 경로, 응답, cache를 점검하는 방법을 다룹니다.</p>
+<h2>Safari에서 안전하게 동작하는 구성 모범 사례</h2>
+<ul>
+<li><code>rel='icon'</code>과 <code>type='image/svg+xml'</code>을 사용해 SVG를 명시적으로 선언합니다.</li>
+<li>유효하고 자체 완결적인 SVG를 안정적인 URL에서 제공합니다.</li>
+<li>Safari에서 안정성이 중요할 때는 PNG 후보도 유지합니다. 이 fallback은 권장 사항이며 HTML 요구 사항은 아닙니다.</li>
+<li>탭 아이콘이 home screen 아이콘까지 대신할 것으로 기대하지 말고, 별도의 Apple Touch Icon을 사용합니다.</li>
+<li>디자인을 변경할 때는 cache 동작을 추론하기 쉽도록 asset 파일명을 바꾸고 다시 테스트합니다.</li>
+</ul>
+<p>한 번 탭에 성공적으로 표시되었다는 사실만으로 모든 환경에서 지원된다고 주장해서는 안 됩니다. Safari 버전, 운영체제, 인터페이스를 조합한 작은 테스트 매트릭스를 구성해야 실제로 뒷받침할 수 있는 주장을 할 수 있습니다.</p>
+<h2>실용적인 결론</h2>
+<p>HTML 정의는 페이지 아이콘을 선언하는 방법을 제공하지만, 모든 Safari 버전과 인터페이스가 어떤 아이콘을 선택할지는 보장하지 않습니다. Safari의 SVG favicon 지원은 영구적인 yes 또는 no 항목이 아니라 직접 검증해야 하는 대상으로 다루세요.</p>
+<p>정돈된 SVG를 제공하고 올바르게 서비스하며, PNG 후보를 유지하고, 방문자가 사용하는 Safari 환경을 테스트하세요. 이렇게 하면 확장 가능한 아트워크를 사용하면서 아이콘이 표시되는 모든 영역을 하나의 형식에만 의존하게 만들지 않을 수 있습니다.</p></template>
+        <template data-article-lang="es"><p>Un sitio puede declarar un icono SVG válido y, aun así, dejarte con la duda de qué mostrará Safari. El <strong>soporte de Safari para favicons SVG</strong> tiene dos capas: una declaración conforme al estándar y la selección efectiva que realiza una versión concreta de Safari en una interfaz determinada.</p>
+<h2>Qué significa realmente el soporte de Safari para favicons SVG</h2>
+<p>A nivel de HTML, el icono de una página es un recurso vinculado mediante <code>rel='icon'</code>. El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard define esa relación</a>, pero no es una tabla de compatibilidad de Safari. Por eso, una comprobación útil del soporte debe distinguir entre reconocimiento, obtención, decodificación, selección y visualización.</p>
+<p>Esa distinción evita un error habitual. Abrir <code>/favicon.svg</code> directamente demuestra que el servidor devuelve un SVG que Safari puede mostrar como documento; no demuestra que Safari haya elegido el archivo como favicon de la página.</p>
+<p>Un icono de página normal tampoco es el mismo recurso que un Apple Touch Icon o un icono de pestaña fijada. Estas integraciones tienen propósitos distintos, por lo que el éxito en una pestaña de Safari no debe usarse como prueba de que un acceso directo en la pantalla de inicio de iOS se verá correctamente.</p>
+<h2>Por qué importa esta distinción</h2>
+<p>Supón que una pestaña muestra un PNG mientras el documento también declara un SVG. Ese resultado, por sí solo, no permite saber si Safari rechazó el SVG, seleccionó otro candidato o reutilizó un icono almacenado en caché. «SVG no es compatible» es un diagnóstico demasiado amplio.</p>
+<p>El error inverso también induce a conclusiones equivocadas. Un SVG visible demuestra que un entorno de Safari lo seleccionó para una superficie concreta; no establece un comportamiento idéntico en todas las versiones de Safari, listas de marcadores, pestañas fijadas o flujos de pantalla de inicio.</p>
+<p>En producción, esto convierte un candidato rasterizado en una <strong>opción de resiliencia</strong>, no en una admisión de que el SVG ha fallado. Conservas el arte escalable y, al mismo tiempo, le ofreces a Safari otra fuente de iconos utilizable.</p>
+<h2>Cómo recibe Safari un favicon SVG</h2>
+<p>La declaración pertenece al head del documento. Su <code>href</code> se resuelve como una URL, por lo que una ruta relativa a la raíz y una ruta relativa al documento pueden apuntar a archivos distintos en páginas anidadas. (Un error en la ruta puede parecer un problema de formato.)</p>
+<pre><code>&amp;lt;link rel='icon' type='image/svg+xml' href='/favicon.svg'&amp;gt;
+&amp;lt;link rel='icon' type='image/png' sizes='32x32' href='/favicon-32.png'&amp;gt;</code></pre><p>El valor de <code>type</code> indica el tipo de medio previsto, pero el marcado no puede corregir una respuesta defectuosa. Sirve el archivo como <code>image/svg+xml</code>, devuelve el SVG real en lugar de una alternativa HTML y evita las redirecciones que oculten el recurso final.</p>
+<p>Mantén el SVG autocontenido y añade un <code>viewBox</code>. Las rutas y las formas básicas se escalan correctamente; las dependencias externas dificultan la validación del icono y reducen su portabilidad.</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827'&amp;gt;&amp;lt;/rect&amp;gt;
+  &amp;lt;circle cx='16' cy='16' r='7' fill='#ffffff'&amp;gt;&amp;lt;/circle&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<p>Cuando declaras más de un icono, el marcado describe las opciones disponibles; no muestra cuál elegirá Safari finalmente. Para consultar el patrón completo de fallback, consulta <a href="/blog/svg-favicon-png-fallback.html">SVG favicon con fallback en PNG</a>.</p>
+<h2>Un flujo de verificación que aísla el fallo</h2>
+<ol>
+<li>Inspecciona el head del documento renderizado. Confirma que el enlace al SVG existe en la página que estás probando, no solo en una plantilla compartida o en una compilación local.</li>
+<li>Solicita la URL resuelta del SVG. Comprueba que la respuesta sea correcta, que el tipo de contenido sea <code>image/svg+xml</code> y que no se devuelva HTML por accidente.</li>
+<li>Abre el SVG directamente y valida su XML. Esto comprueba la decodificación, pero no prueba la selección del favicon.</li>
+<li>En staging, prueba únicamente el enlace al SVG y después restaura la opción PNG. Comparar esos dos estados ayuda a distinguir un problema del SVG de un problema en la selección de candidatos.</li>
+<li>Repite la prueba en cada versión e interfaz de Safari que debas admitir. Registra también la versión de macOS o iOS, porque “Safari” por sí solo no define con precisión el objetivo de la prueba.</li>
+</ol>
+<p>Usa el resultado renderizado como evidencia, no la simple presencia de una etiqueta. La tabla siguiente limita las conclusiones a lo que realmente permite determinar.</p><table><thead><tr><th>Resultado</th><th>Qué demuestra</th><th>Qué no demuestra</th></tr></thead><tbody><tr><td>El SVG se abre directamente</td><td>El archivo es accesible y se puede decodificar</td><td>Que Safari lo haya seleccionado como favicon</td></tr><tr><td>El SVG aparece en una pestaña</td><td>Que ese entorno seleccionó el SVG para la pestaña</td><td>El comportamiento en otras versiones o superficies</td></tr><tr><td>Aparece el PNG</td><td>Que Safari mostró el candidato PNG</td><td>Que el SVG no sea compatible</td></tr><tr><td>No aparece ningún icono</td><td>Que algo falló en la cadena</td><td>La causa exacta</td></tr></tbody></table>
+<p>Si el resultado no aparece o está desactualizado, consulta la guía de <a href="/blog/favicon-not-showing-safari.html">solución de problemas de favicons en Safari</a>. Cubre las comprobaciones de rutas, respuestas y caché sin tratar cada síntoma como un problema del formato SVG.</p>
+<h2>Prácticas recomendadas para una pila compatible con Safari</h2>
+<ul>
+<li>Declara el SVG explícitamente con <code>rel='icon'</code> y <code>type='image/svg+xml'</code>.</li>
+<li>Sirve un SVG válido y autónomo desde una URL estable.</li>
+<li>Conserva un candidato PNG cuando la resiliencia en Safari sea importante; el fallback es una recomendación, no un requisito de HTML.</li>
+<li>Usa un Apple Touch Icon independiente para la pantalla de inicio en lugar de esperar que el icono de la pestaña también cumpla esa función.</li>
+<li>Cambia el nombre del archivo al publicar un rediseño para que sea más fácil razonar sobre el comportamiento de la caché; después, vuelve a probarlo.</li>
+</ul>
+<p>No construyas una afirmación de compatibilidad universal a partir de una pestaña en la que todo funcionó. Una pequeña matriz de pruebas que incluya la versión de Safari, el sistema operativo y la interfaz te dará una afirmación que realmente puedas defender.</p>
+<h2>La respuesta práctica</h2>
+<p>La definición de HTML nos permite declarar el icono de una página, pero no garantiza qué elegirá cada versión e interfaz de Safari. Trata la compatibilidad de Safari con los favicons SVG como algo que debes verificar, no como una casilla permanente de sí o no.</p>
+<p>Publica un SVG limpio, sírvelo correctamente, conserva un candidato PNG y prueba los entornos de Safari que utilizan tus visitantes. Así tendrás gráficos escalables sin hacer que un único formato sea responsable de todas las superficies de iconos.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Need a Safari-ready favicon?" data-zh="需要适配 Safari 的 favicon？" data-ja="Safari対応faviconを用意しますか？" data-ko="Safari용 favicon이 필요하신가요?" data-es="¿Necesitas un favicon listo para Safari?">Need a Safari-ready favicon?</h3>
+            <p data-en="Use Mzu favicondl to prepare and convert icon files, then verify the final stack in Safari." data-zh="用 Mzu favicondl 准备并转换图标文件，再在 Safari 中检查最终配置。" data-ja="Mzu favicondlでアイコンファイルを準備・変換し、最終的な設定をSafariで確認しましょう。" data-ko="Mzu favicondl로 아이콘 파일을 준비하고 변환한 뒤 Safari에서 최종 구성을 확인할 수 있습니다." data-es="Usa Mzu favicondl para preparar y convertir tus iconos, y verifica la configuración final en Safari.">Use Mzu favicondl to prepare and convert icon files, then verify the final stack in Safari.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
