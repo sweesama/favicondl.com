@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS 主屏幕图标不更新？快速修复指南</title>
+    <meta name="description" content="iOS 主屏幕图标一直是旧图？检查线上图片、更新图标 URL、重新添加快捷方式，并排查缓存与部署问题。">
+    <meta name="keywords" content="iOS home screen icon, apple touch icon, favicon cache, icon not updating">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/ios-home-screen-icon-not-updating.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/ios-home-screen-icon-not-updating.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/ios-home-screen-icon-not-updating.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/ios-home-screen-icon-not-updating.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/ios-home-screen-icon-not-updating.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/ios-home-screen-icon-not-updating.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/ios-home-screen-icon-not-updating.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/ios-home-screen-icon-not-updating.html">
+    <meta property="og:title" content="iOS 主屏幕图标不更新？快速修复指南">
+    <meta property="og:description" content="iOS 主屏幕图标一直是旧图？检查线上图片、更新图标 URL、重新添加快捷方式，并排查缓存与部署问题。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="iOS 主屏幕图标不更新？快速修复指南">
+    <meta name="twitter:description" content="iOS 主屏幕图标一直是旧图？检查线上图片、更新图标 URL、重新添加快捷方式，并排查缓存与部署问题。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "iOS 主屏幕图标不更新？快速修复指南",
+  "description": "iOS 主屏幕图标一直是旧图？检查线上图片、更新图标 URL、重新添加快捷方式，并排查缓存与部署问题。",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/ios-home-screen-icon-not-updating.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/ios-home-screen-icon-not-updating.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/ios-home-screen-icon-not-updating.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/ios-home-screen-icon-not-updating.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/ios-home-screen-icon-not-updating.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/ios-home-screen-icon-not-updating.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">iOS 主屏幕图标不更新？快速修复指南</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">troubleshooting</span><time class="text-sm text-gray-400">2026-12-15</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">iOS 主屏幕图标不更新？快速修复指南</h1>
+        </header>
+
+        <div class="article-body"><p>网站图标已经换掉，页面也重新加载了，iPhone 上却还是旧图。遇到 <strong>iOS 主屏幕图标不更新</strong>，先确认新图片能被公开访问，再给它换一个 URL，最后重新创建快捷方式。</p>
+<h2>iOS 主屏幕图标不更新的快速修复</h2>
+<p>直接在浏览器中打开图标的准确 URL。仅仅拿到成功的状态码还不够：响应内容必须是图片，而不是 HTML 兜底页面，而且返回的字节应与你部署的新图一致。</p>
+<p>如果页面里已经有 Apple 专用图标链接，就修改它的 <code>href</code>。在 URL 后加查询参数版本号最省事；如果服务器或 CDN 会忽略查询字符串，换一个新文件名会更稳妥。</p>
+<pre><code>&lt;link rel='apple-touch-icon' href='/icons/apple-touch-icon.png?v=2'&gt;</code></pre>
+<p>部署这项修改，并确认该公共 URL 返回的是新图片。然后只删除受影响的那个主屏幕快捷方式，打开当前页面，再重新添加到主屏幕。这是实用的刷新手段，并不是下文 Web 标准规定的站点要求。</p>
+<p>如果无法删除快捷方式，可以继续做下面的检查。这些检查能帮你判断问题出在已部署的资源、页面声明，还是设备端状态。</p>
+<h2>旧图标为什么还在</h2>
+<h3>已安装的快捷方式不是浏览器标签页</h3>
+<p>标签页 favicon、书签图标和主屏幕快捷方式是三个不同的展示入口。新标签页里已经显示新图标，并不能证明已有的快捷方式也刷新了；我们的 <a href="/zh/blog/clear-favicon-cache-safari.html">Safari 缓存指南</a> 另外介绍了其他几种情况。</p>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG 对图标链接的定义</a> 说明了 <code>rel='icon'</code> 以及 <code>href</code>、<code>sizes</code>、<code>type</code> 和 <code>media</code> 等属性。它并未规定已安装的 iOS 快捷方式何时更新，因此标记完全有效时，主屏幕仍可能保留旧图。</p>
+<h3>地址仍然指向旧资源</h3>
+<p>如果只是在固定 URL 上替换文件内容，资源地址并没有变化。只要某一层缓存还能复用之前的响应，即使源站文件已经更新，请求仍可能返回旧图片。</p><p>建议在部署时给文件名或查询参数加上版本号，但这并不是所有平台都强制的要求。清理过期引用，让每条声明都指向当前资源。</p>
+<h3>多个图标声明彼此冲突</h3>
+<p>检查最终输出的 HTML，而不是源模板。搜索 <code>apple-touch-icon</code>、<code>rel='icon'</code> 和 manifest 链接；框架、插件及构建工具可能会注入你编辑的文件中并不存在的声明。</p>
+<p>HTML 标准允许多个图标链接，但这并不意味着 iOS 快捷方式会采用其中每一个候选图片。不要想当然地认为最后出现的标签或体积最大的文件会胜出，而应明确处理重复声明。</p>
+<p>对于可安装的 Web 应用，还要检查 manifest。<a href="https://www.w3.org/TR/appmanifest/#icons-member">W3C manifest 规范</a>将 <code>icons</code> 定义为一组图片资源，其中包含 <code>src</code>、<code>sizes</code>、<code>type</code> 和 <code>purpose</code> 等字段。如果 manifest 也引用了共享图标 URL，同样需要更新；但不要以为只修改 manifest 就能刷新已有的 iOS 快捷方式。</p>
+<h3>图标 URL 返回的是应用外壳</h3>
+<p>单页应用可能会把未知路径路由到 <code>index.html</code>。在这种情况下，缺失的图标也可能返回成功响应，只是响应体是 HTML。除了状态码，还要检查响应体和 <code>Content-Type</code>。</p>
+<p>在电脑上运行：</p>
+<pre><code>curl -sS -D /tmp/icon-headers.txt -o /tmp/icon.bin 'https://example.com/icons/apple-touch-icon.png?v=2'
+cat /tmp/icon-headers.txt
+file /tmp/icon.bin</code></pre>
+<p>这里，<code>file</code> 应将文件识别为 PNG，而保存的响应头应显示图片媒体类型。如果结果是 HTML，先修正资源路由或路径，再回到手机上重试。</p>
+<h2>按以下顺序执行更新</h2>
+<ol>
+<li>列出最终响应中所有主屏幕、favicon 和 manifest 图标 URL。</li>
+<li>用 GET 请求每个 URL，同时确认图片字节和媒体类型。</li>
+<li>修改所有指向过期 URL 的声明，不要只更新一个模板。</li>
+<li>对比源站响应与公开 URL 的响应。如果两者不同，请刷新仍在提供旧文件的部署或 CDN 层。</li>
+<li>确认公开 URL 正确后，在受影响的设备上删除并重新添加快捷方式。</li>
+</ol><p>用另一台 iPhone 测试，可以把部署问题和设备行为区分开来。如果在这台设备上新建的快捷方式显示正常，那么问题更可能出在原来的设备、快捷方式或其配置上；不过，这并不能确定 iOS 内部究竟采用了哪种机制。</p>
+<h2>避免下次改版后再次出现</h2>
+<ul>
+<li>图标文件发生变化时，使用新的文件名或内容哈希，不要直接覆盖一个长期不变的 URL。</li>
+<li>在最终 HTML 中只保留一个规范的主屏幕图片 URL，并删除那些生成出来但并不打算使用的重复项。</li>
+<li>部署完成后，要测试公开的图标 URL，而不能只检查本地构建结果。</li>
+<li>发布检查时新建一个主屏幕快捷方式；继续使用已有快捷方式并不是一次干净的测试。</li>
+</ul>
+<p>如果缺少相关声明，或者你正在重建整套资源，可以参考我们的 <a href="/zh/blog/apple-touch-icon-guide.html">Apple Touch Icon 设置指南</a>。那篇文章处理的是配置细节；本文则专注于替换一个仍被 iOS 显示的旧图标。</p>
+<p>更稳妥的修复顺序很简单：先确保新图片地址没有歧义，再确认该 URL 实际返回的是图片数据，最后在部署正确后重新创建快捷方式。按照这个顺序操作，可以避免去调整尺寸或重新导出那个从头到尾都不是问题根源的图标。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>需要干净的图标文件？</h3>
+            <p>用 Mzu favicondl 准备或转换 PNG、ICO 和 SVG，再按本文流程部署并验证。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
