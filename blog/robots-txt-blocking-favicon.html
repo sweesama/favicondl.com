@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robots.txt Blocking Favicon? Fix Crawl Access Fast</title>
+    <meta name="description" content="Fix a robots.txt rule that blocks favicon crawlers. Check path matching, add a narrow Allow rule, verify the live URL, and prevent repeat indexing failures.">
+    <meta name="keywords" content="robots.txt blocking favicon, favicon crawl access, robots Allow rule, favicon indexing">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/robots-txt-blocking-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/robots-txt-blocking-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/robots-txt-blocking-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/robots-txt-blocking-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/robots-txt-blocking-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/robots-txt-blocking-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/robots-txt-blocking-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/robots-txt-blocking-favicon.html">
+    <meta property="og:title" content="Robots.txt Blocking Favicon? Fix Crawl Access Fast">
+    <meta property="og:description" content="Fix a robots.txt rule that blocks favicon crawlers. Check path matching, add a narrow Allow rule, verify the live URL, and prevent repeat indexing failures.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Robots.txt Blocking Favicon? Fix Crawl Access Fast">
+    <meta name="twitter:description" content="Fix a robots.txt rule that blocks favicon crawlers. Check path matching, add a narrow Allow rule, verify the live URL, and prevent repeat indexing failures.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Robots.txt Blocking Favicon? Fix Crawl Access Fast",
+  "description": "Fix a robots.txt rule that blocks favicon crawlers. Check path matching, add a narrow Allow rule, verify the live URL, and prevent repeat indexing failures.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/robots-txt-blocking-favicon.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/robots-txt-blocking-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/robots-txt-blocking-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/robots-txt-blocking-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/robots-txt-blocking-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/robots-txt-blocking-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Robots.txt Blocking Favicon? Fix Crawl Access Fast" data-zh="robots.txt 拦截 favicon？快速修复爬虫访问" data-ja="robots.txtでfaviconがブロックされる？原因と修正方法" data-ko="robots.txt가 favicon을 차단할 때: 원인과 해결법" data-es="robots.txt bloquea el favicon: cómo solucionarlo">Robots.txt Blocking Favicon? Fix Crawl Access Fast</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">seo</span><time class="text-sm text-gray-400">2026-12-16</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Robots.txt Blocking Favicon? Fix Crawl Access Fast" data-zh="robots.txt 拦截 favicon？快速修复爬虫访问" data-ja="robots.txtでfaviconがブロックされる？原因と修正方法" data-ko="robots.txt가 favicon을 차단할 때: 원인과 해결법" data-es="robots.txt bloquea el favicon: cómo solucionarlo">Robots.txt Blocking Favicon? Fix Crawl Access Fast</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>Your favicon loads in a browser tab, but search crawlers never request it and search results show a generic icon. That pattern often points to <strong>robots.txt blocking favicon</strong> URLs, not a broken image.</p>
+<h2>Quick fix: allow the exact icon URL</h2>
+<p>List every icon URL the site exposes, including any <code>/favicon.ico</code> fallback if you rely on it. Add a narrow <code>Allow</code> rule to the same <code>User-agent</code> group that contains the blocking rule:</p>
+<pre><code>User-agent: *
+Disallow: /assets/
+Allow: /assets/favicon.png</code></pre>
+<p>A rule for <code>/assets/</code> covers files below that path, so an exact icon exception is safer than opening the whole directory. Keep unrelated private assets blocked; robots rules are not a substitute for authentication.</p>
+<p>The exact path is more specific than the directory rule, so do not rely on line order alone.</p>
+<ol>
+<li>Open the icon URL directly and confirm a successful image response.</li>
+<li>Fetch <code>/robots.txt</code> from the same origin, not a staging domain.</li>
+<li>Check the URL in the robots tester used by the crawler you care about.</li>
+<li>If the server returns 403 or 404, fix permissions or the path; an <code>Allow</code> rule cannot repair an HTTP failure.</li>
+</ol>
+<p>A direct 200 response proves the server can serve the file, not that every crawler is permitted to fetch it.</p>
+<h2>Why robots.txt blocking favicon happens</h2>
+<p>Broad rules such as <code>Disallow: /assets/</code> or <code>Disallow: /</code> can catch icons accidentally. Prefix, wildcard, or end-anchor rules may target more than the filename suggests, so compare each rule with the complete resolved URL.</p>
+<p>Robots files are host-specific. A clean file on <code>example.com</code> does not govern <code>cdn.example.com</code>, and a production rule may not exist in staging. Also inspect the correct bot group: a rule written for one crawler does not automatically describe another crawler’s access.</p>
+<p>Robots.txt governs crawler behavior; it is not normal server authorization. That is why a browser can display an icon while a compliant search crawler skips it. Conversely, an HTTP 403 is a server access problem, not a robots.txt problem.</p>
+<h2>Confirm the live icon link</h2>
+<p>After opening crawl access, inspect the published HTML rather than your source template. The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML specification defines <code>rel='icon'</code> for icon links</a>, so verify that the live page declares the intended file and that its <code>href</code> resolves to the allowed URL.</p>
+<pre><code>&lt;link rel='icon' href='/assets/favicon.png'&gt;</code></pre>
+<p>This markup check is separate from crawl permission. Both the page and icon need to be reachable by the crawler.</p>
+<h2>Prevent the block from returning</h2>
+<ul>
+<li>Keep public icon URLs stable and avoid broad blocks around shared asset folders.</li>
+<li>Add exact <code>Allow</code> exceptions when a directory must remain blocked.</li>
+<li>Retest robots.txt after domain, CDN, or path migrations.</li>
+<li>Use server authentication for private files instead of exposing them through robots exceptions.</li>
+</ul>
+<p>If the icon URL is now crawlable but search results still omit it, continue with the <a href="/blog/favicon-not-showing-google-results.html">verified search favicon checklist</a>. If the URL itself is wrong, use the <a href="/blog/favicon-wrong-file-path.html">favicon path fix</a>.</p>
+<p>Once the exact icon path is allowed, the live link resolves, and the server returns the image, the robots.txt side of the problem is cleared.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>浏览器标签页里能正常显示 favicon，但搜索爬虫从未请求它，搜索结果只显示一个通用图标。这种情况通常说明 <strong>robots.txt 拦截了 favicon</strong> URL，并不一定是图片本身损坏。</p>
+<h2>快速修复：放行准确的图标 URL</h2>
+<p>列出网站公开的全部图标 URL；如果你依赖 <code>/favicon.ico</code> 作为后备，也要把它列进去。然后在包含拦截规则的同一个 <code>User-agent</code> 分组中，添加一条范围尽量窄的 <code>Allow</code> 规则：</p>
+<pre><code>User-agent: *
+Disallow: /assets/
+Allow: /assets/favicon.png</code></pre>
+<p>针对 <code>/assets/</code> 的规则会覆盖该路径下的文件，因此，与其放行整个目录，添加一条针对准确图标路径的例外更稳妥。继续拦截无关的私有资源；robots 规则不能替代身份验证。</p>
+<p>准确路径比目录规则更具体，所以不要只依赖规则在文件中的先后顺序。</p>
+<ol>
+<li>直接打开图标 URL，确认服务器返回成功的图片响应。</li>
+<li>从同一个 origin 获取 <code>/robots.txt</code>，不要使用 staging 域名。</li>
+<li>在目标爬虫所使用的 robots tester 中检查该 URL。</li>
+<li>如果服务器返回 403 或 404，请修复权限或路径；<code>Allow</code> 规则无法修复 HTTP 错误。</li>
+</ol>
+<p>直接返回 200 只能证明服务器能够提供该文件，不能证明每个爬虫都被允许获取它。</p>
+<h2>为什么 robots.txt 会拦截 favicon</h2>
+<p>像 <code>Disallow: /assets/</code> 或 <code>Disallow: /</code> 这样的宽泛规则，可能会误伤图标。前缀、通配符或结尾锚点规则实际影响范围可能比文件名看起来更大，因此要把每条规则与最终解析出的完整 URL 逐一比对。</p>
+<p>robots 文件按主机生效。<code>example.com</code> 上干净的规则不会约束 <code>cdn.example.com</code>，而 production 环境中的规则也可能根本没有出现在 staging 环境里。还要检查正确的 bot 分组：为某个爬虫写的规则，不会自动说明另一个爬虫的访问权限。</p>
+<p>Robots.txt 约束的是爬虫行为，并不是常规的服务器授权机制。因此，浏览器可以显示图标，而遵守规则的搜索爬虫却可能跳过它。反过来，HTTP 403 是服务器访问权限问题，不是 robots.txt 问题。</p>
+<h2>确认线上图标链接</h2><p>开放抓取权限后，要检查的是已发布的 HTML，而不是源模板。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML 规范对图标链接的 <code>rel='icon'</code> 作出了定义</a>，因此请确认线上页面声明的是预期文件，并且其 <code>href</code> 能解析到允许访问的 URL。</p>
+<pre><code>&lt;link rel='icon' href='/assets/favicon.png'&gt;</code></pre>
+<p>这项标记检查与抓取权限是两回事。页面和图标都必须能被爬虫访问。</p>
+<h2>避免再次被屏蔽</h2>
+<ul>
+<li>保持公开图标 URL 稳定，避免对共享资源目录设置范围过大的屏蔽规则。</li>
+<li>如果某个目录必须保持屏蔽，请添加精确的 <code>Allow</code> 例外。</li>
+<li>域名、CDN 或路径迁移后，重新测试 robots.txt。</li>
+<li>对于私有文件，应使用服务器身份验证，而不要通过 robots.txt 例外规则将其暴露出来。</li>
+</ul>
+<p>如果图标 URL 现在可以抓取，但搜索结果仍未显示它，请继续查看<a href="/blog/favicon-not-showing-google-results.html">经过验证的搜索 favicon 检查清单</a>。如果 URL 本身有误，请使用<a href="/blog/favicon-wrong-file-path.html">favicon 路径修复方法</a>。</p>
+<p>只要精确的图标路径已获允许、线上链接能够正确解析，并且服务器返回该图片，robots.txt 这一侧的问题就解决了。</p></template>
+        <template data-article-lang="ja"><p>favicon はブラウザのタブに表示されるのに、検索クローラーはそれをリクエストせず、検索結果には汎用のアイコンが表示されることがあります。这种情况下，问题往往是 <strong>robots.txt による favicon のブロック</strong>であり、画像ファイル自体が壊れているわけではありません。</p>
+<h2>クイックフィックス：アイコンの URL をピンポイントで許可する</h2>
+<p>サイトが公開しているすべてのアイコン URL を洗い出してください。フォールバックとして <code>/favicon.ico</code> を利用している場合は、その URL も含めます。ブロックするルールが記載されているのと同じ <code>User-agent</code> グループに、範囲を限定した <code>Allow</code> ルールを追加します。</p>
+<pre><code>User-agent: *
+Disallow: /assets/
+Allow: /assets/favicon.png</code></pre>
+<p><code>/assets/</code> を指定するルールは、そのパス配下のファイルに適用されます。そのため、ディレクトリ全体を公開するより、アイコンの URL だけを例外として許可する方が安全です。無関係な非公開アセットは引き続きブロックしてください。robots のルールは、認証の代わりにはなりません。</p>
+<p>完全なパスはディレクトリ指定のルールより具体的に一致するため、ルールの記載順だけに依存しないでください。</p>
+<ol>
+<li>アイコンの URL を直接開き、画像として正常なレスポンスが返ることを確認します。</li>
+<li>staging ドメインではなく、同じ origin から <code>/robots.txt</code> を取得します。</li>
+<li>対象とするクローラーが使用する robots テスターで、その URL を確認します。</li>
+<li>サーバーが 403 または 404 を返す場合は、権限またはパスを修正します。<code>Allow</code> ルールでは HTTP エラーを解消できません。</li>
+</ol>
+<p>直接アクセスして 200 レスポンスが返ることを確認できても、サーバーがファイルを配信できることは示せますが、すべてのクローラーがそのファイルを取得できるとは限りません。</p>
+<h2>robots.txt が favicon をブロックする理由</h2>
+<p><code>Disallow: /assets/</code> や <code>Disallow: /</code> のような広いルールは、意図せずアイコンまで対象にしてしまうことがあります。接頭辞、wildcard、末尾アンカーを含むルールは、ファイル名から受ける印象よりも広い範囲に一致する場合があるため、各ルールを完全に解決した URL と照らし合わせてください。</p>
+<p>robots.txt はホストごとに適用されます。<code>example.com</code> の robots.txt に問題がなくても、<code>cdn.example.com</code> には適用されません。また、本番環境のルールが staging 環境に存在しないこともあります。該当する bot のグループも確認してください。あるクローラー向けに書いたルールが、別のクローラーのアクセス条件を自動的に決めるわけではありません。</p>
+<p>robots.txt はクローラーの動作を制御するものであり、通常のサーバー認可ではありません。そのため、ブラウザではアイコンを表示できても、仕様に従う検索クローラーが取得を控えることがあります。逆に、HTTP 403 はサーバーのアクセスに関する問題であり、robots.txt の問題ではありません。</p>
+<h2>公開中のアイコンリンクを確認する</h2><p>クロールを許可したら、ソーステンプレートではなく、公開済みのHTMLを確認してください。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWGのHTML仕様では、アイコンリンクに<code>rel='icon'</code>を定義しています</a>。公開ページで意図したファイルが宣言され、その<code>href</code>が許可されたURLに解決されることを確かめてください。</p>
+<pre><code>&lt;link rel='icon' href='/assets/favicon.png'&gt;</code></pre>
+<p>このマークアップの確認は、クロール許可とは別の作業です。ページとアイコンの双方がクローラーに到達可能である必要があります。</p>
+<h2>ブロックの再発を防ぐ</h2>
+<ul>
+<li>公開用アイコンのURLは安定させ、共有アセットフォルダーの周囲に広い範囲のブロックを設定しないでください。</li>
+<li>ディレクトリをブロックしたままにする必要がある場合は、ピンポイントで<code>Allow</code>の例外を追加してください。</li>
+<li>ドメイン、CDN、パスの移行後は、robots.txtを再度テストしてください。</li>
+<li>非公開ファイルには、robots.txtの例外設定で公開するのではなく、サーバー認証を使用してください。</li>
+</ul>
+<p>アイコンのURLをクロールできる状態にしても検索結果にまだ表示されない場合は、<a href="/blog/favicon-not-showing-google-results.html">検証済みの検索faviconチェックリスト</a>に進んでください。URL自体が間違っている場合は、<a href="/blog/favicon-wrong-file-path.html">faviconのパス修正</a>を参照してください。</p>
+<p>正確なアイコンパスが許可され、公開ページのリンクが正しく解決され、サーバーが画像を返せば、robots.txt側の問題は解消です。</p></template>
+        <template data-article-lang="ko"><p>브라우저 탭에는 favicon이 정상적으로 표시되지만 검색 크롤러는 이를 요청하지 않고, 검색 결과에는 기본 아이콘이 표시되는 경우가 있습니다. 이런 현상은 이미지 파일이 손상된 것이 아니라 <strong>robots.txt가 favicon URL을 차단</strong>하고 있을 때 자주 발생합니다.</p>
+<h2>빠른 해결책: 정확한 아이콘 URL 허용하기</h2>
+<p>사이트에서 공개하는 모든 아이콘 URL을 목록으로 확인합니다. <code>/favicon.ico</code>를 fallback으로 사용한다면 이 URL도 포함해야 합니다. 그런 다음 차단 규칙이 들어 있는 동일한 <code>User-agent</code> 그룹에 범위를 좁힌 <code>Allow</code> 규칙을 추가합니다.</p>
+<pre><code>User-agent: *
+Disallow: /assets/
+Allow: /assets/favicon.png</code></pre>
+<p><code>/assets/</code>에 대한 규칙은 해당 경로 아래의 파일에 적용되므로, 전체 디렉터리를 여는 것보다 정확한 아이콘 URL만 예외로 허용하는 편이 안전합니다. 관련 없는 비공개 자산은 계속 차단해 두세요. robots 규칙은 인증을 대신할 수 없습니다.</p>
+<p>정확한 경로가 디렉터리 규칙보다 더 구체적으로 적용되므로, 규칙의 줄 순서에만 의존해서는 안 됩니다.</p>
+<ol>
+<li>아이콘 URL을 직접 열어 이미지 응답이 성공적으로 반환되는지 확인합니다.</li>
+<li>staging 도메인이 아니라 동일한 origin에서 <code>/robots.txt</code>를 가져옵니다.</li>
+<li>확인하려는 크롤러가 사용하는 robots tester에서 해당 URL을 검사합니다.</li>
+<li>서버가 403 또는 404를 반환한다면 권한이나 경로를 수정합니다. <code>Allow</code> 규칙으로는 HTTP 오류를 해결할 수 없습니다.</li>
+</ol>
+<p>직접 요청해 200 응답을 받았다는 사실은 서버가 파일을 제공할 수 있음을 의미할 뿐, 모든 크롤러가 해당 파일을 가져갈 수 있도록 허용된다는 뜻은 아닙니다.</p>
+<h2>robots.txt가 favicon을 차단하는 이유</h2>
+<p><code>Disallow: /assets/</code> 또는 <code>Disallow: /</code> 같은 광범위한 규칙은 의도치 않게 아이콘까지 포함할 수 있습니다. Prefix, wildcard 또는 end-anchor 규칙은 파일명만 보고 판단한 것보다 더 넓은 범위에 적용될 수 있으므로, 각 규칙을 완전히 해석된 URL과 비교해야 합니다.</p>
+<p>Robots 파일은 host별로 적용됩니다. <code>example.com</code>의 robots 파일이 깨끗하다고 해서 <code>cdn.example.com</code>까지 관리되지는 않으며, production에 있는 규칙이 staging에는 존재하지 않을 수도 있습니다. 또한 올바른 bot 그룹을 확인해야 합니다. 특정 크롤러를 위해 작성한 규칙이 다른 크롤러의 접근 권한까지 자동으로 설명해 주지는 않습니다.</p>
+<p>Robots.txt는 크롤러의 동작을 제어하는 것이지 일반적인 서버 권한 부여 수단이 아닙니다. 그래서 브라우저에서는 아이콘이 표시되더라도 규칙을 준수하는 검색 크롤러는 이를 건너뛸 수 있습니다. 반대로 HTTP 403은 서버 접근 문제이며 robots.txt 문제가 아닙니다.</p>
+<h2>실제 아이콘 링크 확인하기</h2><p>crawl access를 허용한 뒤에는 소스 템플릿이 아니라 실제로 게시된 HTML을 점검합니다. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML specification은 아이콘 링크에 <code>rel='icon'</code>을 정의</a>하므로, live page가 의도한 파일을 선언하고 해당 <code>href</code>가 허용된 URL로 해석되는지 확인해야 합니다.</p>
+<pre><code>&lt;link rel='icon' href='/assets/favicon.png'&gt;</code></pre>
+<p>이 markup 점검은 crawl permission과 별개의 작업입니다. crawler가 page와 icon 모두에 접근할 수 있어야 합니다.</p>
+<h2>차단이 다시 발생하지 않도록 하기</h2>
+<ul>
+<li>공개 icon URL을 안정적으로 유지하고, 공유 asset 폴더 주변에 광범위한 차단을 적용하지 않습니다.</li>
+<li>특정 directory를 계속 차단해야 한다면 정확한 <code>Allow</code> 예외를 추가합니다.</li>
+<li>domain, CDN 또는 path migration 이후에는 robots.txt를 다시 테스트합니다.</li>
+<li>비공개 파일은 robots 예외로 노출하지 말고 server authentication을 사용합니다.</li>
+</ul>
+<p>icon URL을 이제 crawler가 접근할 수 있지만 검색 결과에 favicon이 여전히 표시되지 않는다면 <a href="/blog/favicon-not-showing-google-results.html">검증된 검색 favicon 체크리스트</a>를 이어서 확인합니다. URL 자체가 잘못되었다면 <a href="/blog/favicon-wrong-file-path.html">favicon path 수정 방법</a>을 적용합니다.</p>
+<p>정확한 icon path가 허용되고, live link가 올바르게 해석되며, server가 이미지를 반환한다면 robots.txt 측면의 문제는 해결된 것입니다.</p></template>
+        <template data-article-lang="es"><p>Tu favicon se carga en la pestaña del navegador, pero los crawlers de búsqueda nunca lo solicitan y los resultados muestran un icono genérico. Ese patrón suele indicar que <strong>robots.txt bloquea las URL del favicon</strong>, no que la imagen esté dañada.</p>
+<h2>Solución rápida: permite la URL exacta del icono</h2>
+<p>Lista todas las URL de iconos que expone el sitio, incluido cualquier fallback <code>/favicon.ico</code> si dependes de él. Añade una regla <code>Allow</code> específica al mismo grupo <code>User-agent</code> que contiene la regla de bloqueo:</p>
+<pre><code>User-agent: *
+Disallow: /assets/
+Allow: /assets/favicon.png</code></pre>
+<p>Una regla para <code>/assets/</code> abarca los archivos situados bajo esa ruta, por lo que una excepción para el icono exacto es más segura que abrir todo el directorio. Mantén bloqueados los recursos privados no relacionados; las reglas para robots no sustituyen la autenticación.</p>
+<p>La ruta exacta es más específica que la regla del directorio, así que no dependas únicamente del orden de las líneas.</p>
+<ol>
+<li>Abre directamente la URL del icono y confirma que devuelve una imagen correctamente.</li>
+<li>Obtén <code>/robots.txt</code> desde el mismo origen, no desde un dominio de staging.</li>
+<li>Comprueba la URL en el tester de robots que utiliza el crawler que te interesa.</li>
+<li>Si el servidor devuelve 403 o 404, corrige los permisos o la ruta; una regla <code>Allow</code> no puede reparar un error HTTP.</li>
+</ol>
+<p>Una respuesta 200 directa demuestra que el servidor puede servir el archivo, no que todos los crawlers tengan permiso para solicitarlo.</p>
+<h2>Por qué robots.txt bloquea el favicon</h2>
+<p>Las reglas amplias, como <code>Disallow: /assets/</code> o <code>Disallow: /</code>, pueden bloquear iconos por accidente. Las reglas basadas en prefijos, comodines o anclajes al final pueden afectar a más contenido del que sugiere el nombre del archivo, así que compara cada regla con la URL completa una vez resuelta.</p>
+<p>Los archivos robots son específicos de cada host. Un archivo limpio en <code>example.com</code> no regula <code>cdn.example.com</code>, y una regla de producción puede no existir en staging. Revisa también el grupo correcto del bot: una regla escrita para un crawler no describe automáticamente el acceso de otro.</p>
+<p>Robots.txt regula el comportamiento de los crawlers; no es un mecanismo normal de autorización del servidor. Por eso, un navegador puede mostrar un icono mientras un crawler de búsqueda que cumple las reglas lo omite. A la inversa, un error HTTP 403 es un problema de acceso del servidor, no un problema de robots.txt.</p>
+<h2>Confirma el enlace del icono publicado</h2><p>Después de abrir el acceso al rastreo, inspecciona el HTML publicado, no la plantilla de origen. La <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">especificación HTML de WHATWG define <code>rel='icon'</code> para los enlaces de iconos</a>, así que comprueba que la página en vivo declare el archivo previsto y que su <code>href</code> resuelva a la URL permitida.</p>
+<pre><code>&lt;link rel='icon' href='/assets/favicon.png'&gt;</code></pre>
+<p>Esta comprobación del marcado es independiente del permiso de rastreo. Tanto la página como el icono deben ser accesibles para el rastreador.</p>
+<h2>Evita que el bloqueo vuelva a aparecer</h2>
+<ul>
+<li>Mantén estables las URL públicas de los iconos y evita bloqueos amplios alrededor de carpetas de recursos compartidas.</li>
+<li>Añade excepciones <code>Allow</code> exactas cuando un directorio deba permanecer bloqueado.</li>
+<li>Vuelve a probar robots.txt después de migrar el dominio, el CDN o las rutas.</li>
+<li>Usa la autenticación del servidor para los archivos privados, en lugar de exponerlos mediante excepciones en robots.txt.</li>
+</ul>
+<p>Si la URL del icono ya se puede rastrear, pero los resultados de búsqueda siguen sin mostrarlo, continúa con la <a href="/blog/favicon-not-showing-google-results.html">lista de comprobación verificada del favicon en búsquedas</a>. Si la URL en sí es incorrecta, usa la <a href="/blog/favicon-wrong-file-path.html">corrección de la ruta del favicon</a>.</p>
+<p>Cuando la ruta exacta del icono esté permitida, el enlace publicado resuelva correctamente y el servidor devuelva la imagen, la parte del problema relacionada con robots.txt estará resuelta.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Need a clean favicon file?" data-zh="需要可直接发布的 favicon 文件？" data-ja="公開できる favicon ファイルが必要ですか？" data-ko="배포할 favicon 파일이 필요하신가요?" data-es="¿Necesitas un archivo favicon listo para publicar?">Need a clean favicon file?</h3>
+            <p data-en="Use Mzu favicondl to download or convert favicon assets, then verify the final URL you publish." data-zh="用 Mzu favicondl 下载或转换 favicon 素材，再核对最终发布的 URL。" data-ja="Mzu favicondl で favicon をダウンロードまたは変換し、公開する URL を確認できます。" data-ko="Mzu favicondl로 favicon을 다운로드하거나 변환한 뒤 배포할 URL을 확인할 수 있습니다." data-es="Usa Mzu favicondl para descargar o convertir recursos favicon y verificar la URL final que publicas.">Use Mzu favicondl to download or convert favicon assets, then verify the final URL you publish.</p>
+            <a href="/" class="cta-btn" data-en="Open Mzu favicondl →" data-zh="打开 Mzu favicondl →" data-ja="Mzu favicondl を開く →" data-ko="Mzu favicondl 열기 →" data-es="Abrir Mzu favicondl →">Open Mzu favicondl →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
