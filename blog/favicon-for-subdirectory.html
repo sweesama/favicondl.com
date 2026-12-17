@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon for Subdirectory: Paths, Scope, and Setup Guide</title>
+    <meta name="description" content="Learn how a favicon for a subdirectory works, why relative paths can fail, and how to configure explicit icons for browser tabs and Google Search.">
+    <meta name="keywords" content="favicon for subdirectory, subdirectory favicon, favicon path, relative favicon URL">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/favicon-for-subdirectory.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/favicon-for-subdirectory.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/favicon-for-subdirectory.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/favicon-for-subdirectory.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/favicon-for-subdirectory.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/favicon-for-subdirectory.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/favicon-for-subdirectory.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/favicon-for-subdirectory.html">
+    <meta property="og:title" content="Favicon for Subdirectory: Paths, Scope, and Setup Guide">
+    <meta property="og:description" content="Learn how a favicon for a subdirectory works, why relative paths can fail, and how to configure explicit icons for browser tabs and Google Search.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Favicon for Subdirectory: Paths, Scope, and Setup Guide">
+    <meta name="twitter:description" content="Learn how a favicon for a subdirectory works, why relative paths can fail, and how to configure explicit icons for browser tabs and Google Search.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Favicon for Subdirectory: Paths, Scope, and Setup Guide",
+  "description": "Learn how a favicon for a subdirectory works, why relative paths can fail, and how to configure explicit icons for browser tabs and Google Search.",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/favicon-for-subdirectory.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/favicon-for-subdirectory.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/favicon-for-subdirectory.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/favicon-for-subdirectory.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/favicon-for-subdirectory.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/favicon-for-subdirectory.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Favicon for Subdirectory: Paths, Scope, and Setup Guide" data-zh="子目录 Favicon 怎么设置？路径与作用域指南" data-ja="サブディレクトリの favicon を正しく設定する方法" data-ko="하위 디렉터리 favicon 설정: 경로와 적용 범위" data-es="Favicon en un subdirectorio: rutas y configuración">Favicon for Subdirectory: Paths, Scope, and Setup Guide</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">seo</span><time class="text-sm text-gray-400">2026-12-17</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Favicon for Subdirectory: Paths, Scope, and Setup Guide" data-zh="子目录 Favicon 怎么设置？路径与作用域指南" data-ja="サブディレクトリの favicon を正しく設定する方法" data-ko="하위 디렉터리 favicon 설정: 경로와 적용 범위" data-es="Favicon en un subdirectorio: rutas y configuración">Favicon for Subdirectory: Paths, Scope, and Setup Guide</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>Your homepage shows the right icon, but a page at <code>/docs/</code> opens with a blank tab. That usually means the favicon for the subdirectory is being resolved from the wrong base.</p>
+<h2>What a favicon for a subdirectory means</h2>
+<p>A <strong>favicon for a subdirectory</strong> is an icon declared by pages whose URLs live below a path such as <code>/docs/</code>, <code>/shop/</code>, or <code>/blog/</code>. The directory remains part of the same origin; it does not create a separate website or an automatic favicon scope.</p>
+<p>An icon file stored inside that folder is only an asset. Do not assume <code>/docs/favicon.ico</code> will be discovered merely because it sits there; put an explicit <code>link</code> in the document head instead.</p>
+<p>Use a distinct section icon only when it communicates something useful, such as documentation, a store, or a status dashboard. Otherwise, one consistent site icon is easier to recognize across tabs.</p>
+<h2>Why the directory changes URL resolution</h2>
+<p>The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> defines icon links through URLs, and relative references are resolved against the document's base URL. That is why the same <code>href</code> can work on one page and fail on another.</p>
+<p>On <code>https://example.com/docs/index.html</code>, <code>href='assets/favicon.svg'</code> points to <code>/docs/assets/favicon.svg</code>. On <code>https://example.com/docs/guide/index.html</code>, the same value points to <code>/docs/guide/assets/favicon.svg</code>.</p>
+<p>A <code>base</code> element can change that base URL too. Check it before editing the image (the file is often innocent), especially when the page uses base-aware routing or a shared template.</p>
+<h2>How to configure the icon path</h2>
+<p>Choose one path convention that matches the deployment. Root-relative URLs are simple when the site owns the domain root; generated prefixes are safer when an application is mounted below a directory.</p>
+<table><thead><tr><th>Path form</th><th>Result from <code>/docs/guide/</code></th><th>Best fit</th></tr></thead><tbody><tr><td><code>href='assets/favicon.svg'</code></td><td><code>/docs/guide/assets/favicon.svg</code></td><td>Page-relative assets</td></tr><tr><td><code>href='/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>A fixed application base</td></tr><tr><td><code>href='https://example.com/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>A fixed scheme and host</td></tr></tbody></table>
+<p>Absolute URLs are explicit, but they couple markup to one scheme and host. That is a poor default for sites that must move between staging and production.</p>
+<p>Generate the path in a shared layout instead of copying it into every document. The template can prepend the application's configured base path and emit one consistent URL for every route.</p>
+<pre><code>&lt;!-- Shared layout for an app mounted at /docs/ --&gt;
+&lt;link rel='icon' href='/docs/assets/favicon.svg' type='image/svg+xml'&gt;</code></pre>
+<p>Here, <code>/docs/</code> is part of the icon URL by design. If the application can be mounted at different paths, replace the literal prefix with its configured base URL.</p>
+<h3>Use a section icon deliberately</h3>
+<p>A section-specific icon can help users distinguish many open tabs, but it should not silently replace the main brand everywhere. Apply it only to routes that share the section layout.</p>
+<p>Do not create a new icon for every nested page. That makes bookmarks and tab groups harder to scan and adds maintenance without clear meaning.</p>
+<h2>Browser tabs and Google Search have different scopes</h2>
+<p>A browser can use the icon declared by the current document, so a <code>/docs/</code> page may show a different tab icon from the homepage. Google Search treats the favicon as a site-level signal and asks for the icon link on the homepage in its <a href="https://developers.google.com/search/docs/appearance/favicon-in-search?hl=en">favicon documentation</a>.</p>
+<p>Therefore, a distinct <code>/docs/</code> icon may work in tabs without appearing beside a <code>/docs/</code> result in Google Search. For eligibility, Google requires a square image of at least 8×8 pixels, recommends an image larger than 48×48, and asks you to keep its URL stable.</p>
+<p>Those conditions do not guarantee display. Google also says recrawling can take several days to several weeks, so changing a search-visible icon is not an immediate update.</p>
+<h2>Best practices for subdirectory favicons</h2>
+<ul><li><strong>Declare the icon explicitly.</strong> Put the link in the shared head so nested pages do not depend on an implicit file lookup.</li><li><strong>Match the deployment base.</strong> Use a root-relative URL for a root site, or generate the subdirectory prefix when the app is mounted below the root.</li><li><strong>Inspect the resolved URL.</strong> A correct-looking <code>href</code> can still point elsewhere after a base element, redirect, or trailing-slash rule; the <a href="/blog/favicon-wrong-file-path.html">wrong file path guide</a> covers broader path checks.</li><li><strong>Verify the response body.</strong> The asset URL should return the image with a suitable content type, not a login page, error page, or SPA HTML fallback.</li><li><strong>Keep the Search icon stable.</strong> Use the main site icon on the homepage and avoid treating a section icon as a Search-specific replacement.</li></ul>
+<h3>Diagnose a route-specific failure</h3>
+<p>Compare a working page and a failing page using their final URLs, not the URLs you originally typed. Then resolve each icon <code>href</code> against the document base and request the resulting asset directly.</p>
+<p>If <code>/docs/</code> works but <code>/docs/guide/</code> fails, suspect a page-relative path or a changed base. If every subdirectory page fails while the homepage works, check whether the markup still points to a root asset that exists only outside the application.</p>
+<h2>A reliable subdirectory setup</h2>
+<p>Treat a subdirectory as a deployment boundary, not as an automatic favicon boundary. The dependable pattern is explicit markup, a path generated from the application's base URL, and a stable site-level icon for Search.</p>
+<p>Once the same resolved asset works from the root page, a trailing-slash page, and a nested page, the setup is predictable. If one route fails, compare its final URL and base URL before replacing the icon.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>首页显示的图标没问题，但打开 <code>/docs/</code> 下的页面时，标签页图标却是一片空白。这通常意味着，解析子目录的 favicon 时使用了错误的基准 URL。</p>
+<h2>子目录 favicon 是什么意思</h2>
+<p><strong>子目录 favicon</strong> 是由 URL 位于 <code>/docs/</code>、<code>/shop/</code> 或 <code>/blog/</code> 等路径之下的页面所声明的图标。该目录仍属于同一个 origin，不会因此变成独立网站，也不会自动形成单独的 favicon 作用范围。</p>
+<p>把图标文件放进这个目录，只代表多了一份静态资源。不要以为 <code>/docs/favicon.ico</code> 放在那里就一定会被发现；应在文档的 head 中明确声明 <code>link</code>。</p>
+<p>只有当不同图标能传达有效信息时，才值得为某个栏目单独设置，例如文档、商店或状态面板。否则，全站统一使用一个图标，更容易让用户在不同标签页之间认出你的网站。</p>
+<h2>为什么目录会改变 URL 的解析结果</h2>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> 通过 URL 定义图标链接，而相对引用会根据文档的 base URL 进行解析。因此，同一个 <code>href</code> 可能在某个页面上有效，到了另一个页面却失效。</p>
+<p>在 <code>https://example.com/docs/index.html</code> 中，<code>href='assets/favicon.svg'</code> 指向 <code>/docs/assets/favicon.svg</code>；而在 <code>https://example.com/docs/guide/index.html</code> 中，同样的值会指向 <code>/docs/guide/assets/favicon.svg</code>。</p>
+<p><code>base</code> 元素同样可能改变这个 base URL。修改图片之前应先检查它，因为问题往往不在图片文件本身，尤其是在页面使用了感知 base 的路由机制或共享模板时。</p>
+<h2>如何配置图标路径</h2>
+<p>选择一种与部署方式相符的路径约定。如果站点独占域名根路径，使用根相对 URL 比较简单；如果应用挂载在某个目录之下，则由程序生成路径前缀会更稳妥。</p><table><thead><tr><th>路径形式</th><th>从 <code>/docs/guide/</code> 解析出的结果</th><th>适用场景</th></tr></thead><tbody><tr><td><code>href='assets/favicon.svg'</code></td><td><code>/docs/guide/assets/favicon.svg</code></td><td>页面相对路径资源</td></tr><tr><td><code>href='/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>固定的应用基础路径</td></tr><tr><td><code>href='https://example.com/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>固定的协议和主机</td></tr></tbody></table>
+<p>绝对 URL 含义明确，但会把标记与特定的协议和主机绑定在一起。对于需要在 staging 和 production 之间迁移的网站来说，这并不适合作为默认方案。</p>
+<p>不要把路径复制到每个文档中，最好在共享布局里生成。模板可以在应用配置的基础路径前拼接，并为所有路由输出统一的 URL。</p>
+<pre><code>&lt;!-- Shared layout for an app mounted at /docs/ --&gt;
+&lt;link rel='icon' href='/docs/assets/favicon.svg' type='image/svg+xml'&gt;</code></pre>
+<p>这里，<code>/docs/</code> 本来就是图标 URL 的一部分。如果应用可能挂载到不同路径下，应将这个字面前缀替换为应用配置的 base URL。</p>
+<h3>有意识地使用栏目图标</h3>
+<p>栏目专属图标可以帮助用户区分同时打开的多个标签页，但不应在不知不觉中取代各处的 主品牌图标。只应将它用于共用该栏目布局的路由。</p>
+<p>不要为每个嵌套页面都创建一个新图标。这样会让书签和标签页分组更难浏览，也会增加维护成本，却未必能传达清晰的意义。</p>
+<h2>浏览器标签页与 Google Search 的作用范围不同</h2>
+<p>浏览器可以使用当前文档声明的图标，因此 <code>/docs/</code> 页面显示的标签页图标可能与首页不同。Google Search 将 favicon 视为站点级信号，并在其 <a href="https://developers.google.com/search/docs/appearance/favicon-in-search?hl=en">favicon 文档</a>中要求在首页提供图标链接。</p>
+<p>因此，单独的 <code>/docs/</code> 图标可能会在标签页中生效，却不一定出现在 Google Search 的 <code>/docs/</code> 结果旁边。要满足展示条件，Google 要求使用至少 8×8 像素的正方形图片，建议图片大于 48×48 像素，并要求保持图标 URL 稳定。</p><p>满足这些条件并不代表图标一定会显示。Google 还指出，重新抓取可能需要几天到几周，因此，修改搜索结果中可见的图标不会立即生效。</p>
+<h2>子目录 favicon 的最佳实践</h2>
+<ul><li><strong>显式声明图标。</strong>把 link 放在共享的 head 中，这样嵌套页面就不必依赖浏览器隐式查找文件。</li><li><strong>与部署 base 保持一致。</strong>站点部署在根目录时，使用相对于根目录的 URL；如果应用挂载在根目录之下，则根据子目录前缀生成路径。</li><li><strong>检查解析后的 URL。</strong>即使 <code>href</code> 看起来正确，也可能因为 base 元素、重定向或尾斜杠规则而指向其他位置；<a href="/blog/favicon-wrong-file-path.html">错误文件路径指南</a>介绍了更全面的路径检查方法。</li><li><strong>验证响应正文。</strong>图标 URL 应直接返回图片，并带有合适的 content type，而不是登录页、错误页或 SPA 的 HTML fallback。</li><li><strong>保持搜索结果图标稳定。</strong>首页应使用主站图标，不要把某个栏目的图标当作搜索结果专用图标的替代品。</li></ul>
+<h3>排查仅在特定路由出现的问题</h3>
+<p>对比正常页面和异常页面时，应查看它们最终解析出的 URL，而不是最初输入的 URL。然后根据文档 base 解析每个图标的 <code>href</code>，并直接请求最终得到的资源地址。</p>
+<p>如果 <code>/docs/</code> 正常，但 <code>/docs/guide/</code> 异常，应怀疑页面相对路径或 base 发生了变化。如果首页正常，而所有子目录页面都异常，则检查标记是否仍然指向一个只存在于应用目录之外的根目录资源。</p>
+<h2>可靠的子目录配置方式</h2>
+<p>应把子目录视为部署边界，而不是自动生效的 favicon 边界。更稳妥的做法是：显式声明图标，根据应用的 base URL 生成路径，并为搜索结果使用稳定的站点级图标。</p>
+<p>当同一个解析后的资源在根页面、带尾斜杠的页面和嵌套页面中都能正常加载时，这套配置就具备可预测性。如果某条路由仍然异常，应先比较它的最终 URL 和 base URL，再考虑更换图标。</p></template>
+        <template data-article-lang="ja"><p>トップページでは正しいアイコンが表示されるのに、<code>/docs/</code> のページを開くとタブが空白になることがあります。这种情况通常意味着、サブディレクトリ用 favicon の解決に使われる基準が誤っています。</p>
+<h2>サブディレクトリ用 favicon とは</h2>
+<p><strong>サブディレクトリ用 favicon</strong>とは、<code>/docs/</code>、<code>/shop/</code>、<code>/blog/</code> などのパス配下にある URL のページで宣言されるアイコンです。ディレクトリが同じ origin の一部であることは変わりません。別の Web サイトになったり、favicon のスコープが自動的に決まったりするわけではありません。</p>
+<p>そのフォルダー内にアイコンファイルを置いても、それは単なるアセットです。<code>/docs/favicon.ico</code> が置かれているという理由だけで検出されるとは考えず、document の head に明示的な <code>link</code> を記述してください。</p>
+<p>セクションごとに異なるアイコンを使うのは、ドキュメント、ストア、ステータスダッシュボードなど、そのセクションを示す意味がある場合だけにしましょう。そうでない場合は、サイト全体で同じアイコンを使ったほうが、複数のタブで見分けやすくなります。</p>
+<h2>ディレクトリによって URL の解決先が変わる理由</h2>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> ではアイコンの link を URL によって定義しており、相対参照は document の base URL を基準に解決されます。そのため、同じ <code>href</code> でも、あるページでは機能し、別のページでは機能しないことがあります。</p>
+<p><code>https://example.com/docs/index.html</code> では、<code>href='assets/favicon.svg'</code> は <code>/docs/assets/favicon.svg</code> を指します。一方、<code>https://example.com/docs/guide/index.html</code> では、同じ値が <code>/docs/guide/assets/favicon.svg</code> を指します。</p>
+<p><code>base</code> 要素も、この base URL を変更できます。特に、base URL を前提にしたルーティングや共通テンプレートを使っている場合は、画像ファイルを編集する前に <code>base</code> を確認してください。原因は画像ファイルではなく、base URL にあることがよくあります。</p>
+<h2>アイコンのパスを設定する方法</h2>
+<p>デプロイ構成に合ったパス規約を1つ選びます。サイトがドメインのルートを所有している場合は root-relative URL が simplicity です。アプリケーションがディレクトリの配下にマウントされる場合，则生成される prefix を使うほうが安全です。</p><table><thead><tr><th>パスの形式</th><th><code>/docs/guide/</code>から見たURL</th><th>適するケース</th></tr></thead><tbody><tr><td><code>href='assets/favicon.svg'</code></td><td><code>/docs/guide/assets/favicon.svg</code></td><td>ページ相対のアセット</td></tr><tr><td><code>href='/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>固定されたアプリのベースパス</td></tr><tr><td><code>href='https://example.com/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>固定された scheme と host</td></tr></tbody></table>
+<p>絶対URLは明確ですが、markupが特定の scheme と host に結び付いてしまいます。staging と production の間で移動する必要があるサイトには、デフォルトとして適していません。</p>
+<p>パスを各ドキュメントにコピーするのではなく、共有レイアウトで生成しましょう。テンプレートでアプリケーションに設定されたベースパスを先頭に付加すれば、すべての route に一貫したURLを出力できます。</p>
+<pre><code>&lt;!-- Shared layout for an app mounted at /docs/ --&gt;
+&lt;link rel='icon' href='/docs/assets/favicon.svg' type='image/svg+xml'&gt;</code></pre>
+<p>ここでは、<code>/docs/</code>が意図的にアイコンURLの一部になっています。アプリケーションを異なるパスにマウントできる場合は、リテラルな接頭辞を設定済みの base URL に置き換えてください。</p>
+<h3>セクション固有のアイコンは意図して使う</h3>
+<p>セクション固有のアイコンは、多数のタブを開いているときに区別しやすくしますが、 site's main brand をサイト全体で黙って置き換えるべきではありません。セクションのレイアウトを共有する route にだけ適用してください。</p>
+<p>ネストされたページごとに新しいアイコンを作成しないでください。ブックマークやタブグループが読みづらくなるうえ、明確な意味がないままメンテナンスだけが増えます。</p>
+<h2>ブラウザタブと Google 検索では適用範囲が異なる</h2>
+<p>ブラウザは現在のドキュメントで宣言されたアイコンを使用できるため、<code>/docs/</code>のページにホームページとは異なるタブアイコンを表示できます。一方、Google 検索は favicon をサイト単位のシグナルとして扱い、その<a href="https://developers.google.com/search/docs/appearance/favicon-in-search?hl=en">favicon ドキュメント</a>ではホームページにアイコンの link を置くよう求めています。</p>
+<p>そのため、<code>/docs/</code>専用のアイコンがタブでは表示されても、Google 検索の<code>/docs/</code>の検索結果には表示されない場合があります。対象として認識されるには、Google は少なくとも8×8ピクセルの正方形画像を必須とし、48×48ピクセルより大きい画像を推奨しています。また、アイコンのURLを安定して維持するよう求めています。</p><p>これらの条件を満たしていても、アイコンが表示されるとは限りません。Googleは再クロールに数日から数週間かかる場合があると述べており、検索結果に表示されるアイコンの変更は即座には反映されません。</p>
+<h2>サブディレクトリ配下のfaviconに関するベストプラクティス</h2>
+<ul><li><strong>アイコンを明示的に宣言する。</strong>共通のheadにlinkを配置し、階層下のページが暗黙的なファイル探索に依存しないようにします。</li><li><strong>デプロイ先のベースパスに合わせる。</strong>ルートサイトにはroot-relative URLを使用し、アプリケーションがルートより下に配置される場合は、サブディレクトリのプレフィックスを生成します。</li><li><strong>解決後のURLを確認する。</strong>一见正しい<code>href</code>でも、base要素、リダイレクト、trailing slashのルールによって別の場所を指していることがあります。より広範なパス検証については<a href="/blog/favicon-wrong-file-path.html">wrong file path guide</a>を参照してください。</li><li><strong>レスポンスボディを確認する。</strong>アセットのURLは、適切なContent-Typeで画像を返す必要があります。ログインページ、エラーページ、SPAのHTMLフォールバックを返していないか確認してください。</li><li><strong>Search用のアイコンを安定させる。</strong>ホームページではサイト全体のメインアイコンを使用し、セクション用アイコンをSearch専用の代替アイコンとして扱わないようにします。</li></ul>
+<h3>特定のrouteだけで失敗する場合の診断</h3>
+<p>動作するページと失敗するページを比較するときは、最初に入力したURLではなく、最終的なURLを使用します。次に、各アイコンの<code>href</code>をdocument baseに基づいて解決し、得られたアセットへ直接リクエストします。</p>
+<p><code>/docs/</code>では動作する一方、<code>/docs/guide/</code>で失敗する場合は、page-relative pathまたは変更されたbaseを疑います。ホームページは動作するのに、すべてのサブディレクトリページで失敗する場合は、markupがアプリケーション外にしか存在しないルートアセットを指し続けていないか確認してください。</p>
+<h2>信頼性の高いサブディレクトリ構成</h2>
+<p>サブディレクトリはデプロイ上の境界であり、自動的にfaviconの境界になるものではありません。確実な構成は、明示的なmarkup、アプリケーションのbase URLから生成したパス、そしてSearch向けに安定したサイトレベルのアイコンを組み合わせることです。</p>
+<p>同じ解決済みアセットがルートページ、trailing slashのあるページ、階層下のページのすべてで動作するようになれば、構成は予測可能なものになります。特定のrouteだけ失敗する場合は、アイコンを置き換える前に、そのrouteの最終URLとbase URLを比較してください。</p></template>
+        <template data-article-lang="ko"><p>홈페이지에는 올바른 아이콘이 표시되지만 <code>/docs/</code> 페이지가 열리면 탭이 비어 보인다면, 하위 디렉터리용 favicon이 잘못된 기준 경로에서 해석되고 있을 가능성이 높습니다.</p>
+<h2>하위 디렉터리용 favicon의 의미</h2>
+<p><strong>하위 디렉터리용 favicon</strong>은 <code>/docs/</code>, <code>/shop/</code>, <code>/blog/</code> 같은 경로 아래에 URL이 위치하는 페이지에서 선언하는 아이콘입니다. 디렉터리는 동일한 origin의 일부로 남으며, 별도의 웹사이트나 자동적인 favicon 적용 범위를 만들지는 않습니다.</p>
+<p>해당 폴더 안에 저장된 아이콘 파일은 어디까지나 하나의 asset일 뿐입니다. <code>/docs/favicon.ico</code>가 그 위치에 있다는 이유만으로 자동으로 발견된다고 가정하지 말고, 문서의 head에 명시적인 <code>link</code>를 추가해야 합니다.</p>
+<p>문서, 스토어, 상태 대시보드처럼 아이콘이 유용한 정보를 전달할 때만 섹션별 아이콘을 따로 사용하세요. 그렇지 않으면 사이트 전체에서 하나의 일관된 아이콘을 사용하는 편이 여러 탭에서 더 쉽게 인식됩니다.</p>
+<h2>디렉터리가 URL 해석을 바꾸는 이유</h2>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a>는 아이콘 link를 URL을 통해 정의하며, 상대 참조는 문서의 base URL을 기준으로 해석됩니다. 따라서 동일한 <code>href</code>가 한 페이지에서는 동작하고 다른 페이지에서는 실패할 수 있습니다.</p>
+<p><code>https://example.com/docs/index.html</code>에서 <code>href='assets/favicon.svg'</code>는 <code>/docs/assets/favicon.svg</code>를 가리킵니다. 반면 <code>https://example.com/docs/guide/index.html</code>에서 같은 값은 <code>/docs/guide/assets/favicon.svg</code>를 가리킵니다.</p>
+<p><code>base</code> element도 이 base URL을 변경할 수 있습니다. 특히 페이지가 base-aware routing이나 공유 template을 사용하는 경우, 이미지를 수정하기 전에 먼저 <code>base</code>를 확인하세요. 문제의 원인이 이미지 파일인 경우는 많지 않습니다.</p>
+<h2>아이콘 경로 설정 방법</h2>
+<p>배포 환경에 맞는 하나의 경로 규칙을 선택하세요. 사이트가 도메인 root를 소유하고 있다면 root-relative URL이 간단하고, 애플리케이션이 디렉터리 아래에 mounted된다면 생성된 prefix를 사용하는 편이 더 안전합니다.</p><table><thead><tr><th>경로 형식</th><th><code>/docs/guide/</code>에서 해석되는 결과</th><th>적합한 경우</th></tr></thead><tbody><tr><td><code>href='assets/favicon.svg'</code></td><td><code>/docs/guide/assets/favicon.svg</code></td><td>페이지 상대 경로 에셋</td></tr><tr><td><code>href='/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>고정된 애플리케이션 base path</td></tr><tr><td><code>href='https://example.com/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>고정된 scheme과 host</td></tr></tbody></table>
+<p>Absolute URL은 경로가 명확하지만, markup이 하나의 scheme과 host에 종속됩니다. staging과 production 사이를 이동해야 하는 사이트에서는 기본값으로 사용하기에 적합하지 않습니다.</p>
+<p>모든 문서에 경로를 복사하기보다는 shared layout에서 생성하는 편이 좋습니다. template이 애플리케이션에 설정된 base path를 앞에 붙여 모든 route에 일관된 URL을 출력하도록 구성할 수 있습니다.</p>
+<pre><code>&lt;!-- Shared layout for an app mounted at /docs/ --&gt;
+&lt;link rel='icon' href='/docs/assets/favicon.svg' type='image/svg+xml'&gt;</code></pre>
+<p>여기서는 <code>/docs/</code>가 의도적으로 아이콘 URL의 일부로 포함되어 있습니다. 애플리케이션을 서로 다른 경로에 배치할 수 있다면, 고정된 prefix 대신 설정된 base URL을 사용해야 합니다.</p>
+<h3>섹션 아이콘은 의도적으로 사용합니다</h3>
+<p>섹션별 아이콘을 사용하면 여러 탭이 열려 있을 때 구분하기 쉬워지지만, 사이트 전체에서 기본 brand 아이콘을 아무 예고 없이 대체해서는 안 됩니다. 해당 섹션의 layout을 공유하는 route에만 적용합니다.</p>
+<p>중첩된 페이지마다 새 아이콘을 만들지는 마세요. 그러면 bookmark와 tab group을 한눈에 파악하기 어려워지고, 명확한 의미 없이 유지보수 부담만 늘어납니다.</p>
+<h2>브라우저 탭과 Google Search의 적용 범위는 다릅니다</h2>
+<p>브라우저는 현재 문서에 선언된 아이콘을 사용할 수 있으므로, <code>/docs/</code> 페이지가 homepage와 다른 탭 아이콘을 표시할 수 있습니다. Google Search는 favicon을 사이트 단위 신호로 취급하며, <a href="https://developers.google.com/search/docs/appearance/favicon-in-search?hl=en">favicon 문서</a>에서 homepage에 아이콘 링크를 배치하도록 안내합니다.</p>
+<p>따라서 별도의 <code>/docs/</code> 아이콘이 브라우저 탭에서는 표시되더라도 Google Search 결과의 <code>/docs/</code> 항목 옆에는 나타나지 않을 수 있습니다. Google의 적용 요건은 최소 8×8픽셀 이상의 정사각형 이미지를 사용하는 것이며, 48×48보다 큰 이미지를 권장합니다. 또한 아이콘 URL은 변경되지 않도록 유지해야 합니다.</p><p>이러한 조건을 충족해도 아이콘이 반드시 표시되는 것은 아닙니다. Google은 다시 크롤링하는 데 며칠에서 몇 주까지 걸릴 수 있다고도 설명하므로, 검색 결과에 표시되는 아이콘을 변경해도 즉시 반영되지는 않습니다.</p>
+<h2>하위 디렉터리 favicon 적용 모범 사례</h2>
+<ul><li><strong>아이콘을 명시적으로 선언합니다.</strong> 공통 head에 link를 배치하여 하위 페이지가 암묵적인 파일 탐색에 의존하지 않도록 합니다.</li><li><strong>배포 기준 경로와 일치시킵니다.</strong> 루트 사이트에는 root-relative URL을 사용하고, 앱이 루트 아래의 하위 디렉터리에 배포된다면 해당 하위 디렉터리 접두사를 생성해 사용합니다.</li><li><strong>최종적으로 해석된 URL을 확인합니다.</strong> 올바르게 보이는 <code>href</code>라도 base element, redirect 또는 trailing-slash 규칙을 거친 뒤 다른 위치를 가리킬 수 있습니다. 보다 광범위한 경로 점검 방법은 <a href="/blog/favicon-wrong-file-path.html">잘못된 파일 경로 가이드</a>에서 확인할 수 있습니다.</li><li><strong>응답 본문을 검증합니다.</strong> asset URL은 적절한 content type의 이미지를 반환해야 하며, 로그인 페이지, 오류 페이지 또는 SPA의 HTML fallback을 반환해서는 안 됩니다.</li><li><strong>Search 아이콘을 일관되게 유지합니다.</strong> 홈페이지에는 대표 사이트 아이콘을 사용하고, 특정 섹션의 아이콘을 Search 전용 아이콘의 대체물로 취급하지 않습니다.</li></ul>
+<h3>특정 route에서 발생하는 오류 진단하기</h3>
+<p>정상적으로 동작하는 페이지와 실패하는 페이지를 비교할 때는 처음 입력한 URL이 아니라 최종 URL을 사용합니다. 그런 다음 각 아이콘 <code>href</code>를 document base에 맞춰 해석하고, 그 결과로 나온 asset을 직접 요청합니다.</p>
+<p><code>/docs/</code>는 동작하지만 <code>/docs/guide/</code>는 실패한다면 page-relative path나 변경된 base를 의심합니다. 홈페이지는 정상인데 모든 하위 디렉터리 페이지가 실패한다면, markup이 애플리케이션 외부에만 존재하는 root asset을 계속 가리키고 있는지 확인합니다.</p>
+<h2>신뢰할 수 있는 하위 디렉터리 설정</h2>
+<p>하위 디렉터리는 배포 경계이지 자동으로 favicon의 경계가 되는 것은 아닙니다. 안정적인 구성을 위해 명시적인 markup, 애플리케이션의 base URL에서 생성한 경로, 그리고 Search용으로 일관되게 유지되는 사이트 수준 아이콘을 사용합니다.</p>
+<p>동일하게 해석된 asset이 루트 페이지, trailing-slash 페이지, 중첩 페이지에서 모두 정상적으로 동작한다면 설정은 예측 가능합니다. 특정 route에서만 실패한다면 아이콘을 교체하기 전에 해당 route의 최종 URL과 base URL을 비교합니다.</p></template>
+        <template data-article-lang="es"><p>Tu página de inicio muestra el icono correcto, pero una página como <code>/docs/</code> se abre con la pestaña vacía. Eso suele significar que el favicon del subdirectorio se está resolviendo a partir de una base incorrecta.</p>
+<h2>Qué significa un favicon para un subdirectorio</h2>
+<p>Un <strong>favicon para un subdirectorio</strong> es un icono declarado por páginas cuyas URL se encuentran debajo de una ruta como <code>/docs/</code>, <code>/shop/</code> o <code>/blog/</code>. El directorio sigue formando parte del mismo origen; no crea un sitio web independiente ni un alcance automático para el favicon.</p>
+<p>Un archivo de icono guardado dentro de esa carpeta es solo un recurso. No des por hecho que se descubrirá <code>/docs/favicon.ico</code> solo porque está ahí; en su lugar, añade un <code>link</code> explícito en el head del documento.</p>
+<p>Usa un icono distinto para una sección solo cuando comunique algo útil, como documentación, una tienda o un panel de estado. De lo contrario, un único icono coherente para todo el sitio será más fácil de reconocer entre las pestañas.</p>
+<h2>Por qué el directorio cambia la resolución de las URL</h2>
+<p>El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> define los enlaces a iconos mediante URL, y las referencias relativas se resuelven respecto a la URL base del documento. Por eso, el mismo <code>href</code> puede funcionar en una página y fallar en otra.</p>
+<p>En <code>https://example.com/docs/index.html</code>, <code>href='assets/favicon.svg'</code> apunta a <code>/docs/assets/favicon.svg</code>. En <code>https://example.com/docs/guide/index.html</code>, el mismo valor apunta a <code>/docs/guide/assets/favicon.svg</code>.</p>
+<p>Un elemento <code>base</code> también puede cambiar esa URL base. Compruébalo antes de editar la imagen (a menudo el archivo no tiene la culpa), especialmente cuando la página usa enrutamiento que depende de la base o una plantilla compartida.</p>
+<h2>Cómo configurar la ruta del icono</h2>
+<p>Elige una convención de rutas que se ajuste al despliegue. Las URL relativas a la raíz son sencillas cuando el sitio controla la raíz del dominio; los prefijos generados son más seguros cuando una aplicación está montada debajo de un directorio.</p><table><thead><tr><th>Forma de la ruta</th><th>Resultado desde <code>/docs/guide/</code></th><th>Mejor opción</th></tr></thead><tbody><tr><td><code>href='assets/favicon.svg'</code></td><td><code>/docs/guide/assets/favicon.svg</code></td><td>Recursos relativos a la página</td></tr><tr><td><code>href='/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>Una ruta base fija para la aplicación</td></tr><tr><td><code>href='https://example.com/docs/assets/favicon.svg'</code></td><td><code>/docs/assets/favicon.svg</code></td><td>Un esquema y un host fijos</td></tr></tbody></table>
+<p>Las URLs absolutas son explícitas, pero vinculan el marcado a un esquema y un host concretos. Por eso no son una buena opción por defecto para sitios que deben moverse entre staging y producción.</p>
+<p>Genera la ruta en una plantilla compartida en lugar de copiarla en cada documento. La plantilla puede anteponer la ruta base configurada de la aplicación y emitir una URL coherente para todas las rutas.</p>
+<pre><code>&lt;!-- Shared layout for an app mounted at /docs/ --&gt;
+&lt;link rel='icon' href='/docs/assets/favicon.svg' type='image/svg+xml'&gt;</code></pre>
+<p>Aquí, <code>/docs/</code> forma parte de la URL del icono de manera intencionada. Si la aplicación puede montarse en distintas rutas, sustituye el prefijo literal por su URL base configurada.</p>
+<h3>Usa un icono de sección de forma deliberada</h3>
+<p>Un icono específico de una sección puede ayudar a los usuarios a distinguirla entre muchas pestañas abiertas, pero no debería reemplazar silenciosamente la marca principal en todo el sitio. Aplícalo solo a las rutas que comparten el layout de esa sección.</p>
+<p>No crees un icono nuevo para cada página anidada. Eso dificulta la lectura de marcadores y grupos de pestañas, además de añadir mantenimiento sin aportar un significado claro.</p>
+<h2>Las pestañas del navegador y Google Search tienen ámbitos distintos</h2>
+<p>Un navegador puede usar el icono declarado por el documento actual, por lo que una página de <code>/docs/</code> puede mostrar un icono de pestaña diferente al de la página principal. Google Search trata el favicon como una señal a nivel de sitio y solicita que el enlace al icono esté en la página principal, según su <a href="https://developers.google.com/search/docs/appearance/favicon-in-search?hl=en">documentación sobre favicons</a>.</p>
+<p>Por lo tanto, un icono distinto para <code>/docs/</code> puede funcionar en las pestañas sin aparecer junto a un resultado de <code>/docs/</code> en Google Search. Para ser elegible, Google exige una imagen cuadrada de al menos 8×8 píxeles, recomienda una imagen de más de 48×48 y pide mantener estable su URL.</p><p>Estas condiciones no garantizan que el icono se muestre. Google también indica que un nuevo rastreo puede tardar desde varios días hasta varias semanas, por lo que cambiar un icono visible en los resultados de búsqueda no produce una actualización inmediata.</p>
+<h2>Prácticas recomendadas para favicons en subdirectorios</h2>
+<ul><li><strong>Declara el icono de forma explícita.</strong> Coloca el enlace en el <code>head</code> compartido para que las páginas anidadas no dependan de una búsqueda implícita de archivos.</li><li><strong>Haz que coincida con la base del despliegue.</strong> Usa una URL relativa a la raíz para un sitio instalado en la raíz, o genera el prefijo del subdirectorio cuando la aplicación se monte por debajo de la raíz.</li><li><strong>Inspecciona la URL resuelta.</strong> Un <code>href</code> que parece correcto puede acabar apuntando a otro lugar después de un elemento <code>base</code>, una redirección o una regla de barra final; la <a href="/blog/favicon-wrong-file-path.html">guía sobre rutas de archivo incorrectas</a> cubre comprobaciones de rutas más amplias.</li><li><strong>Verifica el cuerpo de la respuesta.</strong> La URL del recurso debe devolver la imagen con un content type adecuado, no una página de inicio de sesión, una página de error ni el HTML de respaldo de una SPA.</li><li><strong>Mantén estable el icono de Search.</strong> Usa el icono principal del sitio en la página de inicio y evita tratar el icono de una sección como un reemplazo específico para Search.</li></ul>
+<h3>Diagnostica un fallo específico de una ruta</h3>
+<p>Compara una página que funciona con otra que falla usando sus URL finales, no las URL que escribiste originalmente. Después, resuelve cada <code>href</code> del icono respecto a la base del documento y solicita directamente el recurso resultante.</p>
+<p>Si <code>/docs/</code> funciona pero <code>/docs/guide/</code> falla, sospecha de una ruta relativa a la página o de un cambio en la base. Si fallan todas las páginas del subdirectorio mientras la página de inicio funciona, comprueba si el marcado sigue apuntando a un recurso de la raíz que solo existe fuera de la aplicación.</p>
+<h2>Una configuración fiable para subdirectorios</h2>
+<p>Trata un subdirectorio como un límite de despliegue, no como un límite automático para el favicon. El patrón fiable consiste en usar marcado explícito, generar la ruta a partir de la URL base de la aplicación y mantener un icono estable para todo el sitio de cara a Search.</p>
+<p>Cuando el mismo recurso resuelto funciona desde la página raíz, una página con barra final y una página anidada, la configuración es predecible. Si falla una ruta, compara su URL final y su URL base antes de reemplazar el icono.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Prepare the icon files" data-zh="准备图标文件" data-ja="アイコンファイルを準備" data-ko="아이콘 파일 준비" data-es="Prepara los archivos del icono">Prepare the icon files</h3>
+            <p data-en="Use Mzu favicondl to download or convert icon files, then serve them from the exact URL your subdirectory pages declare." data-zh="使用 Mzu favicondl 下载或转换图标文件，再把它们部署到子目录页面声明的准确 URL。" data-ja="Mzu favicondl でアイコンファイルをダウンロードまたは変換し、サブディレクトリページが宣言する正確な URL で配信しましょう。" data-ko="Mzu favicondl로 아이콘 파일을 다운로드하거나 변환한 뒤, 하위 디렉터리 페이지가 선언한 정확한 URL에서 제공하세요." data-es="Usa Mzu favicondl para descargar o convertir iconos y sírvelos desde la URL exacta que declaran las páginas del subdirectorio.">Use Mzu favicondl to download or convert icon files, then serve them from the exact URL your subdirectory pages declare.</p>
+            <a href="/" class="cta-btn" data-en="Open Mzu favicondl →" data-zh="打开 Mzu favicondl →" data-ja="Mzu favicondl を開く →" data-ko="Mzu favicondl 열기 →" data-es="Abrir Mzu favicondl →">Open Mzu favicondl →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
