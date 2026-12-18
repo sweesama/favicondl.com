@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScriptでfaviconに通知バッジを追加｜実装手順</title>
+    <meta name="description" content="JavaScriptとCanvasでfaviconに未読件数のバッジを追加し、0件で元に戻す方法を説明します。クロスオリジン、キャッシュ、状態更新、アクセシビリティの注意点も紹介します。">
+    <meta name="keywords" content="favicon notification badge javascript, canvas favicon, unread favicon, dynamic favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/favicon-notification-badge.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/favicon-notification-badge.html">
+    <meta property="og:title" content="JavaScriptでfaviconに通知バッジを追加｜実装手順">
+    <meta property="og:description" content="JavaScriptとCanvasでfaviconに未読件数のバッジを追加し、0件で元に戻す方法を説明します。クロスオリジン、キャッシュ、状態更新、アクセシビリティの注意点も紹介します。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="JavaScriptでfaviconに通知バッジを追加｜実装手順">
+    <meta name="twitter:description" content="JavaScriptとCanvasでfaviconに未読件数のバッジを追加し、0件で元に戻す方法を説明します。クロスオリジン、キャッシュ、状態更新、アクセシビリティの注意点も紹介します。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "JavaScriptでfaviconに通知バッジを追加｜実装手順",
+  "description": "JavaScriptとCanvasでfaviconに未読件数のバッジを追加し、0件で元に戻す方法を説明します。クロスオリジン、キャッシュ、状態更新、アクセシビリティの注意点も紹介します。",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/favicon-notification-badge.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/favicon-notification-badge.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">JavaScriptでfaviconに通知バッジを追加｜実装手順</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">javascript</span><time class="text-sm text-gray-400">2026-12-18</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">JavaScriptでfaviconに通知バッジを追加｜実装手順</h1>
+        </header>
+
+        <div class="article-body"><p>アプリに未読メッセージがあるのに、タブには通常のロゴだけが表示されている場合は、JavaScriptでfaviconの通知バッジを更新し、未読数に応じたアイコンに変更できます。本チュートリアルでは、canvas上にバッジを描画し、現在のアイコンURLを置き換えます。実行時の再描画動作はブラウザによって異なるため、この機能はprogressive enhancementとして扱ってください。</p>
+<p>未読数以外の状態変化をfaviconに反映したい場合は、「<a href="/ja/blog/dynamic-favicon-javascript.html">dynamic favicon JavaScriptガイド</a>」をご覧ください。本チュートリアルでは、バッジの描画、状態変化、元に戻す処理、テキストによるフォールバックに焦点を当てます。</p>
+<h2>前提条件</h2>
+<p>まず、正常に動作するfaviconと、未読アイテム数を表すアプリの値を用意します。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standardでは、アイコンのlink relationが定義されています</a>。スクリプトから既存のlink要素を見つけられるよう、IDを割り当ててください。</p>
+<ul><li>最も単純なベース画像として、正方形のPNGを使用します。canvasでの処理には、64×64の画像が適しています。</li><li>canvasのセキュリティエラーを防ぐため、ベース画像はsame originから配信してください。</li><li>アプリケーションのstateに未読数を用意します。<a href="/ja/">Mzu favicondl</a>は、きれいなベースアセットの準備に役立ちます。</li></ul>
+<h2>favicon通知バッジをJavaScriptで実装する：手順</h2><ol><li><h3>既存のfaviconリンクを明示する</h3><p>documentのheadには、アイコンのリンクを1つ明示的に残しておきます。既存のリンクを再利用すれば、faviconの宣言が重複せず、スクリプトが操作する対象も安定します。</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>canvasにバッジを描画する</h3><p>元のアイコンを画像オブジェクトに読み込みます。以下の関数は、画像の読み込み完了を待ってからベース画像を描画し、赤い件数バッジを追加して、結果をPNGのdata URLに変換します。件数が0の場合は、新しい画像を生成せず、元のURLに戻します。</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>64×64のcanvasを使うことで、小さな16×16の元画像よりも、browserが拡大・縮小するための詳細な情報を確保できます。ただし、幅の狭いタブではバッジも小さくなるため、形状は単純にし、ラベルは短く保ってください。</p></li><li><h3>件数をアプリケーションの状態と連動させる</h3><p>アプリケーションが新しい件数を受け取った、または計算した時点で<code>setUnreadCount()</code>を呼び出します。件数が変わっていない場合は、描画のたびに再描画しないでください。ベース画像の読み込みが完了する前に呼び出された値も保持され、loadハンドラーによって反映されます。</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>このコードをmodule内に置く場合は、同じmoduleから関数を呼び出すか、state layer経由で公開してください。本番利用のためだけにglobalを追加するのは避けましょう。</p></li><li><h3>テキスト通知を追加する</h3><p>faviconを唯一の通知手段にしないでください。page titleとstatus要素も更新することで、browser tab以外でも未読状態を確認できるようにします。</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>ライフサイクル全体を確認する</h3><p>コードを追加したら、pageをreloadしてください。ローカルで簡易確認する場合は、一時的に<code>setUnreadCount</code>をconsoleから利用できるようにしてから、いくつかの値でテストします。</p><ul><li>件数を3に設定し、faviconリンクに<code>data:image/png</code> URLが含まれていることを確認します。</li><li>件数を0に設定し、リンクが元のfavicon URLに戻ることを確認します。</li><li>1、12、100を設定し、配置と<code>99+</code>の上限表示を確認します。</li><li>サポート対象のすべてのbrowserとタブサイズで、同じ変更を繰り返します。</li></ul></li></ol><h2>よくある落とし穴</h2>
+<ul><li><strong>クロスオリジンの画像：</strong>canvas が tainted（汚染）状態になると、<code>toDataURL()</code> が <code>SecurityError</code> をスローすることがあります。ベースアイコンは同一オリジンに配置してください。それが不可能な場合は、CORS を設定し、<code>src</code> を割り当てる前に <code>baseIcon.crossOrigin = 'anonymous'</code> を設定します。</li><li><strong>判読できないテキスト：</strong>どれだけ細かい canvas を作成しても、タブに表示されると小さくなります。数字は1桁または2桁にとどめ、大きな値は上限で打ち切るか、正確な件数が不要なら単純なドットを描画してください。</li><li><strong>置き換えられる head 内のノード：</strong>framework が link 要素を置き換えることがあります。描画関数はそのたびに要素を取得し直しますが、ページには <code>id='favicon'</code> を持つ要素が1つ必要です。更新のたびに新しい link を作成しないでください。</li><li><strong>古いベース画像：</strong>ゼロに戻ると元の URL を復元します。そのファイルを差し替える場合は、ブラウザが古いキャッシュ済みのアイコンを保持しないよう、URL にバージョンを付けてください。詳しくは<a href="/ja/blog/favicon-cache-busting.html">favicon の cache-busting ガイド</a>を参照してください。</li><li><strong>再描画が見えない場合：</strong>実行時にアイコンを変更しても、ブラウザがすぐに表示を更新しないことがあります。title と status の更新は維持し、対応ブラウザで実際の動作を確認してください。</li></ul>
+<p>信頼性の高いバッジには、安定した1つの favicon link、1つの描画関数、そして未読状態の取得元が1つ必要です。ゼロで元のアイコンに戻し、長いラベルには上限を設け、視覚的な手がかりとテキストを併用します。実装は小さく保ち、すべてのアイコン更新が同じように再描画されると思い込まず、実際のタブでテストしてください。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>ベースとなるfaviconを準備</h3>
+            <p>Mzu favicondlで正方形のアイコンを準備し、上記のバッジコードに接続しましょう。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badge de notificaciones en favicon con JavaScript</title>
+    <meta name="description" content="Añade un badge de mensajes no leídos al favicon con JavaScript y Canvas, y restaura el icono original al llegar a cero. Incluye errores de CORS, caché y accesibilidad.">
+    <meta name="keywords" content="favicon notification badge javascript, canvas favicon, unread favicon, dynamic favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/favicon-notification-badge.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/favicon-notification-badge.html">
+    <meta property="og:title" content="Badge de notificaciones en favicon con JavaScript">
+    <meta property="og:description" content="Añade un badge de mensajes no leídos al favicon con JavaScript y Canvas, y restaura el icono original al llegar a cero. Incluye errores de CORS, caché y accesibilidad.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Badge de notificaciones en favicon con JavaScript">
+    <meta name="twitter:description" content="Añade un badge de mensajes no leídos al favicon con JavaScript y Canvas, y restaura el icono original al llegar a cero. Incluye errores de CORS, caché y accesibilidad.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Badge de notificaciones en favicon con JavaScript",
+  "description": "Añade un badge de mensajes no leídos al favicon con JavaScript y Canvas, y restaura el icono original al llegar a cero. Incluye errores de CORS, caché y accesibilidad.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/favicon-notification-badge.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/favicon-notification-badge.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Badge de notificaciones en favicon con JavaScript</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">javascript</span><time class="text-sm text-gray-400">2026-12-18</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Badge de notificaciones en favicon con JavaScript</h1>
+        </header>
+
+        <div class="article-body"><p>Si tu aplicación tiene mensajes sin leer, pero la pestaña sigue mostrando el logotipo normal, una actualización del favicon con JavaScript puede solicitar un icono que refleje el recuento. Vas a dibujar un badge en un canvas y luego reemplazar la URL del icono actual. Trata el resultado como una mejora progresiva, porque el comportamiento al redibujar el icono en tiempo de ejecución puede variar entre navegadores.</p>
+<p>Para cambios de estado que no se limiten al recuento de mensajes sin leer, consulta nuestra <a href="/es/blog/dynamic-favicon-javascript.html">guía sobre favicons dinámicos con JavaScript</a>. Este tutorial se centra en el renderizado del badge, los cambios de estado, la restauración y un fallback de texto.</p>
+<h2>Requisitos previos</h2>
+<p>Parte de un favicon que funcione y de un valor de la aplicación que represente los elementos sin leer. El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard define la relación de enlace del icono</a>; asigna un ID al enlace existente para que el script pueda encontrarlo.</p>
+<ul><li>Usa un PNG cuadrado como base más sencilla. Una imagen de origen de 64×64 funciona bien para el canvas.</li><li>Sirve la imagen base desde el mismo origin para evitar errores de seguridad del canvas.</li><li>Prepara el recuento de elementos sin leer en el estado de tu aplicación. <a href="/es/">Mzu favicondl</a> puede ayudarte a preparar un recurso base limpio.</li></ul>
+<h2>Favicon notification badge JavaScript: paso a paso</h2><ol><li><h3>Marca el enlace del favicon existente</h3><p>Mantén un único enlace explícito al icono en el head del documento. Al reutilizarlo, evitas declaraciones duplicadas del favicon y ofreces al script un objetivo estable.</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>Dibuja el badge en un canvas</h3><p>Carga el icono original en un objeto de imagen. El código siguiente espera a que la imagen esté cargada, dibuja el icono base, añade un badge rojo con el contador y convierte el resultado en una data URL PNG. Si el contador es cero, se restaura la URL original en lugar de generar otra imagen.</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>El canvas de 64×64 aporta al navegador más detalle para escalar que una imagen de origen de solo 16×16. El badge seguirá viéndose pequeño en una pestaña compacta, así que mantén su forma sencilla y su etiqueta corta.</p></li><li><h3>Conecta el contador con el estado de la aplicación</h3><p>Llama a <code>setUnreadCount()</code> después de que tu aplicación reciba o calcule un nuevo recuento. Evita volver a dibujar en cada render cuando el número no haya cambiado. Las llamadas realizadas antes de que la imagen base termine de cargarse se conservan y el controlador de carga las dibuja.</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>Si este código se encuentra en un módulo, llama a la función desde ese mismo módulo o expónla mediante tu capa de estado. No crees un global solo para usarlo en producción.</p></li><li><h3>Añade una notificación de texto</h3><p>No uses el favicon como único canal de notificación. Actualiza también el título de la página y un elemento de estado, para que el estado de elementos no leídos siga disponible fuera de la pestaña del navegador.</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>Comprueba el ciclo de vida completo</h3><p>Recarga la página después de añadir el código. Para una prueba local rápida, expone temporalmente <code>setUnreadCount</code> en la consola y prueba varios valores.</p><ul><li>Establece el contador en 3 y confirma que el enlace del favicon contiene una URL <code>data:image/png</code>.</li><li>Establece el contador en 0 y confirma que el enlace vuelve a la URL original del favicon.</li><li>Prueba con 1, 12 y 100 para comprobar la alineación y el tope de <code>99+</code>.</li><li>Repite los cambios en cada navegador y tamaño de pestaña que soporte tu aplicación.</li></ul></li></ol><h2>Errores habituales</h2>
+<ul><li><strong>Imagen cross-origin:</strong> <code>toDataURL()</code> puede lanzar un <code>SecurityError</code> cuando el canvas está contaminado. Mantén el icono base en el mismo origen. Si no es posible, configura CORS y define <code>baseIcon.crossOrigin = 'anonymous'</code> antes de asignar <code>src</code>.</li><li><strong>Texto ilegible:</strong> incluso un canvas muy detallado se reduce a un tamaño diminuto en una pestaña. Usa uno o dos dígitos, limita los valores más grandes o dibuja un simple punto cuando no necesitas mostrar la cifra exacta.</li><li><strong>Nodos de head reemplazados:</strong> un framework puede reemplazar el elemento link. La función de renderizado vuelve a buscarlo, pero la página sigue necesitando un elemento con <code>id='favicon'</code>. No crees un link nuevo en cada actualización.</li><li><strong>Imagen base obsoleta:</strong> el valor cero restaura la URL original. Si reemplazas ese archivo, versiona su URL para que los navegadores no sigan mostrando un icono antiguo almacenado en caché; consulta nuestra <a href="/es/blog/favicon-cache-busting.html">guía sobre cache-busting para favicons</a>.</li><li><strong>No se aprecia el redibujado:</strong> es posible que un navegador no muestre de inmediato un cambio de icono realizado en tiempo de ejecución. Mantén las actualizaciones del título y del estado y, después, verifica el comportamiento en los navegadores que admitas.</li></ul>
+<p>Un badge fiable utiliza un enlace de favicon estable, una única función de dibujo y una sola fuente para el estado de elementos no leídos. Restaura el icono original cuando el valor llega a cero, limita las etiquetas largas y acompaña la señal visual con texto. Mantén la implementación pequeña y prueba la pestaña real en lugar de dar por hecho que todas las actualizaciones del icono se redibujarán de la misma manera.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>Prepara el favicon base</h3>
+            <p>Usa Mzu favicondl para crear un recurso cuadrado limpio y conectarlo al código del badge.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

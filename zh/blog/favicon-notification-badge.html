@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Favicon 通知角标：分步实现教程</title>
+    <meta name="description" content="用 JavaScript 和 Canvas 给 favicon 添加未读数量角标，并在归零时恢复原图标。教程还覆盖跨域、缓存、状态更新和无障碍提示。">
+    <meta name="keywords" content="favicon notification badge javascript, canvas favicon, unread favicon, dynamic favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/favicon-notification-badge.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/favicon-notification-badge.html">
+    <meta property="og:title" content="JavaScript Favicon 通知角标：分步实现教程">
+    <meta property="og:description" content="用 JavaScript 和 Canvas 给 favicon 添加未读数量角标，并在归零时恢复原图标。教程还覆盖跨域、缓存、状态更新和无障碍提示。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="JavaScript Favicon 通知角标：分步实现教程">
+    <meta name="twitter:description" content="用 JavaScript 和 Canvas 给 favicon 添加未读数量角标，并在归零时恢复原图标。教程还覆盖跨域、缓存、状态更新和无障碍提示。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "JavaScript Favicon 通知角标：分步实现教程",
+  "description": "用 JavaScript 和 Canvas 给 favicon 添加未读数量角标，并在归零时恢复原图标。教程还覆盖跨域、缓存、状态更新和无障碍提示。",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/favicon-notification-badge.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/favicon-notification-badge.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">JavaScript Favicon 通知角标：分步实现教程</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">javascript</span><time class="text-sm text-gray-400">2026-12-18</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">JavaScript Favicon 通知角标：分步实现教程</h1>
+        </header>
+
+        <div class="article-body"><p>如果应用里有未读消息，但浏览器标签页仍然只显示原始图标，可以通过 JavaScript 更新 favicon，让它显示未读数量。我们会在 canvas 上绘制徽章，再替换当前图标的 URL。由于不同浏览器在运行时重绘图标的表现可能不同，这一功能应按渐进增强来处理。</p><p>如果要实现未读数量之外的状态变化，可以参考我们的<a href="/zh/blog/dynamic-favicon-javascript.html">动态 favicon JavaScript 指南</a>。本文只讨论徽章绘制、状态更新、恢复原始图标，以及文本回退方案。</p><h2>前置条件</h2><p>先准备一个可正常使用的 favicon，以及一个表示未读项目数量的应用状态值。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard 定义了图标链接关系</a>；请为现有的图标链接添加 ID，方便脚本查找。</p><ul><li>最简单的基础素材是方形 PNG。64×64 的源图很适合在 canvas 中使用。</li><li>请从同源地址提供基础图片，以免触发 canvas 安全错误。</li><li>在应用状态中准备好未读数量。<a href="/zh/">Mzu favicondl</a> 可以帮助你准备干净的基础素材。</li></ul><h2>Favicon notification badge JavaScript：分步实现</h2><ol><li><h3>标记现有的 favicon link</h3><p>在文档 head 中保留一条明确的 icon link。复用它可以避免重复声明 favicon，也能为脚本提供一个稳定的目标。</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>在 canvas 上绘制 badge</h3><p>先把原始 icon 加载到一个 image object 中。下面的函数会等待图片加载完成，再绘制基础图案、添加红色计数 badge，最后将结果转换为 PNG data URL。计数为 0 时不会生成新图片，而是恢复原始 URL。</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>与只有 16×16 的小尺寸源图相比，64×64 的 canvas 能给浏览器提供更多可用于缩放的细节。不过在紧凑的标签页中，badge 仍然会显得很小，因此形状要尽量简单，文字也要短。</p></li><li><h3>把计数接入应用状态</h3><p>应用收到或计算出新的未读数后，再调用 <code>setUnreadCount()</code>。数值没有变化时，不要在每次 render 中重复绘制。如果基础图片尚未加载完成，调用不会被丢弃；load handler 会在加载完成后按最新计数绘制。</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>如果这段代码位于 module 中，就在同一个 module 内调用该函数，或者通过状态层暴露它。不要仅仅为了在 production 中使用而额外添加一个 global。</p></li><li><h3>添加文字通知</h3><p>不要把 favicon 当作唯一的通知渠道。同时更新页面标题和状态元素，这样未读状态在浏览器标签页之外也仍然可见。</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>验证完整生命周期</h3><p>添加代码后重新加载页面。要在本地快速检查，可以临时在 console 中暴露 <code>setUnreadCount</code>，然后测试几个不同的值。</p><ul><li>将计数设为 3，确认 favicon link 中包含 <code>data:image/png</code> URL。</li><li>将计数设为 0，确认 link 恢复为原始 favicon URL。</li><li>依次尝试 1、12 和 100，检查对齐效果以及 <code>99+</code> 上限。</li><li>在你支持的每种浏览器和标签页尺寸下重复这些变更。</li></ul></li></ol><h2>常见问题</h2>
+<ul><li><strong>跨源图片：</strong>当 canvas 被污染时，<code>toDataURL()</code> 可能抛出 <code>SecurityError</code>。基础图标应与页面保持同源；如果无法做到，需要配置 CORS，并在设置 <code>src</code> 之前将 <code>baseIcon.crossOrigin = 'anonymous'</code>。</li><li><strong>文字难以辨认：</strong>即使 canvas 画得很精细，放到标签页里也会变得很小。只显示一两位数字，对更大的数值设置上限；如果不需要精确计数，直接画一个圆点即可。</li><li><strong>head 中的节点被替换：</strong>框架可能会替换 link 元素。渲染函数会再次查询该元素，但页面中仍需保留一个带有 <code>id='favicon'</code> 的元素。不要每次更新都创建新的 link。</li><li><strong>基础图片过期：</strong>数值归零时会恢复原始 URL。如果替换了这个文件，应给 URL 加上版本标识，避免浏览器继续使用缓存中的旧图标；详见我们的<a href="/zh/blog/favicon-cache-busting.html">favicon 缓存刷新指南</a>。</li><li><strong>看不到重绘效果：</strong>浏览器可能不会立即显示运行时发生的图标变化。应保留标题和状态更新，然后在需要支持的浏览器中验证实际表现。</li></ul>
+<p>一个可靠的徽标实现，通常只需要一个稳定的 favicon link、一个绘制函数和一个未读状态来源：数值归零时恢复原始图标，限制过长标签的长度，并用文字配合视觉提示。实现尽量保持精简，再在真实标签页中测试，不要想当然地认为所有浏览器都会以相同方式重绘图标。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>准备基础 Favicon</h3>
+            <p>使用 Mzu favicondl 准备清晰的方形图标，再接入上面的角标代码。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

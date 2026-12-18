@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="ko"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript로 favicon 알림 배지 만들기: 실전 튜토리얼</title>
+    <meta name="description" content="JavaScript와 Canvas로 favicon에 읽지 않음 배지를 추가하고 0개일 때 원래 아이콘으로 복원하는 방법을 설명합니다. CORS, 캐시, 상태 업데이트, 접근성 주의사항도 다룹니다.">
+    <meta name="keywords" content="favicon notification badge javascript, canvas favicon, unread favicon, dynamic favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ko/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/favicon-notification-badge.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ko/blog/favicon-notification-badge.html">
+    <meta property="og:title" content="JavaScript로 favicon 알림 배지 만들기: 실전 튜토리얼">
+    <meta property="og:description" content="JavaScript와 Canvas로 favicon에 읽지 않음 배지를 추가하고 0개일 때 원래 아이콘으로 복원하는 방법을 설명합니다. CORS, 캐시, 상태 업데이트, 접근성 주의사항도 다룹니다.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="JavaScript로 favicon 알림 배지 만들기: 실전 튜토리얼">
+    <meta name="twitter:description" content="JavaScript와 Canvas로 favicon에 읽지 않음 배지를 추가하고 0개일 때 원래 아이콘으로 복원하는 방법을 설명합니다. CORS, 캐시, 상태 업데이트, 접근성 주의사항도 다룹니다.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "JavaScript로 favicon 알림 배지 만들기: 실전 튜토리얼",
+  "description": "JavaScript와 Canvas로 favicon에 읽지 않음 배지를 추가하고 0개일 때 원래 아이콘으로 복원하는 방법을 설명합니다. CORS, 캐시, 상태 업데이트, 접근성 주의사항도 다룹니다.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ko/blog/favicon-notification-badge.html",
+  "inLanguage": "ko"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ko/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ko/documentation.html" class="nav-link">문서</a>
+                <a href="/ko/tools.html" class="nav-link">도구</a>
+                <a href="/ko/blog/" class="nav-link">블로그</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/favicon-notification-badge.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ko/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ko/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">JavaScript로 favicon 알림 배지 만들기: 실전 튜토리얼</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">javascript</span><time class="text-sm text-gray-400">2026-12-18</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">JavaScript로 favicon 알림 배지 만들기: 실전 튜토리얼</h1>
+        </header>
+
+        <div class="article-body"><p>앱에 읽지 않은 메시지가 있어도 탭에 기본 로고만 표시된다면, favicon notification badge JavaScript로 읽지 않은 개수를 반영한 아이콘을 요청할 수 있습니다. Canvas에 배지를 그린 뒤 현재 아이콘 URL을 교체하는 방식입니다. 다만 브라우저마다 런타임 redraw 동작이 다를 수 있으므로, 이 기능은 progressive enhancement로 취급해야 합니다.</p>
+<p>읽지 않은 개수之外的 상태 변경까지 처리하려면 <a href="/ko/blog/dynamic-favicon-javascript.html">dynamic favicon JavaScript 가이드</a>를 참고하세요. 이 튜토리얼에서는 배지 렌더링, 상태 변경, 복원, 텍스트 fallback을 중점적으로 다룹니다.</p>
+<h2>사전 준비</h2>
+<p>먼저 정상적으로 동작하는 favicon과 읽지 않은 항목을 나타내는 앱 상태 값이 필요합니다. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard는 icon link relation을 정의합니다.</a> 스크립트에서 기존 링크를 찾을 수 있도록 ID를 부여해야 합니다.</p>
+<ul><li>가장 간단한 기반 이미지로 정사각형 PNG를 사용합니다. Canvas에는 64×64 크기의 원본 이미지가 적합합니다.</li><li>Canvas 보안 오류를 방지하려면 기반 이미지를 same origin에서 제공해야 합니다.</li><li>애플리케이션 상태에 읽지 않은 개수를 준비합니다. <a href="/ko/">Mzu favicondl</a>을 활용하면 깔끔한 기반 에셋을 준비하는 데 도움이 됩니다.</li></ul>
+<h2>Favicon notification badge JavaScript: 단계별 구현</h2><ol><li><h3>기존 favicon link 표시하기</h3><p>문서의 head에는 명시적인 icon link를 하나만 유지합니다. 기존 link를 재사용하면 favicon 선언이 중복되지 않고, 스크립트가 안정적으로 참조할 대상을 확보할 수 있습니다.</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>canvas에 badge 그리기</h3><p>원본 아이콘을 image object에 로드합니다. 아래 함수는 이미지 로딩을 기다린 뒤 기본 그래픽을 그리고, 빨간색 숫자 badge를 추가한 다음, 결과를 PNG data URL로 변환합니다. count가 0이면 새 이미지를 생성하지 않고 원본 URL을 복원합니다.</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>64×64 canvas는 작은 16×16 원본보다 브라우저가 크기를 조정할 때 활용할 세부 정보를 더 많이 제공합니다. 다만 compact tab에서는 badge도 결국 작아지므로 모양은 단순하게, label은 짧게 유지하세요.</p></li><li><h3>count를 애플리케이션 state와 연결하기</h3><p>앱이 새로운 count를 받거나 계산한 뒤 <code>setUnreadCount()</code>를 호출합니다. 숫자가 바뀌지 않았다면 렌더링할 때마다 다시 그리지 마세요. 기본 이미지 로딩이 끝나기 전에 호출된 값도 유지되며, load handler가 해당 값을 렌더링합니다.</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>이 코드가 module에 있다면 같은 module에서 함수를 호출하거나 state layer를 통해 노출하세요. 운영 환경에서 사용하기 위해 전역 함수만 추가하지는 마세요.</p></li><li><h3>텍스트 notification 추가하기</h3><p>favicon을 유일한 notification channel로 사용하지 마세요. page title과 status element도 함께 업데이트하여 브라우저 탭 밖에서도 unread 상태를 확인할 수 있게 하세요.</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>전체 lifecycle 검증하기</h3><p>코드를 추가한 뒤 page를 reload하세요. 로컬에서 간단히 확인하려면 콘솔에서 <code>setUnreadCount</code>를 일시적으로 노출한 다음 여러 값을 테스트합니다.</p><ul><li>count를 3으로 설정하고 favicon link에 <code>data:image/png</code> URL이 포함되는지 확인합니다.</li><li>count를 0으로 설정하고 link가 원본 favicon URL로 돌아가는지 확인합니다.</li><li>1, 12, 100을 입력해 정렬과 <code>99+</code> 상한을 확인합니다.</li><li>지원하는 각 browser와 tab size에서 변경을 반복해 확인합니다.</li></ul></li></ol><h2>자주 발생하는 문제</h2>
+<ul><li><strong>Cross-origin 이미지:</strong> canvas가 tainted 상태가 되면 <code>toDataURL()</code>에서 <code>SecurityError</code>가 발생할 수 있습니다. 기본 아이콘은 같은 origin에 두세요.それが 불가능한 경우 CORS를 설정하고 <code>src</code>를 할당하기 전에 <code>baseIcon.crossOrigin = 'anonymous'</code>를 지정합니다.</li><li><strong>읽기 어려운 텍스트:</strong> 아무리 세밀한 canvas라도 탭에서는 매우 작게 표시됩니다. 숫자는 한두 자리만 사용하고, 큰 값은 상한을 정해 표시하거나 정확한 수치가 필요하지 않다면 단순한 점만 그리세요.</li><li><strong>교체되는 head 노드:</strong> framework가 link 요소를 교체할 수 있습니다. render 함수는 요소를 다시 조회하지만, 페이지에는 여전히 <code>id='favicon'</code>인 요소가 하나 필요합니다. 업데이트할 때마다 새 link를 만들지 마세요.</li><li><strong>오래된 기본 이미지:</strong> 값이 0이면 원래 URL을 복원합니다. 해당 파일을 교체한다면 브라우저가 캐시된 이전 아이콘을 계속 사용하지 않도록 URL에 버전을 반영하세요. 자세한 내용은 <a href="/ko/blog/favicon-cache-busting.html">favicon cache-busting 가이드</a>를 참고하세요.</li><li><strong>화면에 다시 그려지지 않는 경우:</strong> 브라우저가 런타임에 변경된 아이콘을 즉시 표시하지 않을 수 있습니다. title과 status 업데이트는 유지하고, 지원하는 브라우저에서 실제 동작을 확인하세요.</li></ul>
+<p>신뢰할 수 있는 badge에는 안정적인 favicon link 하나, drawing 함수 하나, unread 상태의 단일 source가 필요합니다. 값이 0이면 원래 아이콘을 복원하고, 긴 label에는 상한을 두며, 시각적 표시와 텍스트를 함께 제공합니다. 구현은 작게 유지하고, 모든 아이콘 업데이트가 동일하게 다시 그려진다고 가정하지 말고 실제 탭에서 테스트하세요.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>기본 favicon 준비하기</h3>
+            <p>Mzu favicondl로 깔끔한 정사각형 아이콘을 준비한 뒤 위 배지 코드에 연결하세요.</p>
+            <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
+                <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
+                <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

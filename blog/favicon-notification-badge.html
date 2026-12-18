@@ -1,0 +1,547 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon Notification Badge JavaScript: Practical Guide</title>
+    <meta name="description" content="Add an unread-count badge to a favicon with JavaScript. Follow this canvas-based tutorial, restore the original icon, and avoid common browser pitfalls.">
+    <meta name="keywords" content="favicon notification badge javascript, canvas favicon, unread favicon, dynamic favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/favicon-notification-badge.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/favicon-notification-badge.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/favicon-notification-badge.html">
+    <meta property="og:title" content="Favicon Notification Badge JavaScript: Practical Guide">
+    <meta property="og:description" content="Add an unread-count badge to a favicon with JavaScript. Follow this canvas-based tutorial, restore the original icon, and avoid common browser pitfalls.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Favicon Notification Badge JavaScript: Practical Guide">
+    <meta name="twitter:description" content="Add an unread-count badge to a favicon with JavaScript. Follow this canvas-based tutorial, restore the original icon, and avoid common browser pitfalls.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Favicon Notification Badge JavaScript: Practical Guide",
+  "description": "Add an unread-count badge to a favicon with JavaScript. Follow this canvas-based tutorial, restore the original icon, and avoid common browser pitfalls.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/favicon-notification-badge.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/favicon-notification-badge.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/favicon-notification-badge.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Favicon Notification Badge JavaScript: Practical Guide" data-zh="JavaScript Favicon 通知角标：分步实现教程" data-ja="JavaScriptでfaviconに通知バッジを追加｜実装手順" data-ko="JavaScript로 favicon 알림 배지 만들기: 실전 튜토리얼" data-es="Badge de notificaciones en favicon con JavaScript">Favicon Notification Badge JavaScript: Practical Guide</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">javascript</span><time class="text-sm text-gray-400">2026-12-18</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Favicon Notification Badge JavaScript: Practical Guide" data-zh="JavaScript Favicon 通知角标：分步实现教程" data-ja="JavaScriptでfaviconに通知バッジを追加｜実装手順" data-ko="JavaScript로 favicon 알림 배지 만들기: 실전 튜토리얼" data-es="Badge de notificaciones en favicon con JavaScript">Favicon Notification Badge JavaScript: Practical Guide</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>If your app has unread messages but its tab still shows the plain logo, a favicon notification badge JavaScript update can request a count-aware icon. We will draw a badge on a canvas, then replace the current icon URL. Treat the result as progressive enhancement because runtime redraw behavior can vary between browsers.</p>
+<p>For status changes beyond unread counts, see our <a href="/blog/dynamic-favicon-javascript.html">dynamic favicon JavaScript guide</a>. This tutorial focuses on badge rendering, state changes, restoration, and a text fallback.</p>
+<h2>Prerequisites</h2>
+<p>Start with a working favicon and an app value that represents unread items. The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard defines the icon link relation</a>; give your existing link an ID so the script can find it.</p>
+<ul><li>Use a square PNG as the simplest base. A 64×64 source works well for the canvas.</li><li>Serve the base image from the same origin to avoid canvas security errors.</li><li>Prepare the unread count in your application state. <a href="/">Mzu favicondl</a> can help you prepare a clean base asset.</li></ul>
+<h2>Favicon notification badge JavaScript: step by step</h2>
+<ol><li><h3>Mark the existing favicon link</h3><p>Keep one explicit icon link in the document head. Reusing it avoids duplicate favicon declarations and gives the script a stable target.</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>Draw the badge on a canvas</h3><p>Load the original icon into an image object. The function below waits for that image, draws the base artwork, adds a red count badge, and converts the result to a PNG data URL. A zero count restores the original URL instead of generating another image.</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>The 64×64 canvas gives the browser more detail to scale than a tiny 16×16 source. The badge will still become small in a compact tab, so keep its shape simple and its label short.</p></li><li><h3>Connect the count to application state</h3><p>Call <code>setUnreadCount()</code> after your app receives or calculates a new count. Avoid redrawing on every render when the number has not changed. Calls made before the base image finishes loading are retained and rendered by the load handler.</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>If this code lives in a module, call the function from the same module or expose it through your state layer. Do not add a global solely for production use.</p></li><li><h3>Add a text notification</h3><p>Do not use the favicon as the only notification channel. Update the page title and a status element as well, so the unread state remains available outside the browser tab.</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>Verify the complete lifecycle</h3><p>Reload the page after adding the code. For a quick local check, temporarily expose <code>setUnreadCount</code> in the console, then test several values.</p><ul><li>Set the count to 3 and confirm the favicon link contains a <code>data:image/png</code> URL.</li><li>Set it to 0 and confirm the link returns to the original favicon URL.</li><li>Try 1, 12, and 100 to check alignment and the <code>99+</code> cap.</li><li>Repeat the changes in each browser and tab size you support.</li></ul></li></ol>
+<h2>Common pitfalls</h2>
+<ul><li><strong>Cross-origin artwork:</strong> <code>toDataURL()</code> can throw a <code>SecurityError</code> when the canvas is tainted. Keep the base icon on the same origin. If that is impossible, configure CORS and set <code>baseIcon.crossOrigin = 'anonymous'</code> before assigning <code>src</code>.</li><li><strong>Unreadable text:</strong> Even a detailed canvas becomes tiny in a tab. Use one or two digits, cap larger values, or draw a plain dot when the exact count is unnecessary.</li><li><strong>Replaced head nodes:</strong> A framework may replace the link element. The render function queries it again, but the page still needs one element with <code>id='favicon'</code>. Do not create a new link for every update.</li><li><strong>Stale base artwork:</strong> Zero restores the original URL. If you replace that file, version its URL so browsers do not keep an old cached icon; see our <a href="/blog/favicon-cache-busting.html">favicon cache-busting guide</a>.</li><li><strong>No visible redraw:</strong> A browser may not immediately display a runtime icon change. Keep the title and status updates, then verify behavior in your supported browsers.</li></ul>
+<p>A dependable badge uses one stable favicon link, one drawing function, and one source of unread state. It restores the original icon at zero, caps long labels, and pairs the visual cue with text. Keep the implementation small, then test the real tab rather than assuming every icon update will redraw identically.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>如果应用里有未读消息，但浏览器标签页仍然只显示原始图标，可以通过 JavaScript 更新 favicon，让它显示未读数量。我们会在 canvas 上绘制徽章，再替换当前图标的 URL。由于不同浏览器在运行时重绘图标的表现可能不同，这一功能应按渐进增强来处理。</p><p>如果要实现未读数量之外的状态变化，可以参考我们的<a href="/blog/dynamic-favicon-javascript.html">动态 favicon JavaScript 指南</a>。本文只讨论徽章绘制、状态更新、恢复原始图标，以及文本回退方案。</p><h2>前置条件</h2><p>先准备一个可正常使用的 favicon，以及一个表示未读项目数量的应用状态值。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard 定义了图标链接关系</a>；请为现有的图标链接添加 ID，方便脚本查找。</p><ul><li>最简单的基础素材是方形 PNG。64×64 的源图很适合在 canvas 中使用。</li><li>请从同源地址提供基础图片，以免触发 canvas 安全错误。</li><li>在应用状态中准备好未读数量。<a href="/">Mzu favicondl</a> 可以帮助你准备干净的基础素材。</li></ul><h2>Favicon notification badge JavaScript：分步实现</h2><ol><li><h3>标记现有的 favicon link</h3><p>在文档 head 中保留一条明确的 icon link。复用它可以避免重复声明 favicon，也能为脚本提供一个稳定的目标。</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>在 canvas 上绘制 badge</h3><p>先把原始 icon 加载到一个 image object 中。下面的函数会等待图片加载完成，再绘制基础图案、添加红色计数 badge，最后将结果转换为 PNG data URL。计数为 0 时不会生成新图片，而是恢复原始 URL。</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>与只有 16×16 的小尺寸源图相比，64×64 的 canvas 能给浏览器提供更多可用于缩放的细节。不过在紧凑的标签页中，badge 仍然会显得很小，因此形状要尽量简单，文字也要短。</p></li><li><h3>把计数接入应用状态</h3><p>应用收到或计算出新的未读数后，再调用 <code>setUnreadCount()</code>。数值没有变化时，不要在每次 render 中重复绘制。如果基础图片尚未加载完成，调用不会被丢弃；load handler 会在加载完成后按最新计数绘制。</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>如果这段代码位于 module 中，就在同一个 module 内调用该函数，或者通过状态层暴露它。不要仅仅为了在 production 中使用而额外添加一个 global。</p></li><li><h3>添加文字通知</h3><p>不要把 favicon 当作唯一的通知渠道。同时更新页面标题和状态元素，这样未读状态在浏览器标签页之外也仍然可见。</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>验证完整生命周期</h3><p>添加代码后重新加载页面。要在本地快速检查，可以临时在 console 中暴露 <code>setUnreadCount</code>，然后测试几个不同的值。</p><ul><li>将计数设为 3，确认 favicon link 中包含 <code>data:image/png</code> URL。</li><li>将计数设为 0，确认 link 恢复为原始 favicon URL。</li><li>依次尝试 1、12 和 100，检查对齐效果以及 <code>99+</code> 上限。</li><li>在你支持的每种浏览器和标签页尺寸下重复这些变更。</li></ul></li></ol><h2>常见问题</h2>
+<ul><li><strong>跨源图片：</strong>当 canvas 被污染时，<code>toDataURL()</code> 可能抛出 <code>SecurityError</code>。基础图标应与页面保持同源；如果无法做到，需要配置 CORS，并在设置 <code>src</code> 之前将 <code>baseIcon.crossOrigin = 'anonymous'</code>。</li><li><strong>文字难以辨认：</strong>即使 canvas 画得很精细，放到标签页里也会变得很小。只显示一两位数字，对更大的数值设置上限；如果不需要精确计数，直接画一个圆点即可。</li><li><strong>head 中的节点被替换：</strong>框架可能会替换 link 元素。渲染函数会再次查询该元素，但页面中仍需保留一个带有 <code>id='favicon'</code> 的元素。不要每次更新都创建新的 link。</li><li><strong>基础图片过期：</strong>数值归零时会恢复原始 URL。如果替换了这个文件，应给 URL 加上版本标识，避免浏览器继续使用缓存中的旧图标；详见我们的<a href="/blog/favicon-cache-busting.html">favicon 缓存刷新指南</a>。</li><li><strong>看不到重绘效果：</strong>浏览器可能不会立即显示运行时发生的图标变化。应保留标题和状态更新，然后在需要支持的浏览器中验证实际表现。</li></ul>
+<p>一个可靠的徽标实现，通常只需要一个稳定的 favicon link、一个绘制函数和一个未读状态来源：数值归零时恢复原始图标，限制过长标签的长度，并用文字配合视觉提示。实现尽量保持精简，再在真实标签页中测试，不要想当然地认为所有浏览器都会以相同方式重绘图标。</p></template>
+        <template data-article-lang="ja"><p>アプリに未読メッセージがあるのに、タブには通常のロゴだけが表示されている場合は、JavaScriptでfaviconの通知バッジを更新し、未読数に応じたアイコンに変更できます。本チュートリアルでは、canvas上にバッジを描画し、現在のアイコンURLを置き換えます。実行時の再描画動作はブラウザによって異なるため、この機能はprogressive enhancementとして扱ってください。</p>
+<p>未読数以外の状態変化をfaviconに反映したい場合は、「<a href="/blog/dynamic-favicon-javascript.html">dynamic favicon JavaScriptガイド</a>」をご覧ください。本チュートリアルでは、バッジの描画、状態変化、元に戻す処理、テキストによるフォールバックに焦点を当てます。</p>
+<h2>前提条件</h2>
+<p>まず、正常に動作するfaviconと、未読アイテム数を表すアプリの値を用意します。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standardでは、アイコンのlink relationが定義されています</a>。スクリプトから既存のlink要素を見つけられるよう、IDを割り当ててください。</p>
+<ul><li>最も単純なベース画像として、正方形のPNGを使用します。canvasでの処理には、64×64の画像が適しています。</li><li>canvasのセキュリティエラーを防ぐため、ベース画像はsame originから配信してください。</li><li>アプリケーションのstateに未読数を用意します。<a href="/">Mzu favicondl</a>は、きれいなベースアセットの準備に役立ちます。</li></ul>
+<h2>favicon通知バッジをJavaScriptで実装する：手順</h2><ol><li><h3>既存のfaviconリンクを明示する</h3><p>documentのheadには、アイコンのリンクを1つ明示的に残しておきます。既存のリンクを再利用すれば、faviconの宣言が重複せず、スクリプトが操作する対象も安定します。</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>canvasにバッジを描画する</h3><p>元のアイコンを画像オブジェクトに読み込みます。以下の関数は、画像の読み込み完了を待ってからベース画像を描画し、赤い件数バッジを追加して、結果をPNGのdata URLに変換します。件数が0の場合は、新しい画像を生成せず、元のURLに戻します。</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>64×64のcanvasを使うことで、小さな16×16の元画像よりも、browserが拡大・縮小するための詳細な情報を確保できます。ただし、幅の狭いタブではバッジも小さくなるため、形状は単純にし、ラベルは短く保ってください。</p></li><li><h3>件数をアプリケーションの状態と連動させる</h3><p>アプリケーションが新しい件数を受け取った、または計算した時点で<code>setUnreadCount()</code>を呼び出します。件数が変わっていない場合は、描画のたびに再描画しないでください。ベース画像の読み込みが完了する前に呼び出された値も保持され、loadハンドラーによって反映されます。</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>このコードをmodule内に置く場合は、同じmoduleから関数を呼び出すか、state layer経由で公開してください。本番利用のためだけにglobalを追加するのは避けましょう。</p></li><li><h3>テキスト通知を追加する</h3><p>faviconを唯一の通知手段にしないでください。page titleとstatus要素も更新することで、browser tab以外でも未読状態を確認できるようにします。</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>ライフサイクル全体を確認する</h3><p>コードを追加したら、pageをreloadしてください。ローカルで簡易確認する場合は、一時的に<code>setUnreadCount</code>をconsoleから利用できるようにしてから、いくつかの値でテストします。</p><ul><li>件数を3に設定し、faviconリンクに<code>data:image/png</code> URLが含まれていることを確認します。</li><li>件数を0に設定し、リンクが元のfavicon URLに戻ることを確認します。</li><li>1、12、100を設定し、配置と<code>99+</code>の上限表示を確認します。</li><li>サポート対象のすべてのbrowserとタブサイズで、同じ変更を繰り返します。</li></ul></li></ol><h2>よくある落とし穴</h2>
+<ul><li><strong>クロスオリジンの画像：</strong>canvas が tainted（汚染）状態になると、<code>toDataURL()</code> が <code>SecurityError</code> をスローすることがあります。ベースアイコンは同一オリジンに配置してください。それが不可能な場合は、CORS を設定し、<code>src</code> を割り当てる前に <code>baseIcon.crossOrigin = 'anonymous'</code> を設定します。</li><li><strong>判読できないテキスト：</strong>どれだけ細かい canvas を作成しても、タブに表示されると小さくなります。数字は1桁または2桁にとどめ、大きな値は上限で打ち切るか、正確な件数が不要なら単純なドットを描画してください。</li><li><strong>置き換えられる head 内のノード：</strong>framework が link 要素を置き換えることがあります。描画関数はそのたびに要素を取得し直しますが、ページには <code>id='favicon'</code> を持つ要素が1つ必要です。更新のたびに新しい link を作成しないでください。</li><li><strong>古いベース画像：</strong>ゼロに戻ると元の URL を復元します。そのファイルを差し替える場合は、ブラウザが古いキャッシュ済みのアイコンを保持しないよう、URL にバージョンを付けてください。詳しくは<a href="/blog/favicon-cache-busting.html">favicon の cache-busting ガイド</a>を参照してください。</li><li><strong>再描画が見えない場合：</strong>実行時にアイコンを変更しても、ブラウザがすぐに表示を更新しないことがあります。title と status の更新は維持し、対応ブラウザで実際の動作を確認してください。</li></ul>
+<p>信頼性の高いバッジには、安定した1つの favicon link、1つの描画関数、そして未読状態の取得元が1つ必要です。ゼロで元のアイコンに戻し、長いラベルには上限を設け、視覚的な手がかりとテキストを併用します。実装は小さく保ち、すべてのアイコン更新が同じように再描画されると思い込まず、実際のタブでテストしてください。</p></template>
+        <template data-article-lang="ko"><p>앱에 읽지 않은 메시지가 있어도 탭에 기본 로고만 표시된다면, favicon notification badge JavaScript로 읽지 않은 개수를 반영한 아이콘을 요청할 수 있습니다. Canvas에 배지를 그린 뒤 현재 아이콘 URL을 교체하는 방식입니다. 다만 브라우저마다 런타임 redraw 동작이 다를 수 있으므로, 이 기능은 progressive enhancement로 취급해야 합니다.</p>
+<p>읽지 않은 개수之外的 상태 변경까지 처리하려면 <a href="/blog/dynamic-favicon-javascript.html">dynamic favicon JavaScript 가이드</a>를 참고하세요. 이 튜토리얼에서는 배지 렌더링, 상태 변경, 복원, 텍스트 fallback을 중점적으로 다룹니다.</p>
+<h2>사전 준비</h2>
+<p>먼저 정상적으로 동작하는 favicon과 읽지 않은 항목을 나타내는 앱 상태 값이 필요합니다. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard는 icon link relation을 정의합니다.</a> 스크립트에서 기존 링크를 찾을 수 있도록 ID를 부여해야 합니다.</p>
+<ul><li>가장 간단한 기반 이미지로 정사각형 PNG를 사용합니다. Canvas에는 64×64 크기의 원본 이미지가 적합합니다.</li><li>Canvas 보안 오류를 방지하려면 기반 이미지를 same origin에서 제공해야 합니다.</li><li>애플리케이션 상태에 읽지 않은 개수를 준비합니다. <a href="/">Mzu favicondl</a>을 활용하면 깔끔한 기반 에셋을 준비하는 데 도움이 됩니다.</li></ul>
+<h2>Favicon notification badge JavaScript: 단계별 구현</h2><ol><li><h3>기존 favicon link 표시하기</h3><p>문서의 head에는 명시적인 icon link를 하나만 유지합니다. 기존 link를 재사용하면 favicon 선언이 중복되지 않고, 스크립트가 안정적으로 참조할 대상을 확보할 수 있습니다.</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>canvas에 badge 그리기</h3><p>원본 아이콘을 image object에 로드합니다. 아래 함수는 이미지 로딩을 기다린 뒤 기본 그래픽을 그리고, 빨간색 숫자 badge를 추가한 다음, 결과를 PNG data URL로 변환합니다. count가 0이면 새 이미지를 생성하지 않고 원본 URL을 복원합니다.</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>64×64 canvas는 작은 16×16 원본보다 브라우저가 크기를 조정할 때 활용할 세부 정보를 더 많이 제공합니다. 다만 compact tab에서는 badge도 결국 작아지므로 모양은 단순하게, label은 짧게 유지하세요.</p></li><li><h3>count를 애플리케이션 state와 연결하기</h3><p>앱이 새로운 count를 받거나 계산한 뒤 <code>setUnreadCount()</code>를 호출합니다. 숫자가 바뀌지 않았다면 렌더링할 때마다 다시 그리지 마세요. 기본 이미지 로딩이 끝나기 전에 호출된 값도 유지되며, load handler가 해당 값을 렌더링합니다.</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>이 코드가 module에 있다면 같은 module에서 함수를 호출하거나 state layer를 통해 노출하세요. 운영 환경에서 사용하기 위해 전역 함수만 추가하지는 마세요.</p></li><li><h3>텍스트 notification 추가하기</h3><p>favicon을 유일한 notification channel로 사용하지 마세요. page title과 status element도 함께 업데이트하여 브라우저 탭 밖에서도 unread 상태를 확인할 수 있게 하세요.</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>전체 lifecycle 검증하기</h3><p>코드를 추가한 뒤 page를 reload하세요. 로컬에서 간단히 확인하려면 콘솔에서 <code>setUnreadCount</code>를 일시적으로 노출한 다음 여러 값을 테스트합니다.</p><ul><li>count를 3으로 설정하고 favicon link에 <code>data:image/png</code> URL이 포함되는지 확인합니다.</li><li>count를 0으로 설정하고 link가 원본 favicon URL로 돌아가는지 확인합니다.</li><li>1, 12, 100을 입력해 정렬과 <code>99+</code> 상한을 확인합니다.</li><li>지원하는 각 browser와 tab size에서 변경을 반복해 확인합니다.</li></ul></li></ol><h2>자주 발생하는 문제</h2>
+<ul><li><strong>Cross-origin 이미지:</strong> canvas가 tainted 상태가 되면 <code>toDataURL()</code>에서 <code>SecurityError</code>가 발생할 수 있습니다. 기본 아이콘은 같은 origin에 두세요.それが 불가능한 경우 CORS를 설정하고 <code>src</code>를 할당하기 전에 <code>baseIcon.crossOrigin = 'anonymous'</code>를 지정합니다.</li><li><strong>읽기 어려운 텍스트:</strong> 아무리 세밀한 canvas라도 탭에서는 매우 작게 표시됩니다. 숫자는 한두 자리만 사용하고, 큰 값은 상한을 정해 표시하거나 정확한 수치가 필요하지 않다면 단순한 점만 그리세요.</li><li><strong>교체되는 head 노드:</strong> framework가 link 요소를 교체할 수 있습니다. render 함수는 요소를 다시 조회하지만, 페이지에는 여전히 <code>id='favicon'</code>인 요소가 하나 필요합니다. 업데이트할 때마다 새 link를 만들지 마세요.</li><li><strong>오래된 기본 이미지:</strong> 값이 0이면 원래 URL을 복원합니다. 해당 파일을 교체한다면 브라우저가 캐시된 이전 아이콘을 계속 사용하지 않도록 URL에 버전을 반영하세요. 자세한 내용은 <a href="/blog/favicon-cache-busting.html">favicon cache-busting 가이드</a>를 참고하세요.</li><li><strong>화면에 다시 그려지지 않는 경우:</strong> 브라우저가 런타임에 변경된 아이콘을 즉시 표시하지 않을 수 있습니다. title과 status 업데이트는 유지하고, 지원하는 브라우저에서 실제 동작을 확인하세요.</li></ul>
+<p>신뢰할 수 있는 badge에는 안정적인 favicon link 하나, drawing 함수 하나, unread 상태의 단일 source가 필요합니다. 값이 0이면 원래 아이콘을 복원하고, 긴 label에는 상한을 두며, 시각적 표시와 텍스트를 함께 제공합니다. 구현은 작게 유지하고, 모든 아이콘 업데이트가 동일하게 다시 그려진다고 가정하지 말고 실제 탭에서 테스트하세요.</p></template>
+        <template data-article-lang="es"><p>Si tu aplicación tiene mensajes sin leer, pero la pestaña sigue mostrando el logotipo normal, una actualización del favicon con JavaScript puede solicitar un icono que refleje el recuento. Vas a dibujar un badge en un canvas y luego reemplazar la URL del icono actual. Trata el resultado como una mejora progresiva, porque el comportamiento al redibujar el icono en tiempo de ejecución puede variar entre navegadores.</p>
+<p>Para cambios de estado que no se limiten al recuento de mensajes sin leer, consulta nuestra <a href="/blog/dynamic-favicon-javascript.html">guía sobre favicons dinámicos con JavaScript</a>. Este tutorial se centra en el renderizado del badge, los cambios de estado, la restauración y un fallback de texto.</p>
+<h2>Requisitos previos</h2>
+<p>Parte de un favicon que funcione y de un valor de la aplicación que represente los elementos sin leer. El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard define la relación de enlace del icono</a>; asigna un ID al enlace existente para que el script pueda encontrarlo.</p>
+<ul><li>Usa un PNG cuadrado como base más sencilla. Una imagen de origen de 64×64 funciona bien para el canvas.</li><li>Sirve la imagen base desde el mismo origin para evitar errores de seguridad del canvas.</li><li>Prepara el recuento de elementos sin leer en el estado de tu aplicación. <a href="/">Mzu favicondl</a> puede ayudarte a preparar un recurso base limpio.</li></ul>
+<h2>Favicon notification badge JavaScript: paso a paso</h2><ol><li><h3>Marca el enlace del favicon existente</h3><p>Mantén un único enlace explícito al icono en el head del documento. Al reutilizarlo, evitas declaraciones duplicadas del favicon y ofreces al script un objetivo estable.</p><pre><code>&lt;link id='favicon' rel='icon' type='image/png' href='/favicon.png'&gt;</code></pre></li><li><h3>Dibuja el badge en un canvas</h3><p>Carga el icono original en un objeto de imagen. El código siguiente espera a que la imagen esté cargada, dibuja el icono base, añade un badge rojo con el contador y convierte el resultado en una data URL PNG. Si el contador es cero, se restaura la URL original en lugar de generar otra imagen.</p><pre><code>const originalLink = document.querySelector('#favicon');
+const originalHref = originalLink.href;
+const baseIcon = new Image();
+let unreadCount = 0;
+
+baseIcon.addEventListener('load', () =&gt; renderBadge(unreadCount));
+baseIcon.addEventListener('error', () =&gt; {
+  console.error('The base favicon could not be loaded.');
+});
+baseIcon.src = originalHref;
+
+function renderBadge(count) {
+  const link = document.querySelector('#favicon');
+  if (!link) return;
+
+  if (count === 0) {
+    link.href = originalHref;
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+
+  const context = canvas.getContext('2d');
+  context.clearRect(0, 0, 64, 64);
+  context.drawImage(baseIcon, 0, 0, 64, 64);
+
+  const label = count &gt; 99 ? '99+' : String(count);
+  context.font = 'bold 22px Arial';
+
+  const badgeWidth = Math.max(
+    28,
+    Math.ceil(context.measureText(label).width) + 14
+  );
+  const badgeHeight = 28;
+  const x = 64 - badgeWidth;
+  const y = 0;
+
+  context.fillStyle = '#e11d48';
+  context.beginPath();
+  context.moveTo(x + 14, y);
+  context.lineTo(x + badgeWidth - 14, y);
+  context.arc(x + badgeWidth - 14, y + 14, 14, -Math.PI / 2, Math.PI / 2);
+  context.lineTo(x + 14, y + badgeHeight);
+  context.arc(x + 14, y + 14, 14, Math.PI / 2, Math.PI * 1.5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = '#ffffff';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(label, x + badgeWidth / 2, y + 15);
+
+  link.href = canvas.toDataURL('image/png');
+}
+
+function setUnreadCount(value) {
+  unreadCount = Math.max(0, Math.floor(Number(value) || 0));
+
+  if (baseIcon.complete &amp;&amp; baseIcon.naturalWidth &gt; 0) {
+    renderBadge(unreadCount);
+  }
+}</code></pre><p>El canvas de 64×64 aporta al navegador más detalle para escalar que una imagen de origen de solo 16×16. El badge seguirá viéndose pequeño en una pestaña compacta, así que mantén su forma sencilla y su etiqueta corta.</p></li><li><h3>Conecta el contador con el estado de la aplicación</h3><p>Llama a <code>setUnreadCount()</code> después de que tu aplicación reciba o calcule un nuevo recuento. Evita volver a dibujar en cada render cuando el número no haya cambiado. Las llamadas realizadas antes de que la imagen base termine de cargarse se conservan y el controlador de carga las dibuja.</p><pre><code>setUnreadCount(3);
+setUnreadCount(0);</code></pre><p>Si este código se encuentra en un módulo, llama a la función desde ese mismo módulo o expónla mediante tu capa de estado. No crees un global solo para usarlo en producción.</p></li><li><h3>Añade una notificación de texto</h3><p>No uses el favicon como único canal de notificación. Actualiza también el título de la página y un elemento de estado, para que el estado de elementos no leídos siga disponible fuera de la pestaña del navegador.</p><pre><code>&lt;p id='unread-status' role='status'&gt;&lt;/p&gt;</code></pre><pre><code>const status = document.querySelector('#unread-status');
+
+function showUnreadCount(value) {
+  setUnreadCount(value);
+
+  const count = Math.max(0, Math.floor(Number(value) || 0));
+  document.title = count ? `(${count}) Messages` : 'Messages';
+  status.textContent = count
+    ? `${count} unread messages`
+    : 'No unread messages';
+}</code></pre></li><li><h3>Comprueba el ciclo de vida completo</h3><p>Recarga la página después de añadir el código. Para una prueba local rápida, expone temporalmente <code>setUnreadCount</code> en la consola y prueba varios valores.</p><ul><li>Establece el contador en 3 y confirma que el enlace del favicon contiene una URL <code>data:image/png</code>.</li><li>Establece el contador en 0 y confirma que el enlace vuelve a la URL original del favicon.</li><li>Prueba con 1, 12 y 100 para comprobar la alineación y el tope de <code>99+</code>.</li><li>Repite los cambios en cada navegador y tamaño de pestaña que soporte tu aplicación.</li></ul></li></ol><h2>Errores habituales</h2>
+<ul><li><strong>Imagen cross-origin:</strong> <code>toDataURL()</code> puede lanzar un <code>SecurityError</code> cuando el canvas está contaminado. Mantén el icono base en el mismo origen. Si no es posible, configura CORS y define <code>baseIcon.crossOrigin = 'anonymous'</code> antes de asignar <code>src</code>.</li><li><strong>Texto ilegible:</strong> incluso un canvas muy detallado se reduce a un tamaño diminuto en una pestaña. Usa uno o dos dígitos, limita los valores más grandes o dibuja un simple punto cuando no necesitas mostrar la cifra exacta.</li><li><strong>Nodos de head reemplazados:</strong> un framework puede reemplazar el elemento link. La función de renderizado vuelve a buscarlo, pero la página sigue necesitando un elemento con <code>id='favicon'</code>. No crees un link nuevo en cada actualización.</li><li><strong>Imagen base obsoleta:</strong> el valor cero restaura la URL original. Si reemplazas ese archivo, versiona su URL para que los navegadores no sigan mostrando un icono antiguo almacenado en caché; consulta nuestra <a href="/blog/favicon-cache-busting.html">guía sobre cache-busting para favicons</a>.</li><li><strong>No se aprecia el redibujado:</strong> es posible que un navegador no muestre de inmediato un cambio de icono realizado en tiempo de ejecución. Mantén las actualizaciones del título y del estado y, después, verifica el comportamiento en los navegadores que admitas.</li></ul>
+<p>Un badge fiable utiliza un enlace de favicon estable, una única función de dibujo y una sola fuente para el estado de elementos no leídos. Restaura el icono original cuando el valor llega a cero, limita las etiquetas largas y acompaña la señal visual con texto. Mantén la implementación pequeña y prueba la pestaña real en lugar de dar por hecho que todas las actualizaciones del icono se redibujarán de la misma manera.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Prepare the base favicon" data-zh="准备基础 Favicon" data-ja="ベースとなるfaviconを準備" data-ko="기본 favicon 준비하기" data-es="Prepara el favicon base">Prepare the base favicon</h3>
+            <p data-en="Use Mzu favicondl to create a clean square asset, then connect it to the badge code above." data-zh="使用 Mzu favicondl 准备清晰的方形图标，再接入上面的角标代码。" data-ja="Mzu favicondlで正方形のアイコンを準備し、上記のバッジコードに接続しましょう。" data-ko="Mzu favicondl로 깔끔한 정사각형 아이콘을 준비한 뒤 위 배지 코드에 연결하세요." data-es="Usa Mzu favicondl para crear un recurso cuadrado limpio y conectarlo al código del badge.">Use Mzu favicondl to create a clean square asset, then connect it to the badge code above.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
