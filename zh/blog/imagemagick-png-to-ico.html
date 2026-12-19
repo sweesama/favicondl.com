@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageMagick PNG 转 ICO：命令行实用教程</title>
+    <meta name="description" content="用 ImageMagick 将方形 PNG 转换为多尺寸 ICO，检查每个内嵌图层，并避开命令、透明度和缩放常见问题。">
+    <meta name="keywords" content="imagemagick png to ico, convert png to ico, magick favicon, multi-size ico">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/imagemagick-png-to-ico.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/imagemagick-png-to-ico.html">
+    <meta property="og:title" content="ImageMagick PNG 转 ICO：命令行实用教程">
+    <meta property="og:description" content="用 ImageMagick 将方形 PNG 转换为多尺寸 ICO，检查每个内嵌图层，并避开命令、透明度和缩放常见问题。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="ImageMagick PNG 转 ICO：命令行实用教程">
+    <meta name="twitter:description" content="用 ImageMagick 将方形 PNG 转换为多尺寸 ICO，检查每个内嵌图层，并避开命令、透明度和缩放常见问题。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ImageMagick PNG 转 ICO：命令行实用教程",
+  "description": "用 ImageMagick 将方形 PNG 转换为多尺寸 ICO，检查每个内嵌图层，并避开命令、透明度和缩放常见问题。",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/imagemagick-png-to-ico.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/imagemagick-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/imagemagick-png-to-ico.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/imagemagick-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/imagemagick-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/imagemagick-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">ImageMagick PNG 转 ICO：命令行实用教程</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">conversion</span><time class="text-sm text-gray-400">2026-12-19</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">ImageMagick PNG 转 ICO：命令行实用教程</h1>
+        </header>
+
+        <div class="article-body"><p>手里有一张正方形 PNG，但构建流程需要的是真正的 <code>.ico</code> 容器，而不是把 PNG 改个扩展名。用 ImageMagick 将 PNG 转换为 ICO，最快的做法是一次生成多个内嵌尺寸，再检查文件是否确实包含这些尺寸。</p>
+<h2>准备工作</h2>
+<ul>
+<li>安装 ImageMagick 7，然后运行 <code>magick -version</code>，确认 CLI 可以正常使用。</li>
+<li>选择一张至少为 48×48 的正方形 PNG。源图大一些用起来更方便，但仍要检查最小的生成结果，因为缩小尺寸无法补回原图中没有的细节。</li>
+<li>在包含源图像的文件夹中打开终端。</li>
+</ul>
+<h2>使用 ImageMagick 将 PNG 转换为 ICO</h2>
+<ol>
+<li><strong>检查源图。</strong>运行以下命令，输出文件名、尺寸和通道布局。如果透明度很重要，通道输出中应包含 alpha。
+<pre><code>magick identify -format '%f %wx%h %[channels]\n' source.png</code></pre>
+</li>
+<li><strong>生成 ICO 图层。</strong><code>icon:auto-resize</code> 设置会让 ImageMagick 根据源图生成列出的每个尺寸。选项必须放在输出文件名之前。
+<pre><code>magick source.png -define icon:auto-resize=16,32,48 favicon.ico</code></pre>
+如果只想生成单尺寸文件，可以显式调整尺寸：
+<pre><code>magick source.png -resize 32x32 favicon-32.ico</code></pre>
+</li>
+<li><strong>检查内嵌的各个 frame。</strong>列出每个 scene 及其尺寸。输出中应该有三行：16×16、32×32 和 48×48。如果没有，请先检查选项的拼写和位置，再进行部署。
+<pre><code>magick identify -format '%f[%s] %wx%h\n' favicon.ico</code></pre>
+</li>
+<li><strong>部署或声明该文件。</strong>按照惯例，可以将文件复制为根目录下的 <code>/favicon.ico</code>；也可以把以下标签放进文档的 <code>&lt;head&gt;</code> 中。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 标准</a>定义了 <code>rel='icon'</code> 链接关系及其 <code>sizes</code> 属性。
+<pre><code>&lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48'&gt;</code></pre>
+如果需要更完整的 SVG、PNG 和 Apple icon 配置，请参考 <a href="/zh/blog/how-to-add-favicon-to-website.html">HTML favicon 设置指南</a>。</li>
+</ol>
+<h2>常见问题</h2><ul>
+<li><strong>命令名称用错：</strong>在 ImageMagick 6 中，转换应使用 <code>convert</code>，检查文件则使用 <code>identify</code>。<code>magick</code> 是 ImageMagick 7 的入口命令。</li>
+<li><strong>改扩展名不等于转换：</strong>把 <code>favicon.png</code> 复制并改名为 <code>favicon.ico</code>，文件里装的仍然是 PNG 数据。应使用 ICO 作为输出扩展名，让 ImageMagick 调用正确的编码器。</li>
+<li><strong>源图太小或细节过多：</strong>把一张 16 像素的图像放大并不会凭空增加清晰度。应从尺寸更大的正方形素材开始，并在转换前简化过细的线条。</li>
+<li><strong>透明通道丢失：</strong>先检查源图的通道。如果 PNG 中的透明度已经丢失，ICO 输出也无法把它补回来。</li>
+<li><strong>当前版本不支持 ICO：</strong>运行 <code>magick -list format</code>，查看输出中是否有 <code>ICO</code>。如果没有，需要重新安装一个明确支持 ICO 的构建版本。</li>
+</ul>
+<p>生成后的文件应能报告三个尺寸，并且仍以 ICO 作为容器格式。把源 PNG 留在项目中，后续重新生成时才能保持结果可预期。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>想在浏览器里直接转换？</h3>
+            <p>使用 Mzu favicondl，无需安装命令行工具即可转换图片。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

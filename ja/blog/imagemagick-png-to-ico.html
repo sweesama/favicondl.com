@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageMagickでPNGをICOに変換：コマンドライン実践ガイド</title>
+    <meta name="description" content="ImageMagickで正方形PNGから複数サイズのICOを作成し、内蔵レイヤーを確認します。コマンド、透過、リサイズのよくある失敗も防げます。">
+    <meta name="keywords" content="imagemagick png to ico, convert png to ico, magick favicon, multi-size ico">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/imagemagick-png-to-ico.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/imagemagick-png-to-ico.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/imagemagick-png-to-ico.html">
+    <meta property="og:title" content="ImageMagickでPNGをICOに変換：コマンドライン実践ガイド">
+    <meta property="og:description" content="ImageMagickで正方形PNGから複数サイズのICOを作成し、内蔵レイヤーを確認します。コマンド、透過、リサイズのよくある失敗も防げます。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="ImageMagickでPNGをICOに変換：コマンドライン実践ガイド">
+    <meta name="twitter:description" content="ImageMagickで正方形PNGから複数サイズのICOを作成し、内蔵レイヤーを確認します。コマンド、透過、リサイズのよくある失敗も防げます。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ImageMagickでPNGをICOに変換：コマンドライン実践ガイド",
+  "description": "ImageMagickで正方形PNGから複数サイズのICOを作成し、内蔵レイヤーを確認します。コマンド、透過、リサイズのよくある失敗も防げます。",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/imagemagick-png-to-ico.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/imagemagick-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/imagemagick-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/imagemagick-png-to-ico.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/imagemagick-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/imagemagick-png-to-ico.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">ImageMagickでPNGをICOに変換：コマンドライン実践ガイド</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">conversion</span><time class="text-sm text-gray-400">2026-12-19</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">ImageMagickでPNGをICOに変換：コマンドライン実践ガイド</h1>
+        </header>
+
+        <div class="article-body"><p>正方形の PNG は手元にあるものの、ビルドには名前を変えただけの PNG ではなく、実際の <code>.ico</code> コンテナが必要です。ImageMagick を使った PNG から ICO への変換では、一度の処理で複数のサイズを埋め込み、その後にファイルへ本当に格納されたかを確認できます。</p>
+<h2>事前準備</h2>
+<ul>
+<li>ImageMagick 7 をインストールし、<code>magick -version</code> を実行して CLI が利用できることを確認します。</li>
+<li>48×48 以上の正方形 PNG を用意します。较大的ソース画像の方が便利ですが、縮小処理で失われた細部は復元できないため、最小サイズの結果も確認してください。</li>
+<li>ソース画像があるフォルダでターミナルを開きます。</li>
+</ul>
+<h2>ImageMagick で PNG を ICO に変換する</h2>
+<ol>
+<li><strong>ソース画像を確認します。</strong>次のコマンドを実行すると、ファイル名、寸法、チャンネル構成が表示されます。透過性が重要な場合は、チャンネル出力に alpha が含まれていることを確認してください。
+<pre><code>magick identify -format '%f %wx%h %[channels]\n' source.png</code></pre>
+</li>
+<li><strong>ICO のレイヤーを作成します。</strong><code>icon:auto-resize</code> を指定すると、ImageMagick はソース画像から列挙した各サイズを作成します。このオプションは出力ファイル名より前に置いてください。
+<pre><code>magick source.png -define icon:auto-resize=16,32,48 favicon.ico</code></pre>
+意図的に1サイズだけのファイルを作る場合は、明示的にリサイズします。
+<pre><code>magick source.png -resize 32x32 favicon-32.ico</code></pre>
+</li>
+<li><strong>埋め込まれたフレームを確認します。</strong>すべての scene とその寸法を一覧表示します。16×16、32×32、48×48 の3行が表示されるはずです。表示されない場合は、公開する前にオプションの綴りと配置を確認してください。
+<pre><code>magick identify -format '%f[%s] %wx%h\n' favicon.ico</code></pre>
+</li>
+<li><strong>ファイルを配置するか、ファイル情報を宣言します。</strong> conventionally 使用されるルート位置へ <code>/favicon.ico</code> としてコピーするか、次のタグをドキュメントの <code>&lt;head&gt;</code> 内に配置します。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 標準</a>では、<code>rel='icon'</code> のリンク関係と <code>sizes</code> 属性が定義されています。
+<pre><code>&lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48'&gt;</code></pre>
+SVG、PNG、Apple icon を含むより広い構成については、<a href="/ja/blog/how-to-add-favicon-to-website.html">HTML favicon セットアップガイド</a>を参照してください。</li>
+</ol>
+<h2>よくある落とし穴</h2><ul>
+<li><strong>コマンド名が違う：</strong> ImageMagick 6では、変換に<code>convert</code>、確認に<code>identify</code>を使用します。<code>magick</code>コマンドはImageMagick 7のエントリーポイントです。</li>
+<li><strong>ファイル名の変更は変換ではない：</strong> <code>favicon.png</code>を<code>favicon.ico</code>にコピーしても、内部に残るデータはPNGのままです。ImageMagickが正しいencoderを使用するよう、ICOの出力ファイル名を指定してください。</li>
+<li><strong>元画像が小さすぎる、または細部が込み入っている：</strong> 16ピクセルの画像を拡大しても、鮮明さは生まれません。変換前に、より大きい正方形のアートワークを用意し、細い線を簡略化してください。</li>
+<li><strong>透明度が失われている：</strong> まず元画像のchannelsを確認してください。ICO出力で、PNGで失われた透明度を復元することはできません。</li>
+<li><strong>ICOを利用できない：</strong> <code>magick -list format</code>を実行して<code>ICO</code>を探してください。表示されない場合は、ICOサポートを報告するbuildを再インストールしてください。</li>
+</ul>
+<p>完成したファイルが3つのdimensionsを報告し、ICO containerのままであることを確認してください。今後の再生成が予測可能になるよう、元のPNGをプロジェクトに残しておきます。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>ブラウザだけで変換したいですか？</h3>
+            <p>Mzu favicondlなら、コマンドラインツールをインストールせずに画像を変換できます。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
