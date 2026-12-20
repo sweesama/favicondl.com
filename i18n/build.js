@@ -284,9 +284,6 @@ const ALT_PATH_OVERRIDES = {
   'blog/favicon-sizes-guide.html': {
     es: SPANISH_SIZE_PATH,
   },
-  'blog/favicon-best-size-2026.html': {
-    es: SPANISH_SIZE_PATH,
-  },
 };
 
 // The Spanish homepage is generated from the English nav, which has no size
@@ -565,6 +562,11 @@ function prefixLinks($, lang) {
     if (/^(https?:|mailto:|javascript:|#)/i.test(href)) return;
     // 构建可重复执行：先移除已有语言前缀，避免 /ja/zh/blog/... 这类路径。
     href = href.replace(/^\/(zh|ja|ko|es)(?=\/)/, '');
+    // favicon-best-size-2026.html 已 301 合并到常青主攻页 favicon-sizes-guide.html
+    if (href.startsWith('/blog/favicon-best-size-2026.html')) {
+      href = href.replace('/blog/favicon-best-size-2026.html', '/blog/favicon-sizes-guide.html');
+      $(this).attr('href', href);
+    }
     const baseHref = href.split(/[?#]/)[0];
     // 对 .html 链接、目录链接以及 clean 路由 (/pricing, /sponsor, /brand-kit-api 等) 加语言前缀
     if (

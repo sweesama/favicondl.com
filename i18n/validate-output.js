@@ -63,7 +63,6 @@ function expectedUrl(slug, lang) {
 // URL; hreflang es (and the language switcher) name the consolidated page.
 const ES_ALTERNATE_OVERRIDES = {
   'favicon-sizes-guide': `${DOMAIN}/es/tamanos-de-favicon.html`,
-  'favicon-best-size-2026': `${DOMAIN}/es/tamanos-de-favicon.html`,
 };
 
 export function expectedAlternateUrl(slug, lang) {
@@ -271,9 +270,13 @@ for (const slug of Object.keys(ES_ALTERNATE_OVERRIDES)) {
 if (!sitemap.includes(`${DOMAIN}/es/tamanos-de-favicon.html`)) {
   fail('sitemap.xml: missing https://favicondl.com/es/tamanos-de-favicon.html');
 }
+for (const lang of LANGUAGES) {
+  const retired = expectedUrl('favicon-best-size-2026', lang);
+  if (sitemap.includes(retired)) {
+    fail(`sitemap.xml: ${retired} must not be listed; merged into favicon-sizes-guide.html / tamanos-de-favicon.html`);
+  }
+}
 for (const lang of ['en', 'zh', 'ja', 'ko']) {
-  const loc = expectedUrl('favicon-best-size-2026', lang);
-  if (!sitemap.includes(loc)) fail(`sitemap.xml: missing ${loc}`);
   const sizes = expectedUrl('favicon-sizes-guide', lang);
   if (!sitemap.includes(sizes)) fail(`sitemap.xml: missing ${sizes}`);
 }

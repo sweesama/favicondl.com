@@ -1794,8 +1794,8 @@ function buildHTML(data, queueItem, publishDate) {
 // Sitemap 更新
 // ============================================================
 
-// Spanish size queries live on /es/tamanos-de-favicon.html. The es blog files
-// stay on disk behind a 301, so a generator must not put those URLs back.
+// Merged size queries live on favicon-sizes-guide.html (en/zh/ja/ko) and
+// /es/tamanos-de-favicon.html (es). Old URLs stay on disk behind 301s.
 const SPANISH_SIZE_SITEMAP_SLUGS = new Set([
   'favicon-sizes-guide',
   'favicon-best-size-2026',
@@ -1803,9 +1803,10 @@ const SPANISH_SIZE_SITEMAP_SLUGS = new Set([
 const SPANISH_SIZE_SITEMAP_URL = 'https://favicondl.com/es/tamanos-de-favicon.html';
 
 function localizedSitemapUrl(slug, lang) {
-  if (lang === 'es' && SPANISH_SIZE_SITEMAP_SLUGS.has(slug)) return SPANISH_SIZE_SITEMAP_URL;
-  if (!lang || lang === 'en') return `https://favicondl.com/blog/${slug}.html`;
-  return `https://favicondl.com/${lang}/blog/${slug}.html`;
+  const canonicalSlug = slug === 'favicon-best-size-2026' ? 'favicon-sizes-guide' : slug;
+  if (lang === 'es' && SPANISH_SIZE_SITEMAP_SLUGS.has(canonicalSlug)) return SPANISH_SIZE_SITEMAP_URL;
+  if (!lang || lang === 'en') return `https://favicondl.com/blog/${canonicalSlug}.html`;
+  return `https://favicondl.com/${lang}/blog/${canonicalSlug}.html`;
 }
 
 function sitemapUrlEntry(loc, date, priority) {

@@ -36,11 +36,11 @@ assert.equal(
 );
 assert.equal(
   localizedSitemapUrl('favicon-best-size-2026', 'en'),
-  'https://favicondl.com/blog/favicon-best-size-2026.html',
+  'https://favicondl.com/blog/favicon-sizes-guide.html',
 );
 assert.equal(
   localizedSitemapUrl('favicon-best-size-2026', 'ja'),
-  'https://favicondl.com/ja/blog/favicon-best-size-2026.html',
+  'https://favicondl.com/ja/blog/favicon-sizes-guide.html',
 );
 assert.equal(
   localizedSitemapUrl('png-to-ico', 'es'),

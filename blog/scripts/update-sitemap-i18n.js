@@ -17,8 +17,9 @@ const SPANISH_SIZE_FILES = new Set([
 const SPANISH_SIZE_URL = 'https://favicondl.com/es/tamanos-de-favicon.html';
 
 function localizedBlogUrl(file, lang) {
-  if (lang === 'es' && SPANISH_SIZE_FILES.has(file)) return SPANISH_SIZE_URL;
-  return `https://favicondl.com/${lang}/blog/${file}`;
+  const canonicalFile = file === 'favicon-best-size-2026.html' ? 'favicon-sizes-guide.html' : file;
+  if (lang === 'es' && SPANISH_SIZE_FILES.has(canonicalFile)) return SPANISH_SIZE_URL;
+  return `https://favicondl.com/${lang}/blog/${canonicalFile}`;
 }
 
 function stripSitemapUrl(xml, loc) {
