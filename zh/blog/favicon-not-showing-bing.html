@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bing 搜索结果不显示 favicon？快速排查与修复</title>
+    <meta name="description" content="Bing 搜索结果里的 favicon 不显示？检查首页图标声明、图片响应、抓取访问和旧数据，按步骤快速定位并修复。">
+    <meta name="keywords" content="favicon not showing in bing, Bing favicon, site icon, favicon troubleshooting">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/favicon-not-showing-bing.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/favicon-not-showing-bing.html">
+    <meta property="og:title" content="Bing 搜索结果不显示 favicon？快速排查与修复">
+    <meta property="og:description" content="Bing 搜索结果里的 favicon 不显示？检查首页图标声明、图片响应、抓取访问和旧数据，按步骤快速定位并修复。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Bing 搜索结果不显示 favicon？快速排查与修复">
+    <meta name="twitter:description" content="Bing 搜索结果里的 favicon 不显示？检查首页图标声明、图片响应、抓取访问和旧数据，按步骤快速定位并修复。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bing 搜索结果不显示 favicon？快速排查与修复",
+  "description": "Bing 搜索结果里的 favicon 不显示？检查首页图标声明、图片响应、抓取访问和旧数据，按步骤快速定位并修复。",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/favicon-not-showing-bing.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/favicon-not-showing-bing.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/favicon-not-showing-bing.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/favicon-not-showing-bing.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/favicon-not-showing-bing.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/favicon-not-showing-bing.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Bing 搜索结果不显示 favicon？快速排查与修复</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">seo</span><time class="text-sm text-gray-400">2026-12-20</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Bing 搜索结果不显示 favicon？快速排查与修复</h1>
+        </header>
+
+        <div class="article-body"><p>网站图标明明能显示在浏览器标签页里，但 Bing 搜索结果中的首页却没有图标。遇到 favicon 在 Bing 中不显示的问题，先别急着重新设计。浏览器标签页显示正常，并不代表已发布的 HTML 或图片响应能让搜索爬虫抓到同样的内容。</p>
+<h2>favicon 在 Bing 中不显示时的快速修复</h2>
+<p>在首页的 <code>head</code> 中放一条明确、由服务器渲染的图标链接。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> 将 <code>rel=icon</code> 定义为表示页面图标的链接关系；<code>type</code> 和 <code>sizes</code> 描述的是文件本身，并不能保证 Bing 一定显示该图标。</p>
+<pre><code>&lt;link rel='icon' type='image/png' sizes='96x96' href='https://example.com/favicon-96.png'&gt;</code></pre>
+<p>把示例 URL 换成你的真实域名。96×96 的方形 PNG 是不错的选择，但并不是 Bing 文档规定的要求。把声明放在首页同样是便于排查问题的做法，而不是 Bing 明文规定的规则。</p>
+<p>可以保留根目录下可正常工作的 <code>favicon.ico</code> 作为额外后备方案，但排查期间不要让它成为唯一的图标声明。发布修改后，在浏览器的隐私窗口中直接打开图片的准确 URL。</p>
+<p>这只能确认浏览器能够获取该文件，不能证明 Bing 搜索结果已经刷新。想更准确地检查服务器，可以获取文件，同时查看响应元数据和二进制内容。</p>
+<pre><code>curl -sS -L -o /tmp/favicon.png -w 'status=%{http_code} type=%{content_type} final=%{url_effective}' 'https://example.com/favicon-96.png'
+file /tmp/favicon.png</code></pre>
+<p>正常响应最终应返回状态码 200、图像 content type，并且实际内容确实是 PNG。如果返回登录页面、403、404、连续重定向或 HTML 后备页面，应先解决这些问题，再等待搜索结果更新。</p>
+<h2>分别检查浏览器、页面和 Bing 搜索结果</h2>
+<p>浏览器标签页、线上页面和 Bing 搜索结果是三个不同的展示位置。浏览器可能继续使用旧图标，页面中可能存在多条图标声明，而搜索结果也可能来自更早的一次抓取。只检查标签页，很容易漏掉真正出问题的环节。</p>
+<h3>1. 检查源代码，而不只是实时 DOM</h3><p>不要只看 Elements 面板，还要使用 View Page Source。如果脚本在页面加载后才注入链接，它可能会出现在实时 DOM 中，却不存在于原始 HTML 响应里。面向搜索结果的图标最好直接写在共享的 head 模板中，采用静态标记，让浏览器和爬虫拿到同一份声明。</p>
+<h3>2. 消除歧义</h3>
+<p>检查 CMS、主题、插件、框架或 CDN 是否添加了 <code>rel=icon</code> 链接。排查时只保留一条明确的 PNG 声明，并确保其余所有图标 URL 都能正确解析。主图标不要使用 data URI、signed URL 或会过期的资源链接；普通的公开 HTTPS 文件更容易抓取、检查，也能保持稳定。</p>
+<h3>3. 检查抓取权限</h3>
+<p>以未登录访客的身份请求首页和图标。确认重定向、机器人规则、防火墙规则和访问控制不会向自动化客户端返回不同内容。这是一条实用的排查建议，并不代表 Bing 的爬虫策略必然如此。如果资源被拦截，应先解决这个问题，再考虑是否只是索引尚未更新。</p>
+<h3>4. 留出搜索结果刷新时间</h3>
+<p>如果线上首页包含正确的链接，而且该图片 URL 能返回有效图片，那么搜索数据过期仍是一个合理的可能原因。刷新节奏由 Bing 自行控制，因此无法在这里给出可靠的等待时间。在它更新期间，页面和图标资源都要保持可访问。</p>
+<h3>5. 标签页显示正常并不足以说明问题已解决</h3>
+<p>浏览器标签页可能会复用上次访问时缓存的图标。即使当前 HTML 指向其他位置，它也可能加载根目录下的 <code>favicon.ico</code>。将源码中的链接与 <code>curl</code> 实际请求的 URL 进行比对。如果两者不同，浏览器和搜索系统看到的可能是不同的候选图标。</p>
+<h2>如果问题其实出在 Microsoft Edge</h2>
+<p>Bing 是搜索引擎，Microsoft Edge 是浏览器。如果图标只在 Edge 的标签页或地址栏中缺失，可以参考 <a href="/zh/blog/microsoft-edge-favicon.html">Microsoft Edge favicon 指南</a>。如果要排查更广泛的浏览器标签页问题，<a href="/zh/blog/favicon-not-showing.html">通用 favicon 检查清单</a>涵盖缓存、路径、格式和部署。</p>
+<h2>避免问题再次出现</h2>
+<p>部署时做一个小检查，就能省去大多数重复排查：</p><ul>
+<li>在共享的 server-rendered head 模板中，保留一条明确的 <code>rel=icon</code> 链接。</li>
+<li>通过稳定的公开 HTTPS URL 提供正方形 PNG，并在部署后检查其状态码、content type 和文件签名。</li>
+<li>不要依赖客户端 JavaScript 来添加主图标。</li>
+<li>每次更改域名、CDN 或 CMS 后，都要检查页面源代码以及图标资源的直接 HTTP 响应。</li>
+<li>更换图标时，应同时更新文件和首页声明；如果 URL 发生变化，过渡期间应继续保留旧资源。</li>
+</ul>
+<p>稳定并不意味着永不改变。如果在同一个 URL 上替换图片，应配置允许重新验证的缓存标头。如果更改 URL，则要在同一次部署中更新首页链接，避免抓取方发现一个与页面声明脱节的资源。</p>
+<h2>接下来该怎么做</h2>
+<p>当浏览器与 Bing 的结果不一致时，应以实际返回的 HTML 和 HTTP 响应为准，而不是只看浏览器标签页。明确声明图标，提供真实可用的图片，并确认它能够正常访问。如果某项检查失败，应先修复再等待；如果所有检查都通过，就让资源保持稳定，等待 Bing 刷新。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>需要可用的图标文件？</h3>
+            <p>使用 Mzu favicondl 下载或转换 favicon，再发布到稳定 URL 并检查实际响应。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

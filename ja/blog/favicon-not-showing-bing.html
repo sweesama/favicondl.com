@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bingでfaviconが表示されない？原因とすぐできる対処法</title>
+    <meta name="description" content="Bingの検索結果にfaviconが表示されない場合、アイコン宣言、画像レスポンス、クロールアクセス、古いデータを順に確認して解決します。">
+    <meta name="keywords" content="favicon not showing in bing, Bing favicon, site icon, favicon troubleshooting">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/favicon-not-showing-bing.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/favicon-not-showing-bing.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/favicon-not-showing-bing.html">
+    <meta property="og:title" content="Bingでfaviconが表示されない？原因とすぐできる対処法">
+    <meta property="og:description" content="Bingの検索結果にfaviconが表示されない場合、アイコン宣言、画像レスポンス、クロールアクセス、古いデータを順に確認して解決します。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Bingでfaviconが表示されない？原因とすぐできる対処法">
+    <meta name="twitter:description" content="Bingの検索結果にfaviconが表示されない場合、アイコン宣言、画像レスポンス、クロールアクセス、古いデータを順に確認して解決します。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bingでfaviconが表示されない？原因とすぐできる対処法",
+  "description": "Bingの検索結果にfaviconが表示されない場合、アイコン宣言、画像レスポンス、クロールアクセス、古いデータを順に確認して解決します。",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/favicon-not-showing-bing.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/favicon-not-showing-bing.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/favicon-not-showing-bing.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/favicon-not-showing-bing.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/favicon-not-showing-bing.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/favicon-not-showing-bing.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Bingでfaviconが表示されない？原因とすぐできる対処法</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">seo</span><time class="text-sm text-gray-400">2026-12-20</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Bingでfaviconが表示されない？原因とすぐできる対処法</h1>
+        </header>
+
+        <div class="article-body"><p>サイトのアイコンはブラウザタブに表示されるのに、ホームページのBing検索結果には表示されないことがあります。faviconがBingに表示されない場合でも、まずアイコンを redesign する必要はありません。ブラウザタブでは正常に表示されていても、公開中のHTMLや画像のレスポンスが、検索クローラーには別の内容を取得させている可能性があるためです。</p>
+<h2>Bingにfaviconが表示されない場合の quickest fix</h2>
+<p>ホームページの<code>head</code>に、サーバー側でレンダリングされる明示的なアイコンリンクを1つ配置します。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a>では、<code>rel=icon</code>をページを表すアイコンへのリンク relation として定義しています。<code>type</code>と<code>sizes</code>はファイルの説明であり、Bingが表示することを保証するものではありません。</p>
+<pre><code>&lt;link rel='icon' type='image/png' sizes='96x96' href='https://example.com/favicon-96.png'&gt;</code></pre>
+<p>この例のURLを実際のドメインに置き換えてください。96×96のような正方形のPNGは実用的な選択肢であり、Bingの文書化された要件ではありません。ホームページを使うことも、実用的な診断手段であって、Bingの明示的なルールではありません。</p>
+<p>動作しているルートの<code>favicon.ico</code>は追加のフォールバックとして残しても構いませんが。ただし、トラブルシューティング中は、それを唯一の宣言にしないでください。変更を公開したら、プライベートブラウザーウィンドウで画像のURLそのものを開きます。</p>
+<p>これにより、ブラウザがファイルを取得できることは確認できますが、Bingの検索結果が更新されたことは証明できません。サーバー側をより確実に確認するには、ファイルを取得し、レスポンスのメタデータとバイナリの両方を調べます。</p>
+<pre><code>curl -sS -L -o /tmp/favicon.png -w 'status=%{http_code} type=%{content_type} final=%{url_effective}' 'https://example.com/favicon-96.png'
+file /tmp/favicon.png</code></pre>
+<p>正常なレスポンスは、最終的にstatus 200となり、画像のcontent typeを返し、実際のPNGとして認識されるはずです。ログインページ、403、404、リダイレクトチェーン、またはHTMLのフォールバックが返される場合は、検索の更新を待つ前に修正してください。</p>
+<h2>ブラウザ、ページ、Bingの検索結果を切り分ける</h2>
+<p>ブラウザタブ、公開中のページ、Bingの検索結果は、それぞれ別の表示面です。ブラウザが古いアイコンを再利用していることも、ページに複数の宣言が含まれていることも、検索結果が以前の取得内容を反映していることもあります。タブだけをテストすると、壊れている層を見落とす可能性があります。</p>
+<h3>1. live DOMだけでなく、ソースを確認する</h3><p>「Elements」パネルだけでなく、View Page Sourceも確認してください。スクリプトが読み込み後にlink要素を挿入すると、ライブDOMには表示されても、元のHTMLレスポンスには含まれていないことがあります。検索エンジン向けのアイコンには、共有のheadテンプレートに静的なマークアップとして記述し、ブラウザーとcrawlerが同じ宣言を受け取れるようにするのが preferable です。</p>
+<h3>2. 曖昧さをなくす</h3>
+<p>CMS、theme、plugin、framework、CDNなどが追加した<code>rel=icon</code>のlink要素を探してください。診断時には、明確なPNGの宣言を1つ残し，其余のアイコンURLもすべて正しく解決できるようにします。メインのアイコンにdata URI、署名付きURL、有効期限のあるアセットリンクは避けましょう。通常の公開HTTPSファイルの方が、取得・監査・安定性の面で扱いやすくなります。</p>
+<h3>3. crawlアクセスを確認する</h3>
+<p>ホームページとアイコンを、未認証の訪問者と同じ条件で取得してください。redirect、bot向けルール、firewallルール、アクセス制御によって、自動クライアントに異なるコンテンツが配信されていないか確認します。これは実用的な推奨事項であり、Bingの正確なcrawlerポリシーを示すものではありません。アセットへのアクセスが遮断されている場合は、インデックス登録の遅れとして扱う前に、まず遮断を解除してください。</p>
+<h3>4. 検索结果的更新を待つ</h3>
+<p>公開中のホームページに正しいlink要素があり、指定された画像URLから有効な画像を取得できる場合、残る原因として検索データの更新遅れが考えられます。Bingは独自の更新プロセスを管理しているため、ここでは確実な所要時間を示すことはできません。更新が終わるまで、ページとアセットの両方を公開したままにしてください。</p>
+<h3>5. タブで表示できただけで判断しない</h3>
+<p>タブでは、以前の訪問時に取得したアイコンがキャッシュから再利用されることがあります。また、現在のHTMLが別の場所を指定していても、ルート直下の<code>favicon.ico</code>を読み込む場合があります。ソース内のlink要素と、<code>curl</code>で取得した正確なURLを比較してください。両者が異なる場合、ブラウザーと検索システムが別々の候補を見ている可能性があります。</p>
+<h2>実際の問題がMicrosoft Edgeだった場合</h2>
+<p>Bingは検索エンジンであり、Microsoft Edgeはブラウザーです。アイコンが表示されないのがEdgeのタブまたはアドレスバーだけなら、<a href="/ja/blog/microsoft-edge-favicon.html">Microsoft Edgeのfaviconガイド</a>を参照してください。ブラウザーのタブ表示を幅広く確認したい場合は、<a href="/ja/blog/favicon-not-showing.html">一般的なfaviconチェックリスト</a>でキャッシュ、パス、形式、デプロイを確認できます。</p>
+<h2>再発を防ぐ</h2>
+<p>次のような小さなデプロイチェックを設けることで、調査の再発をほとんど防げます。</p><ul>
+<li>共有の server-rendered head template に、明示的な <code>rel=icon</code> リンクを1つだけ残します。</li>
+<li>安定した公開 HTTPS URL から正方形の PNG を配信し、デプロイ後に HTTP status、content type、ファイルシグネチャを確認します。</li>
+<li>プライマリ icon の追加を client-side JavaScript に依存させないでください。</li>
+<li>ドメイン、CDN、CMS を変更するたびに、ページソースとアセットへの直接レスポンスを確認します。</li>
+<li> artwork を差し替える場合は、ファイルとホームページの宣言を同時に更新します。URL が変わるなら、移行期間中は以前のアセットも利用できるようにしておきます。</li>
+</ul>
+<p>安定している并不意味着変更できない、という点に注意してください。同じ URL の画像を差し替える場合は、再検証を許可する cache headers を設定します。URL を変更する場合は、同じデプロイでホームページのリンクも更新し、利用側が関連付けられないアセットを検出しないようにします。</p>
+<h2>次にすべきこと</h2>
+<p>ブラウザーと Bing の表示が一致しない場合は、タブの表示だけを信用せず、公開中の HTML と HTTP レスポンスを確認してください。宣言を明示し、実際の画像を配信し、アクセスできることを確認します。いずれかの確認に失敗した場合は、待機せずに修正してください。すべての確認に通過した場合は、Bing が更新される間、アセットを安定した状態に保ちます。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>使えるアイコンファイルが必要ですか？</h3>
+            <p>Mzu favicondlでfaviconをダウンロードまたは変換し、固定URLで公開して応答を確認しましょう。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
