@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expo Web Favicon: A Step-by-Step Setup Guide</title>
+    <meta name="description" content="Learn how to set up a favicon for your Expo web project. Step-by-step instructions for app.json, custom HTML, and deployment. Fix common issues.">
+    <meta name="keywords" content="expo web favicon, expo favicon, web favicon setup, expo web app">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/expo-web-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/expo-web-favicon.html">
+    <meta property="og:title" content="Expo Web Favicon: A Step-by-Step Setup Guide">
+    <meta property="og:description" content="Learn how to set up a favicon for your Expo web project. Step-by-step instructions for app.json, custom HTML, and deployment. Fix common issues.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Expo Web Favicon: A Step-by-Step Setup Guide">
+    <meta name="twitter:description" content="Learn how to set up a favicon for your Expo web project. Step-by-step instructions for app.json, custom HTML, and deployment. Fix common issues.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Expo Web Favicon: A Step-by-Step Setup Guide",
+  "description": "Learn how to set up a favicon for your Expo web project. Step-by-step instructions for app.json, custom HTML, and deployment. Fix common issues.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/expo-web-favicon.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/expo-web-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Expo Web Favicon: A Step-by-Step Setup Guide" data-zh="Expo Web Favicon 设置指南：分步教程" data-ja="Expo Web Favicon 設定ガイド：ステップバイステップ" data-ko="Expo Web Favicon 설정 가이드: 단계별 튜토리얼" data-es="Favicon para Expo Web: Guía paso a paso">Expo Web Favicon: A Step-by-Step Setup Guide</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">framework</span><time class="text-sm text-gray-400">2026-12-22</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Expo Web Favicon: A Step-by-Step Setup Guide" data-zh="Expo Web Favicon 设置指南：分步教程" data-ja="Expo Web Favicon 設定ガイド：ステップバイステップ" data-ko="Expo Web Favicon 설정 가이드: 단계별 튜토리얼" data-es="Favicon para Expo Web: Guía paso a paso">Expo Web Favicon: A Step-by-Step Setup Guide</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>If you have ever built a web app with Expo and noticed the browser tab showing a generic icon instead of your brand, you are not alone. Expo's web support is powerful, but favicon configuration is not always obvious. This guide walks you through setting up an Expo web favicon correctly, from asset preparation to deployment.</p><p>We will cover the standard approach using <code>app.json</code>, how to customize the HTML template for more control, and common pitfalls that can leave your tab icon blank.</p><h2>Prerequisites</h2><p>Before you start, make sure you have:</p><ul><li>An Expo project with web support enabled (SDK 40+ recommended).</li><li>A square image for your favicon, ideally 1024x1024 PNG with transparency.</li><li>Basic familiarity with Expo's configuration files.</li></ul><p>If you need a quick way to generate all required icon sizes from a single image, <a href="/">Mzu favicondl</a> can help you create a complete favicon package in seconds.</p><h2>Step 1: Prepare Your Favicon Assets</h2><p>Expo uses a single icon file for web favicons by default, but you can provide multiple sizes for better quality. Start with a high-resolution square PNG (at least 512x512). For best results, also create a 32x32 and 16x16 version, plus an Apple Touch Icon (180x180) if you target iOS home screens.</p><p>You can use any image editor or an online converter. If you are unsure about sizes, our <a href="/blog/favicon-sizes-guide.html">favicon size guide</a> covers the essentials.</p><h2>Step 2: Configure app.json</h2><p>Expo reads the <code>web.favicon</code> field from <code>app.json</code> (or <code>app.config.js</code>). This path points to your favicon file relative to the project root. Open your configuration file and add:</p><pre><code>{
+  "expo": {
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}</code></pre><p>Place your favicon file in the <code>assets</code> folder (or any path you specify). Expo will automatically inject the appropriate <code>&lt;link rel="icon"&gt;</code> tag into the generated HTML during web builds.</p><h2>Step 3: Customize the HTML Template (Optional)</h2><p>If you need more control—for example, to add an SVG favicon or a web app manifest—you can customize the HTML template. Create a file named <code>web/index.html</code> in your project root (Expo will use it as the template). Add your own <code>&lt;head&gt;</code> tags:</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;
+  &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png" /&gt;
+  &lt;title&gt;My Expo App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>Make sure the paths match where your files are served from. Expo's web build copies files from the <code>public</code> folder (if present) to the root of the output. Place your favicon files in <code>public/</code> to ensure they are available at the root URL.</p><h2>Step 4: Build and Verify</h2><p>Run <code>expo build:web</code> or <code>npx expo export:web</code> to generate the static site. Then serve the <code>web-build</code> folder locally (e.g., with <code>npx serve web-build</code>) and open it in your browser. Check the tab icon. If it does not appear, inspect the page source to confirm the <code>&lt;link&gt;</code> tag is present and points to a valid file.</p><p>For a deeper checklist on verifying favicons across browsers, see our <a href="/blog/favicon-not-showing.html">favicon not showing guide</a>.</p><h2>Common Pitfalls</h2><ul><li><strong>Wrong path:</strong> The favicon path in <code>app.json</code> is relative to the project root, not the <code>web</code> folder. Double-check the location.</li><li><strong>Missing public folder:</strong> If you use a custom HTML template, ensure your favicon files are in the <code>public</code> directory so they are copied to the build output.</li><li><strong>Cache issues:</strong> Browsers aggressively cache favicons. After updating, try a hard refresh or clear the cache.</li><li><strong>SVG support:</strong> While SVG favicons are supported in modern browsers, some older ones may ignore them. Always include a PNG fallback.</li></ul><p>By following these steps, your Expo web app will display a crisp, recognizable favicon in browser tabs and bookmarks. Remember to test on different browsers and devices to ensure consistency.</p><h2>Check the documented requirements</h2><p>The HTML Standard defines <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> as the link relationship for an icon representing the current page.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>如果你用 Expo 开发过 Web 应用，可能会遇到这种情况：浏览器标签页里显示的是一个通用图标，而不是你的品牌图标。Expo 的 Web 支持功能很强大，但 favicon 的配置方式并不总是显而易见。本文将一步步介绍如何正确设置 Expo Web 的 favicon，涵盖从素材准备到部署的整个过程。</p><p>我们会先介绍使用 <code>app.json</code> 的标准做法，再说明如何通过自定义 HTML 模板获得更精细的控制，最后梳理几个可能导致标签页图标空白或无法显示的常见问题。</p><h2>前置条件</h2><p>开始之前，请确认你已经具备以下条件：</p><ul><li>一个已启用 Web 支持的 Expo 项目（建议使用 SDK 40+）。</li><li>一张用作 favicon 的正方形图片，理想情况下是带透明通道的 1024x1024 PNG。</li><li>对 Expo 配置文件有基本了解。</li></ul><p>如果你想快速从一张图片生成所需的全部图标尺寸，<a href="/">Mzu favicondl</a> 可以在几秒内帮你生成一套完整的 favicon 文件。</p><h2>第 1 步：准备 favicon 素材</h2><p>Expo 默认只使用一个图标文件作为 Web favicon，但你也可以提供多个尺寸，以获得更好的显示效果。建议先准备一张高分辨率的正方形 PNG，尺寸至少为 512x512。为了取得最佳效果，还可以另外生成 32x32 和 16x16 两个版本；如果希望图标用于 iOS 主屏幕，还应准备一个 Apple Touch Icon（180x180）。</p><p>你可以使用任意图片编辑器或在线转换工具。如果不确定该准备哪些尺寸，可以参考我们的 <a href="/blog/favicon-sizes-guide.html">favicon 尺寸指南</a>，其中介绍了必要的基础知识。</p><h2>第 2 步：配置 app.json</h2><p>Expo 会读取 <code>app.json</code>（或 <code>app.config.js</code>）中的 <code>web.favicon</code> 字段。该路径相对于项目根目录，指向你的 favicon 文件。打开配置文件并添加以下内容：</p><pre><code>{
+  "expo": {
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}</code></pre><p>将 favicon 文件放在 <code>assets</code> 文件夹中，或者放在你指定的任意路径下。执行 Web 构建时，Expo 会自动把相应的 <code>&lt;link rel="icon"&gt;</code> 标签注入生成的 HTML。</p><h2>第 3 步：自定义 HTML 模板（可选）</h2><p>如果需要更精细的控制，例如添加 SVG favicon 或 web app manifest，可以自定义 HTML 模板。在项目根目录中创建 <code>web/index.html</code>（Expo 会将其用作模板），然后加入自己的 <code>&lt;head&gt;</code> 标签：</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;
+  &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png" /&gt;
+  &lt;title&gt;My Expo App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>请确保路径与文件实际对外提供的位置一致。Expo 的 web 构建会将 <code>public</code> 文件夹中的文件（如果该文件夹存在）复制到输出目录的根路径。把 favicon 文件放在 <code>public/</code> 中，即可确保它们能通过根 URL 访问。</p><h2>第 4 步：构建并验证</h2><p>运行 <code>expo build:web</code> 或 <code>npx expo export:web</code> 生成静态站点。随后在本地托管 <code>web-build</code> 文件夹（例如使用 <code>npx serve web-build</code>），并在浏览器中打开。检查标签页图标；如果没有显示，请查看页面源代码，确认其中包含 <code>&lt;link&gt;</code> 标签，并且指向的是有效文件。</p><p>如需更完整地检查 favicon 在不同浏览器中是否正常显示，可参阅我们的<a href="/blog/favicon-not-showing.html">favicon 不显示排查指南</a>。</p><h2>常见问题</h2><ul><li><strong>路径错误：</strong><code>app.json</code> 中的 favicon 路径相对于项目根目录，而不是 <code>web</code> 文件夹。请再次确认文件位置。</li><li><strong>缺少 public 文件夹：</strong>如果使用自定义 HTML 模板，请确保 favicon 文件位于 <code>public</code> 目录中，这样它们才会被复制到构建输出目录。</li><li><strong>缓存问题：</strong>浏览器会积极缓存 favicon。更新后可以尝试强制刷新，或清除缓存。</li><li><strong>SVG 支持：</strong>现代浏览器支持 SVG favicon，但部分旧浏览器可能会忽略它。务必同时提供 PNG 作为后备方案。</li></ul><p>完成上述步骤后，你的 Expo Web 应用就能在浏览器标签页和书签中显示清晰、易辨认的 favicon。建议在不同的浏览器和设备上测试，确保显示效果一致。</p><h2>核对文档中的要求</h2><p>HTML Standard 将 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> 定义为指向当前页面图标的 link 关系。</p></template>
+        <template data-article-lang="ja"><p>ExpoでWebアプリを構築した際、ブラウザタブにブランドアイコンではなく汎用のアイコンが表示されていることに気づいた経験があるなら、あなただけではありません。ExpoのWebサポートは強力ですが、faviconの設定方法は必ずしも明確ではありません。本ガイドでは、アセットの準備からデプロイまで、Expo Webのfaviconを正しく設定する手順を解説します。</p><p>ここでは、<code>app.json</code>を使う標準的な方法から、より細かく制御するためのHTMLテンプレートのカスタマイズ、タブアイコンが空白になる原因となる一般的な落とし穴まで取り上げます。</p><h2>前提条件</h2><p>作業を始める前に、以下が準備されていることを確認してください。</p><ul><li>Webサポートを有効にしたExpoプロジェクト（SDK 40以降を推奨）。</li><li>favicon用の正方形画像。 ideally 1024x1024のPNGで、透過ありのものが理想的です。</li><li>Expoの設定ファイルに関する基本的な知識。</li></ul><p>1枚の画像から必要なアイコンサイズをまとめて生成する簡単な方法が必要な場合は、<a href="/">Mzu favicondl</a>を利用すると、完全なfaviconパッケージを数秒で作成できます。</p><h2>ステップ1：faviconアセットを準備する</h2><p>ExpoはデフォルトではWeb用faviconに1つのアイコンファイルを使用しますが、品質を高めるために複数のサイズを用意することもできます。まず、高解像度の正方形PNG（最低512x512）を用意してください。最良の結果を得るには、32x32と16x16のバージョンも作成し、iOSのホーム画面を対象にする場合はApple Touch Icon（180x180）も追加します。</p><p>画像編集ソフトやオンラインコンバーターはどれでも利用できます。サイズに迷う場合は、<a href="/blog/favicon-sizes-guide.html">faviconサイズガイド</a>で基本を確認できます。</p><h2>ステップ2：app.jsonを設定する</h2><p>Expoは<code>app.json</code>（または<code>app.config.js</code>）の<code>web.favicon</code>フィールドを読み込みます。このパスには、プロジェクトルートから見たfaviconファイルの相対パスを指定します。設定ファイルを開いて、以下を追加してください。</p><pre><code>{
+  "expo": {
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}</code></pre><p>faviconファイルは<code>assets</code>フォルダー（または指定した任意のパス）に配置します。ExpoはWebビルド時に、生成されるHTMLへ適切な<code>&lt;link rel="icon"&gt;</code>タグを自動的に挿入します。</p><h2>ステップ3：HTMLテンプレートをカスタマイズする（任意）</h2><p>SVG favicon や web app manifest を追加するなど、より細かく制御したい場合は、HTML template をカスタマイズできます。プロジェクトルートに <code>web/index.html</code> を作成し、Expo が template として使用する構成にします。必要なタグを <code>&lt;head&gt;</code> に追加してください。</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;
+  &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png" /&gt;
+  &lt;title&gt;My Expo App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>パスは、ファイルが配信される場所と一致するようにしてください。Expo の web build は、<code>public</code> フォルダーが存在する場合、その中のファイルを出力先のルートにコピーします。favicon ファイルは <code>public/</code> に配置し、ルート URL から利用できるようにしましょう。</p><h2>Step 4: Build and Verify</h2><p><code>expo build:web</code> または <code>npx expo export:web</code> を実行して、静的サイトを生成します。続いて、<code>web-build</code> フォルダーをローカルで配信し（たとえば <code>npx serve web-build</code> を使います）、ブラウザーで開いてください。タブのアイコンを確認します。表示されない場合は、ページソースを確認し、<code>&lt;link&gt;</code> タグが存在することと、有効なファイルを指していることを確認してください。</p><p>各ブラウザーで favicon を検証するためのより詳しいチェックリストについては、<a href="/blog/favicon-not-showing.html">favicon が表示されない場合のガイド</a>をご覧ください。</p><h2>Common Pitfalls</h2><ul><li><strong>Wrong path:</strong> <code>app.json</code> に指定する favicon のパスは、<code>web</code> フォルダーではなくプロジェクトルートを基準にします。ファイルの配置場所をもう一度確認してください。</li><li><strong>Missing public folder:</strong> カスタム HTML template を使用する場合は、favicon ファイルが <code>public</code> ディレクトリに配置され、build 出力にコピーされるようにしてください。</li><li><strong>Cache issues:</strong> ブラウザーは favicon を積極的にキャッシュします。更新後は hard refresh を試すか、キャッシュを削除してください。</li><li><strong>SVG support:</strong> 最新のブラウザーは SVG favicon に対応していますが、一部の古いブラウザーでは無視される可能性があります。常に PNG の fallback も用意してください。</li></ul><p>以下の手順に従うことで、Expo web appのブラウザタブやブックマークに、鮮明で識別しやすいfaviconを表示できます。表示の一貫性を確保するため、複数のブラウザやデバイスでテストすることを忘れないでください。</p><h2>ドキュメント化された要件を確認する</h2><p>HTML Standardでは、現在のページを表すアイコンのリンク関係として<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a>を定義しています。</p></template>
+        <template data-article-lang="ko"><p>Expo로 웹 앱을 만들었는데 브라우저 탭에 브랜드 아이콘 대신 기본 아이콘이 표시되는 문제를 겪었다면, 여러분만 그런 것이 아닙니다. Expo의 웹 지원은 강력하지만 favicon 설정은 항상 직관적인 것은 아닙니다. 이 가이드에서는 에셋 준비부터 배포까지 Expo 웹 favicon을 제대로 설정하는 방법을 단계별로 설명합니다.</p><p>먼저 <code>app.json</code>을 사용하는 표준 방법을 살펴보고, 더 세밀하게 제어하기 위해 HTML 템플릿을_customize하는 방법과 탭 아이콘이 표시되지 않게 만들 수 있는 흔한 문제점도 함께 다룹니다.</p><h2>사전 준비</h2><p>시작하기 전에 다음 사항을 준비해 주세요.</p><ul><li>웹 지원이 활성화된 Expo 프로젝트(SDK 40 이상 권장)</li><li>favicon용 정사각형 이미지. 가급적 투명도를 지원하는 1024x1024 PNG를 사용하세요.</li><li>Expo 설정 파일에 대한 기본적인 이해</li></ul><p>하나의 이미지에서 필요한 모든 아이콘 크기를 빠르게 생성해야 한다면 <a href="/">Mzu favicondl</a>을 사용해 몇 초 만에完整的 favicon 패키지를 만들 수 있습니다.</p><h2>1단계: Favicon 에셋 준비</h2><p>Expo는 기본적으로 웹 favicon에 하나의 아이콘 파일만 사용하지만, 더 나은 품질을 위해 여러 크기의 파일을 제공할 수 있습니다. 먼저 고해상도 정사각형 PNG(최소 512x512)를 준비하세요. 최상의 결과를 얻으려면 32x32와 16x16 버전도 만들고, iOS 홈 화면을 지원할 계획이라면 Apple Touch Icon(180x180)도 추가하는 것이 좋습니다.</p><p>원하는 이미지 편집기나 온라인 변환 도구를 사용하면 됩니다. 적절한 크기가 헷갈린다면 <a href="/blog/favicon-sizes-guide.html">favicon 크기 가이드</a>에서 필수 사항을 확인할 수 있습니다.</p><h2>2단계: app.json 설정</h2><p>Expo는 <code>app.json</code> 또는 <code>app.config.js</code>의 <code>web.favicon</code> 필드를 읽습니다. 이 경로는 프로젝트 루트를 기준으로 favicon 파일의 위치를 나타냅니다. 설정 파일을 열고 다음 내용을 추가하세요.</p><pre><code>{
+  "expo": {
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}</code></pre><p>favicon 파일을 <code>assets</code> 폴더 또는 직접 지정한 경로에 배치하세요. Expo는 웹 빌드 과정에서 생성되는 HTML에 적절한 <code>&lt;link rel="icon"&gt;</code> 태그를 자동으로 삽입합니다.</p><h2>3단계: HTML 템플릿 직접 설정(선택 사항)</h2><p>SVG favicon이나 web app manifest를 추가하는 등 더 세밀한 제어가 필요하다면 HTML template을 customizing할 수 있습니다. 프로젝트 루트에 <code>web/index.html</code> 파일을 만들면 Expo가 이를 template으로 사용합니다. 다음과 같이 직접 <code>&lt;head&gt;</code> 태그를 추가하세요.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;
+  &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png" /&gt;
+  &lt;title&gt;My Expo App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>경로가 파일이 실제로 제공되는 위치와 일치하는지 확인하세요. Expo의 web build는 <code>public</code> 폴더가 있는 경우 해당 폴더의 파일을 build 결과물의 루트로 복사합니다. favicon 파일을 <code>public/</code>에 배치하면 루트 URL에서 접근할 수 있습니다.</p><h2>4단계: Build 및 확인</h2><p><code>expo build:web</code> 또는 <code>npx expo export:web</code>을 실행해 static site를 생성합니다. 그런 다음 <code>web-build</code> 폴더를 로컬에서 serving하고(예: <code>npx serve web-build</code>) browser에서 엽니다. 탭 아이콘이 표시되는지 확인하세요. 표시되지 않는다면 페이지 소스를 열어 <code>&lt;link&gt;</code> 태그가 존재하며 올바른 파일을 가리키는지 확인합니다.</p><p>여러 browser에서 favicon을 검증하는 더 자세한 checklist는 <a href="/blog/favicon-not-showing.html">favicon이 표시되지 않을 때 점검 가이드</a>에서 확인하세요.</p><h2>자주 발생하는 문제</h2><ul><li><strong>잘못된 경로:</strong> <code>app.json</code>의 favicon 경로는 <code>web</code> 폴더가 아니라 프로젝트 루트를 기준으로 합니다. 파일 위치를 다시 확인하세요.</li><li><strong>public 폴더 누락:</strong> custom HTML template을 사용한다면 favicon 파일이 build 결과물로 복사되도록 <code>public</code> 디렉터리에 배치해야 합니다.</li><li><strong>Cache 문제:</strong> browser는 favicon을 aggressively cache합니다. 업데이트한 후에는 hard refresh를 시도하거나 cache를 지우세요.</li><li><strong>SVG 지원:</strong> 최신 browser는 SVG favicon을 지원하지만 일부 오래된 browser는 이를 무시할 수 있습니다. 항상 PNG fallback을 함께 포함하세요.</li></ul><p>이 단계를 따르면 Expo web app의 favicon이 브라우저 탭과 북마크에 선명하고 알아보기 쉽게 표시됩니다. 여러 브라우저와 기기에서 테스트해 표시가 일관되는지 확인하세요.</p><h2>문서화된 요구 사항 확인</h2><p>HTML Standard는 현재 페이지를 나타내는 아이콘의 링크 관계를 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a>으로 정의합니다.</p></template>
+        <template data-article-lang="es"><p>Si alguna vez has creado una aplicación web con Expo y has visto que la pestaña del navegador muestra un icono genérico en lugar del de tu marca, no eres el único. El soporte web de Expo es potente, pero la configuración del favicon no siempre resulta evidente. En esta guía te explicaremos paso a paso cómo configurar correctamente un favicon para Expo web, desde la preparación de los recursos hasta el despliegue.</p><p>Veremos el método estándar mediante <code>app.json</code>, cómo personalizar la plantilla HTML para tener un mayor control y los errores habituales que pueden hacer que el icono de la pestaña aparezca en blanco.</p><h2>Requisitos previos</h2><p>Antes de empezar, asegúrate de tener:</p><ul><li>Un proyecto de Expo con el soporte web habilitado (se recomienda SDK 40 o posterior).</li><li>Una imagen cuadrada para el favicon; lo ideal es un PNG de 1024x1024 con transparencia.</li><li>Conocimientos básicos sobre los archivos de configuración de Expo.</li></ul><p>Si necesitas una forma rápida de generar todos los tamaños de icono necesarios a partir de una sola imagen, <a href="/">Mzu favicondl</a> puede ayudarte a crear un paquete de favicon completo en segundos.</p><h2>Paso 1: prepara los recursos del favicon</h2><p>De forma predeterminada, Expo utiliza un único archivo de icono para los favicons web, pero puedes proporcionar varios tamaños para mejorar la calidad. Empieza con un PNG cuadrado de alta resolución (al menos 512x512). Para obtener los mejores resultados, crea también una versión de 32x32 y otra de 16x16, además de un Apple Touch Icon (180x180) si quieres que el icono se muestre en las pantallas de inicio de iOS.</p><p>Puedes utilizar cualquier editor de imágenes o un conversor online. Si no tienes claro qué tamaños necesitas, nuestra <a href="/blog/favicon-sizes-guide.html">guía de tamaños de favicon</a> cubre los aspectos esenciales.</p><h2>Paso 2: configura app.json</h2><p>Expo lee el campo <code>web.favicon</code> de <code>app.json</code> (o <code>app.config.js</code>). Esta ruta apunta al archivo del favicon en relación con la raíz del proyecto. Abre el archivo de configuración y añade:</p><pre><code>{
+  "expo": {
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}</code></pre><p>Coloca el archivo del favicon en la carpeta <code>assets</code> (o en cualquier otra ruta que indiques). Expo inyectará automáticamente la etiqueta <code>&lt;link rel="icon"&gt;</code> adecuada en el HTML generado durante las compilaciones web.</p><h2>Paso 3: personaliza la plantilla HTML (opcional)</h2><p>Si necesitas más control —por ejemplo, para añadir un favicon SVG o un manifiesto de aplicación web—, puedes personalizar la plantilla HTML. Crea un archivo llamado <code>web/index.html</code> en la raíz del proyecto (Expo lo usará como plantilla). Añade tus propias etiquetas <code>&lt;head&gt;</code>:</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;
+  &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png" /&gt;
+  &lt;title&gt;My Expo App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>Asegúrate de que las rutas coincidan con la ubicación desde la que se sirven tus archivos. La compilación web de Expo copia los archivos de la carpeta <code>public</code> (si existe) a la raíz del resultado. Coloca tus archivos de favicon en <code>public/</code> para que estén disponibles en la URL raíz.</p><h2>Paso 4: Compilar y verificar</h2><p>Ejecuta <code>expo build:web</code> o <code>npx expo export:web</code> para generar el sitio estático. Después, sirve la carpeta <code>web-build</code> en local (por ejemplo, con <code>npx serve web-build</code>) y ábrela en tu navegador. Comprueba el icono de la pestaña. Si no aparece, inspecciona el código fuente de la página para confirmar que la etiqueta <code>&lt;link&gt;</code> está presente y apunta a un archivo válido.</p><p>Para consultar una lista más completa sobre cómo verificar los favicons en distintos navegadores, consulta nuestra <a href="/blog/favicon-not-showing.html">guía sobre favicons que no se muestran</a>.</p><h2>Errores comunes</h2><ul><li><strong>Ruta incorrecta:</strong> La ruta del favicon en <code>app.json</code> es relativa a la raíz del proyecto, no a la carpeta <code>web</code>. Vuelve a comprobar su ubicación.</li><li><strong>Falta la carpeta public:</strong> Si usas una plantilla HTML personalizada, asegúrate de que tus archivos de favicon estén en el directorio <code>public</code> para que se copien al resultado de la compilación.</li><li><strong>Problemas de caché:</strong> Los navegadores almacenan los favicons en caché de forma agresiva. Después de actualizarlo, prueba a hacer una recarga forzada o borra la caché.</li><li><strong>Compatibilidad con SVG:</strong> Aunque los navegadores modernos admiten favicons SVG, algunos más antiguos pueden ignorarlos. Incluye siempre un PNG como alternativa.</li></ul><p>Si sigues estos pasos, tu aplicación web de Expo mostrará un favicon nítido y reconocible en las pestañas del navegador y en los marcadores. Recuerda probarlo en distintos navegadores y dispositivos para comprobar que se ve de forma consistente.</p><h2>Comprueba los requisitos documentados</h2><p>El HTML Standard define <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> como la relación de enlace que identifica un icono representativo de la página actual.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Generate Your Expo Favicon Package" data-zh="生成您的 Expo Favicon 包" data-ja="Expo 用 Favicon パッケージを生成" data-ko="Expo Favicon 패키지 생성" data-es="Genera tu paquete de favicon para Expo">Generate Your Expo Favicon Package</h3>
+            <p data-en="Create all required favicon sizes from one image with Mzu favicondl. Free, fast, and ready for Expo web." data-zh="使用 Mzu favicondl 从一张图片生成所有必需的 favicon 尺寸。免费、快速，适用于 Expo Web。" data-ja="Mzu favicondl で 1 枚の画像から必要なすべての favicon サイズを生成。無料、高速で Expo Web にすぐ使えます。" data-ko="Mzu favicondl로 하나의 이미지에서 필요한 모든 favicon 크기를 생성하세요. 무료, 빠르며 Expo Web에 바로 사용할 수 있습니다." data-es="Crea todos los tamaños de favicon necesarios a partir de una imagen con Mzu favicondl. Gratis, rápido y listo para Expo Web.">Create all required favicon sizes from one image with Mzu favicondl. Free, fast, and ready for Expo web.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

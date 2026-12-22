@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="ko"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expo Web Favicon 설정 가이드: 단계별 튜토리얼</title>
+    <meta name="description" content="Expo Web 프로젝트에 favicon을 설정하는 방법을 단계별로 안내합니다. app.json 설정, 사용자 정의 HTML, 배포 및 일반적인 문제 해결을 다룹니다.">
+    <meta name="keywords" content="expo web favicon, expo favicon, web favicon setup, expo web app">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ko/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/expo-web-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ko/blog/expo-web-favicon.html">
+    <meta property="og:title" content="Expo Web Favicon 설정 가이드: 단계별 튜토리얼">
+    <meta property="og:description" content="Expo Web 프로젝트에 favicon을 설정하는 방법을 단계별로 안내합니다. app.json 설정, 사용자 정의 HTML, 배포 및 일반적인 문제 해결을 다룹니다.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Expo Web Favicon 설정 가이드: 단계별 튜토리얼">
+    <meta name="twitter:description" content="Expo Web 프로젝트에 favicon을 설정하는 방법을 단계별로 안내합니다. app.json 설정, 사용자 정의 HTML, 배포 및 일반적인 문제 해결을 다룹니다.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Expo Web Favicon 설정 가이드: 단계별 튜토리얼",
+  "description": "Expo Web 프로젝트에 favicon을 설정하는 방법을 단계별로 안내합니다. app.json 설정, 사용자 정의 HTML, 배포 및 일반적인 문제 해결을 다룹니다.",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ko/blog/expo-web-favicon.html",
+  "inLanguage": "ko"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ko/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ko/documentation.html" class="nav-link">문서</a>
+                <a href="/ko/tools.html" class="nav-link">도구</a>
+                <a href="/ko/blog/" class="nav-link">블로그</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/expo-web-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ko/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ko/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Expo Web Favicon 설정 가이드: 단계별 튜토리얼</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">framework</span><time class="text-sm text-gray-400">2026-12-22</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Expo Web Favicon 설정 가이드: 단계별 튜토리얼</h1>
+        </header>
+
+        <div class="article-body"><p>Expo로 웹 앱을 만들었는데 브라우저 탭에 브랜드 아이콘 대신 기본 아이콘이 표시되는 문제를 겪었다면, 여러분만 그런 것이 아닙니다. Expo의 웹 지원은 강력하지만 favicon 설정은 항상 직관적인 것은 아닙니다. 이 가이드에서는 에셋 준비부터 배포까지 Expo 웹 favicon을 제대로 설정하는 방법을 단계별로 설명합니다.</p><p>먼저 <code>app.json</code>을 사용하는 표준 방법을 살펴보고, 더 세밀하게 제어하기 위해 HTML 템플릿을_customize하는 방법과 탭 아이콘이 표시되지 않게 만들 수 있는 흔한 문제점도 함께 다룹니다.</p><h2>사전 준비</h2><p>시작하기 전에 다음 사항을 준비해 주세요.</p><ul><li>웹 지원이 활성화된 Expo 프로젝트(SDK 40 이상 권장)</li><li>favicon용 정사각형 이미지. 가급적 투명도를 지원하는 1024x1024 PNG를 사용하세요.</li><li>Expo 설정 파일에 대한 기본적인 이해</li></ul><p>하나의 이미지에서 필요한 모든 아이콘 크기를 빠르게 생성해야 한다면 <a href="/ko/">Mzu favicondl</a>을 사용해 몇 초 만에完整的 favicon 패키지를 만들 수 있습니다.</p><h2>1단계: Favicon 에셋 준비</h2><p>Expo는 기본적으로 웹 favicon에 하나의 아이콘 파일만 사용하지만, 더 나은 품질을 위해 여러 크기의 파일을 제공할 수 있습니다. 먼저 고해상도 정사각형 PNG(최소 512x512)를 준비하세요. 최상의 결과를 얻으려면 32x32와 16x16 버전도 만들고, iOS 홈 화면을 지원할 계획이라면 Apple Touch Icon(180x180)도 추가하는 것이 좋습니다.</p><p>원하는 이미지 편집기나 온라인 변환 도구를 사용하면 됩니다. 적절한 크기가 헷갈린다면 <a href="/ko/blog/favicon-sizes-guide.html">favicon 크기 가이드</a>에서 필수 사항을 확인할 수 있습니다.</p><h2>2단계: app.json 설정</h2><p>Expo는 <code>app.json</code> 또는 <code>app.config.js</code>의 <code>web.favicon</code> 필드를 읽습니다. 이 경로는 프로젝트 루트를 기준으로 favicon 파일의 위치를 나타냅니다. 설정 파일을 열고 다음 내용을 추가하세요.</p><pre><code>{
+  "expo": {
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}</code></pre><p>favicon 파일을 <code>assets</code> 폴더 또는 직접 지정한 경로에 배치하세요. Expo는 웹 빌드 과정에서 생성되는 HTML에 적절한 <code>&lt;link rel="icon"&gt;</code> 태그를 자동으로 삽입합니다.</p><h2>3단계: HTML 템플릿 직접 설정(선택 사항)</h2><p>SVG favicon이나 web app manifest를 추가하는 등 더 세밀한 제어가 필요하다면 HTML template을 customizing할 수 있습니다. 프로젝트 루트에 <code>web/index.html</code> 파일을 만들면 Expo가 이를 template으로 사용합니다. 다음과 같이 직접 <code>&lt;head&gt;</code> 태그를 추가하세요.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;
+  &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png" /&gt;
+  &lt;title&gt;My Expo App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>경로가 파일이 실제로 제공되는 위치와 일치하는지 확인하세요. Expo의 web build는 <code>public</code> 폴더가 있는 경우 해당 폴더의 파일을 build 결과물의 루트로 복사합니다. favicon 파일을 <code>public/</code>에 배치하면 루트 URL에서 접근할 수 있습니다.</p><h2>4단계: Build 및 확인</h2><p><code>expo build:web</code> 또는 <code>npx expo export:web</code>을 실행해 static site를 생성합니다. 그런 다음 <code>web-build</code> 폴더를 로컬에서 serving하고(예: <code>npx serve web-build</code>) browser에서 엽니다. 탭 아이콘이 표시되는지 확인하세요. 표시되지 않는다면 페이지 소스를 열어 <code>&lt;link&gt;</code> 태그가 존재하며 올바른 파일을 가리키는지 확인합니다.</p><p>여러 browser에서 favicon을 검증하는 더 자세한 checklist는 <a href="/ko/blog/favicon-not-showing.html">favicon이 표시되지 않을 때 점검 가이드</a>에서 확인하세요.</p><h2>자주 발생하는 문제</h2><ul><li><strong>잘못된 경로:</strong> <code>app.json</code>의 favicon 경로는 <code>web</code> 폴더가 아니라 프로젝트 루트를 기준으로 합니다. 파일 위치를 다시 확인하세요.</li><li><strong>public 폴더 누락:</strong> custom HTML template을 사용한다면 favicon 파일이 build 결과물로 복사되도록 <code>public</code> 디렉터리에 배치해야 합니다.</li><li><strong>Cache 문제:</strong> browser는 favicon을 aggressively cache합니다. 업데이트한 후에는 hard refresh를 시도하거나 cache를 지우세요.</li><li><strong>SVG 지원:</strong> 최신 browser는 SVG favicon을 지원하지만 일부 오래된 browser는 이를 무시할 수 있습니다. 항상 PNG fallback을 함께 포함하세요.</li></ul><p>이 단계를 따르면 Expo web app의 favicon이 브라우저 탭과 북마크에 선명하고 알아보기 쉽게 표시됩니다. 여러 브라우저와 기기에서 테스트해 표시가 일관되는지 확인하세요.</p><h2>문서화된 요구 사항 확인</h2><p>HTML Standard는 현재 페이지를 나타내는 아이콘의 링크 관계를 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a>으로 정의합니다.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>Expo Favicon 패키지 생성</h3>
+            <p>Mzu favicondl로 하나의 이미지에서 필요한 모든 favicon 크기를 생성하세요. 무료, 빠르며 Expo Web에 바로 사용할 수 있습니다.</p>
+            <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
+                <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
+                <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

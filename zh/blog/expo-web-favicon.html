@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expo Web Favicon 设置指南：分步教程</title>
+    <meta name="description" content="了解如何为 Expo Web 项目设置 favicon。分步指南涵盖 app.json 配置、自定义 HTML 和部署，并解决常见问题。">
+    <meta name="keywords" content="expo web favicon, expo favicon, web favicon setup, expo web app">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/expo-web-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/expo-web-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/expo-web-favicon.html">
+    <meta property="og:title" content="Expo Web Favicon 设置指南：分步教程">
+    <meta property="og:description" content="了解如何为 Expo Web 项目设置 favicon。分步指南涵盖 app.json 配置、自定义 HTML 和部署，并解决常见问题。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Expo Web Favicon 设置指南：分步教程">
+    <meta name="twitter:description" content="了解如何为 Expo Web 项目设置 favicon。分步指南涵盖 app.json 配置、自定义 HTML 和部署，并解决常见问题。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Expo Web Favicon 设置指南：分步教程",
+  "description": "了解如何为 Expo Web 项目设置 favicon。分步指南涵盖 app.json 配置、自定义 HTML 和部署，并解决常见问题。",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/expo-web-favicon.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/expo-web-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/expo-web-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Expo Web Favicon 设置指南：分步教程</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">framework</span><time class="text-sm text-gray-400">2026-12-22</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Expo Web Favicon 设置指南：分步教程</h1>
+        </header>
+
+        <div class="article-body"><p>如果你用 Expo 开发过 Web 应用，可能会遇到这种情况：浏览器标签页里显示的是一个通用图标，而不是你的品牌图标。Expo 的 Web 支持功能很强大，但 favicon 的配置方式并不总是显而易见。本文将一步步介绍如何正确设置 Expo Web 的 favicon，涵盖从素材准备到部署的整个过程。</p><p>我们会先介绍使用 <code>app.json</code> 的标准做法，再说明如何通过自定义 HTML 模板获得更精细的控制，最后梳理几个可能导致标签页图标空白或无法显示的常见问题。</p><h2>前置条件</h2><p>开始之前，请确认你已经具备以下条件：</p><ul><li>一个已启用 Web 支持的 Expo 项目（建议使用 SDK 40+）。</li><li>一张用作 favicon 的正方形图片，理想情况下是带透明通道的 1024x1024 PNG。</li><li>对 Expo 配置文件有基本了解。</li></ul><p>如果你想快速从一张图片生成所需的全部图标尺寸，<a href="/zh/">Mzu favicondl</a> 可以在几秒内帮你生成一套完整的 favicon 文件。</p><h2>第 1 步：准备 favicon 素材</h2><p>Expo 默认只使用一个图标文件作为 Web favicon，但你也可以提供多个尺寸，以获得更好的显示效果。建议先准备一张高分辨率的正方形 PNG，尺寸至少为 512x512。为了取得最佳效果，还可以另外生成 32x32 和 16x16 两个版本；如果希望图标用于 iOS 主屏幕，还应准备一个 Apple Touch Icon（180x180）。</p><p>你可以使用任意图片编辑器或在线转换工具。如果不确定该准备哪些尺寸，可以参考我们的 <a href="/zh/blog/favicon-sizes-guide.html">favicon 尺寸指南</a>，其中介绍了必要的基础知识。</p><h2>第 2 步：配置 app.json</h2><p>Expo 会读取 <code>app.json</code>（或 <code>app.config.js</code>）中的 <code>web.favicon</code> 字段。该路径相对于项目根目录，指向你的 favicon 文件。打开配置文件并添加以下内容：</p><pre><code>{
+  "expo": {
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}</code></pre><p>将 favicon 文件放在 <code>assets</code> 文件夹中，或者放在你指定的任意路径下。执行 Web 构建时，Expo 会自动把相应的 <code>&lt;link rel="icon"&gt;</code> 标签注入生成的 HTML。</p><h2>第 3 步：自定义 HTML 模板（可选）</h2><p>如果需要更精细的控制，例如添加 SVG favicon 或 web app manifest，可以自定义 HTML 模板。在项目根目录中创建 <code>web/index.html</code>（Expo 会将其用作模板），然后加入自己的 <code>&lt;head&gt;</code> 标签：</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="icon" type="image/png" href="/favicon.png" /&gt;
+  &lt;link rel="apple-touch-icon" href="/apple-touch-icon.png" /&gt;
+  &lt;title&gt;My Expo App&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><p>请确保路径与文件实际对外提供的位置一致。Expo 的 web 构建会将 <code>public</code> 文件夹中的文件（如果该文件夹存在）复制到输出目录的根路径。把 favicon 文件放在 <code>public/</code> 中，即可确保它们能通过根 URL 访问。</p><h2>第 4 步：构建并验证</h2><p>运行 <code>expo build:web</code> 或 <code>npx expo export:web</code> 生成静态站点。随后在本地托管 <code>web-build</code> 文件夹（例如使用 <code>npx serve web-build</code>），并在浏览器中打开。检查标签页图标；如果没有显示，请查看页面源代码，确认其中包含 <code>&lt;link&gt;</code> 标签，并且指向的是有效文件。</p><p>如需更完整地检查 favicon 在不同浏览器中是否正常显示，可参阅我们的<a href="/zh/blog/favicon-not-showing.html">favicon 不显示排查指南</a>。</p><h2>常见问题</h2><ul><li><strong>路径错误：</strong><code>app.json</code> 中的 favicon 路径相对于项目根目录，而不是 <code>web</code> 文件夹。请再次确认文件位置。</li><li><strong>缺少 public 文件夹：</strong>如果使用自定义 HTML 模板，请确保 favicon 文件位于 <code>public</code> 目录中，这样它们才会被复制到构建输出目录。</li><li><strong>缓存问题：</strong>浏览器会积极缓存 favicon。更新后可以尝试强制刷新，或清除缓存。</li><li><strong>SVG 支持：</strong>现代浏览器支持 SVG favicon，但部分旧浏览器可能会忽略它。务必同时提供 PNG 作为后备方案。</li></ul><p>完成上述步骤后，你的 Expo Web 应用就能在浏览器标签页和书签中显示清晰、易辨认的 favicon。建议在不同的浏览器和设备上测试，确保显示效果一致。</p><h2>核对文档中的要求</h2><p>HTML Standard 将 <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon"><code>rel='icon'</code></a> 定义为指向当前页面图标的 link 关系。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>生成您的 Expo Favicon 包</h3>
+            <p>使用 Mzu favicondl 从一张图片生成所有必需的 favicon 尺寸。免费、快速，适用于 Expo Web。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
