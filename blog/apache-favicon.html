@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apache Favicon Configuration: A Step-by-Step Setup</title>
+    <meta name="description" content="Configure Apache to serve favicon files cleanly: set permissions, MIME types, cache headers, prevent fallbacks, reload safely, and verify every response.">
+    <meta name="keywords" content="Apache favicon, favicon configuration, Apache cache headers, favicon MIME type">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/apache-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/apache-favicon.html">
+    <meta property="og:title" content="Apache Favicon Configuration: A Step-by-Step Setup">
+    <meta property="og:description" content="Configure Apache to serve favicon files cleanly: set permissions, MIME types, cache headers, prevent fallbacks, reload safely, and verify every response.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Apache Favicon Configuration: A Step-by-Step Setup">
+    <meta name="twitter:description" content="Configure Apache to serve favicon files cleanly: set permissions, MIME types, cache headers, prevent fallbacks, reload safely, and verify every response.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Apache Favicon Configuration: A Step-by-Step Setup",
+  "description": "Configure Apache to serve favicon files cleanly: set permissions, MIME types, cache headers, prevent fallbacks, reload safely, and verify every response.",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/apache-favicon.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/apache-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/apache-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/apache-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/apache-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/apache-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Apache Favicon Configuration: A Step-by-Step Setup" data-zh="Apache favicon 配置教程：路径、缓存与验证" data-ja="Apacheのfavicon設定ガイド｜パス・キャッシュ・検証" data-ko="Apache favicon 설정 가이드: 경로·캐시·검증" data-es="Configuración de favicon en Apache paso a paso">Apache Favicon Configuration: A Step-by-Step Setup</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">server</span><time class="text-sm text-gray-400">2026-12-23</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Apache Favicon Configuration: A Step-by-Step Setup" data-zh="Apache favicon 配置教程：路径、缓存与验证" data-ja="Apacheのfavicon設定ガイド｜パス・キャッシュ・検証" data-ko="Apache favicon 설정 가이드: 경로·캐시·검증" data-es="Configuración de favicon en Apache paso a paso">Apache Favicon Configuration: A Step-by-Step Setup</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>If your page declares an icon but Apache returns an HTML fallback, the wrong content type, or an old cached file, the image is probably fine. The server setup is incomplete. This Apache favicon configuration uses explicit URLs, a dedicated directory, versioned caching, and response checks.</p>
+<p>We will not depend on an implicit root request. That makes the icon path visible in HTML and keeps application routing from quietly replacing a missing file with <code>index.html</code>.</p>
+<h2>Prerequisites for Apache favicon configuration</h2>
+<p>You need shell access, permission to edit the active virtual host, and the site's real <code>DocumentRoot</code>. These examples assume Apache 2.4 and a document root at <code>/var/www/example.com/public</code>; replace both paths with yours.</p>
+<p>Confirm that the modules used below are loaded. On Debian-family systems, run:</p>
+<pre><code>apachectl -M | grep -E 'headers|mime|dir'</code></pre>
+<p>On RHEL-family systems, use <code>httpd -M</code>. Do not continue until <code>headers</code>, <code>mime</code>, and <code>dir</code> appear.</p>
+<h2>Configure Apache in six steps</h2>
+<ol>
+<li>
+<h3>1. Put icons in a dedicated directory</h3>
+<p>Create a directory that contains only icon assets. Copy a PNG and an ICO into it, then make the directory traversable and the files readable by the Apache process.</p>
+<pre><code>sudo install -d -m 0755 /var/www/example.com/public/assets/icons
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.png
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>Use a content hash in each filename, such as <code>favicon.4f3a2c.png</code>. When the artwork changes, generate a new name and update the HTML link. This pairs safely with the one-year header below.</p>
+</li>
+<li>
+<h3>2. Add a scoped directory block</h3>
+<p>Merge this block into the existing <code>&lt;VirtualHost&gt;</code> for <code>example.com</code>. Do not replace the rest of the host configuration.</p>
+<pre><code>&lt;Directory '/var/www/example.com/public/assets/icons'&gt;
+    Options None
+    AllowOverride None
+    Require all granted
+    FallbackResource disabled
+
+    &lt;FilesMatch '^favicon[.][a-f0-9]+[.](png|ico)$'&gt;
+        Header always set Cache-Control public,max-age=31536000,immutable
+        Header always set X-Content-Type-Options nosniff
+    &lt;/FilesMatch&gt;
+&lt;/Directory&gt;</code></pre>
+<p><code>Options None</code> disables indexes and CGI handling in this directory. <code>FallbackResource disabled</code> stops Apache's directory fallback from replacing a missing icon, while <code>AllowOverride None</code> prevents local overrides. The headers apply only to hashed favicon filenames.</p>
+</li>
+<li>
+<h3>3. Declare the icon URLs in HTML</h3>
+<p>Add explicit icon links inside your shared <code>&lt;head&gt;</code>. The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML standard</a> defines <code>rel='icon'</code> for an icon resource, giving each declared file an unambiguous URL.</p>
+<pre><code>&lt;link rel='icon' type='image/png' sizes='32x32' href='/assets/icons/favicon.4f3a2c.png'&gt;
+&lt;link rel='icon' type='image/vnd.microsoft.icon' href='/assets/icons/favicon.4f3a2c.ico'&gt;</code></pre>
+<p>This example declares both formats. Remove either line if you do not ship that file rather than leaving a URL that returns an error.</p>
+</li>
+<li>
+<h3>4. Validate and reload Apache</h3>
+<p>Validate the merged configuration before reloading. A successful syntax check should print <code>Syntax OK</code>.</p>
+<pre><code>sudo apachectl configtest
+sudo systemctl reload apache2</code></pre>
+<p>Reload Apache only after the check passes. Use <code>sudo systemctl reload httpd</code> when the service is named <code>httpd</code>.</p>
+</li>
+<li>
+<h3>5. Verify the actual responses</h3>
+<p>Request each icon directly, not the HTML page. The response should be <code>200</code>, include an image content type, and show both cache headers.</p>
+<pre><code>curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.png
+curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>For PNG, expect <code>image/png</code>. For ICO, systems commonly report <code>image/vnd.microsoft.icon</code> or <code>image/x-icon</code>. A missing filename should return <code>404</code>, not <code>200</code> with HTML.</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code}\n' https://example.com/assets/icons/favicon.missing.png</code></pre>
+<p>If the content type is missing, add the mappings inside the icon directory block, then validate and reload again.</p>
+<pre><code>AddType image/png .png
+AddType image/vnd.microsoft.icon .ico</code></pre>
+</li>
+<li>
+<h3>6. Exempt icons from a front-controller rewrite</h3>
+<p>If a catch-all <code>mod_rewrite</code> rule sends every request to <code>index.html</code>, add an exception immediately before that rule. Existing icons remain static, while missing icon URLs continue to a normal 404.</p>
+<pre><code>RewriteCond %{REQUEST_URI} !^/assets/icons/favicon[.]
+RewriteRule ^ /index.html [L]</code></pre>
+</li>
+</ol>
+<h2>Common Apache favicon pitfalls</h2>
+<ul>
+<li><p><strong>Wrong container:</strong> <code>&lt;Directory&gt;</code> matches a filesystem path, while <code>&lt;Location&gt;</code> matches a URL. If you use <code>Alias</code>, configure the directory using the alias target path.</p></li>
+<li><p><strong>Filesystem denial:</strong> <code>Require all granted</code> does not repair operating-system permissions. Run <code>namei -l /var/www/example.com/public/assets/icons/favicon.4f3a2c.png</code> to inspect every parent directory.</p></li>
+<li><p><strong>Symlinked icons:</strong> <code>Options None</code> does not follow symlinks. Copy the files into the directory, or enable <code>FollowSymLinks</code> only after checking that the target is trusted.</p></li>
+<li><p><strong>A 200 response containing HTML:</strong> The request is reaching a fallback or the path is wrong. Check the live URL with the <a href="/blog/favicon-wrong-file-path-fix.html">favicon wrong file path guide</a>.</p></li>
+<li><p><strong>Shared hosting:</strong> This is virtual-host configuration, not a drop-in <code>.htaccess</code> snippet. Ask the host which overrides and Apache modules are available before moving the directives.</p></li>
+</ul>
+<h2>Keep the setup predictable</h2>
+<p>A reliable Apache favicon setup has four visible traits: explicit URLs, readable files, image MIME types, and a deliberate cache policy. The missing-file test is the final guard against an SPA fallback pretending to be an icon.</p>
+<p>After deployment, check the live response again. If the URL is correct but the browser still shows an old icon, use the <a href="/blog/favicon-cache-busting.html">favicon cache-busting guide</a> rather than weakening every cache header.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>如果页面已经声明了图标，但 Apache 返回的却是 HTML 兜底页面、错误的 content type，或早已过期的缓存文件，那么图片本身很可能没有问题，真正没配好的是服务器。这套 Apache favicon 配置方案会使用明确的 URL、独立目录、带版本号的缓存策略，并通过响应检查验证结果。</p>
+<p>我们不会依赖隐式的根路径请求。这样既能让图标路径直接出现在 HTML 中，也能避免应用路由在文件缺失时悄悄返回 <code>index.html</code>。</p>
+<h2>配置 Apache favicon 前需要准备什么</h2>
+<p>你需要具备 shell 访问权限，有权修改当前生效的 virtual host，并确认站点实际使用的 <code>DocumentRoot</code>。以下示例基于 Apache 2.4，文档根目录为 <code>/var/www/example.com/public</code>；请将这两处路径替换成你自己的值。</p>
+<p>先确认下文会用到的模块已经加载。在 Debian 系系统上，运行：</p>
+<pre><code>apachectl -M | grep -E 'headers|mime|dir'</code></pre>
+<p>在 RHEL 系系统上，使用 <code>httpd -M</code>。确认输出中包含 <code>headers</code>、<code>mime</code> 和 <code>dir</code> 后，再继续后续配置。</p>
+<h2>分六步配置 Apache</h2><ol>
+<li>
+<h3>1. 将图标放在专用目录中</h3>
+<p>创建一个只存放图标资源的目录。将一个 PNG 文件和一个 ICO 文件复制进去，然后确保 Apache 进程可以遍历该目录，并读取其中的文件。</p>
+<pre><code>sudo install -d -m 0755 /var/www/example.com/public/assets/icons
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.png
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>每个文件名都应包含内容哈希，例如 <code>favicon.4f3a2c.png</code>。图标更新后，生成一个新文件名，并同步修改 HTML 中的链接。这样可以安全地配合下文的一年期缓存响应头。</p>
+</li>
+<li>
+<h3>2. 添加作用范围明确的目录配置块</h3>
+<p>将以下配置合并到 <code>example.com</code> 现有的 <code>&lt;VirtualHost&gt;</code> 中，不要替换该虚拟主机其余的配置。</p>
+<pre><code>&lt;Directory '/var/www/example.com/public/assets/icons'&gt;
+    Options None
+    AllowOverride None
+    Require all granted
+    FallbackResource disabled
+
+    &lt;FilesMatch '^favicon[.][a-f0-9]+[.](png|ico)$'&gt;
+        Header always set Cache-Control public,max-age=31536000,immutable
+        Header always set X-Content-Type-Options nosniff
+    &lt;/FilesMatch&gt;
+&lt;/Directory&gt;</code></pre>
+<p><code>Options None</code> 会关闭该目录中的目录索引和 CGI 处理。<code>FallbackResource disabled</code> 可阻止 Apache 的目录回退机制用其他内容替代缺失的图标，而 <code>AllowOverride None</code> 则禁止通过本地配置覆盖这里的设置。这些响应头只会应用于文件名中带哈希的 favicon。</p>
+</li>
+<li>
+<h3>3. 在 HTML 中声明图标 URL</h3>
+<p>在公共的 <code>&lt;head&gt;</code> 中显式添加图标链接。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 标准</a>将 <code>rel='icon'</code> 定义为图标资源关系，让每个已声明的文件都有明确的 URL。</p>
+<pre><code>&lt;link rel='icon' type='image/png' sizes='32x32' href='/assets/icons/favicon.4f3a2c.png'&gt;
+&lt;link rel='icon' type='image/vnd.microsoft.icon' href='/assets/icons/favicon.4f3a2c.ico'&gt;</code></pre>
+<p>这个示例同时声明了两种格式。如果并未提供其中某个文件，请删除对应的那一行，不要保留一个会返回错误的 URL。</p>
+</li>
+<li>
+<h3>4. 检查配置并重新加载 Apache</h3>
+<p>重新加载前，先检查合并后的配置。语法检查通过时，输出应包含 <code>Syntax OK</code>。</p>
+<pre><code>sudo apachectl configtest
+sudo systemctl reload apache2</code></pre>
+<p>只有检查通过后才重新加载 Apache。如果服务名为 <code>httpd</code>，则使用 <code>sudo systemctl reload httpd</code>。</p>
+</li>
+<li>
+<h3>5. 验证实际响应</h3>
+<p>直接请求每个图标，而不是请求 HTML 页面。响应状态码应为 <code>200</code>，Content-Type 应为图片类型，并且应显示上述两个响应头。</p>
+<pre><code>curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.png
+curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>对于 PNG，预期类型为 <code>image/png</code>。对于 ICO，系统通常会报告 <code>image/vnd.microsoft.icon</code> 或 <code>image/x-icon</code>。请求不存在的文件名时应返回 <code>404</code>，而不是返回状态码为 <code>200</code> 的 HTML。</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code}\n' https://example.com/assets/icons/favicon.missing.png</code></pre>
+<p>如果响应缺少 Content-Type，请在图标目录的配置块中加入以下类型映射，然后再次检查配置并重新加载 Apache。</p>
+<pre><code>AddType image/png .png
+AddType image/vnd.microsoft.icon .ico</code></pre>
+</li>
+<li>
+<h3>6. 让图标不受前端控制器重写规则影响</h3>
+<p>如果一条兜底的 <code>mod_rewrite</code> 规则会把所有请求都转发到 <code>index.html</code>，请在该规则之前紧挨着添加一个例外。这样，现有图标仍会作为静态文件返回，而缺失图标的 URL 则继续按正常方式返回 404。</p>
+<pre><code>RewriteCond %{REQUEST_URI} !^/assets/icons/favicon[.]
+RewriteRule ^ /index.html [L]</code></pre>
+</li>
+</ol><h2>Apache favicon 常见配置误区</h2>
+<ul>
+<li><p><strong>容器用错：</strong><code>&lt;Directory&gt;</code> 匹配文件系统路径，而 <code>&lt;Location&gt;</code> 匹配 URL。如果使用了 <code>Alias</code>，应按别名指向的目标路径配置目录。</p></li>
+<li><p><strong>文件系统拒绝访问：</strong><code>Require all granted</code> 无法修复操作系统层面的权限问题。可以运行 <code>namei -l /var/www/example.com/public/assets/icons/favicon.4f3a2c.png</code>，逐级检查所有父目录的权限。</p></li>
+<li><p><strong>图标是符号链接：</strong><code>Options None</code> 不会跟随符号链接。可以把文件复制到该目录，或者在确认链接目标可信后启用 <code>FollowSymLinks</code>。</p></li>
+<li><p><strong>返回 200，但内容是 HTML：</strong>这说明请求落到了 fallback，或者路径有误。请参考 <a href="/blog/favicon-wrong-file-path-fix.html">favicon 文件路径错误排查指南</a>，检查实际访问的 URL。</p></li>
+<li><p><strong>共享主机：</strong>这里配置的是 virtual host，并不是可以直接粘贴使用的 <code>.htaccess</code> 代码片段。迁移这些指令前，应先向主机服务商确认可用的覆盖规则和 Apache 模块。</p></li>
+</ul>
+<h2>让配置保持可预期</h2>
+<p>一套可靠的 Apache favicon 配置应具备四个明显特征：明确的 URL、可读取的文件、正确的图片 MIME 类型，以及经过刻意设计的缓存策略。缺少文件时的测试，则是防止 SPA fallback 冒充图标内容的最后一道防线。</p>
+<p>部署完成后，还要再次检查线上响应。如果 URL 正确，但浏览器仍然显示旧图标，请参考 <a href="/blog/favicon-cache-busting.html">favicon 缓存失效指南</a>，不要直接放宽所有缓存头。</p></template>
+        <template data-article-lang="ja"><p>ページでアイコンを指定しているのに、Apache が HTML のフォールバックを返したり、Content-Type が誤っていたりと古いキャッシュファイルが返されたりする場合、原因はおそらく画像そのものではありません。サーバー側の設定が不完全です。ここで紹介する Apache の favicon 設定では、明示的な URL、専用ディレクトリ、バージョン付きのキャッシュ設定、そしてレスポンスの確認を組み合わせます。</p>
+<p>暗黙的なルートへのリクエストには依存しません。こうすることで、HTML 上のアイコンパスが明確になり、ファイルが存在しない場合にアプリケーションのルーティングが意図せず <code>index.html</code> へ置き換える問題も防げます。</p>
+<h2>Apache の favicon 設定に必要な準備</h2>
+<p>シェルアクセス、有効な virtual host を編集する権限，以及びサイトの実際の <code>DocumentRoot</code> が必要です。以下の例では Apache 2.4 と、<code>/var/www/example.com/public</code> にある document root を前提としています。パスは自分の環境に合わせて置き換えてください。</p>
+<p>以下で使用する module が読み込まれていることを確認します。Debian 系の場合は、次のコマンドを実行してください。</p>
+<pre><code>apachectl -M | grep -E 'headers|mime|dir'</code></pre>
+<p>RHEL 系では <code>httpd -M</code> を使用します。<code>headers</code>、<code>mime</code>、<code>dir</code> が表示されるまで、先に進まないでください。</p>
+<h2>Apache を 6 つのステップで設定する</h2><ol>
+<li>
+<h3>1. アイコンを専用ディレクトリに配置する</h3>
+<p>アイコン素材だけを格納するディレクトリを作成します。PNG と ICO をコピーし、Apache プロセスがディレクトリを辿れて各ファイルを読み取れるように権限を設定します。</p>
+<pre><code>sudo install -d -m 0755 /var/www/example.com/public/assets/icons
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.png
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p><code>favicon.4f3a2c.png</code> のように、各ファイル名へ content hash を含めます。 artwork を変更したら新しいファイル名を生成し、HTML の link も更新してください。これにより、後述する1年間有効なヘッダーと安全に組み合わせられます。</p>
+</li>
+<li>
+<h3>2. 対象ディレクトリを限定したブロックを追加する</h3>
+<p>このブロックを、<code>example.com</code> 用に設定済みの <code>&lt;VirtualHost&gt;</code> に組み込みます。VirtualHost の残りの設定は置き換えないでください。</p>
+<pre><code>&lt;Directory '/var/www/example.com/public/assets/icons'&gt;
+    Options None
+    AllowOverride None
+    Require all granted
+    FallbackResource disabled
+
+    &lt;FilesMatch '^favicon[.][a-f0-9]+[.](png|ico)$'&gt;
+        Header always set Cache-Control public,max-age=31536000,immutable
+        Header always set X-Content-Type-Options nosniff
+    &lt;/FilesMatch&gt;
+&lt;/Directory&gt;</code></pre>
+<p><code>Options None</code> は、このディレクトリでのインデックス表示と CGI 処理を無効にします。<code>FallbackResource disabled</code> は、存在しないアイコンを Apache のディレクトリフォールバックで置き換える動作を防ぎ、<code>AllowOverride None</code> はローカル設定による上書きを禁止します。ヘッダーが適用されるのは、ハッシュ付きの favicon ファイル名だけです。</p>
+</li>
+<li>
+<h3>3. HTML でアイコンの URL を宣言する</h3>
+<p>共通で使用する <code>&lt;head&gt;</code> 内に、アイコンの link を明示的に追加します。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 標準</a>では、アイコンリソースに対して <code>rel='icon'</code> が定義されており、宣言した各ファイルの URL があいまいにならないようにします。</p>
+<pre><code>&lt;link rel='icon' type='image/png' sizes='32x32' href='/assets/icons/favicon.4f3a2c.png'&gt;
+&lt;link rel='icon' type='image/vnd.microsoft.icon' href='/assets/icons/favicon.4f3a2c.ico'&gt;</code></pre>
+<p>この例では両方の形式を宣言しています。どちらかのファイルを提供しない場合は、エラーを返す URL を残さず、該当する行を削除してください。</p>
+</li>
+<li>
+<h3>4. Apache の設定を検証して再読み込みする</h3>
+<p>再読み込みの前に、統合後の設定を検証します。構文チェックが成功すると、<code>Syntax OK</code> と表示されます。</p>
+<pre><code>sudo apachectl configtest
+sudo systemctl reload apache2</code></pre>
+<p>チェックに合格してから Apache を再読み込みしてください。サービス名が <code>httpd</code> の場合は、<code>sudo systemctl reload httpd</code> を使用します。</p>
+</li>
+<li>
+<h3>5. 実際のレスポンスを確認する</h3>
+<p>HTML ページではなく、各アイコンを直接リクエストします。レスポンスが <code>200</code> であり、画像の Content-Type と両方のキャッシュヘッダーが含まれていることを確認してください。</p>
+<pre><code>curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.png
+curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>PNG では <code>image/png</code> が返るはずです。ICO では、システムによって <code>image/vnd.microsoft.icon</code> または <code>image/x-icon</code> が返るのが一般的です。存在しないファイル名は、HTML を伴う <code>200</code> ではなく <code>404</code> を返す必要があります。</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code}\n' https://example.com/assets/icons/favicon.missing.png</code></pre>
+<p>Content-Type が返らない場合は、アイコン用ディレクトリのブロック内にマッピングを追加し、もう一度設定を検証して再読み込みします。</p>
+<pre><code>AddType image/png .png
+AddType image/vnd.microsoft.icon .ico</code></pre>
+</li>
+<li>
+<h3>6. フロントコントローラーの rewrite からアイコンを除外する</h3>
+<p>すべてのリクエストを <code>index.html</code> に送る包括的な <code>mod_rewrite</code> ルールがある場合は、その直前に例外を追加します。既存のアイコンは static ファイルとして配信され、存在しないアイコンの URL は通常の 404 に進みます。</p>
+<pre><code>RewriteCond %{REQUEST_URI} !^/assets/icons/favicon[.]
+RewriteRule ^ /index.html [L]</code></pre>
+</li>
+</ol><h2>Apache favicon設定でよくある落とし穴</h2>
+<ul>
+<li><p><strong>コンテナの指定ミス：</strong><code>&lt;Directory&gt;</code>はファイルシステム上のパスに一致し、<code>&lt;Location&gt;</code>はURLに一致します。<code>Alias</code>を使用する場合は、エイリアスの参照先パスを使ってディレクトリを設定してください。</p></li>
+<li><p><strong>ファイルシステムによる拒否：</strong><code>Require all granted</code>を設定しても、OSのアクセス権は修正されません。<code>namei -l /var/www/example.com/public/assets/icons/favicon.4f3a2c.png</code>を実行し、すべての親ディレクトリを確認してください。</p></li>
+<li><p><strong>シンボリックリンクされたアイコン：</strong><code>Options None</code>ではシンボリックリンクをたどりません。ファイルをディレクトリにコピーするか、リンク先が信頼できることを確認したうえで<code>FollowSymLinks</code>を有効にしてください。</p></li>
+<li><p><strong>HTMLが返る200レスポンス：</strong>リクエストがfallbackに到達しているか、パスが間違っています。<a href="/blog/favicon-wrong-file-path-fix.html">faviconのファイルパスに関するトラブルシューティングガイド</a>で、公開中のURLを確認してください。</p></li>
+<li><p><strong>共有ホスティング：</strong>ここで説明しているのはvirtual hostの設定であり、そのまま使える<code>.htaccess</code>のスニペットではありません。ディレクティブを移行する前に、利用できるoverrideとApacheモジュールをホスティング事業者に確認してください。</p></li>
+</ul>
+<h2>予測可能な動作を保つ</h2>
+<p>信頼性の高いApache favicon設定には、明確なURL、読み取り可能なファイル、画像用のMIME type、意図的に決めたcache policyという4つの目に見える特徴があります。存在しないファイルをテストすることで、SPAのfallbackがアイコンになりすましていないかを最後に確認できます。</p>
+<p>デプロイ後にも、公開中のレスポンスをもう一度確認してください。URLは正しいのにブラウザに古いアイコンが表示され続ける場合は、すべてのcache headerを弱めるのではなく、<a href="/blog/favicon-cache-busting.html">favicon cache-bustingガイド</a>を参照してください。</p></template>
+        <template data-article-lang="ko"><p>페이지에서 아이콘을 선언했는데도 Apache가 HTML 대체 응답, 잘못된 Content-Type 또는 오래된 캐시 파일을 반환한다면 이미지 자체는 대체로 정상일 가능성이 큽니다. 문제는 서버 설정이 완전하지 않다는 데 있습니다. 이 Apache favicon 설정에서는 명시적인 URL, 전용 디렉터리, 버전이 지정된 캐싱, 응답 점검을 사용합니다.</p>
+<p>암묵적인 루트 요청에는 의존하지 않습니다. 이렇게 하면 아이콘 경로가 HTML에 명확히 드러나며, 애플리케이션 라우팅이 누락된 파일을 조용히 <code>index.html</code>로 대체하는 상황도 방지할 수 있습니다.</p>
+<h2>Apache favicon 설정의 사전 요구 사항</h2>
+<p>shell 접근 권한, 활성 virtual host를 편집할 권한, 사이트의 실제 <code>DocumentRoot</code>가 필요합니다. 아래 예시는 Apache 2.4와 <code>/var/www/example.com/public</code>에 있는 document root를 기준으로 하므로, 두 경로를 실제 환경에 맞게 변경하십시오.</p>
+<p>다음 단계에서 사용하는 module이 로드되어 있는지 확인합니다. Debian 계열 시스템에서는 다음 명령을 실행합니다.</p>
+<pre><code>apachectl -M | grep -E 'headers|mime|dir'</code></pre>
+<p>RHEL 계열 시스템에서는 <code>httpd -M</code>을 사용합니다. <code>headers</code>, <code>mime</code>, <code>dir</code>이 모두 표시될 때까지 다음 단계로 진행하지 마십시오.</p>
+<h2>Apache 설정 6단계</h2><ol>
+<li>
+<h3>1. 아이콘을 전용 디렉터리에 배치합니다</h3>
+<p>아이콘 자산만 담는 디렉터리를 만듭니다. PNG 파일과 ICO 파일을 복사한 뒤, Apache 프로세스가 디렉터리를 통과하고 파일을 읽을 수 있도록 권한을 설정합니다.</p>
+<pre><code>sudo install -d -m 0755 /var/www/example.com/public/assets/icons
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.png
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p><code>favicon.4f3a2c.png</code>처럼 각 파일명에 content hash를 포함합니다. 이미지가 변경되면 새 파일명을 생성하고 HTML 링크를 업데이트합니다. 이렇게 하면 아래의 1년 캐시 헤더와 안전하게 함께 사용할 수 있습니다.</p>
+</li>
+<li>
+<h3>2. 범위를 제한한 디렉터리 블록을 추가합니다</h3>
+<p>이 블록을 <code>example.com</code>의 기존 <code>&lt;VirtualHost&gt;</code>에 병합합니다. VirtualHost의 나머지 설정은 교체하지 마세요.</p>
+<pre><code>&lt;Directory '/var/www/example.com/public/assets/icons'&gt;
+    Options None
+    AllowOverride None
+    Require all granted
+    FallbackResource disabled
+
+    &lt;FilesMatch '^favicon[.][a-f0-9]+[.](png|ico)$'&gt;
+        Header always set Cache-Control public,max-age=31536000,immutable
+        Header always set X-Content-Type-Options nosniff
+    &lt;/FilesMatch&gt;
+&lt;/Directory&gt;</code></pre>
+<p><code>Options None</code>은 이 디렉터리에서 인덱스와 CGI 처리를 비활성화합니다. <code>FallbackResource disabled</code>는 누락된 아이콘을 Apache의 디렉터리 fallback이 다른 리소스로 대체하지 못하게 하며, <code>AllowOverride None</code>은 로컬 설정에 의한 재정의를 차단합니다. 헤더는 해시가 포함된 favicon 파일명에만 적용됩니다.</p>
+</li>
+<li>
+<h3>3. HTML에 아이콘 URL을 선언합니다</h3>
+<p>공유 <code>&lt;head&gt;</code> 안에 명시적인 아이콘 링크를 추가합니다. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 표준</a>은 아이콘 리소스에 <code>rel='icon'</code>을 사용하도록 정의하며, 이를 통해 선언된 각 파일에 모호하지 않은 URL을 지정할 수 있습니다.</p>
+<pre><code>&lt;link rel='icon' type='image/png' sizes='32x32' href='/assets/icons/favicon.4f3a2c.png'&gt;
+&lt;link rel='icon' type='image/vnd.microsoft.icon' href='/assets/icons/favicon.4f3a2c.ico'&gt;</code></pre>
+<p>이 예시는 두 형식을 모두 선언합니다. 해당 파일을 제공하지 않는다면 오류를 반환하는 URL을 그대로 두지 말고 해당 줄을 제거합니다.</p>
+</li>
+<li>
+<h3>4. Apache 설정을 검증하고 다시 불러옵니다</h3>
+<p>설정을 다시 불러오기 전에 병합된 구성을 검증합니다. 구문 검사에 성공하면 <code>Syntax OK</code>가 출력됩니다.</p>
+<pre><code>sudo apachectl configtest
+sudo systemctl reload apache2</code></pre>
+<p>검사를 통과한 후에만 Apache를 다시 불러옵니다. 서비스 이름이 <code>httpd</code>라면 <code>sudo systemctl reload httpd</code>를 사용합니다.</p>
+</li>
+<li>
+<h3>5. 실제 응답을 확인합니다</h3>
+<p>HTML 페이지가 아니라 각 아이콘을 직접 요청합니다. 응답 상태 코드는 <code>200</code>이어야 하고, 이미지 Content-Type과 설정한 두 헤더가 모두 포함되어야 합니다.</p>
+<pre><code>curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.png
+curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>PNG는 <code>image/png</code>이어야 합니다. ICO는 일반적으로 시스템에서 <code>image/vnd.microsoft.icon</code> 또는 <code>image/x-icon</code>으로 보고합니다. 존재하지 않는 파일명은 HTML을 포함한 <code>200</code>이 아니라 <code>404</code>를 반환해야 합니다.</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code}\n' https://example.com/assets/icons/favicon.missing.png</code></pre>
+<p>Content-Type이 누락되었다면 아이콘 디렉터리 블록 안에 MIME 타입 매핑을 추가한 다음, 설정을 다시 검증하고 Apache를 다시 불러옵니다.</p>
+<pre><code>AddType image/png .png
+AddType image/vnd.microsoft.icon .ico</code></pre>
+</li>
+<li>
+<h3>6. front-controller rewrite에서 아이콘을 제외합니다</h3>
+<p>모든 요청을 <code>index.html</code>로 보내는 포괄적인 <code>mod_rewrite</code> 규칙이 있다면, 해당 규칙 바로 앞에 예외 조건을 추가합니다. 기존 아이콘은 계속 정적 파일로 제공되며, 존재하지 않는 아이콘 URL은 일반적인 404 응답을 반환합니다.</p>
+<pre><code>RewriteCond %{REQUEST_URI} !^/assets/icons/favicon[.]
+RewriteRule ^ /index.html [L]</code></pre>
+</li>
+</ol><h2>Apache favicon 설정에서 흔히 발생하는 문제</h2>
+<ul>
+<li><p><strong>잘못된 컨테이너:</strong> <code>&lt;Directory&gt;</code>는 파일 시스템 경로를, <code>&lt;Location&gt;</code>은 URL을 기준으로 일치시킵니다. <code>Alias</code>를 사용한다면 alias의 대상 경로를 기준으로 디렉터리를 설정하세요.</p></li>
+<li><p><strong>파일 시스템 접근 거부:</strong> <code>Require all granted</code>를 설정해도 운영체제 권한 문제는 해결되지 않습니다. <code>namei -l /var/www/example.com/public/assets/icons/favicon.4f3a2c.png</code>를 실행해 모든 상위 디렉터리의 권한을 확인하세요.</p></li>
+<li><p><strong>심볼릭 링크로 연결된 아이콘:</strong> <code>Options None</code>은 symlink를 따라가지 않습니다. 파일을 해당 디렉터리로 복사하거나, 대상이 신뢰할 수 있는지 확인한 후에만 <code>FollowSymLinks</code>를 활성화하세요.</p></li>
+<li><p><strong>HTML을 포함한 200 응답:</strong> 요청이 fallback에 도달했거나 경로가 잘못된 것입니다. <a href="/blog/favicon-wrong-file-path-fix.html">favicon 파일 경로 오류 해결 가이드</a>를 참고해 실제 URL을 확인하세요.</p></li>
+<li><p><strong>Shared hosting:</strong> 이 설정은 virtual host용이며, 그대로 붙여넣을 수 있는 <code>.htaccess</code> snippet이 아닙니다. 지시문을 옮기기 전에 호스팅 업체에 사용할 수 있는 override와 Apache module을 확인하세요.</p></li>
+</ul>
+<h2>예측 가능한 설정 유지하기</h2>
+<p>신뢰할 수 있는 Apache favicon 설정에는 네 가지 특징이 있습니다. 명시적인 URL, 읽을 수 있는 파일, 올바른 이미지 MIME type, 그리고 의도적으로 정한 cache policy입니다. 파일이 없을 때의 테스트는 SPA fallback이 아이콘인 척 응답하는 문제를 마지막으로 차단해 줍니다.</p>
+<p>배포 후에도 실제 응답을 다시 확인하세요. URL은 올바르지만 브라우저에 계속 이전 아이콘이 표시된다면 모든 cache header를 일괄적으로 약화시키기보다 <a href="/blog/favicon-cache-busting.html">favicon cache busting 가이드</a>를 활용하는 편이 좋습니다.</p></template>
+        <template data-article-lang="es"><p>Si tu página declara un icono, pero Apache devuelve una respuesta HTML de respaldo, un Content-Type incorrecto o un archivo antiguo en caché, es probable que la imagen esté bien. Lo que falta es completar la configuración del servidor. Esta configuración del favicon en Apache utiliza URL explícitas, un directorio dedicado, caché con control de versiones y comprobaciones de las respuestas.</p>
+<p>No dependeremos de una solicitud implícita al directorio raíz. Así, la ruta del icono queda visible en el HTML y se evita que el enrutamiento de la aplicación sustituya silenciosamente un archivo inexistente por <code>index.html</code>.</p>
+<h2>Requisitos previos para configurar el favicon en Apache</h2>
+<p>Necesitas acceso al shell, permiso para editar el virtual host activo y el <code>DocumentRoot</code> real del sitio. Estos ejemplos presuponen Apache 2.4 y un directorio raíz de documentos en <code>/var/www/example.com/public</code>; sustituye las rutas por las tuyas.</p>
+<p>Comprueba que los módulos utilizados a continuación estén cargados. En sistemas de la familia Debian, ejecuta:</p>
+<pre><code>apachectl -M | grep -E 'headers|mime|dir'</code></pre>
+<p>En sistemas de la familia RHEL, utiliza <code>httpd -M</code>. No continúes hasta que aparezcan <code>headers</code>, <code>mime</code> y <code>dir</code>.</p>
+<h2>Configura Apache en seis pasos</h2><ol>
+<li>
+<h3>1. Coloca los iconos en un directorio específico</h3>
+<p>Crea un directorio que contenga únicamente recursos de iconos. Copia un PNG y un ICO en él y, después, permite que el proceso de Apache pueda recorrer el directorio y leer los archivos.</p>
+<pre><code>sudo install -d -m 0755 /var/www/example.com/public/assets/icons
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.png
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>Usa un hash de contenido en cada nombre de archivo, como <code>favicon.4f3a2c.png</code>. Cuando cambie el diseño, genera un nombre nuevo y actualiza el enlace HTML. Esto se combina de forma segura con la cabecera de un año que aparece más abajo.</p>
+</li>
+<li>
+<h3>2. Añade un bloque de directorio con alcance limitado</h3>
+<p>Integra este bloque en el <code>&lt;VirtualHost&gt;</code> existente de <code>example.com</code>. No reemplaces el resto de la configuración del host.</p>
+<pre><code>&lt;Directory '/var/www/example.com/public/assets/icons'&gt;
+    Options None
+    AllowOverride None
+    Require all granted
+    FallbackResource disabled
+
+    &lt;FilesMatch '^favicon[.][a-f0-9]+[.](png|ico)$'&gt;
+        Header always set Cache-Control public,max-age=31536000,immutable
+        Header always set X-Content-Type-Options nosniff
+    &lt;/FilesMatch&gt;
+&lt;/Directory&gt;</code></pre>
+<p><code>Options None</code> desactiva los índices y el manejo de CGI en este directorio. <code>FallbackResource disabled</code> evita que el fallback de directorio de Apache sustituya un icono inexistente, mientras que <code>AllowOverride None</code> impide las anulaciones locales. Las cabeceras se aplican solo a los nombres de favicon con hash.</p>
+</li>
+<li>
+<h3>3. Declara las URLs de los iconos en HTML</h3>
+<p>Añade enlaces explícitos a los iconos dentro de tu <code>&lt;head&gt;</code> compartido. El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">estándar HTML</a> define <code>rel='icon'</code> para un recurso de icono, de modo que cada archivo declarado tenga una URL inequívoca.</p>
+<pre><code>&lt;link rel='icon' type='image/png' sizes='32x32' href='/assets/icons/favicon.4f3a2c.png'&gt;
+&lt;link rel='icon' type='image/vnd.microsoft.icon' href='/assets/icons/favicon.4f3a2c.ico'&gt;</code></pre>
+<p>Este ejemplo declara ambos formatos. Elimina cualquiera de las dos líneas si no incluyes ese archivo, en lugar de dejar una URL que devuelva un error.</p>
+</li>
+<li>
+<h3>4. Valida y recarga Apache</h3>
+<p>Valida la configuración resultante antes de recargar. Una comprobación de sintaxis correcta debería imprimir <code>Syntax OK</code>.</p>
+<pre><code>sudo apachectl configtest
+sudo systemctl reload apache2</code></pre>
+<p>Recarga Apache solo después de que la comprobación pase. Usa <code>sudo systemctl reload httpd</code> cuando el servicio se llame <code>httpd</code>.</p>
+</li>
+<li>
+<h3>5. Verifica las respuestas reales</h3>
+<p>Solicita cada icono directamente, no la página HTML. La respuesta debería ser <code>200</code>, incluir un tipo de contenido de imagen y mostrar ambas cabeceras de caché.</p>
+<pre><code>curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.png
+curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>Para PNG, espera <code>image/png</code>. Para ICO, los sistemas suelen informar de <code>image/vnd.microsoft.icon</code> o <code>image/x-icon</code>. Un nombre de archivo inexistente debería devolver <code>404</code>, no <code>200</code> con HTML.</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code}\n' https://example.com/assets/icons/favicon.missing.png</code></pre>
+<p>Si falta el tipo de contenido, añade las asignaciones dentro del bloque del directorio de iconos y, después, valida y recarga de nuevo.</p>
+<pre><code>AddType image/png .png
+AddType image/vnd.microsoft.icon .ico</code></pre>
+</li>
+<li>
+<h3>6. Exime los iconos de una reescritura de front-controller</h3>
+<p>Si una regla general de <code>mod_rewrite</code> envía todas las solicitudes a <code>index.html</code>, añade una excepción justo antes de esa regla. Los iconos existentes se seguirán sirviendo como recursos estáticos, mientras que las URLs de iconos inexistentes llegarán a un 404 normal.</p>
+<pre><code>RewriteCond %{REQUEST_URI} !^/assets/icons/favicon[.]
+RewriteRule ^ /index.html [L]</code></pre>
+</li>
+</ol><h2>Errores habituales al configurar el favicon en Apache</h2>
+<ul>
+<li><p><strong>Contenedor incorrecto:</strong> <code>&lt;Directory&gt;</code> coincide con una ruta del sistema de archivos, mientras que <code>&lt;Location&gt;</code> coincide con una URL. Si usas <code>Alias</code>, configura el directorio mediante la ruta de destino del alias.</p></li>
+<li><p><strong>Permisos del sistema de archivos:</strong> <code>Require all granted</code> no corrige los permisos del sistema operativo. Ejecuta <code>namei -l /var/www/example.com/public/assets/icons/favicon.4f3a2c.png</code> para inspeccionar todos los directorios superiores.</p></li>
+<li><p><strong>Iconos enlazados simbólicamente:</strong> <code>Options None</code> no sigue los enlaces simbólicos. Copia los archivos en el directorio o activa <code>FollowSymLinks</code> solo después de comprobar que el destino es de confianza.</p></li>
+<li><p><strong>Una respuesta 200 que contiene HTML:</strong> la solicitud está llegando a un fallback o la ruta es incorrecta. Consulta la URL publicada con la <a href="/blog/favicon-wrong-file-path-fix.html">guía para corregir una ruta de archivo de favicon incorrecta</a>.</p></li>
+<li><p><strong>Hosting compartido:</strong> esta es una configuración de virtual host, no un fragmento de <code>.htaccess</code> que puedas insertar directamente. Pregunta al proveedor qué overrides y módulos de Apache están disponibles antes de trasladar las directivas.</p></li>
+</ul>
+<h2>Mantén una configuración predecible</h2>
+<p>Una configuración fiable del favicon en Apache tiene cuatro características visibles: URL explícitas, archivos legibles, tipos MIME de imagen y una política de caché deliberada. La prueba del archivo inexistente es la última protección frente a un fallback de SPA que finge ser un icono.</p>
+<p>Después del despliegue, vuelve a comprobar la respuesta publicada. Si la URL es correcta, pero el navegador sigue mostrando un icono antiguo, usa la <a href="/blog/favicon-cache-busting.html">guía de cache busting para favicon</a> en lugar de debilitar todas las cabeceras de caché.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Need production-ready favicon files?" data-zh="需要可直接上线的 favicon 文件？" data-ja="本番環境向けのfaviconファイルが必要ですか？" data-ko="프로덕션용 favicon 파일이 필요하신가요?" data-es="¿Necesitas archivos favicon listos para producción?">Need production-ready favicon files?</h3>
+            <p data-en="Use Mzu favicondl to prepare icon assets, then serve them with the Apache setup above." data-zh="使用 Mzu favicondl 准备图标文件，再按照上面的 Apache 配置完成部署。" data-ja="Mzu favicondlでアイコンファイルを準備し、上記のApache設定で配信できます。" data-ko="Mzu favicondl로 아이콘 파일을 준비한 뒤 위의 Apache 설정으로 제공하세요." data-es="Usa Mzu favicondl para preparar tus iconos y sírvelos con la configuración de Apache anterior.">Use Mzu favicondl to prepare icon assets, then serve them with the Apache setup above.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

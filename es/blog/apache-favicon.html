@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración de favicon en Apache paso a paso</title>
+    <meta name="description" content="Configura Apache para servir favicons correctamente: permisos, tipos MIME, caché, prevention de fallbacks y verificación con curl.">
+    <meta name="keywords" content="Apache favicon, favicon configuration, Apache cache headers, favicon MIME type">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/apache-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/apache-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/apache-favicon.html">
+    <meta property="og:title" content="Configuración de favicon en Apache paso a paso">
+    <meta property="og:description" content="Configura Apache para servir favicons correctamente: permisos, tipos MIME, caché, prevention de fallbacks y verificación con curl.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Configuración de favicon en Apache paso a paso">
+    <meta name="twitter:description" content="Configura Apache para servir favicons correctamente: permisos, tipos MIME, caché, prevention de fallbacks y verificación con curl.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Configuración de favicon en Apache paso a paso",
+  "description": "Configura Apache para servir favicons correctamente: permisos, tipos MIME, caché, prevention de fallbacks y verificación con curl.",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/apache-favicon.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/apache-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/apache-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/apache-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/apache-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/apache-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Configuración de favicon en Apache paso a paso</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">server</span><time class="text-sm text-gray-400">2026-12-23</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Configuración de favicon en Apache paso a paso</h1>
+        </header>
+
+        <div class="article-body"><p>Si tu página declara un icono, pero Apache devuelve una respuesta HTML de respaldo, un Content-Type incorrecto o un archivo antiguo en caché, es probable que la imagen esté bien. Lo que falta es completar la configuración del servidor. Esta configuración del favicon en Apache utiliza URL explícitas, un directorio dedicado, caché con control de versiones y comprobaciones de las respuestas.</p>
+<p>No dependeremos de una solicitud implícita al directorio raíz. Así, la ruta del icono queda visible en el HTML y se evita que el enrutamiento de la aplicación sustituya silenciosamente un archivo inexistente por <code>index.html</code>.</p>
+<h2>Requisitos previos para configurar el favicon en Apache</h2>
+<p>Necesitas acceso al shell, permiso para editar el virtual host activo y el <code>DocumentRoot</code> real del sitio. Estos ejemplos presuponen Apache 2.4 y un directorio raíz de documentos en <code>/var/www/example.com/public</code>; sustituye las rutas por las tuyas.</p>
+<p>Comprueba que los módulos utilizados a continuación estén cargados. En sistemas de la familia Debian, ejecuta:</p>
+<pre><code>apachectl -M | grep -E 'headers|mime|dir'</code></pre>
+<p>En sistemas de la familia RHEL, utiliza <code>httpd -M</code>. No continúes hasta que aparezcan <code>headers</code>, <code>mime</code> y <code>dir</code>.</p>
+<h2>Configura Apache en seis pasos</h2><ol>
+<li>
+<h3>1. Coloca los iconos en un directorio específico</h3>
+<p>Crea un directorio que contenga únicamente recursos de iconos. Copia un PNG y un ICO en él y, después, permite que el proceso de Apache pueda recorrer el directorio y leer los archivos.</p>
+<pre><code>sudo install -d -m 0755 /var/www/example.com/public/assets/icons
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.png
+sudo chmod 0644 /var/www/example.com/public/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>Usa un hash de contenido en cada nombre de archivo, como <code>favicon.4f3a2c.png</code>. Cuando cambie el diseño, genera un nombre nuevo y actualiza el enlace HTML. Esto se combina de forma segura con la cabecera de un año que aparece más abajo.</p>
+</li>
+<li>
+<h3>2. Añade un bloque de directorio con alcance limitado</h3>
+<p>Integra este bloque en el <code>&lt;VirtualHost&gt;</code> existente de <code>example.com</code>. No reemplaces el resto de la configuración del host.</p>
+<pre><code>&lt;Directory '/var/www/example.com/public/assets/icons'&gt;
+    Options None
+    AllowOverride None
+    Require all granted
+    FallbackResource disabled
+
+    &lt;FilesMatch '^favicon[.][a-f0-9]+[.](png|ico)$'&gt;
+        Header always set Cache-Control public,max-age=31536000,immutable
+        Header always set X-Content-Type-Options nosniff
+    &lt;/FilesMatch&gt;
+&lt;/Directory&gt;</code></pre>
+<p><code>Options None</code> desactiva los índices y el manejo de CGI en este directorio. <code>FallbackResource disabled</code> evita que el fallback de directorio de Apache sustituya un icono inexistente, mientras que <code>AllowOverride None</code> impide las anulaciones locales. Las cabeceras se aplican solo a los nombres de favicon con hash.</p>
+</li>
+<li>
+<h3>3. Declara las URLs de los iconos en HTML</h3>
+<p>Añade enlaces explícitos a los iconos dentro de tu <code>&lt;head&gt;</code> compartido. El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">estándar HTML</a> define <code>rel='icon'</code> para un recurso de icono, de modo que cada archivo declarado tenga una URL inequívoca.</p>
+<pre><code>&lt;link rel='icon' type='image/png' sizes='32x32' href='/assets/icons/favicon.4f3a2c.png'&gt;
+&lt;link rel='icon' type='image/vnd.microsoft.icon' href='/assets/icons/favicon.4f3a2c.ico'&gt;</code></pre>
+<p>Este ejemplo declara ambos formatos. Elimina cualquiera de las dos líneas si no incluyes ese archivo, en lugar de dejar una URL que devuelva un error.</p>
+</li>
+<li>
+<h3>4. Valida y recarga Apache</h3>
+<p>Valida la configuración resultante antes de recargar. Una comprobación de sintaxis correcta debería imprimir <code>Syntax OK</code>.</p>
+<pre><code>sudo apachectl configtest
+sudo systemctl reload apache2</code></pre>
+<p>Recarga Apache solo después de que la comprobación pase. Usa <code>sudo systemctl reload httpd</code> cuando el servicio se llame <code>httpd</code>.</p>
+</li>
+<li>
+<h3>5. Verifica las respuestas reales</h3>
+<p>Solicita cada icono directamente, no la página HTML. La respuesta debería ser <code>200</code>, incluir un tipo de contenido de imagen y mostrar ambas cabeceras de caché.</p>
+<pre><code>curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.png
+curl -sS -o /dev/null -D - https://example.com/assets/icons/favicon.4f3a2c.ico</code></pre>
+<p>Para PNG, espera <code>image/png</code>. Para ICO, los sistemas suelen informar de <code>image/vnd.microsoft.icon</code> o <code>image/x-icon</code>. Un nombre de archivo inexistente debería devolver <code>404</code>, no <code>200</code> con HTML.</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code}\n' https://example.com/assets/icons/favicon.missing.png</code></pre>
+<p>Si falta el tipo de contenido, añade las asignaciones dentro del bloque del directorio de iconos y, después, valida y recarga de nuevo.</p>
+<pre><code>AddType image/png .png
+AddType image/vnd.microsoft.icon .ico</code></pre>
+</li>
+<li>
+<h3>6. Exime los iconos de una reescritura de front-controller</h3>
+<p>Si una regla general de <code>mod_rewrite</code> envía todas las solicitudes a <code>index.html</code>, añade una excepción justo antes de esa regla. Los iconos existentes se seguirán sirviendo como recursos estáticos, mientras que las URLs de iconos inexistentes llegarán a un 404 normal.</p>
+<pre><code>RewriteCond %{REQUEST_URI} !^/assets/icons/favicon[.]
+RewriteRule ^ /index.html [L]</code></pre>
+</li>
+</ol><h2>Errores habituales al configurar el favicon en Apache</h2>
+<ul>
+<li><p><strong>Contenedor incorrecto:</strong> <code>&lt;Directory&gt;</code> coincide con una ruta del sistema de archivos, mientras que <code>&lt;Location&gt;</code> coincide con una URL. Si usas <code>Alias</code>, configura el directorio mediante la ruta de destino del alias.</p></li>
+<li><p><strong>Permisos del sistema de archivos:</strong> <code>Require all granted</code> no corrige los permisos del sistema operativo. Ejecuta <code>namei -l /var/www/example.com/public/assets/icons/favicon.4f3a2c.png</code> para inspeccionar todos los directorios superiores.</p></li>
+<li><p><strong>Iconos enlazados simbólicamente:</strong> <code>Options None</code> no sigue los enlaces simbólicos. Copia los archivos en el directorio o activa <code>FollowSymLinks</code> solo después de comprobar que el destino es de confianza.</p></li>
+<li><p><strong>Una respuesta 200 que contiene HTML:</strong> la solicitud está llegando a un fallback o la ruta es incorrecta. Consulta la URL publicada con la <a href="/es/blog/favicon-wrong-file-path-fix.html">guía para corregir una ruta de archivo de favicon incorrecta</a>.</p></li>
+<li><p><strong>Hosting compartido:</strong> esta es una configuración de virtual host, no un fragmento de <code>.htaccess</code> que puedas insertar directamente. Pregunta al proveedor qué overrides y módulos de Apache están disponibles antes de trasladar las directivas.</p></li>
+</ul>
+<h2>Mantén una configuración predecible</h2>
+<p>Una configuración fiable del favicon en Apache tiene cuatro características visibles: URL explícitas, archivos legibles, tipos MIME de imagen y una política de caché deliberada. La prueba del archivo inexistente es la última protección frente a un fallback de SPA que finge ser un icono.</p>
+<p>Después del despliegue, vuelve a comprobar la respuesta publicada. Si la URL es correcta, pero el navegador sigue mostrando un icono antiguo, usa la <a href="/es/blog/favicon-cache-busting.html">guía de cache busting para favicon</a> en lugar de debilitar todas las cabeceras de caché.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>¿Necesitas archivos favicon listos para producción?</h3>
+            <p>Usa Mzu favicondl para preparar tus iconos y sírvelos con la configuración de Apache anterior.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
