@@ -1,5 +1,7 @@
 # Mzu favicondl - Favicon Downloader, Brand Kit API & Hosted MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sweesama-favicondl-com-c43278cf/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sweesama-favicondl-com-c43278cf)
+
 > **https://favicondl.com** — 快速提取任意网站图标与品牌资产（Favicon + Brand Kit API + 托管 Remote MCP）
 
 [![favicondl MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/sweesama/favicondl.com/badges/score.svg)](https://glama.ai/mcp/servers/sweesama/favicondl.com)
