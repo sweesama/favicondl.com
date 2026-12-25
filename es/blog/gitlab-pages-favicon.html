@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favicon en GitLab Pages: añádelo y verifícalo</title>
+    <meta name="description" content="Añade y verifica un favicon en GitLab Pages usando public, rutas relativas y un job de GitLab CI, sin perder el icono al publicar.">
+    <meta name="keywords" content="GitLab Pages favicon, GitLab CI favicon, static site icon, SVG favicon, ICO fallback">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/gitlab-pages-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/gitlab-pages-favicon.html">
+    <meta property="og:title" content="Favicon en GitLab Pages: añádelo y verifícalo">
+    <meta property="og:description" content="Añade y verifica un favicon en GitLab Pages usando public, rutas relativas y un job de GitLab CI, sin perder el icono al publicar.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Favicon en GitLab Pages: añádelo y verifícalo">
+    <meta name="twitter:description" content="Añade y verifica un favicon en GitLab Pages usando public, rutas relativas y un job de GitLab CI, sin perder el icono al publicar.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Favicon en GitLab Pages: añádelo y verifícalo",
+  "description": "Añade y verifica un favicon en GitLab Pages usando public, rutas relativas y un job de GitLab CI, sin perder el icono al publicar.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/gitlab-pages-favicon.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/gitlab-pages-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Favicon en GitLab Pages: añádelo y verifícalo</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-25</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Favicon en GitLab Pages: añádelo y verifícalo</h1>
+        </header>
+
+        <div class="article-body"><p>El favicon de tu sitio en GitLab Pages puede verse bien en una vista previa local y aun así fallar en la URL desplegada si el icono no está incluido en el artefacto que publica Pages. La causa habitual es una discrepancia en la ruta o el pipeline, no la imagen en sí. En este tutorial crearás un sitio estático pequeño, añadirás un enlace explícito al icono y comprobarás los archivos publicados.</p>
+<h2>Requisitos previos</h2>
+<ul><li>Un proyecto de GitLab con Pages disponible y permisos para ejecutar pipelines.</li><li>Una rama predeterminada que pueda activar el despliegue.</li><li>Un sitio estático o un generador cuyo resultado final pueda copiarse en <code>public</code>.</li></ul>
+<h2>Cómo añadir un favicon a GitLab Pages paso a paso</h2>
+<h3>1. Coloca los archivos desplegables en public</h3>
+<p>Crea un directorio <code>public</code> en la raíz del repositorio. Mantén juntos los archivos HTML y los iconos para que el artefacto de despliegue tenga una ubicación evidente.</p>
+<pre><code>public/
+├── index.html
+├── favicon.svg
+└── favicon.ico</code></pre>
+<p>Si un generador crea un directorio de salida diferente, copia sus archivos finales a <code>public</code> durante el job de Pages. No apuntes por error el artefacto al directorio de origen.</p>
+<h3>2. Prepara un SVG y un ICO como fallback</h3>
+<p>Usa un SVG cuadrado y sencillo como icono principal. Una marca pequeña y de alto contraste se reconoce más fácilmente en una pestaña del navegador que un logotipo detallado.</p>
+<pre><code>&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;
+  &lt;rect width='32' height='32' rx='6' fill='#1f2937'/&gt;
+  &lt;path d='M9 16l5 5 9-10' fill='none' stroke='#ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/&gt;
+&lt;/svg&gt;</code></pre>
+<p>Guarda ese archivo como <code>public/favicon.svg</code>. Para disponer de un fallback rasterizado, convierte una imagen de origen cuadrada a <code>favicon.ico</code> con <a href="/es/">Mzu favicondl</a> y coloca el resultado en el mismo directorio.</p>
+<h3>3. Añade enlaces explícitos a los iconos</h3>
+<p>La <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">especificación HTML de WHATWG define <code>rel='icon'</code> para los enlaces a iconos</a>. Una declaración explícita deja claros los archivos previstos, en lugar de depender de una solicitud de icono no declarada.</p>
+<pre><code>&lt;head&gt;
+  &lt;link rel='icon' href='favicon.svg' type='image/svg+xml'&gt;
+  &lt;link rel='icon' href='favicon.ico' sizes='any'&gt;
+&lt;/head&gt;</code></pre><p>En un sitio de una sola página ubicado en la raíz, estas URL relativas se resuelven junto a <code>index.html</code>. Si la URL desplegada incluye la ruta de un proyecto, usa la ruta que realmente lleva a los archivos publicados, por ejemplo, <code>/my-project/favicon.svg</code>. Una barra inicial apunta a la raíz del dominio, que puede no ser la ubicación correcta en una URL de Pages de un proyecto.</p>
+<p>En las páginas anidadas, calcula la URL del icono a partir de la base del sitio, no del directorio actual. Una plantilla compartida debería generar la misma ruta publicada para todas las páginas.</p>
+<h3>4. Añade un job de Pages</h3>
+<p>Crea o actualiza <code>.gitlab-ci.yml</code>. Este job mínimo comprueba los archivos, publica el directorio <code>public</code> y se ejecuta únicamente en la rama predeterminada.</p>
+<pre><code>pages:
+  stage: deploy
+  script:
+    - test -f public/index.html
+    - test -f public/favicon.svg
+    - test -f public/favicon.ico
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'</code></pre>
+<p>Si tu pipeline usa stages personalizados, añade un stage <code>deploy</code> o cambia el nombre del stage. Para un sitio generado, coloca los comandos de compilación y copia antes de las comprobaciones de archivos, pero mantén la ruta del artefacto configurada como <code>public</code>.</p>
+<h3>5. Haz commit y ejecuta el pipeline</h3>
+<p>Haz commit de los archivos del icono, el HTML y la configuración de CI. Sustituye <code>main</code> por tu rama predeterminada si es necesario.</p>
+<pre><code>git add public .gitlab-ci.yml
+git commit -m 'Add GitLab Pages favicon'
+git push origin main</code></pre>
+<p>Abre el pipeline del proyecto y espera a que el job <code>pages</code> finalice correctamente. Después, abre la URL de Pages que muestra el proyecto en lugar de comprobar únicamente la vista previa local.</p>
+<h3>6. Verifica el icono publicado</h3>
+<p>Abre la página desplegada, recárgala e inspecciona el panel Network para localizar las solicitudes SVG e ICO. Confirma que el HTML contiene ambos enlaces al icono y que cada solicitud devuelve la imagen real, no una página HTML de respaldo.</p>
+<pre><code>curl -I 'https://your-pages-url.example/favicon.svg'</code></pre>
+<p>Usa la URL real, incluida cualquier ruta del proyecto. Una respuesta correcta es una primera comprobación útil, pero el cuerpo de la respuesta y el content type siguen siendo importantes. Si el navegador muestra un icono antiguo, compara la URL directa del archivo con el enlace de la página y consulta la <a href="/es/blog/favicon-cache-clear.html">guía para borrar la caché del favicon</a>.</p>
+<h2>Errores habituales</h2><ul><li><strong>Icono fuera del artifact:</strong> Un archivo situado en la raíz del repositorio no se publica cuando el job de Pages solo expone <code>public</code>.</li><li><strong>Ruta del proyecto incorrecta:</strong> <code>/favicon.svg</code> puede saltarse el directorio del proyecto. Usa la ruta base desplegada cuando el sitio no se encuentre en la raíz del dominio.</li><li><strong>El nombre del archivo no coincide en mayúsculas y minúsculas:</strong> <code>Favicon.svg</code> y <code>favicon.svg</code> son rutas diferentes en servidores que distinguen entre mayúsculas y minúsculas.</li><li><strong>El pipeline nunca se ejecuta:</strong> Revisa la regla de la rama y confirma que el job se llame <code>pages</code> en esta configuración.</li><li><strong>Solo hay SVG:</strong> Mantener un fallback en ICO es una capa de compatibilidad práctica. Consulta la <a href="/es/blog/svg-favicon-png-fallback.html">guía sobre favicon SVG con fallback en PNG</a> para ver el patrón de marcado más amplio.</li><li><strong>Datos obsoletos en el navegador:</strong> Un despliegue correcto puede seguir pareciendo igual en un navegador que ha almacenado en caché el icono anterior.</li></ul>
+<p>Mantén los archivos del icono y el HTML en el directorio que se puede desplegar, define explícitamente el artifact de CI y verifica la URL real de Pages en lugar de depender de una vista previa local. Cuando la URL directa del icono devuelva la imagen y el head de la página contenga los enlaces esperados, tu favicon de GitLab Pages estará listo para el próximo despliegue.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>¿Necesitas un archivo favicon?</h3>
+            <p>Convierte una imagen de origen en un icono listo para desplegar con Mzu favicondl y vuelve a esta configuración de Pages.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

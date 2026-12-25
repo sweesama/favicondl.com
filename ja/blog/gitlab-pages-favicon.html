@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitLab Pagesでfaviconを追加：公開と確認の手順</title>
+    <meta name="description" content="publicディレクトリ、相対パス、GitLab CIジョブを使ってGitLab Pagesのfaviconを追加・確認する手順です。">
+    <meta name="keywords" content="GitLab Pages favicon, GitLab CI favicon, static site icon, SVG favicon, ICO fallback">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/gitlab-pages-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/gitlab-pages-favicon.html">
+    <meta property="og:title" content="GitLab Pagesでfaviconを追加：公開と確認の手順">
+    <meta property="og:description" content="publicディレクトリ、相対パス、GitLab CIジョブを使ってGitLab Pagesのfaviconを追加・確認する手順です。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="GitLab Pagesでfaviconを追加：公開と確認の手順">
+    <meta name="twitter:description" content="publicディレクトリ、相対パス、GitLab CIジョブを使ってGitLab Pagesのfaviconを追加・確認する手順です。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GitLab Pagesでfaviconを追加：公開と確認の手順",
+  "description": "publicディレクトリ、相対パス、GitLab CIジョブを使ってGitLab Pagesのfaviconを追加・確認する手順です。",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/gitlab-pages-favicon.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/gitlab-pages-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">GitLab Pagesでfaviconを追加：公開と確認の手順</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-25</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">GitLab Pagesでfaviconを追加：公開と確認の手順</h1>
+        </header>
+
+        <div class="article-body"><p>GitLab Pagesのfaviconは、ローカルプレビューでは正しく表示されていても、Pagesが公開するアーティファクトにアイコンが含まれていなければ、デプロイ先のURLでは表示されないことがあります。多くの場合、原因は画像自体ではなく、パスやpipelineの不一致です。このチュートリアルでは、小さな静的サイトを作成し、明示的なアイコンリンクを追加して、公開されるファイルを確認します。</p>
+<h2>前提条件</h2>
+<ul><li>Pagesを利用でき、pipelineを実行する権限があるGitLabプロジェクト。</li><li>デプロイをトリガーできるデフォルトブランチ。</li><li>静的サイト、または最終的な出力を<code>public</code>にコピーできるジェネレーター。</li></ul>
+<h2>GitLab Pagesのfaviconを順番に追加する</h2>
+<h3>1. デプロイ対象のファイルをpublicに配置する</h3>
+<p>リポジトリのルートに<code>public</code>ディレクトリを作成します。HTMLファイルとアイコンファイルを同じ場所にまとめておくと、デプロイ用アーティファクトの保存先が明確になります。</p>
+<pre><code>public/
+├── index.html
+├── favicon.svg
+└── favicon.ico</code></pre>
+<p>ジェネレーターの出力先が別のディレクトリになる場合は、Pagesジョブの中で完成したファイルを<code>public</code>にコピーします。誤ってソースディレクトリをアーティファクトの対象にしないでください。</p>
+<h3>2. SVGとICOのフォールバックを用意する</h3>
+<p>メインのアイコンには、単純な正方形のSVGを使用します。ブラウザータブでは、細かいロゴよりも、小さくコントラストの高いマークのほうが認識しやすくなります。</p>
+<pre><code>&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;
+  &lt;rect width='32' height='32' rx='6' fill='#1f2937'/&gt;
+  &lt;path d='M9 16l5 5 9-10' fill='none' stroke='#ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/&gt;
+&lt;/svg&gt;</code></pre>
+<p>このファイルを<code>public/favicon.svg</code>として保存します。ラスタ形式のフォールバックを用意するには、<a href="/ja/">Mzu favicondl</a>で正方形の元画像を<code>favicon.ico</code>に変換し、生成されたファイルを同じディレクトリに配置します。</p>
+<h3>3. アイコンリンクを明示的に追加する</h3>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWGのHTML仕様では、アイコンリンクに<code>rel='icon'</code>を定義しています</a>。明示的に宣言することで、宣言されていないアイコン要求に依存せず、使用するファイルが明確になります。</p>
+<pre><code>&lt;head&gt;
+  &lt;link rel='icon' href='favicon.svg' type='image/svg+xml'&gt;
+  &lt;link rel='icon' href='favicon.ico' sizes='any'&gt;
+&lt;/head&gt;</code></pre><p>サイトルートに配置された1ページ構成のサイトなら、これらの相対URLは<code>index.html</code>と同じ階層に解決されます。デプロイ先のURLにプロジェクトパスが含まれる場合は、<code>/my-project/favicon.svg</code>のように、公開ファイルへ実際に到達できるパスを使用してください。先頭にスラッシュを付けるとドメインルートを指すため、プロジェクト単位のPages URLでは誤った場所になることがあります。</p>
+<p>ネストされたページでは、現在のディレクトリではなくサイトベースを基準にアイコンのURLを計算してください。共通テンプレートでは、すべてのページで同じ公開パスが出力されるようにします。</p>
+<h3>4. Pages jobを追加する</h3>
+<p><code>.gitlab-ci.yml</code>を作成または更新します。この最小限のjobは、ファイルを確認し、<code>public</code>ディレクトリを公開し、デフォルトブランチでのみ実行します。</p>
+<pre><code>pages:
+  stage: deploy
+  script:
+    - test -f public/index.html
+    - test -f public/favicon.svg
+    - test -f public/favicon.ico
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'</code></pre>
+<p>pipelineでcustom stageを使用している場合は、<code>deploy</code> stageを追加するか、stage名を変更してください。生成型のサイトの場合、artifact pathを<code>public</code>に保ったまま、ファイルチェックの前にbuildとcopyのcommandを配置します。</p>
+<h3>5. commitしてpipelineを実行する</h3>
+<p>アイコンファイル、HTML、CI設定をcommitします。必要に応じて、<code>main</code>を自分のデフォルトブランチに置き換えてください。</p>
+<pre><code>git add public .gitlab-ci.yml
+git commit -m 'Add GitLab Pages favicon'
+git push origin main</code></pre>
+<p>プロジェクトのpipelineを開き、<code>pages</code> jobが正常に完了するのを待ちます。その後、ローカルのpreviewだけを確認するのではなく、プロジェクトに表示されるPages URLを開いてください。</p>
+<h3>6. 公開されたアイコンを確認する</h3>
+<p>デプロイ済みのページを開いて再読み込みし、Network panelでSVGとICOのrequestを確認します。HTMLに両方のアイコンリンクが含まれており、各requestがHTMLのfallback pageではなく実際の画像を返していることを確認してください。</p>
+<pre><code>curl -I 'https://your-pages-url.example/favicon.svg'</code></pre>
+<p>プロジェクトパスがある場合は、そのパスも含めた実際のURLを使用します。成功responseは有用な最初の確認手段ですが、response bodyとcontent typeも依然として重要です。browserに古いアイコンが表示される場合は、ファイルへの直接URLとページ内のリンクを比較し、<a href="/ja/blog/favicon-cache-clear.html">faviconのcacheをclearするガイド</a>に従ってください。</p>
+<h2>よくある落とし穴</h2><ul><li><strong>アイコンが artifact に含まれていない：</strong>Pages job が <code>public</code> だけを公開対象にしている場合、リポジトリのルートに置いたファイルは公開されません。</li><li><strong>プロジェクトのパスが誤っている：</strong><code>/favicon.svg</code> を指定すると、プロジェクトディレクトリを飛ばしてドメインルートを参照してしまうことがあります。サイトがドメインルートにない場合は、デプロイ先の base path を使用してください。</li><li><strong>ファイル名の大文字・小文字が一致していない：</strong>case-sensitive なサーバーでは、<code>Favicon.svg</code> と <code>favicon.svg</code> は異なるパスとして扱われます。</li><li><strong>Pipeline が実行されない：</strong>branch rule を確認し、この設定では job 名が <code>pages</code> になっていることも確認してください。</li><li><strong>SVG しか用意されていない：</strong>ICO fallback を残しておくことは、実用的な互換性対策として有効です。より広い markup pattern については、<a href="/ja/blog/svg-favicon-png-fallback.html">SVG favicon と PNG fallback のガイド</a>を参照してください。</li><li><strong>ブラウザの古いデータが残っている：</strong>デプロイが正しくても、以前のアイコンを cache しているブラウザでは変更がないように見えることがあります。</li></ul><p>アイコンファイルと HTML はデプロイ対象のディレクトリに置き、CI artifact を明示的に指定してください。また、ローカルプレビューだけに頼らず、実際の Pages URL で確認しましょう。アイコンの URL に直接アクセスして画像が返され、ページの head に期待どおりの link が含まれていれば、GitLab Pages の favicon は次のデプロイに向けて準備完了です。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>faviconファイルが必要ですか？</h3>
+            <p>Mzu favicondlで元画像をデプロイ用アイコンに変換し、このPages設定に戻ってください。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

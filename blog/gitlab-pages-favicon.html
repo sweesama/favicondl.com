@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitLab Pages Favicon: Add, Deploy, and Verify It Correctly</title>
+    <meta name="description" content="Add a favicon to a GitLab Pages site with a public artifact, relative icon paths, a CI job, and live checks that catch deployment mistakes before release.">
+    <meta name="keywords" content="GitLab Pages favicon, GitLab CI favicon, static site icon, SVG favicon, ICO fallback">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/gitlab-pages-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/gitlab-pages-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/gitlab-pages-favicon.html">
+    <meta property="og:title" content="GitLab Pages Favicon: Add, Deploy, and Verify It Correctly">
+    <meta property="og:description" content="Add a favicon to a GitLab Pages site with a public artifact, relative icon paths, a CI job, and live checks that catch deployment mistakes before release.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="GitLab Pages Favicon: Add, Deploy, and Verify It Correctly">
+    <meta name="twitter:description" content="Add a favicon to a GitLab Pages site with a public artifact, relative icon paths, a CI job, and live checks that catch deployment mistakes before release.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GitLab Pages Favicon: Add, Deploy, and Verify It Correctly",
+  "description": "Add a favicon to a GitLab Pages site with a public artifact, relative icon paths, a CI job, and live checks that catch deployment mistakes before release.",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/gitlab-pages-favicon.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/gitlab-pages-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/gitlab-pages-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="GitLab Pages Favicon: Add, Deploy, and Verify It Correctly" data-zh="GitLab Pages 添加 favicon：部署与验证步骤" data-ja="GitLab Pagesでfaviconを追加：公開と確認の手順" data-ko="GitLab Pages 파비콘 추가: 배포 및 확인 방법" data-es="Favicon en GitLab Pages: añádelo y verifícalo">GitLab Pages Favicon: Add, Deploy, and Verify It Correctly</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-25</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="GitLab Pages Favicon: Add, Deploy, and Verify It Correctly" data-zh="GitLab Pages 添加 favicon：部署与验证步骤" data-ja="GitLab Pagesでfaviconを追加：公開と確認の手順" data-ko="GitLab Pages 파비콘 추가: 배포 및 확인 방법" data-es="Favicon en GitLab Pages: añádelo y verifícalo">GitLab Pages Favicon: Add, Deploy, and Verify It Correctly</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>Your GitLab Pages favicon can look correct in a local preview and still fail on the deployed URL if the icon is not in the artifact that Pages publishes. The usual cause is a path or pipeline mismatch, not the image itself. This tutorial builds a small static site, adds an explicit icon link, and checks the published files.</p>
+<h2>Prerequisites</h2>
+<ul><li>A GitLab project with Pages available and permission to run pipelines.</li><li>A default branch that can trigger the deployment.</li><li>A static site, or a generator whose final output can be copied into <code>public</code>.</li></ul>
+<h2>Add a GitLab Pages favicon step by step</h2>
+<h3>1. Put the deployable files in public</h3>
+<p>Create a <code>public</code> directory at the repository root. Keep the HTML and icon files together so the deployment artifact has one obvious location.</p>
+<pre><code>public/
+├── index.html
+├── favicon.svg
+└── favicon.ico</code></pre>
+<p>If a generator creates a different output directory, copy its finished files into <code>public</code> during the Pages job. Do not point the artifact at the source directory by accident.</p>
+<h3>2. Prepare an SVG and an ICO fallback</h3>
+<p>Use a simple square SVG for the primary icon. A small, high-contrast mark is easier to recognize in a browser tab than a detailed logo.</p>
+<pre><code>&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;
+  &lt;rect width='32' height='32' rx='6' fill='#1f2937'/&gt;
+  &lt;path d='M9 16l5 5 9-10' fill='none' stroke='#ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/&gt;
+&lt;/svg&gt;</code></pre>
+<p>Save that file as <code>public/favicon.svg</code>. For a raster fallback, convert a square source image to <code>favicon.ico</code> with <a href="/">Mzu favicondl</a>, then place the result in the same directory.</p>
+<h3>3. Add explicit icon links</h3>
+<p>The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML specification defines <code>rel='icon'</code> for icon links</a>. An explicit declaration makes the intended files clear instead of depending on an undeclared icon request.</p>
+<pre><code>&lt;head&gt;
+  &lt;link rel='icon' href='favicon.svg' type='image/svg+xml'&gt;
+  &lt;link rel='icon' href='favicon.ico' sizes='any'&gt;
+&lt;/head&gt;</code></pre>
+<p>For a one-page site at the site root, these relative URLs resolve beside <code>index.html</code>. If the deployed URL includes a project path, use the path that actually leads to the published files, such as <code>/my-project/favicon.svg</code>. A leading slash points to the domain root, which may be the wrong location for a project Pages URL.</p>
+<p>For nested pages, calculate the icon URL from the site base rather than from the current directory. A shared template should emit the same published path for every page.</p>
+<h3>4. Add a Pages job</h3>
+<p>Create or update <code>.gitlab-ci.yml</code>. This minimal job checks the files, publishes the <code>public</code> directory, and runs only for the default branch.</p>
+<pre><code>pages:
+  stage: deploy
+  script:
+    - test -f public/index.html
+    - test -f public/favicon.svg
+    - test -f public/favicon.ico
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'</code></pre>
+<p>If your pipeline uses custom stages, add a <code>deploy</code> stage or change the stage name. For a generated site, put the build and copy commands before the file checks, while keeping the artifact path set to <code>public</code>.</p>
+<h3>5. Commit and run the pipeline</h3>
+<p>Commit the icon files, HTML, and CI configuration. Replace <code>main</code> with your default branch if needed.</p>
+<pre><code>git add public .gitlab-ci.yml
+git commit -m 'Add GitLab Pages favicon'
+git push origin main</code></pre>
+<p>Open the project pipeline and wait for the <code>pages</code> job to finish successfully. Then open the Pages URL shown by the project rather than checking only your local preview.</p>
+<h3>6. Verify the published icon</h3>
+<p>Open the deployed page, reload it, and inspect the Network panel for the SVG and ICO requests. Confirm that the HTML contains both icon links and that each request returns the actual image rather than an HTML fallback page.</p>
+<pre><code>curl -I 'https://your-pages-url.example/favicon.svg'</code></pre>
+<p>Use the real URL, including any project path. A successful response is a useful first check, but the response body and content type still matter. If the browser shows an old icon, compare the direct file URL with the link in the page and follow the <a href="/blog/favicon-cache-clear.html">favicon cache-clearing guide</a>.</p>
+<h2>Common pitfalls</h2>
+<ul><li><strong>Icon outside the artifact:</strong> A file in the repository root is not published when the Pages job only exposes <code>public</code>.</li><li><strong>Wrong project path:</strong> <code>/favicon.svg</code> can bypass a project directory. Use the deployed base path when the site is not at the domain root.</li><li><strong>Filename case mismatch:</strong> <code>Favicon.svg</code> and <code>favicon.svg</code> are different paths on case-sensitive servers.</li><li><strong>Pipeline never runs:</strong> Check the branch rule and confirm that the job is named <code>pages</code> in this configuration.</li><li><strong>Only SVG is present:</strong> Keeping an ICO fallback is a practical compatibility layer. See the <a href="/blog/svg-favicon-png-fallback.html">SVG favicon with PNG fallback guide</a> for the broader markup pattern.</li><li><strong>Stale browser data:</strong> A correct deployment can still look unchanged in a browser that has cached the previous icon.</li></ul>
+<p>Keep the icon files and HTML in the deployable directory, make the CI artifact explicit, and verify the actual Pages URL instead of relying on a local preview. Once the direct icon URL returns the image and the page head contains the expected links, your GitLab Pages favicon is ready for the next deployment.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>GitLab Pages 的 favicon 在本地预览时可能显示正常，但部署后却失效，原因往往是图标文件没有进入 Pages 发布的 artifact，而未必是图片本身有问题。常见诱因包括路径写错或 pipeline 配置与实际文件不匹配。本教程会搭建一个小型静态站点，显式声明图标链接，并检查最终发布的文件。</p>
+<h2>前置条件</h2>
+<ul><li>一个已启用 Pages、且你有权运行 pipeline 的 GitLab 项目。</li><li>一个能够触发部署的默认分支。</li><li>一个静态站点，或者一个能将最终输出复制到 <code>public</code> 的生成器。</li></ul>
+<h2>分步添加 GitLab Pages favicon</h2>
+<h3>1. 将需要部署的文件放入 public</h3>
+<p>在仓库根目录创建 <code>public</code> 目录。把 HTML 和图标文件放在一起，这样部署 artifact 只有一个清晰明确的位置。</p>
+<pre><code>public/
+├── index.html
+├── favicon.svg
+└── favicon.ico</code></pre>
+<p>如果生成器输出到其他目录，请在 Pages job 中把生成完毕的文件复制到 <code>public</code>。不要误把 artifact 指向源目录。</p>
+<h3>2. 准备 SVG 图标和 ICO 后备图标</h3>
+<p>主图标可以使用一个简单的正方形 SVG。相比细节繁复的 logo，小巧且对比度高的图形更容易在浏览器标签页中辨认。</p>
+<pre><code>&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;
+  &lt;rect width='32' height='32' rx='6' fill='#1f2937'/&gt;
+  &lt;path d='M9 16l5 5 9-10' fill='none' stroke='#ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/&gt;
+&lt;/svg&gt;</code></pre>
+<p>将该文件保存为 <code>public/favicon.svg</code>。再准备一个位图格式的后备图标：使用 <a href="/">Mzu favicondl</a> 将一张正方形源图片转换为 <code>favicon.ico</code>，然后把生成结果放到同一目录。</p>
+<h3>3. 显式添加图标链接</h3>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML 规范将 <code>rel='icon'</code> 定义为图标链接</a>。显式声明可以明确指定要使用的文件，而不必依赖浏览器自行发起、未经声明的图标请求。</p>
+<pre><code>&lt;head&gt;
+  &lt;link rel='icon' href='favicon.svg' type='image/svg+xml'&gt;
+  &lt;link rel='icon' href='favicon.ico' sizes='any'&gt;
+&lt;/head&gt;</code></pre><p>对于位于站点根目录的单页网站，这些相对 URL 会在 <code>index.html</code> 所在目录中解析。如果部署后的 URL 包含项目路径，应使用真正指向已发布文件的路径，例如 <code>/my-project/favicon.svg</code>。以斜杠开头的路径指向域名根目录，对于采用项目路径的 Pages URL 而言，这个位置可能并不正确。</p>
+<p>对于嵌套页面，应根据站点基础路径计算图标 URL，而不是根据当前目录计算。共享模板应让每个页面输出相同的已发布路径。</p>
+<h3>4. 添加 Pages job</h3>
+<p>创建或更新 <code>.gitlab-ci.yml</code>。下面这个最小化的 job 会检查文件、发布 <code>public</code> 目录，并且只在默认分支上运行。</p>
+<pre><code>pages:
+  stage: deploy
+  script:
+    - test -f public/index.html
+    - test -f public/favicon.svg
+    - test -f public/favicon.ico
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'</code></pre>
+<p>如果 pipeline 使用自定义 stage，请添加一个 <code>deploy</code> stage，或者修改 stage 名称。对于生成式站点，应将构建和复制命令放在文件检查之前，同时继续将 artifact 路径设为 <code>public</code>。</p>
+<h3>5. 提交并运行 pipeline</h3>
+<p>提交图标文件、HTML 和 CI 配置。如果默认分支不是 <code>main</code>，请替换为实际名称。</p>
+<pre><code>git add public .gitlab-ci.yml
+git commit -m 'Add GitLab Pages favicon'
+git push origin main</code></pre>
+<p>打开项目的 pipeline，等待 <code>pages</code> job 成功完成。随后访问项目显示的 Pages URL，不要只检查本地预览。</p>
+<h3>6. 验证已发布的图标</h3>
+<p>打开部署后的页面并刷新，然后在 Network 面板中检查 SVG 和 ICO 请求。确认 HTML 中同时包含两个图标链接，并确认每个请求返回的都是实际图片，而不是作为兜底返回的 HTML 页面。</p>
+<pre><code>curl -I 'https://your-pages-url.example/favicon.svg'</code></pre>
+<p>请使用真实 URL，包括其中的项目路径。成功响应可以作为第一项检查，但响应体和 content type 仍然需要确认。如果浏览器仍显示旧图标，请对比直接文件 URL 与页面中的链接，并参考<a href="/blog/favicon-cache-clear.html">favicon 缓存清理指南</a>。</p>
+<h2>常见问题</h2><ul><li><strong>图标不在 artifact 中：</strong>如果 Pages job 只发布 <code>public</code>，放在仓库根目录的文件不会被发布。</li><li><strong>项目路径错误：</strong><code>/favicon.svg</code> 可能会绕过项目目录。如果站点不在域名根路径下，应使用部署后的 base path。</li><li><strong>文件名大小写不一致：</strong>在区分大小写的服务器上，<code>Favicon.svg</code> 和 <code>favicon.svg</code> 是两个不同的路径。</li><li><strong>Pipeline 从未运行：</strong>检查分支规则，并确认此配置中的 job 名称是 <code>pages</code>。</li><li><strong>只有 SVG：</strong>保留一个 ICO fallback 是实用的兼容措施。更完整的 markup 写法可参考<a href="/blog/svg-favicon-png-fallback.html">SVG favicon 与 PNG fallback 指南</a>。</li><li><strong>浏览器数据过期：</strong>即使部署正确，缓存了旧图标的浏览器仍可能看起来没有变化。</li></ul>
+<p>将图标文件和 HTML 放在可部署目录中，明确配置 CI artifact，并检查实际的 Pages URL，而不是只依赖本地预览。当直接访问图标 URL 能够返回图像，且页面 head 中包含预期的 links 时，你的 GitLab Pages favicon 就已经为下一次部署做好了准备。</p></template>
+        <template data-article-lang="ja"><p>GitLab Pagesのfaviconは、ローカルプレビューでは正しく表示されていても、Pagesが公開するアーティファクトにアイコンが含まれていなければ、デプロイ先のURLでは表示されないことがあります。多くの場合、原因は画像自体ではなく、パスやpipelineの不一致です。このチュートリアルでは、小さな静的サイトを作成し、明示的なアイコンリンクを追加して、公開されるファイルを確認します。</p>
+<h2>前提条件</h2>
+<ul><li>Pagesを利用でき、pipelineを実行する権限があるGitLabプロジェクト。</li><li>デプロイをトリガーできるデフォルトブランチ。</li><li>静的サイト、または最終的な出力を<code>public</code>にコピーできるジェネレーター。</li></ul>
+<h2>GitLab Pagesのfaviconを順番に追加する</h2>
+<h3>1. デプロイ対象のファイルをpublicに配置する</h3>
+<p>リポジトリのルートに<code>public</code>ディレクトリを作成します。HTMLファイルとアイコンファイルを同じ場所にまとめておくと、デプロイ用アーティファクトの保存先が明確になります。</p>
+<pre><code>public/
+├── index.html
+├── favicon.svg
+└── favicon.ico</code></pre>
+<p>ジェネレーターの出力先が別のディレクトリになる場合は、Pagesジョブの中で完成したファイルを<code>public</code>にコピーします。誤ってソースディレクトリをアーティファクトの対象にしないでください。</p>
+<h3>2. SVGとICOのフォールバックを用意する</h3>
+<p>メインのアイコンには、単純な正方形のSVGを使用します。ブラウザータブでは、細かいロゴよりも、小さくコントラストの高いマークのほうが認識しやすくなります。</p>
+<pre><code>&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;
+  &lt;rect width='32' height='32' rx='6' fill='#1f2937'/&gt;
+  &lt;path d='M9 16l5 5 9-10' fill='none' stroke='#ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/&gt;
+&lt;/svg&gt;</code></pre>
+<p>このファイルを<code>public/favicon.svg</code>として保存します。ラスタ形式のフォールバックを用意するには、<a href="/">Mzu favicondl</a>で正方形の元画像を<code>favicon.ico</code>に変換し、生成されたファイルを同じディレクトリに配置します。</p>
+<h3>3. アイコンリンクを明示的に追加する</h3>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWGのHTML仕様では、アイコンリンクに<code>rel='icon'</code>を定義しています</a>。明示的に宣言することで、宣言されていないアイコン要求に依存せず、使用するファイルが明確になります。</p>
+<pre><code>&lt;head&gt;
+  &lt;link rel='icon' href='favicon.svg' type='image/svg+xml'&gt;
+  &lt;link rel='icon' href='favicon.ico' sizes='any'&gt;
+&lt;/head&gt;</code></pre><p>サイトルートに配置された1ページ構成のサイトなら、これらの相対URLは<code>index.html</code>と同じ階層に解決されます。デプロイ先のURLにプロジェクトパスが含まれる場合は、<code>/my-project/favicon.svg</code>のように、公開ファイルへ実際に到達できるパスを使用してください。先頭にスラッシュを付けるとドメインルートを指すため、プロジェクト単位のPages URLでは誤った場所になることがあります。</p>
+<p>ネストされたページでは、現在のディレクトリではなくサイトベースを基準にアイコンのURLを計算してください。共通テンプレートでは、すべてのページで同じ公開パスが出力されるようにします。</p>
+<h3>4. Pages jobを追加する</h3>
+<p><code>.gitlab-ci.yml</code>を作成または更新します。この最小限のjobは、ファイルを確認し、<code>public</code>ディレクトリを公開し、デフォルトブランチでのみ実行します。</p>
+<pre><code>pages:
+  stage: deploy
+  script:
+    - test -f public/index.html
+    - test -f public/favicon.svg
+    - test -f public/favicon.ico
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'</code></pre>
+<p>pipelineでcustom stageを使用している場合は、<code>deploy</code> stageを追加するか、stage名を変更してください。生成型のサイトの場合、artifact pathを<code>public</code>に保ったまま、ファイルチェックの前にbuildとcopyのcommandを配置します。</p>
+<h3>5. commitしてpipelineを実行する</h3>
+<p>アイコンファイル、HTML、CI設定をcommitします。必要に応じて、<code>main</code>を自分のデフォルトブランチに置き換えてください。</p>
+<pre><code>git add public .gitlab-ci.yml
+git commit -m 'Add GitLab Pages favicon'
+git push origin main</code></pre>
+<p>プロジェクトのpipelineを開き、<code>pages</code> jobが正常に完了するのを待ちます。その後、ローカルのpreviewだけを確認するのではなく、プロジェクトに表示されるPages URLを開いてください。</p>
+<h3>6. 公開されたアイコンを確認する</h3>
+<p>デプロイ済みのページを開いて再読み込みし、Network panelでSVGとICOのrequestを確認します。HTMLに両方のアイコンリンクが含まれており、各requestがHTMLのfallback pageではなく実際の画像を返していることを確認してください。</p>
+<pre><code>curl -I 'https://your-pages-url.example/favicon.svg'</code></pre>
+<p>プロジェクトパスがある場合は、そのパスも含めた実際のURLを使用します。成功responseは有用な最初の確認手段ですが、response bodyとcontent typeも依然として重要です。browserに古いアイコンが表示される場合は、ファイルへの直接URLとページ内のリンクを比較し、<a href="/blog/favicon-cache-clear.html">faviconのcacheをclearするガイド</a>に従ってください。</p>
+<h2>よくある落とし穴</h2><ul><li><strong>アイコンが artifact に含まれていない：</strong>Pages job が <code>public</code> だけを公開対象にしている場合、リポジトリのルートに置いたファイルは公開されません。</li><li><strong>プロジェクトのパスが誤っている：</strong><code>/favicon.svg</code> を指定すると、プロジェクトディレクトリを飛ばしてドメインルートを参照してしまうことがあります。サイトがドメインルートにない場合は、デプロイ先の base path を使用してください。</li><li><strong>ファイル名の大文字・小文字が一致していない：</strong>case-sensitive なサーバーでは、<code>Favicon.svg</code> と <code>favicon.svg</code> は異なるパスとして扱われます。</li><li><strong>Pipeline が実行されない：</strong>branch rule を確認し、この設定では job 名が <code>pages</code> になっていることも確認してください。</li><li><strong>SVG しか用意されていない：</strong>ICO fallback を残しておくことは、実用的な互換性対策として有効です。より広い markup pattern については、<a href="/blog/svg-favicon-png-fallback.html">SVG favicon と PNG fallback のガイド</a>を参照してください。</li><li><strong>ブラウザの古いデータが残っている：</strong>デプロイが正しくても、以前のアイコンを cache しているブラウザでは変更がないように見えることがあります。</li></ul><p>アイコンファイルと HTML はデプロイ対象のディレクトリに置き、CI artifact を明示的に指定してください。また、ローカルプレビューだけに頼らず、実際の Pages URL で確認しましょう。アイコンの URL に直接アクセスして画像が返され、ページの head に期待どおりの link が含まれていれば、GitLab Pages の favicon は次のデプロイに向けて準備完了です。</p></template>
+        <template data-article-lang="ko"><p>GitLab Pages의 favicon이 로컬 미리보기에서는 정상으로 보이지만, Pages가 게시하는 artifact에 icon 파일이 포함되지 않으면 배포된 URL에서는 표시되지 않을 수 있습니다. 대개 문제는 이미지 자체가 아니라 경로 또는 pipeline 설정의 불일치에서 발생합니다. 이 튜토리얼에서는 작은 정적 사이트를 만들고, icon 링크를 명시적으로 추가한 뒤, 게시된 파일을 확인하는 과정을 다룹니다.</p>
+<h2>사전 준비</h2>
+<ul><li>Pages를 사용할 수 있고 pipeline 실행 권한이 있는 GitLab 프로젝트</li><li>배포를 트리거할 수 있는 default branch</li><li>정적 사이트 또는 최종 출력물을 <code>public</code>에 복사할 수 있는 generator</li></ul>
+<h2>GitLab Pages favicon을 단계별로 추가하기</h2>
+<h3>1. 배포할 파일을 public에 모으기</h3>
+<p>repository 루트에 <code>public</code> 디렉터리를 만듭니다. HTML과 icon 파일을 한곳에 모아 두면 배포 artifact의 위치가 명확해집니다.</p>
+<pre><code>public/
+├── index.html
+├── favicon.svg
+└── favicon.ico</code></pre>
+<p>generator가 다른 출력 디렉터리를 사용한다면 Pages job에서 완성된 파일을 <code>public</code>으로 복사합니다. 실수로 source 디렉터리를 artifact 경로로 지정하지 않도록 주의합니다.</p>
+<h3>2. SVG와 ICO fallback 준비하기</h3>
+<p>기본 icon에는 단순한 정사각형 SVG를 사용합니다. 브라우저 탭에서는 세부적인 logo보다 작고 대비가 뚜렷한 표시가 더 쉽게 인식됩니다.</p>
+<pre><code>&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;
+  &lt;rect width='32' height='32' rx='6' fill='#1f2937'/&gt;
+  &lt;path d='M9 16l5 5 9-10' fill='none' stroke='#ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/&gt;
+&lt;/svg&gt;</code></pre>
+<p>이 파일을 <code>public/favicon.svg</code>로 저장합니다. raster fallback이 필요하면 <a href="/">Mzu favicondl</a>을 사용해 정사각형 원본 이미지를 <code>favicon.ico</code>로 변환한 뒤, 생성된 파일을 같은 디렉터리에 넣습니다.</p>
+<h3>3. icon 링크를 명시적으로 추가하기</h3>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML specification은 icon 링크에 <code>rel='icon'</code>을 정의합니다</a>. icon 링크를 명시적으로 선언하면 명시되지 않은 icon 요청에 의존하지 않고 사용할 파일을 분명하게 지정할 수 있습니다.</p>
+<pre><code>&lt;head&gt;
+  &lt;link rel='icon' href='favicon.svg' type='image/svg+xml'&gt;
+  &lt;link rel='icon' href='favicon.ico' sizes='any'&gt;
+&lt;/head&gt;</code></pre><p>사이트 루트에 있는 한 페이지짜리 사이트라면 이러한 상대 URL은 <code>index.html</code> 옆에 있는 파일로 해석됩니다. 배포된 URL에 프로젝트 경로가 포함되어 있다면 <code>/my-project/favicon.svg</code>처럼 게시된 파일로 실제로 연결되는 경로를 사용해야 합니다. 맨 앞의 슬래시는 도메인 루트를 가리키므로 프로젝트 Pages URL에서는 잘못된 위치가 될 수 있습니다.</p>
+<p>하위 페이지에서는 현재 디렉터리가 아니라 사이트 기본 경로를 기준으로 아이콘 URL을 계산해야 합니다. 공통 템플릿은 모든 페이지에서 동일한 게시 경로를 출력해야 합니다.</p>
+<h3>4. Pages job 추가</h3>
+<p><code>.gitlab-ci.yml</code>을 생성하거나 수정합니다. 다음 최소 구성의 job은 파일을 검사하고 <code>public</code> 디렉터리를 게시하며, 기본 브랜치에서만 실행됩니다.</p>
+<pre><code>pages:
+  stage: deploy
+  script:
+    - test -f public/index.html
+    - test -f public/favicon.svg
+    - test -f public/favicon.ico
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'</code></pre>
+<p>Pipeline에서 custom stage를 사용한다면 <code>deploy</code> stage를 추가하거나 stage 이름을 변경해야 합니다. 사이트를 생성하는 방식이라면 artifact 경로는 <code>public</code>으로 유지하면서, 파일 검사보다 먼저 build 및 copy 명령을 배치합니다.</p>
+<h3>5. Commit 및 Pipeline 실행</h3>
+<p>아이콘 파일, HTML, CI 설정을 commit합니다. 필요하면 <code>main</code>을 사용 중인 기본 브랜치 이름으로 바꾸세요.</p>
+<pre><code>git add public .gitlab-ci.yml
+git commit -m 'Add GitLab Pages favicon'
+git push origin main</code></pre>
+<p>프로젝트의 Pipeline을 열고 <code>pages</code> job이 성공적으로 완료될 때까지 기다립니다. 그런 다음 로컬 미리보기만 확인하지 말고 프로젝트에 표시되는 Pages URL을 엽니다.</p>
+<h3>6. 게시된 아이콘 확인</h3>
+<p>배포된 페이지를 열고 새로고침한 뒤 Network 패널에서 SVG 및 ICO 요청을 확인합니다. HTML에 두 아이콘 link가 모두 포함되어 있는지, 그리고 각 요청이 HTML 대체 페이지가 아니라 실제 이미지를 반환하는지 확인해야 합니다.</p>
+<pre><code>curl -I 'https://your-pages-url.example/favicon.svg'</code></pre>
+<p>프로젝트 경로가 있다면 이를 포함한 실제 URL을 사용하세요. 성공 응답은 유용한 첫 번째 확인 방법이지만, 응답 본문과 Content-Type도 여전히 확인해야 합니다. 브라우저에 이전 아이콘이 표시된다면 페이지의 link와 파일의 직접 URL을 비교하고 <a href="/blog/favicon-cache-clear.html">favicon 캐시 삭제 가이드</a>를 참고하세요.</p>
+<h2>자주 발생하는 문제</h2><ul><li><strong>Icon이 artifact 밖에 있는 경우:</strong> Pages job이 <code>public</code>만 노출한다면 repository root에 있는 파일은 게시되지 않습니다.</li><li><strong>프로젝트 경로가 잘못된 경우:</strong> <code>/favicon.svg</code>처럼 root 경로를 사용하면 프로젝트 디렉터리를 건너뛸 수 있습니다. 사이트가 도메인 root에 있지 않다면 실제 배포된 base path를 사용해야 합니다.</li><li><strong>파일명 대소문자가 일치하지 않는 경우:</strong> case-sensitive 서버에서는 <code>Favicon.svg</code>와 <code>favicon.svg</code>가 서로 다른 경로로 처리됩니다.</li><li><strong>Pipeline이 실행되지 않는 경우:</strong> branch rule을 확인하고, 이 설정에서 job 이름이 <code>pages</code>인지 점검합니다.</li><li><strong>SVG만 있는 경우:</strong> ICO fallback을 함께 두면 호환성을 확보하는 데 Practical합니다. 보다 폭넓은 markup 패턴은 <a href="/blog/svg-favicon-png-fallback.html">SVG favicon with PNG fallback guide</a>에서 확인할 수 있습니다.</li><li><strong>브라우저 데이터가 오래된 경우:</strong> 배포가 정상적으로 완료되어도 브라우저에 이전 icon이 캐시되어 있으면 변경 사항이 반영되지 않은 것처럼 보일 수 있습니다.</li></ul>
+<p>icon 파일과 HTML을 배포 대상 디렉터리에 함께 두고, CI artifact에 포함할 항목을 명시한 뒤, local preview에만 의존하지 말고 실제 Pages URL에서 확인합니다. icon의 직접 URL이 이미지를 반환하고 page head에 예상한 link가 들어 있다면, GitLab Pages favicon은 다음 배포를 위해 준비된 상태입니다.</p></template>
+        <template data-article-lang="es"><p>El favicon de tu sitio en GitLab Pages puede verse bien en una vista previa local y aun así fallar en la URL desplegada si el icono no está incluido en el artefacto que publica Pages. La causa habitual es una discrepancia en la ruta o el pipeline, no la imagen en sí. En este tutorial crearás un sitio estático pequeño, añadirás un enlace explícito al icono y comprobarás los archivos publicados.</p>
+<h2>Requisitos previos</h2>
+<ul><li>Un proyecto de GitLab con Pages disponible y permisos para ejecutar pipelines.</li><li>Una rama predeterminada que pueda activar el despliegue.</li><li>Un sitio estático o un generador cuyo resultado final pueda copiarse en <code>public</code>.</li></ul>
+<h2>Cómo añadir un favicon a GitLab Pages paso a paso</h2>
+<h3>1. Coloca los archivos desplegables en public</h3>
+<p>Crea un directorio <code>public</code> en la raíz del repositorio. Mantén juntos los archivos HTML y los iconos para que el artefacto de despliegue tenga una ubicación evidente.</p>
+<pre><code>public/
+├── index.html
+├── favicon.svg
+└── favicon.ico</code></pre>
+<p>Si un generador crea un directorio de salida diferente, copia sus archivos finales a <code>public</code> durante el job de Pages. No apuntes por error el artefacto al directorio de origen.</p>
+<h3>2. Prepara un SVG y un ICO como fallback</h3>
+<p>Usa un SVG cuadrado y sencillo como icono principal. Una marca pequeña y de alto contraste se reconoce más fácilmente en una pestaña del navegador que un logotipo detallado.</p>
+<pre><code>&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;
+  &lt;rect width='32' height='32' rx='6' fill='#1f2937'/&gt;
+  &lt;path d='M9 16l5 5 9-10' fill='none' stroke='#ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/&gt;
+&lt;/svg&gt;</code></pre>
+<p>Guarda ese archivo como <code>public/favicon.svg</code>. Para disponer de un fallback rasterizado, convierte una imagen de origen cuadrada a <code>favicon.ico</code> con <a href="/">Mzu favicondl</a> y coloca el resultado en el mismo directorio.</p>
+<h3>3. Añade enlaces explícitos a los iconos</h3>
+<p>La <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">especificación HTML de WHATWG define <code>rel='icon'</code> para los enlaces a iconos</a>. Una declaración explícita deja claros los archivos previstos, en lugar de depender de una solicitud de icono no declarada.</p>
+<pre><code>&lt;head&gt;
+  &lt;link rel='icon' href='favicon.svg' type='image/svg+xml'&gt;
+  &lt;link rel='icon' href='favicon.ico' sizes='any'&gt;
+&lt;/head&gt;</code></pre><p>En un sitio de una sola página ubicado en la raíz, estas URL relativas se resuelven junto a <code>index.html</code>. Si la URL desplegada incluye la ruta de un proyecto, usa la ruta que realmente lleva a los archivos publicados, por ejemplo, <code>/my-project/favicon.svg</code>. Una barra inicial apunta a la raíz del dominio, que puede no ser la ubicación correcta en una URL de Pages de un proyecto.</p>
+<p>En las páginas anidadas, calcula la URL del icono a partir de la base del sitio, no del directorio actual. Una plantilla compartida debería generar la misma ruta publicada para todas las páginas.</p>
+<h3>4. Añade un job de Pages</h3>
+<p>Crea o actualiza <code>.gitlab-ci.yml</code>. Este job mínimo comprueba los archivos, publica el directorio <code>public</code> y se ejecuta únicamente en la rama predeterminada.</p>
+<pre><code>pages:
+  stage: deploy
+  script:
+    - test -f public/index.html
+    - test -f public/favicon.svg
+    - test -f public/favicon.ico
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'</code></pre>
+<p>Si tu pipeline usa stages personalizados, añade un stage <code>deploy</code> o cambia el nombre del stage. Para un sitio generado, coloca los comandos de compilación y copia antes de las comprobaciones de archivos, pero mantén la ruta del artefacto configurada como <code>public</code>.</p>
+<h3>5. Haz commit y ejecuta el pipeline</h3>
+<p>Haz commit de los archivos del icono, el HTML y la configuración de CI. Sustituye <code>main</code> por tu rama predeterminada si es necesario.</p>
+<pre><code>git add public .gitlab-ci.yml
+git commit -m 'Add GitLab Pages favicon'
+git push origin main</code></pre>
+<p>Abre el pipeline del proyecto y espera a que el job <code>pages</code> finalice correctamente. Después, abre la URL de Pages que muestra el proyecto en lugar de comprobar únicamente la vista previa local.</p>
+<h3>6. Verifica el icono publicado</h3>
+<p>Abre la página desplegada, recárgala e inspecciona el panel Network para localizar las solicitudes SVG e ICO. Confirma que el HTML contiene ambos enlaces al icono y que cada solicitud devuelve la imagen real, no una página HTML de respaldo.</p>
+<pre><code>curl -I 'https://your-pages-url.example/favicon.svg'</code></pre>
+<p>Usa la URL real, incluida cualquier ruta del proyecto. Una respuesta correcta es una primera comprobación útil, pero el cuerpo de la respuesta y el content type siguen siendo importantes. Si el navegador muestra un icono antiguo, compara la URL directa del archivo con el enlace de la página y consulta la <a href="/blog/favicon-cache-clear.html">guía para borrar la caché del favicon</a>.</p>
+<h2>Errores habituales</h2><ul><li><strong>Icono fuera del artifact:</strong> Un archivo situado en la raíz del repositorio no se publica cuando el job de Pages solo expone <code>public</code>.</li><li><strong>Ruta del proyecto incorrecta:</strong> <code>/favicon.svg</code> puede saltarse el directorio del proyecto. Usa la ruta base desplegada cuando el sitio no se encuentre en la raíz del dominio.</li><li><strong>El nombre del archivo no coincide en mayúsculas y minúsculas:</strong> <code>Favicon.svg</code> y <code>favicon.svg</code> son rutas diferentes en servidores que distinguen entre mayúsculas y minúsculas.</li><li><strong>El pipeline nunca se ejecuta:</strong> Revisa la regla de la rama y confirma que el job se llame <code>pages</code> en esta configuración.</li><li><strong>Solo hay SVG:</strong> Mantener un fallback en ICO es una capa de compatibilidad práctica. Consulta la <a href="/blog/svg-favicon-png-fallback.html">guía sobre favicon SVG con fallback en PNG</a> para ver el patrón de marcado más amplio.</li><li><strong>Datos obsoletos en el navegador:</strong> Un despliegue correcto puede seguir pareciendo igual en un navegador que ha almacenado en caché el icono anterior.</li></ul>
+<p>Mantén los archivos del icono y el HTML en el directorio que se puede desplegar, define explícitamente el artifact de CI y verifica la URL real de Pages en lugar de depender de una vista previa local. Cuando la URL directa del icono devuelva la imagen y el head de la página contenga los enlaces esperados, tu favicon de GitLab Pages estará listo para el próximo despliegue.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Need a favicon file?" data-zh="需要一个 favicon 文件？" data-ja="faviconファイルが必要ですか？" data-ko="파비콘 파일이 필요하신가요?" data-es="¿Necesitas un archivo favicon?">Need a favicon file?</h3>
+            <p data-en="Use Mzu favicondl to convert a source image into a deployable icon, then return to this Pages setup." data-zh="用 Mzu favicondl 把源图转换成可部署的图标，再回到这套 Pages 流程。" data-ja="Mzu favicondlで元画像をデプロイ用アイコンに変換し、このPages設定に戻ってください。" data-ko="Mzu favicondl로 원본 이미지를 배포용 아이콘으로 변환한 뒤 Pages 설정에 적용하세요." data-es="Convierte una imagen de origen en un icono listo para desplegar con Mzu favicondl y vuelve a esta configuración de Pages.">Use Mzu favicondl to convert a source image into a deployable icon, then return to this Pages setup.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
