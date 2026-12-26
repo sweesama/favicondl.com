@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Hosting Favicon: Add and Deploy It Correctly</title>
+    <meta name="description" content="Add a favicon to Firebase Hosting, wire up the HTML, deploy the right files, and verify the live URL without breaking your app’s rewrite rules.">
+    <meta name="keywords" content="firebase hosting favicon, deploy favicon, Firebase CLI, favicon.ico, web icons">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/firebase-hosting-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/firebase-hosting-favicon.html">
+    <meta property="og:title" content="Firebase Hosting Favicon: Add and Deploy It Correctly">
+    <meta property="og:description" content="Add a favicon to Firebase Hosting, wire up the HTML, deploy the right files, and verify the live URL without breaking your app’s rewrite rules.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Firebase Hosting Favicon: Add and Deploy It Correctly">
+    <meta name="twitter:description" content="Add a favicon to Firebase Hosting, wire up the HTML, deploy the right files, and verify the live URL without breaking your app’s rewrite rules.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Firebase Hosting Favicon: Add and Deploy It Correctly",
+  "description": "Add a favicon to Firebase Hosting, wire up the HTML, deploy the right files, and verify the live URL without breaking your app’s rewrite rules.",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/firebase-hosting-favicon.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/firebase-hosting-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/firebase-hosting-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/firebase-hosting-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/firebase-hosting-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/firebase-hosting-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Firebase Hosting Favicon: Add and Deploy It Correctly" data-zh="Firebase Hosting 添加 favicon：部署与验证步骤" data-ja="Firebase Hostingでfaviconを追加・公開する手順" data-ko="Firebase Hosting 파비콘 추가 및 배포 방법" data-es="Cómo añadir un favicon en Firebase Hosting">Firebase Hosting Favicon: Add and Deploy It Correctly</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-26</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Firebase Hosting Favicon: Add and Deploy It Correctly" data-zh="Firebase Hosting 添加 favicon：部署与验证步骤" data-ja="Firebase Hostingでfaviconを追加・公開する手順" data-ko="Firebase Hosting 파비콘 추가 및 배포 방법" data-es="Cómo añadir un favicon en Firebase Hosting">Firebase Hosting Favicon: Add and Deploy It Correctly</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>A Firebase Hosting site can finish a deployment while its browser tab still shows a blank icon. The upload succeeded; the favicon simply never reached the deployed directory, or the page points somewhere else.</p>
+<p>For a <strong>Firebase Hosting favicon</strong>, we will make the deploy root explicit, add one predictable icon URL, and check the response instead of trusting the build log.</p>
+<h2>Prerequisites</h2>
+<p>You need a Firebase project with Hosting initialized, access to deploy it, and a finished icon. Keep the project’s build command handy; a static site may not have one.</p>
+<ul>
+<li>A Firebase project with Hosting enabled.</li>
+<li>The Firebase CLI installed and authenticated.</li>
+<li>A square favicon file ready to publish.</li>
+</ul>
+<p>You can prepare the icon with <a href="/">Mzu favicondl</a>. For format and markup options, see the <a href="/blog/how-to-add-favicon-to-website.html">general favicon HTML guide</a>.</p>
+<h2>How to add a Firebase Hosting favicon</h2>
+<ol>
+<li>
+<h3>Inspect the Hosting deploy root</h3>
+<p>Open <code>firebase.json</code> and find <code>hosting.public</code>. This value is the directory Firebase Hosting deploys; it does not require a folder named <code>public</code>. Keep any existing redirects, rewrites, and headers.</p>
+<pre><code>{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}</code></pre>
+<p>If the value is <code>dist</code>, the final icon belongs at <code>dist/favicon.ico</code>. If it is <code>public</code>, use <code>public/favicon.ico</code>. Do not change the setting just to match this example.</p>
+</li>
+<li>
+<h3>Put the icon in the final output</h3>
+<p>Place <code>favicon.ico</code> in the deploy root. If your build cleans that folder, add the icon to the framework’s static source and rebuild, or copy it after the final build.</p>
+<pre><code>dist/
+└── favicon.ico</code></pre>
+<p>Use the exact filename you will reference in the next step; its spelling and case should match the link.</p>
+</li>
+<li>
+<h3>Declare the icon in your HTML</h3>
+<p>Open the shared <code>&lt;head&gt;</code> template and add an explicit icon link. The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML specification</a> defines <code>rel='icon'</code> as an icon relationship and uses <code>href</code> to identify the resource.</p>
+<pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre>
+<p>The root-relative URL keeps the path predictable on nested routes. A relative value such as <code>favicon.ico</code> could resolve to a different directory when the current page URL changes.</p>
+<p>For a multi-page site, add the link to every HTML document. For a single-page app, the root HTML template is usually enough.</p>
+</li>
+<li>
+<h3>Build and test with the Hosting emulator</h3>
+<p>Run your normal build, then start the Hosting emulator. Replace the build command if your project uses another tool.</p>
+<pre><code>npm run build
+firebase emulators:start --only hosting</code></pre>
+<p>Open the emulator URL, then visit <code>/favicon.ico</code> directly. In browser DevTools, confirm that the response is successful and contains an image rather than your HTML page.</p>
+</li>
+<li>
+<h3>Deploy the Hosting site</h3>
+<p>Deploy Hosting without rebuilding unrelated Firebase services. Add your project ID if the active CLI project is not the intended one.</p>
+<pre><code>firebase deploy --only hosting --project YOUR_PROJECT_ID</code></pre>
+<p>If the project contains multiple Hosting sites, target the correct site explicitly:</p>
+<pre><code>firebase deploy --only hosting:YOUR_SITE_ID --project YOUR_PROJECT_ID</code></pre>
+</li>
+<li>
+<h3>Verify the published URL</h3>
+<p>Check production rather than assuming the deployment included the icon. These commands inspect the direct response and the deployed HTML.</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' https://example.com/favicon.ico
+curl -sS https://example.com/ | grep -i 'favicon'</code></pre>
+<p>The first command should report a successful status and an image content type. The second should find the icon link in the page markup. Replace <code>example.com</code> with your actual Hosting domain.</p>
+</li>
+</ol>
+<h2>Common pitfalls</h2>
+<h3>The build deletes the icon</h3>
+<p>A file copied into <code>dist</code> before a clean build may disappear. Keep it in the framework’s static source directory, or copy it after the build has finished and before deploying.</p>
+<h3>A rewrite returns HTML for the icon</h3>
+<p>A single-page app can return <code>index.html</code> for an unknown path, making a missing asset appear successful. Do not treat status <code>200</code> as proof: inspect the content type and correct the file location or URL while preserving the rewrite needed for app routes.</p>
+<h3>An ignore rule excludes the file</h3>
+<p>Review <code>hosting.ignore</code> if the icon exists locally but is absent after deployment. A broad custom pattern can exclude it, so compare the icon’s path with every configured ignore rule.</p>
+<h3>The wrong Hosting site was deployed</h3>
+<p>Projects with several Hosting sites can publish to one domain while you check another. Confirm the configured site and deployed domain, then use <code>hosting:YOUR_SITE_ID</code> when needed.</p>
+<h2>Finish with a response check</h2>
+<p>Your Firebase favicon setup is complete when the deploy root contains the file, the HTML references its root URL, and production returns the image directly. If the response is correct but the tab still shows an old icon, continue with the <a href="/blog/favicon-not-updating-deployment.html">favicon deployment cache guide</a>.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>Firebase Hosting 站点有时明明已经完成部署，浏览器标签页却还是空白图标。文件上传成功了，但 favicon 可能根本没有进入部署目录，或者页面引用的是另一个地址。</p>
+<p>要正确配置 <strong>Firebase Hosting favicon</strong>，需要明确部署根目录，设置一个固定且可预测的图标 URL，并通过检查实际响应来确认结果，而不是只相信构建日志。</p>
+<h2>前提条件</h2>
+<p>你需要有一个已初始化 Hosting 的 Firebase 项目，并拥有部署权限，同时准备好最终图标。记下项目使用的构建命令；静态站点可能没有构建命令。</p>
+<ul>
+<li>一个已启用 Hosting 的 Firebase 项目。</li>
+<li>已安装并完成身份验证的 Firebase CLI。</li>
+<li>一个可以发布的正方形 favicon 文件。</li>
+</ul>
+<p>可以使用 <a href="/">Mzu favicondl</a> 准备图标。有关文件格式和 HTML 标记的不同写法，请参阅<a href="/blog/how-to-add-favicon-to-website.html">通用 favicon HTML 指南</a>。</p>
+<h2>如何添加 Firebase Hosting favicon</h2><ol>
+<li>
+<h3>检查 Hosting 的部署根目录</h3>
+<p>打开 <code>firebase.json</code>，找到 <code>hosting.public</code>。这个值就是 Firebase Hosting 要部署的目录，目录名不一定非得是 <code>public</code>。原有的 redirects、rewrites 和 headers 请保持不动。</p>
+<pre><code>{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}</code></pre>
+<p>如果这里填的是 <code>dist</code>，最终图标应放在 <code>dist/favicon.ico</code>；如果填的是 <code>public</code>，则放到 <code>public/favicon.ico</code>。不要为了照搬示例而修改现有设置。</p>
+</li>
+<li>
+<h3>把图标放进最终产物</h3>
+<p>将 <code>favicon.ico</code> 放入部署根目录。如果构建过程会清空该目录，可以把图标加入框架的静态资源源目录后重新构建，或者在最后一次构建完成后将它复制进去。</p>
+<pre><code>dist/
+└── favicon.ico</code></pre>
+<p>文件名必须与下一步引用时完全一致，包括拼写和大小写。</p>
+</li>
+<li>
+<h3>在 HTML 中声明图标</h3>
+<p>打开共用的 <code>&lt;head&gt;</code> 模板，添加一条显式的图标链接。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML 规范</a>将 <code>rel='icon'</code> 定义为图标关系，并使用 <code>href</code> 指明对应资源。</p>
+<pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre>
+<p>以根目录为基准的 URL 能让路径在嵌套路由下保持稳定。如果写成 <code>favicon.ico</code> 这样的相对路径，当前页面 URL 发生变化时，它可能会解析到另一个目录。</p>
+<p>对于多页面网站，需要在每个 HTML 文档中添加这条链接；对于单页应用，通常只需修改根 HTML 模板。</p>
+</li>
+<li>
+<h3>构建并用 Hosting emulator 测试</h3>
+<p>先按平时的方式完成构建，再启动 Hosting emulator。如果项目使用其他构建工具，请替换下面的构建命令。</p>
+<pre><code>npm run build
+firebase emulators:start --only hosting</code></pre>
+<p>打开 emulator 提供的 URL，然后直接访问 <code>/favicon.ico</code>。在浏览器 DevTools 中确认响应成功，并且返回的是图片，而不是 HTML 页面。</p>
+</li>
+<li>
+<h3>部署 Hosting 站点</h3>
+<p>只部署 Hosting，不必重新构建无关的 Firebase 服务。如果当前 CLI 关联的项目并非目标项目，请显式填写项目 ID。</p>
+<pre><code>firebase deploy --only hosting --project YOUR_PROJECT_ID</code></pre>
+<p>如果项目中包含多个 Hosting 站点，请明确指定正确的站点：</p>
+<pre><code>firebase deploy --only hosting:YOUR_SITE_ID --project YOUR_PROJECT_ID</code></pre>
+</li>
+<li>
+<h3>验证线上 URL</h3>
+<p>不要默认图标一定随部署一起上线，应在生产环境中实际检查。下面的命令分别检查直接响应和已部署的 HTML。</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' https://example.com/favicon.ico
+curl -sS https://example.com/ | grep -i 'favicon'</code></pre>
+<p>第一条命令应返回成功的状态码和图片类型；第二条命令则应能在页面标记中找到图标链接。请将 <code>example.com</code> 替换为实际的 Hosting 域名。</p>
+</li>
+</ol><h2>常见问题</h2>
+<h3>构建过程删除了图标</h3>
+<p>如果文件在清理构建之前被复制到 <code>dist</code>，构建时可能会被删除。应将图标放在框架的静态源目录中，或者在构建完成之后、部署之前再复制文件。</p>
+<h3>rewrite 为图标返回了 HTML</h3>
+<p>单页应用可能会为未知路径返回 <code>index.html</code>，让本应缺失的静态资源看起来像是请求成功。不要把状态码 <code>200</code> 当作文件存在的证据：应检查响应内容的类型，并在保留应用路由所需 rewrite 的同时，修正文件位置或 URL。</p>
+<h3>ignore 规则排除了文件</h3>
+<p>如果图标在本地存在，但部署后却不见了，请检查 <code>hosting.ignore</code>。范围过宽的自定义规则可能会把它排除，因此需要将图标路径与每一条已配置的 ignore 规则逐一比对。</p>
+<h3>部署到了错误的 Hosting 站点</h3>
+<p>一个项目包含多个 Hosting 站点时，文件可能发布到了某个域名，而你检查的却是另一个域名。请确认配置的站点和实际部署的域名；需要时，使用 <code>hosting:YOUR_SITE_ID</code> 指定目标站点。</p>
+<h2>最后检查响应</h2>
+<p>当部署根目录中包含图标文件、HTML 引用的是它的根 URL，并且生产环境直接返回该图片时，Firebase favicon 的配置才算完成。如果响应正确，但浏览器标签页仍显示旧图标，请继续阅读<a href="/blog/favicon-not-updating-deployment.html">favicon 部署缓存指南</a>。</p></template>
+        <template data-article-lang="ja"><p>Firebase Hosting のデプロイが正常に完了しても、ブラウザータブのアイコンが空白のまま表示されることがあります。アップロード自体は成功していても、favicon がデプロイ先ディレクトリに含まれていないか、ページ側の参照先が別の場所になっているためです。</p>
+<p>Firebase Hosting の favicon について、ここではデプロイルートを明示し、参照先をPredictableな1つの icon URL に統一したうえで、ビルドログを信用せずレスポンスを確認します。</p>
+<h2>前提条件</h2>
+<p>Hosting を初期化した Firebase プロジェクト、デプロイできる権限、そして完成したアイコンが必要です。プロジェクトで使用している build command も手元に控えておいてください。静的サイトには build command がない場合もあります。</p>
+<ul>
+<li>Hosting を有効にした Firebase プロジェクト。</li>
+<li>インストールと認証が完了した Firebase CLI。</li>
+<li>公開できる状態にした正方形の favicon ファイル。</li>
+</ul>
+<p>アイコンは <a href="/">Mzu favicondl</a> で準備できます。フォーマットや markup の選択肢については、<a href="/blog/how-to-add-favicon-to-website.html">favicon の HTML に関する総合ガイド</a>を参照してください。</p>
+<h2>Firebase Hosting に favicon を追加する方法</h2><ol>
+<li>
+<h3>Hosting のデプロイ対象ルートを確認する</h3>
+<p><code>firebase.json</code> を開き、<code>hosting.public</code> を確認します。この値が Firebase Hosting のデプロイ対象ディレクトリです。ディレクトリ名が <code>public</code> である必要はありません。設定済みの redirects、rewrites、headers はそのまま維持してください。</p>
+<pre><code>{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}</code></pre>
+<p>値が <code>dist</code> なら、最終的なアイコンは <code>dist/favicon.ico</code> に配置します。<code>public</code> なら <code>public/favicon.ico</code> です。この例に合わせて設定を変更しないでください。</p>
+</li>
+<li>
+<h3>アイコンを最終出力に配置する</h3>
+<p><code>favicon.ico</code> をデプロイ対象ルートに配置します。ビルド時にそのフォルダーが初期化される場合は、framework の静的ファイル置き場にアイコンを追加して再ビルドするか、最終ビルド後にコピーしてください。</p>
+<pre><code>dist/
+└── favicon.ico</code></pre>
+<p>次のステップで参照するファイル名を正確に使用してください。リンクとファイル名では、表記と大文字・小文字を一致させる必要があります。</p>
+</li>
+<li>
+<h3>HTML でアイコンを明示する</h3>
+<p>共通の <code>&lt;head&gt;</code> テンプレートを開き、アイコン用の link 要素を明示的に追加します。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML 仕様</a>では、<code>rel='icon'</code> をアイコンとの関係を示すものとして定義し、<code>href</code> でリソースを指定します。</p>
+<pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre>
+<p>ルート相対 URL を使用すると、ネストされたルートでもパスが予測しやすくなります。<code>favicon.ico</code> のような相対パスでは、現在のページ URL が変わると別のディレクトリとして解決される可能性があります。</p>
+<p>複数ページのサイトでは、すべての HTML ドキュメントに link 要素を追加します。single-page app なら、通常はルートの HTML テンプレートに追加すれば十分です。</p>
+</li>
+<li>
+<h3>ビルドして Hosting emulator でテストする</h3>
+<p>通常どおりビルドしてから、Hosting emulator を起動します。プロジェクトで別のツールを使っている場合は、ビルドコマンドを置き換えてください。</p>
+<pre><code>npm run build
+firebase emulators:start --only hosting</code></pre>
+<p>emulator の URL を開き、<code>/favicon.ico</code> に直接アクセスします。ブラウザの DevTools でレスポンスが成功し、HTML ページではなく画像が返っていることを確認してください。</p>
+</li>
+<li>
+<h3>Hosting サイトをデプロイする</h3>
+<p>関係のない Firebase サービスまで再ビルドせず、Hosting だけをデプロイします。CLI で選択中のプロジェクトが対象ではない場合は、プロジェクト ID を指定してください。</p>
+<pre><code>firebase deploy --only hosting --project YOUR_PROJECT_ID</code></pre>
+<p>プロジェクトに複数の Hosting サイトがある場合は、対象のサイトを明示的に指定します。</p>
+<pre><code>firebase deploy --only hosting:YOUR_SITE_ID --project YOUR_PROJECT_ID</code></pre>
+</li>
+<li>
+<h3>公開後の URL を確認する</h3>
+<p>デプロイにアイコンが含まれているはずと決めつけず、本番環境で確認します。以下のコマンドで、アイコンへの直接のレスポンスとデプロイ済みの HTML を調べます。</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' https://example.com/favicon.ico
+curl -sS https://example.com/ | grep -i 'favicon'</code></pre>
+<p>1 つ目のコマンドでは、成功を示すステータスと画像の content type が表示されるはずです。2 つ目のコマンドでは、ページマークアップ内のアイコンリンクが見つかるはずです。<code>example.com</code> は、実際の Hosting ドメインに置き換えてください。</p>
+</li>
+</ol><h2>よくある落とし穴</h2>
+<h3>ビルドによってアイコンが削除される</h3>
+<p>クリーンなビルドの前に <code>dist</code> へコピーしたファイルは、ビルド後に消えてしまうことがあります。フレームワークの静的ファイル用ソースディレクトリに配置するか、ビルド完了後、デプロイ前にコピーしてください。</p>
+<h3>rewriteによってアイコンにHTMLが返される</h3>
+<p>Single Page Applicationでは、未知のパスに対して <code>index.html</code> が返されることがあります。そのため、存在しないアセットが正常に表示されたように見える場合があります。ステータス <code>200</code> だけでは確認できたと判断せず、Content-Typeを調べるとともに、アプリケーションのルートに必要なrewriteを維持したまま、ファイルの配置場所またはURLを修正してください。</p>
+<h3>ignoreルールによってファイルが除外される</h3>
+<p>アイコンがローカルには存在するのに、デプロイ後に見つからない場合は、<code>hosting.ignore</code> を確認してください。範囲の広いカスタムパターンによってアイコンが除外されている可能性があるため、アイコンのパスを設定済みのすべてのignoreルールと照合します。</p>
+<h3>誤ったHosting siteへデプロイしている</h3>
+<p>複数のHosting siteを持つプロジェクトでは、一方のドメインへ公開しながら、別のドメインを確認していることがあります。設定されているsiteとデプロイ先のドメインを確認し、必要に応じて <code>hosting:YOUR_SITE_ID</code> を使用してください。</p>
+<h2>最後にレスポンスを確認する</h2>
+<p>デプロイ対象のルートにファイルがあり、HTMLがそのルートURLを参照し、本番環境で画像が直接返される状態になっていれば、Firebaseのfavicon設定は完了です。レスポンスは正しくても、タブに古いアイコンが表示され続ける場合は、<a href="/blog/favicon-not-updating-deployment.html">faviconのデプロイキャッシュに関するガイド</a>を参照してください。</p></template>
+        <template data-article-lang="ko"><p>Firebase Hosting 사이트 배포가 완료되어도 브라우저 탭에 빈 아이콘이 표시될 수 있습니다. 업로드 자체는 성공했지만 favicon이 배포 디렉터리까지 전달되지 않았거나, 페이지가 다른 위치를 가리키고 있을 수 있습니다.</p>
+<p><strong>Firebase Hosting favicon</strong>을 설정할 때는 배포 루트를 명확히 지정하고, 예측 가능한 아이콘 URL 하나를 추가한 뒤 빌드 로그만 믿지 말고 실제 response를 확인하겠습니다.</p>
+<h2>사전 준비</h2>
+<p>Hosting이 초기화된 Firebase 프로젝트와 배포 권한, 그리고 게시할 아이콘 파일이 필요합니다. 프로젝트의 빌드 명령어도 미리 확인해 두세요. 정적 사이트라면 빌드 명령어가 없을 수도 있습니다.</p>
+<ul>
+<li>Hosting이 활성화된 Firebase 프로젝트</li>
+<li>설치 및 인증이 완료된 Firebase CLI</li>
+<li>게시할 준비가 된 정사각형 favicon 파일</li>
+</ul>
+<p>아이콘은 <a href="/">Mzu favicondl</a>로 준비할 수 있습니다. 파일 형식과 markup 옵션은 <a href="/blog/how-to-add-favicon-to-website.html">일반 favicon HTML 가이드</a>를 참고하세요.</p>
+<h2>Firebase Hosting favicon 추가하기</h2><ol>
+<li>
+<h3>Hosting 배포 루트 확인</h3>
+<p><code>firebase.json</code>을 열고 <code>hosting.public</code>을 찾습니다. 이 값은 Firebase Hosting이 배포하는 디렉터리이며, 반드시 <code>public</code>이라는 이름의 폴더일 필요는 없습니다. 기존에 설정된 redirect, rewrite, header는 그대로 유지합니다.</p>
+<pre><code>{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}</code></pre>
+<p>값이 <code>dist</code>라면 최종 아이콘은 <code>dist/favicon.ico</code>에 있어야 합니다. 값이 <code>public</code>이라면 <code>public/favicon.ico</code>를 사용합니다. 이 예시와 맞추기 위해 설정값을 변경하지 마세요.</p>
+</li>
+<li>
+<h3>최종 결과물에 아이콘 배치</h3>
+<p><code>favicon.ico</code>를 배포 루트에 넣습니다. 빌드 과정에서 해당 폴더가 정리된다면, framework의 static source에 아이콘을 추가한 뒤 다시 빌드하거나 최종 빌드가 끝난 후 복사합니다.</p>
+<pre><code>dist/
+└── favicon.ico</code></pre>
+<p>다음 단계에서 참조할 파일명을 정확히 사용해야 합니다. 링크에 사용하는 파일명의 철자와 대소문자가 일치해야 합니다.</p>
+</li>
+<li>
+<h3>HTML에 아이콘 선언</h3>
+<p>공유 <code>&lt;head&gt;</code> template을 열고 아이콘 링크를 명시적으로 추가합니다. <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML specification</a>은 <code>rel='icon'</code>을 아이콘 관계로 정의하고, <code>href</code>를 사용해 해당 resource를 지정합니다.</p>
+<pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre>
+<p>root-relative URL을 사용하면 nested route에서도 경로를 일관되게 유지할 수 있습니다. <code>favicon.ico</code> 같은 relative 값은 현재 페이지 URL이 바뀌면 다른 디렉터리로 해석될 수 있습니다.</p>
+<p>multi-page site라면 모든 HTML document에 링크를 추가합니다. single-page app에서는 보통 root HTML template에만 추가하면 충분합니다.</p>
+</li>
+<li>
+<h3>빌드 후 Hosting emulator에서 테스트</h3>
+<p>평소와 같은 방식으로 빌드한 다음 Hosting emulator를 시작합니다. 프로젝트에서 다른 도구를 사용한다면 빌드 명령을 그에 맞게 바꿉니다.</p>
+<pre><code>npm run build
+firebase emulators:start --only hosting</code></pre>
+<p>emulator URL을 연 다음 <code>/favicon.ico</code>에 직접 접속합니다. 브라우저 DevTools에서 response가 성공했으며 HTML page가 아닌 image가 포함되어 있는지 확인합니다.</p>
+</li>
+<li>
+<h3>Hosting site 배포</h3>
+<p>관련 없는 다른 Firebase service를 다시 빌드하지 않도록 Hosting만 배포합니다. 현재 활성 CLI project가 의도한 project가 아니라면 project ID를 추가합니다.</p>
+<pre><code>firebase deploy --only hosting --project YOUR_PROJECT_ID</code></pre>
+<p>project에 여러 Hosting site가 있다면 대상 site를 명시적으로 지정합니다.</p>
+<pre><code>firebase deploy --only hosting:YOUR_SITE_ID --project YOUR_PROJECT_ID</code></pre>
+</li>
+<li>
+<h3>배포된 URL 확인</h3>
+<p>배포에 아이콘이 포함되었다고 가정하지 말고 production 환경에서 확인합니다. 다음 명령은 직접 response와 배포된 HTML을 검사합니다.</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' https://example.com/favicon.ico
+curl -sS https://example.com/ | grep -i 'favicon'</code></pre>
+<p>첫 번째 명령은 성공 status와 image content type을 출력해야 합니다. 두 번째 명령은 page markup에서 아이콘 링크를 찾아야 합니다. <code>example.com</code>을 실제 Hosting domain으로 바꿔 실행합니다.</p>
+</li>
+</ol><h2>자주 발생하는 문제</h2>
+<h3>빌드 과정에서 아이콘이 삭제됩니다</h3>
+<p>clean build 전에 <code>dist</code>로 복사한 파일은 빌드 과정에서 사라질 수 있습니다. 파일을 framework의 static source directory에 보관하거나, 빌드가 끝난 뒤 배포 전에 복사하세요.</p>
+<h3>rewrite가 아이콘 요청에 HTML을 반환합니다</h3>
+<p>single-page app은 알 수 없는 path에 대해 <code>index.html</code>을 반환할 수 있습니다. 이 경우 누락된 asset이 정상적으로 제공되는 것처럼 보일 수 있습니다. <code>200</code> 상태 코드만으로 정상 응답이라고 판단하지 말고 content type을 확인하세요. 앱 route에 필요한 rewrite는 유지하면서 파일 위치나 URL을 수정해야 합니다.</p>
+<h3>ignore rule이 파일을 제외합니다</h3>
+<p>아이콘이 로컬에는 있지만 배포 후에는 없다면 <code>hosting.ignore</code>를 확인하세요. 범위가 넓은 custom pattern이 아이콘을 제외할 수 있으므로, 아이콘 path를 설정된 모든 ignore rule과 비교해 보세요.</p>
+<h3>잘못된 Hosting site에 배포했습니다</h3>
+<p>여러 Hosting site를 사용하는 project에서는 한 domain에 게시하고 다른 domain을 확인하는 일이 벌어질 수 있습니다. 설정된 site와 배포된 domain을 확인한 뒤, 필요한 경우 <code>hosting:YOUR_SITE_ID</code>를 사용하세요.</p>
+<h2>응답 확인으로 마무리합니다</h2>
+<p>deploy root에 파일이 있고, HTML이 해당 파일의 root URL을 참조하며, production에서 이미지를 직접 반환한다면 Firebase favicon 설정이 완료된 것입니다. 응답은 정상인데 tab에 이전 아이콘이 계속 표시된다면 <a href="/blog/favicon-not-updating-deployment.html">favicon deployment cache guide</a>를 이어서 확인하세요.</p></template>
+        <template data-article-lang="es"><p>Un sitio de Firebase Hosting puede completar un despliegue mientras la pestaña del navegador sigue mostrando un icono en blanco. La subida se realizó correctamente; simplemente, el favicon nunca llegó al directorio desplegado o la página apunta a otra ubicación.</p>
+<p>Para configurar un <strong>favicon en Firebase Hosting</strong>, definiremos explícitamente la raíz del despliegue, añadiremos una URL predecible para el icono y comprobaremos la respuesta en lugar de confiar únicamente en el registro de compilación.</p>
+<h2>Requisitos previos</h2>
+<p>Necesitas un proyecto de Firebase con Hosting inicializado, acceso para desplegarlo y un icono terminado. Ten a mano el comando de compilación del proyecto; un sitio estático puede no tener uno.</p>
+<ul>
+<li>Un proyecto de Firebase con Hosting habilitado.</li>
+<li>Firebase CLI instalado y autenticado.</li>
+<li>Un archivo de favicon cuadrado listo para publicar.</li>
+</ul>
+<p>Puedes preparar el icono con <a href="/">Mzu favicondl</a>. Para consultar las opciones de formato y marcado, consulta la <a href="/blog/how-to-add-favicon-to-website.html">guía general de HTML para favicons</a>.</p>
+<h2>Cómo añadir un favicon en Firebase Hosting</h2><ol>
+<li>
+<h3>Inspecciona la raíz de despliegue de Hosting</h3>
+<p>Abre <code>firebase.json</code> y busca <code>hosting.public</code>. Este valor indica el directorio que Firebase Hosting despliega; no es necesario que se llame <code>public</code>. Conserva los redirects, rewrites y headers que ya existan.</p>
+<pre><code>{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}</code></pre>
+<p>Si el valor es <code>dist</code>, el icono final debe estar en <code>dist/favicon.ico</code>. Si es <code>public</code>, utiliza <code>public/favicon.ico</code>. No cambies esta configuración solo para que coincida con el ejemplo.</p>
+</li>
+<li>
+<h3>Coloca el icono en el resultado final</h3>
+<p>Coloca <code>favicon.ico</code> en la raíz de despliegue. Si tu proceso de build limpia esa carpeta, añade el icono a los archivos estáticos de origen del framework y vuelve a ejecutar el build, o cópialo después del build final.</p>
+<pre><code>dist/
+└── favicon.ico</code></pre>
+<p>Utiliza exactamente el mismo nombre de archivo que referenciarás en el siguiente paso; la ortografía y las mayúsculas deben coincidir con las del enlace.</p>
+</li>
+<li>
+<h3>Declara el icono en tu HTML</h3>
+<p>Abre la plantilla compartida del <code>&lt;head&gt;</code> y añade un enlace explícito al icono. La <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">especificación HTML de WHATWG</a> define <code>rel='icon'</code> como una relación de icono y utiliza <code>href</code> para identificar el recurso.</p>
+<pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre>
+<p>La URL relativa a la raíz mantiene la ruta predecible en las rutas anidadas. Un valor relativo como <code>favicon.ico</code> podría resolverse en un directorio distinto cuando cambie la URL de la página actual.</p>
+<p>En un sitio de varias páginas, añade el enlace a cada documento HTML. En una single-page app, normalmente basta con incluirlo en la plantilla HTML raíz.</p>
+</li>
+<li>
+<h3>Ejecuta el build y prueba con el emulador de Hosting</h3>
+<p>Ejecuta tu build habitual y, a continuación, inicia el emulador de Hosting. Sustituye el comando de build si tu proyecto utiliza otra herramienta.</p>
+<pre><code>npm run build
+firebase emulators:start --only hosting</code></pre>
+<p>Abre la URL del emulador y visita directamente <code>/favicon.ico</code>. En las DevTools del navegador, comprueba que la respuesta sea correcta y contenga una imagen, no tu página HTML.</p>
+</li>
+<li>
+<h3>Despliega el sitio de Hosting</h3>
+<p>Despliega Hosting sin recompilar otros servicios de Firebase que no estén relacionados. Añade el ID de tu proyecto si el proyecto activo en la CLI no es el que quieres utilizar.</p>
+<pre><code>firebase deploy --only hosting --project YOUR_PROJECT_ID</code></pre>
+<p>Si el proyecto contiene varios sitios de Hosting, indica explícitamente el sitio correcto:</p>
+<pre><code>firebase deploy --only hosting:YOUR_SITE_ID --project YOUR_PROJECT_ID</code></pre>
+</li>
+<li>
+<h3>Verifica la URL publicada</h3>
+<p>Comprueba el entorno de producción en lugar de dar por hecho que el despliegue included el icono. Estos comandos inspeccionan la respuesta directa y el HTML desplegado.</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' https://example.com/favicon.ico
+curl -sS https://example.com/ | grep -i 'favicon'</code></pre>
+<p>El primer comando debería devolver un estado correcto y un tipo de contenido de imagen. El segundo debería encontrar el enlace al icono en el marcado de la página. Sustituye <code>example.com</code> por el dominio real de tu sitio de Hosting.</p>
+</li>
+</ol><h2>Errores habituales</h2>
+<h3>La compilación elimina el icono</h3>
+<p>Un archivo copiado en <code>dist</code> antes de una compilación limpia puede desaparecer. Guárdalo en el directorio de origen de archivos estáticos del framework o cópialo después de que termine la compilación y antes de desplegar.</p>
+<h3>Una regla de reescritura devuelve HTML para el icono</h3>
+<p>Una single-page app puede devolver <code>index.html</code> para una ruta desconocida, haciendo que un recurso inexistente parezca una respuesta correcta. No consideres el estado <code>200</code> como prueba: comprueba el tipo de contenido y corrige la ubicación o la URL del archivo, conservando la regla de reescritura necesaria para las rutas de la app.</p>
+<h3>Una regla de exclusión deja fuera el archivo</h3>
+<p>Revisa <code>hosting.ignore</code> si el icono existe localmente pero no aparece después del despliegue. Un patrón personalizado demasiado amplio puede excluirlo, así que compara la ruta del icono con cada regla de exclusión configurada.</p>
+<h3>Se desplegó el sitio de Hosting equivocado</h3>
+<p>En proyectos con varios sitios de Hosting, puedes publicar en un dominio mientras compruebas otro. Confirma el sitio configurado y el dominio desplegado y, cuando sea necesario, usa <code>hosting:YOUR_SITE_ID</code>.</p>
+<h2>Termina con una comprobación de la respuesta</h2>
+<p>La configuración de tu favicon en Firebase estará completa cuando la raíz del despliegue contenga el archivo, el HTML haga referencia a su URL raíz y producción devuelva la imagen directamente. Si la respuesta es correcta pero la pestaña sigue mostrando un icono antiguo, consulta la <a href="/blog/favicon-not-updating-deployment.html">guía sobre la caché de despliegue del favicon</a>.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Prepare your Firebase favicon" data-zh="准备 Firebase favicon 文件" data-ja="Firebase用のfaviconを準備" data-ko="Firebase용 파비콘 준비하기" data-es="Prepara tu favicon para Firebase">Prepare your Firebase favicon</h3>
+            <p data-en="Use Mzu favicondl to prepare your icon files, then place the result in your Firebase Hosting output." data-zh="使用 Mzu favicondl 准备图标文件，再将结果放入 Firebase Hosting 的输出目录。" data-ja="Mzu favicondlでアイコンファイルを整え、Firebase Hostingの出力フォルダーへ配置しましょう。" data-ko="Mzu favicondl로 아이콘 파일을 준비한 뒤 Firebase Hosting 출력 폴더에 배치하세요." data-es="Usa Mzu favicondl para preparar tus archivos de icono y colócalos en la salida de Firebase Hosting.">Use Mzu favicondl to prepare your icon files, then place the result in your Firebase Hosting output.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

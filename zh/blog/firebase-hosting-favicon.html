@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Hosting 添加 favicon：部署与验证步骤</title>
+    <meta name="description" content="在 Firebase Hosting 中添加并部署 favicon。确认上传目录、配置 HTML、运行模拟器，并检查线上图标响应。">
+    <meta name="keywords" content="firebase hosting favicon, deploy favicon, Firebase CLI, favicon.ico, web icons">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/firebase-hosting-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/firebase-hosting-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/firebase-hosting-favicon.html">
+    <meta property="og:title" content="Firebase Hosting 添加 favicon：部署与验证步骤">
+    <meta property="og:description" content="在 Firebase Hosting 中添加并部署 favicon。确认上传目录、配置 HTML、运行模拟器，并检查线上图标响应。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Firebase Hosting 添加 favicon：部署与验证步骤">
+    <meta name="twitter:description" content="在 Firebase Hosting 中添加并部署 favicon。确认上传目录、配置 HTML、运行模拟器，并检查线上图标响应。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Firebase Hosting 添加 favicon：部署与验证步骤",
+  "description": "在 Firebase Hosting 中添加并部署 favicon。确认上传目录、配置 HTML、运行模拟器，并检查线上图标响应。",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/firebase-hosting-favicon.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/firebase-hosting-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/firebase-hosting-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/firebase-hosting-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/firebase-hosting-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/firebase-hosting-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Firebase Hosting 添加 favicon：部署与验证步骤</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-26</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Firebase Hosting 添加 favicon：部署与验证步骤</h1>
+        </header>
+
+        <div class="article-body"><p>Firebase Hosting 站点有时明明已经完成部署，浏览器标签页却还是空白图标。文件上传成功了，但 favicon 可能根本没有进入部署目录，或者页面引用的是另一个地址。</p>
+<p>要正确配置 <strong>Firebase Hosting favicon</strong>，需要明确部署根目录，设置一个固定且可预测的图标 URL，并通过检查实际响应来确认结果，而不是只相信构建日志。</p>
+<h2>前提条件</h2>
+<p>你需要有一个已初始化 Hosting 的 Firebase 项目，并拥有部署权限，同时准备好最终图标。记下项目使用的构建命令；静态站点可能没有构建命令。</p>
+<ul>
+<li>一个已启用 Hosting 的 Firebase 项目。</li>
+<li>已安装并完成身份验证的 Firebase CLI。</li>
+<li>一个可以发布的正方形 favicon 文件。</li>
+</ul>
+<p>可以使用 <a href="/zh/">Mzu favicondl</a> 准备图标。有关文件格式和 HTML 标记的不同写法，请参阅<a href="/zh/blog/how-to-add-favicon-to-website.html">通用 favicon HTML 指南</a>。</p>
+<h2>如何添加 Firebase Hosting favicon</h2><ol>
+<li>
+<h3>检查 Hosting 的部署根目录</h3>
+<p>打开 <code>firebase.json</code>，找到 <code>hosting.public</code>。这个值就是 Firebase Hosting 要部署的目录，目录名不一定非得是 <code>public</code>。原有的 redirects、rewrites 和 headers 请保持不动。</p>
+<pre><code>{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}</code></pre>
+<p>如果这里填的是 <code>dist</code>，最终图标应放在 <code>dist/favicon.ico</code>；如果填的是 <code>public</code>，则放到 <code>public/favicon.ico</code>。不要为了照搬示例而修改现有设置。</p>
+</li>
+<li>
+<h3>把图标放进最终产物</h3>
+<p>将 <code>favicon.ico</code> 放入部署根目录。如果构建过程会清空该目录，可以把图标加入框架的静态资源源目录后重新构建，或者在最后一次构建完成后将它复制进去。</p>
+<pre><code>dist/
+└── favicon.ico</code></pre>
+<p>文件名必须与下一步引用时完全一致，包括拼写和大小写。</p>
+</li>
+<li>
+<h3>在 HTML 中声明图标</h3>
+<p>打开共用的 <code>&lt;head&gt;</code> 模板，添加一条显式的图标链接。<a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG HTML 规范</a>将 <code>rel='icon'</code> 定义为图标关系，并使用 <code>href</code> 指明对应资源。</p>
+<pre><code>&lt;link rel='icon' href='/favicon.ico'&gt;</code></pre>
+<p>以根目录为基准的 URL 能让路径在嵌套路由下保持稳定。如果写成 <code>favicon.ico</code> 这样的相对路径，当前页面 URL 发生变化时，它可能会解析到另一个目录。</p>
+<p>对于多页面网站，需要在每个 HTML 文档中添加这条链接；对于单页应用，通常只需修改根 HTML 模板。</p>
+</li>
+<li>
+<h3>构建并用 Hosting emulator 测试</h3>
+<p>先按平时的方式完成构建，再启动 Hosting emulator。如果项目使用其他构建工具，请替换下面的构建命令。</p>
+<pre><code>npm run build
+firebase emulators:start --only hosting</code></pre>
+<p>打开 emulator 提供的 URL，然后直接访问 <code>/favicon.ico</code>。在浏览器 DevTools 中确认响应成功，并且返回的是图片，而不是 HTML 页面。</p>
+</li>
+<li>
+<h3>部署 Hosting 站点</h3>
+<p>只部署 Hosting，不必重新构建无关的 Firebase 服务。如果当前 CLI 关联的项目并非目标项目，请显式填写项目 ID。</p>
+<pre><code>firebase deploy --only hosting --project YOUR_PROJECT_ID</code></pre>
+<p>如果项目中包含多个 Hosting 站点，请明确指定正确的站点：</p>
+<pre><code>firebase deploy --only hosting:YOUR_SITE_ID --project YOUR_PROJECT_ID</code></pre>
+</li>
+<li>
+<h3>验证线上 URL</h3>
+<p>不要默认图标一定随部署一起上线，应在生产环境中实际检查。下面的命令分别检查直接响应和已部署的 HTML。</p>
+<pre><code>curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' https://example.com/favicon.ico
+curl -sS https://example.com/ | grep -i 'favicon'</code></pre>
+<p>第一条命令应返回成功的状态码和图片类型；第二条命令则应能在页面标记中找到图标链接。请将 <code>example.com</code> 替换为实际的 Hosting 域名。</p>
+</li>
+</ol><h2>常见问题</h2>
+<h3>构建过程删除了图标</h3>
+<p>如果文件在清理构建之前被复制到 <code>dist</code>，构建时可能会被删除。应将图标放在框架的静态源目录中，或者在构建完成之后、部署之前再复制文件。</p>
+<h3>rewrite 为图标返回了 HTML</h3>
+<p>单页应用可能会为未知路径返回 <code>index.html</code>，让本应缺失的静态资源看起来像是请求成功。不要把状态码 <code>200</code> 当作文件存在的证据：应检查响应内容的类型，并在保留应用路由所需 rewrite 的同时，修正文件位置或 URL。</p>
+<h3>ignore 规则排除了文件</h3>
+<p>如果图标在本地存在，但部署后却不见了，请检查 <code>hosting.ignore</code>。范围过宽的自定义规则可能会把它排除，因此需要将图标路径与每一条已配置的 ignore 规则逐一比对。</p>
+<h3>部署到了错误的 Hosting 站点</h3>
+<p>一个项目包含多个 Hosting 站点时，文件可能发布到了某个域名，而你检查的却是另一个域名。请确认配置的站点和实际部署的域名；需要时，使用 <code>hosting:YOUR_SITE_ID</code> 指定目标站点。</p>
+<h2>最后检查响应</h2>
+<p>当部署根目录中包含图标文件、HTML 引用的是它的根 URL，并且生产环境直接返回该图片时，Firebase favicon 的配置才算完成。如果响应正确，但浏览器标签页仍显示旧图标，请继续阅读<a href="/zh/blog/favicon-not-updating-deployment.html">favicon 部署缓存指南</a>。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>准备 Firebase favicon 文件</h3>
+            <p>使用 Mzu favicondl 准备图标文件，再将结果放入 Firebase Hosting 的输出目录。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
