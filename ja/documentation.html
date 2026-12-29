@@ -864,7 +864,14 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
                 <section id="batch-api" class="mb-12">
                     <div class="bg-white rounded-lg shadow-sm p-8">
                         <h2 class="text-2xl font-bold text-gray-900 mb-4">一括抽出 API (POST /api/batch)</h2>
-                        <p class="text-gray-600 mb-4">1 回の POST で複数ドメインを一括抽出（無料 10 件、Pro 25 件、Scale 50 件）。X-Api-Key ヘッダー対応。</p>
+                        <p class="text-gray-600 mb-4">キーなしで 1 回に最大 3 ドメインを試せます。リクエストが成功しても各結果の ok と iconUrl を確認してください。</p>
+                        <div class="code-block mb-4">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl -X POST "https://favicondl.com/api/batch" \
+  -H "Content-Type: application/json" \
+  -d '{"urls":["favicondl.com"],"mode":"favicon","size":64}'</code></pre>
+                        </div>
+                        <a href="/ja/pricing#free-key-form" class="inline-block text-blue-700 underline mb-3">無料キーを取得して 1 回に最大 10 ドメインを処理</a>
+                        <p class="text-gray-600 mb-4">1 回の上限は Pro で 25 件、Scale で 50 件です。次の例ではブランド情報を取得します。公開コードにキーを含めないでください。</p>
                         <div class="code-block mb-4">
                             <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl -X POST "https://favicondl.com/api/batch" \
   -H "Content-Type: application/json" \

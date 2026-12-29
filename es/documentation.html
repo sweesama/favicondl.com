@@ -864,7 +864,14 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
                 <section id="batch-api" class="mb-12">
                     <div class="bg-white rounded-lg shadow-sm p-8">
                         <h2 class="text-2xl font-bold text-gray-900 mb-4">API por lotes (POST /api/batch)</h2>
-                        <p class="text-gray-600 mb-4">Extrae varios dominios en una petición POST (10 gratis, 25 Pro, 50 Scale). Envía tu clave con X-Api-Key.</p>
+                        <p class="text-gray-600 mb-4">Prueba hasta 3 dominios por solicitud sin clave. Aunque la solicitud tenga éxito, comprueba ok e iconUrl en cada resultado.</p>
+                        <div class="code-block mb-4">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl -X POST "https://favicondl.com/api/batch" \
+  -H "Content-Type: application/json" \
+  -d '{"urls":["favicondl.com"],"mode":"favicon","size":64}'</code></pre>
+                        </div>
+                        <a href="/es/pricing#free-key-form" class="inline-block text-blue-700 underline mb-3">Obtén una clave gratuita para procesar hasta 10 dominios por solicitud</a>
+                        <p class="text-gray-600 mb-4">Pro admite hasta 25 dominios por solicitud y Scale hasta 50. El siguiente ejemplo obtiene datos de marca. No incluyas la clave en código público.</p>
                         <div class="code-block mb-4">
                             <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl -X POST "https://favicondl.com/api/batch" \
   -H "Content-Type: application/json" \

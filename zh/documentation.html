@@ -864,7 +864,14 @@ file_put_contents('example-favicon', getFavicon('example.com', 128));
                 <section id="batch-api" class="mb-12">
                     <div class="bg-white rounded-lg shadow-sm p-8">
                         <h2 class="text-2xl font-bold text-gray-900 mb-4">批量提取接口（POST /api/batch）</h2>
-                        <p class="text-gray-600 mb-4">单次 POST 请求批量提取多个域名（免费版每次 10 个，Pro 每次 25 个，Scale 每次 50 个），可通过 X-Api-Key 请求头传入密钥。</p>
+                        <p class="text-gray-600 mb-4">免密钥每次最多提交 3 个域名。请求成功后，仍需逐项检查 ok 和 iconUrl。</p>
+                        <div class="code-block mb-4">
+                            <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl -X POST "https://favicondl.com/api/batch" \
+  -H "Content-Type: application/json" \
+  -d '{"urls":["favicondl.com"],"mode":"favicon","size":64}'</code></pre>
+                        </div>
+                        <a href="/zh/pricing#free-key-form" class="inline-block text-blue-700 underline mb-3">领取免费密钥，每次最多提交 10 个域名</a>
+                        <p class="text-gray-600 mb-4">Pro 每次最多处理 25 个域名，Scale 最多 50 个。下方示例用于提取品牌信息。请勿将密钥写进公开代码。</p>
                         <div class="code-block mb-4">
                             <pre class="p-4 text-sm text-gray-100"><code class="language-bash">curl -X POST "https://favicondl.com/api/batch" \
   -H "Content-Type: application/json" \
