@@ -9,11 +9,13 @@
 
 export const TIER_RATE_LABELS = {
   anon: '20 uncached requests/min for anonymous callers',
-  free: '300 uncached requests/min',
-  keyed: '300 uncached requests/min',
+  free: '300 uncached requests/min (200K/mo cap)',
+  keyed: '300 uncached requests/min (200K/mo cap)',
   site: '300 uncached requests/min',
-  pro: '2,000 uncached requests/min',
-  scale: '10,000 uncached requests/min',
+  starter: '600 uncached requests/min (2M/mo cap)',
+  pro: '2,000 uncached requests/min (10M/mo cap)',
+  scale: '6,000 uncached requests/min (30M/mo cap)',
+  enterprise: '10,000+ uncached requests/min',
 };
 
 const TEXT_ENCODER = new TextEncoder();
@@ -52,8 +54,10 @@ export function buildRateLimitKey(tier, ip, keyHash = null) {
 export function selectRateLimiter(env, tier) {
   if (!env) return null;
   if (tier === 'anon') return env.ANON_API_LIMITER || env.API_LIMITER || null;
+  if (tier === 'starter') return env.STARTER_API_LIMITER || env.PRO_API_LIMITER || env.API_LIMITER || null;
   if (tier === 'pro') return env.PRO_API_LIMITER || env.API_LIMITER || null;
   if (tier === 'scale') return env.SCALE_API_LIMITER || env.PRO_API_LIMITER || env.API_LIMITER || null;
+  if (tier === 'enterprise') return env.ENTERPRISE_API_LIMITER || env.SCALE_API_LIMITER || env.PRO_API_LIMITER || env.API_LIMITER || null;
   return env.API_LIMITER || null;
 }
 
@@ -65,8 +69,8 @@ export function rateLimitResponse(tier) {
       error: `Rate limit exceeded (${limitLabel}).`,
       tier,
       upgrade: tier === 'anon'
-        ? 'Get a free API key (300 req/min, 10-domain batches) at https://favicondl.com/pricing#free-key-form'
-        : 'Upgrade to Pro (2,000 req/min) or Scale (10,000 req/min) at https://favicondl.com/pricing',
+        ? 'Get a free API key (300 req/min, 200K/mo, 10-domain batches) at https://favicondl.com/pricing#free-key-form'
+        : 'Upgrade to Starter ($19, 600 req/min, 2M/mo), Pro ($49, 2,000 req/min, 10M/mo), or Scale ($99, 6,000 req/min, 30M/mo) at https://favicondl.com/pricing',
       pricingUrl: 'https://favicondl.com/pricing',
     }),
     {

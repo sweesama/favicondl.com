@@ -117,88 +117,102 @@
     </div>
 
     <!-- Pricing Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
-      <!-- Anonymous -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+      <span>¿Solo pruebas? Sin clave tienes <strong>20 pet./min (sin caché)</strong> y lotes de hasta 3 dominios.</span>
+      <a href="/es/documentation.html" class="font-medium text-gray-900 underline hover:text-blue-600">Ver docs →</a>
+    </div>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <!-- Free Developer Key -->
       <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Anónimo</h2>
-          <div class="mt-3 flex items-baseline gap-1">
-            <span class="text-3xl font-bold text-gray-900">$0</span>
-            <span class="text-sm text-gray-500">/ para siempre</span>
-          </div>
-          <p class="mt-2 text-sm text-gray-600">Sin registro para scripts rápidos, prototipos y herramientas personales.</p>
-          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>20 req / min</strong> <span>sin caché</span></li>
-            <li>• <span>Aciertos de caché CDN ilimitados</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">/api/extract</code> &amp; <code class="text-xs bg-gray-100 px-1 rounded">/api/brand</code></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(3 dominios/llamada)</span></li>
-            <li>• <span>Acceso</span> <code class="text-xs bg-gray-100 px-1 rounded">/mcp</code> <span>alojado</span></li>
-          </ul>
-        </div>
-        <a href="/es/documentation.html" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Leer docs de la API</a>
-      </div>
-
-      <!-- Free API Key -->
-      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
-        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium">Recomendado</span>
-        <div>
-          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Clave gratuita</h2>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Clave gratuita</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$0</span>
             <span class="text-sm text-gray-500">/ mes</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">Emisión instantánea de clave para apps en producción y agentes MCP.</p>
+          <p class="mt-2 text-sm text-gray-600">Emisión instantánea para prototipos, agentes MCP y apps pequeñas.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>300 req / min</strong> <span>sin caché</span></li>
-            <li>• <span>Aciertos de caché CDN ilimitados</span></li>
-            <li>• <span>SVG + redimensionado PNG 16–512px</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(10 dominios/llamada)</span></li>
-            <li>• <span>Metadatos de marca + manifest</span></li>
+            <li>• <strong>300 req / min</strong> sin caché</li>
+            <li>• <strong>200K</strong> peticiones Worker / mes</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (10 dominios/llamada)</li>
+            <li>• SVG + PNG 16–512px y Brand Kit</li>
           </ul>
         </div>
-        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">Obtener clave gratis</a>
+        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Obtener clave gratis</a>
       </div>
 
-      <!-- Pro API -->
+      <!-- Starter ($19/mo) -->
       <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Pro API</h2>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Starter</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$19</span>
             <span class="text-sm text-gray-500">/ mes</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">Para productos SaaS, enriquecimiento CRM y apps de marcadores.</p>
+          <p class="mt-2 text-sm text-gray-600">Para apps indie, proyectos paralelos y tráfico ligero.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>2,000 req / min</strong> <span>cuota prioritaria</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(25 dominios/llamada)</span></li>
-            <li>• <span>SLA comercial y PNG multi-tamaño</span></li>
-            <li>• <span>Clave automática al instante y soporte por email</span></li>
+            <li>• <strong>600 req / min</strong> sin caché</li>
+            <li>• <strong>2M</strong> peticiones Worker / mes (~1M iconos)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (15 dominios/llamada)</li>
+            <li>• Clave automática y soporte por email</li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">Suscribirse a Pro</a>
+        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="starter" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">Suscribirse a Starter</a>
       </div>
 
-      <!-- Scale / Dedicated -->
-      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+      <!-- Pro ($49/mo) -->
+      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
+        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium">Más popular</span>
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Scale</h2>
+          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Pro</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$49</span>
             <span class="text-sm text-gray-500">/ mes</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">Para rastreadores de alta concurrencia, buscadores IA y directorios.</p>
+          <p class="mt-2 text-sm text-gray-600">Para SaaS, CRM, directorios y apps de alto tráfico.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>10,000 req / min</strong> <span>cuota dedicada</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(50 dominios/llamada)</span></li>
-            <li>• <span>Límites personalizados y listas blancas</span></li>
-            <li>• <span>Soporte directo por email del fundador</span></li>
+            <li>• <strong>2,000 req / min</strong> cuota prioritaria</li>
+            <li>• <strong>10M</strong> peticiones Worker / mes (~5M iconos)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (25 dominios/llamada)</li>
+            <li>• SLA comercial y clave al instante</li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Suscribirse a Scale</a>
+        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">Suscribirse a Pro</a>
+      </div>
+
+      <!-- Scale ($99/mo) -->
+      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Scale</h2>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-bold text-gray-900">$99</span>
+            <span class="text-sm text-gray-500">/ mes</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600">Para embeds masivos, buscadores IA y rastreadores.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+            <li>• <strong>6,000 req / min</strong> cuota dedicada</li>
+            <li>• <strong>30M</strong> peticiones Worker / mes (~15M iconos)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (50 dominios/llamada)</li>
+            <li>• Listas blancas y soporte directo del fundador</li>
+          </ul>
+        </div>
+        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Scale%20(%2499%2Fmo)" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Solicitar Scale →</a>
       </div>
     </section>
 
-    <div class="text-center -mt-10 mb-14 text-sm text-gray-500">
+    <div class="mb-14 rounded-2xl border border-gray-200 bg-gray-50/70 p-5 text-sm text-gray-700">
+      <div class="font-semibold text-gray-900 mb-1.5">Recargas, Enterprise y reglas de medición</div>
+      <p class="mb-3">¿Necesitas más? Añade <strong>+5M peticiones por $15</strong> (pago único) o escribe a <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Enterprise" class="underline text-gray-900">sweeyeah@gmail.com</a> para <strong>Enterprise ($199+/mes, 10.000+ req/min y SLA)</strong>.</p>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-gray-600">
+          <li>• 1 carga vía <code class="text-xs bg-white px-1 rounded border border-gray-200">/api/extract</code> (302) → <code class="text-xs bg-white px-1 rounded border border-gray-200">/api/proxy</code> cuenta como <strong>2 peticiones Worker</strong>.</li>
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">POST /api/batch</code> cuenta <strong>por dominio enviado</strong>, no por llamada HTTP.</li>
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">GET /api/brand</code> cuenta con <strong>peso 2×</strong> (incluye análisis HTML y manifest).</li>
+          <li>• Exceso: alerta por email al 80% · 48 horas de margen al 100% antes de limitar.</li>
+      </ul>
+    </div>
+
+    <div class="text-center -mt-8 mb-12 text-sm text-gray-500">
       <span>¿Ya tienes suscripción Pro o Scale?</span>
       <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-portal="1" class="text-gray-900 font-medium underline hover:text-blue-600">Gestionar facturación, cancelar o descargar facturas →</a>
     </div>

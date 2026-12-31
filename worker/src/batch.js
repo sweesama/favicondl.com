@@ -2,10 +2,11 @@
  * Batch favicon & brand extraction endpoint (`POST /api/batch`).
  *
  * Enforces tier-based batch sizes per request:
- *   - anon:               up to 3 domains
+ *   - anon:                up to 3 domains
  *   - free / keyed / site: up to 10 domains
- *   - pro:                up to 25 domains
- *   - scale:              up to 50 domains
+ *   - starter:             up to 15 domains
+ *   - pro:                 up to 25 domains
+ *   - scale / enterprise:  up to 50 domains
  */
 import * as extractorMod from '../../api/_lib/extractor.js';
 import * as resizeMod from '../../api/_lib/resize.js';
@@ -27,8 +28,10 @@ const TIER_MAX_URLS = {
   free: 10,
   keyed: 10,
   site: 10,
+  starter: 15,
   pro: 25,
   scale: 50,
+  enterprise: 50,
 };
 
 export function maxBatchSizeForTier(tier) {
@@ -76,7 +79,7 @@ export async function handleBatchRequest(request, _env, url, tier = 'anon', deps
         maxUrls: maxAllowed,
         upgrade: tier === 'anon'
           ? 'Get a free API key for up to 10 domains/call at https://favicondl.com/pricing#free-key-form'
-          : 'Upgrade to Pro (25/call) or Scale (50/call) at https://favicondl.com/pricing',
+          : 'Upgrade to Starter (15/call), Pro (25/call), or Scale (50/call) at https://favicondl.com/pricing',
         pricingUrl: 'https://favicondl.com/pricing',
       }),
       { status: 403, headers: CORS_HEADERS },

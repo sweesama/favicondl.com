@@ -117,88 +117,102 @@
     </div>
 
     <!-- Pricing Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
-      <!-- Anonymous -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+      <span>간단한 테스트인가요? 키 없이 비인증 이용 가능: <strong>분당 20회(미캐시)</strong>, 배치 최대 3개 도메인.</span>
+      <a href="/ko/documentation.html" class="font-medium text-gray-900 underline hover:text-blue-600">문서 보기 →</a>
+    </div>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <!-- Free Developer Key -->
       <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">비회원</h2>
-          <div class="mt-3 flex items-baseline gap-1">
-            <span class="text-3xl font-bold text-gray-900">$0</span>
-            <span class="text-sm text-gray-500">/ 영구 무료</span>
-          </div>
-          <p class="mt-2 text-sm text-gray-600">가입 없이 빠른 스크립트, 프로토타입, 개인 도구에 적합합니다.</p>
-          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>20 req / min</strong> <span>미캐시 요청</span></li>
-            <li>• <span>CDN 캐시 적중 무제한</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">/api/extract</code> &amp; <code class="text-xs bg-gray-100 px-1 rounded">/api/brand</code></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(호출당 3개 도메인)</span></li>
-            <li>• <span>호스팅</span> <code class="text-xs bg-gray-100 px-1 rounded">/mcp</code> <span>연결</span></li>
-          </ul>
-        </div>
-        <a href="/ko/documentation.html" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">API 문서 보기</a>
-      </div>
-
-      <!-- Free API Key -->
-      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
-        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium">추천</span>
-        <div>
-          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">무료 개발자 키</h2>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">무료 개발자 키</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$0</span>
             <span class="text-sm text-gray-500">/ 월</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">프로덕션 앱과 MCP 에이전트를 위한 즉시 키 발급.</p>
+          <p class="mt-2 text-sm text-gray-600">프로토타입, MCP 에이전트, 소규모 앱을 위한 즉시 발급.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>300 req / min</strong> <span>미캐시 요청</span></li>
-            <li>• <span>CDN 캐시 적중 무제한</span></li>
-            <li>• <span>SVG + 16–512px PNG 리사이즈</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(호출당 10개 도메인)</span></li>
-            <li>• <span>브랜드 메타데이터 + manifest</span></li>
+            <li>• <strong>300 req / min</strong> 미캐시 요청</li>
+            <li>• <strong>20만</strong> Worker 요청 / 월</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (호출당 10개 도메인)</li>
+            <li>• SVG + 16–512px PNG &amp; Brand Kit</li>
           </ul>
         </div>
-        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">무료 키 즉시 발급</a>
+        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">무료 키 즉시 발급</a>
       </div>
 
-      <!-- Pro API -->
+      <!-- Starter ($19/mo) -->
       <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Pro API</h2>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Starter</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$19</span>
             <span class="text-sm text-gray-500">/ 월</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">SaaS 제품, CRM 보강 및 북마크 앱에 적합합니다.</p>
+          <p class="mt-2 text-sm text-gray-600">인디 앱, 사이드 프로젝트 및 가벼운 프로덕션 트래픽용.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>2,000 req / min</strong> <span>우선 할당량</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(호출당 25개 도메인)</span></li>
-            <li>• <span>상용 SLA 및 다중 크기 PNG</span></li>
-            <li>• <span>결제 즉시 자동 발급 및 이메일 지원</span></li>
+            <li>• <strong>600 req / min</strong> 미캐시 요청</li>
+            <li>• <strong>200만</strong> Worker 요청 / 월 (약 100만 회 표시)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (호출당 15개 도메인)</li>
+            <li>• 결제 즉시 자동 발급 및 이메일 지원</li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">Pro 구독하기</a>
+        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="starter" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">Starter 구독하기</a>
       </div>
 
-      <!-- Scale / Dedicated -->
-      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+      <!-- Pro ($49/mo) -->
+      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
+        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium">인기</span>
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Scale</h2>
+          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Pro</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$49</span>
             <span class="text-sm text-gray-500">/ 월</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">고동시성 크롤러, AI 검색 엔진 및 디렉토리 사이트용.</p>
+          <p class="mt-2 text-sm text-gray-600">SaaS, CRM 보강, 디렉토리 및 고트래픽 임베드 서비스용.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>10,000 req / min</strong> <span>전용 할당량</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>(호출당 50개 도메인)</span></li>
-            <li>• <span>맞춤 속도 제한 및 허용 목록</span></li>
-            <li>• <span>창립자 직접 이메일 지원</span></li>
+            <li>• <strong>2,000 req / min</strong> 우선 할당량</li>
+            <li>• <strong>1,000만</strong> Worker 요청 / 월 (약 500만 회 표시)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (호출당 25개 도메인)</li>
+            <li>• 상용 SLA 및 즉시 키 발급</li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Scale 구독하기</a>
+        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">Pro 구독하기</a>
+      </div>
+
+      <!-- Scale ($99/mo) -->
+      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Scale</h2>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-bold text-gray-900">$99</span>
+            <span class="text-sm text-gray-500">/ 월</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600">대규모 임베드, AI 검색 엔진 및 고동시성 크롤러용.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+            <li>• <strong>6,000 req / min</strong> 전용 할당량</li>
+            <li>• <strong>3,000만</strong> Worker 요청 / 월 (약 1,500만 회 표시)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (호출당 50개 도메인)</li>
+            <li>• 도메인 허용 목록 및 창립자 직접 지원</li>
+          </ul>
+        </div>
+        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Scale%20(%2499%2Fmo)" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Scale 도입 문의 →</a>
       </div>
     </section>
 
-    <div class="text-center -mt-10 mb-14 text-sm text-gray-500">
+    <div class="mb-14 rounded-2xl border border-gray-200 bg-gray-50/70 p-5 text-sm text-gray-700">
+      <div class="font-semibold text-gray-900 mb-1.5">추가 충전팩, Enterprise 및 과금 기준</div>
+      <p class="mb-3">초과 사용 시 <strong>+500만 요청 / $15</strong>(일회성)를 추가하거나, 대규모 트래픽은 <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Enterprise" class="underline text-gray-900">sweeyeah@gmail.com</a>으로 <strong>Enterprise($199+/월)</strong>를 문의하세요.</p>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-gray-600">
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">/api/extract</code>(302) → <code class="text-xs bg-white px-1 rounded border border-gray-200">/api/proxy</code> 아이콘 1회 표시는 <strong>2회 Worker 요청</strong>으로 계산됩니다.</li>
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">POST /api/batch</code>는 HTTP 횟수가 아닌 <strong>제출된 도메인 수</strong> 기준으로 계산됩니다.</li>
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">GET /api/brand</code>는 <strong>2배 가중치</strong>가 적용됩니다(HTML 메타데이터 파싱 포함).</li>
+          <li>• 초과 정책: 80% 이메일 알림 · 100% 도달 시 48시간 유예 기간 제공.</li>
+      </ul>
+    </div>
+
+    <div class="text-center -mt-8 mb-12 text-sm text-gray-500">
       <span>이미 Pro 또는 Scale을 구독 중이신가요?</span>
       <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-portal="1" class="text-gray-900 font-medium underline hover:text-blue-600">결제 관리, 해지 또는 영수증 다운로드 →</a>
     </div>

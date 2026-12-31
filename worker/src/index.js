@@ -255,7 +255,7 @@ function attachTierHintHeaders(res, tier) {
   res.headers.set('x-favicondl-tier', 'anon');
   res.headers.set(
     'x-favicondl-ratelimit',
-    '20/min; batch=3; free-key=300/min; signup=https://favicondl.com/pricing#free-key-form',
+    '20/min; batch=3; free-key=300/min (200K/mo); signup=https://favicondl.com/pricing#free-key-form',
   );
   return res;
 }

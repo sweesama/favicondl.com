@@ -123,6 +123,7 @@ export async function handleKeySignup(request, env, _url, deps = {}) {
     project: project || null,
     tier: 'free',
     rateLimitPerMinute: 300,
+    monthlyCap: 200000,
     createdAt,
   };
   const emailRecord = {
@@ -138,7 +139,7 @@ export async function handleKeySignup(request, env, _url, deps = {}) {
 
   const mailRes = await sendKeyEmail(
     env,
-    { to: email, apiKey, tier: 'free', rateLimit: '300 requests / minute' },
+    { to: email, apiKey, tier: 'free', rateLimit: '300 requests / minute (200K / month)' },
     deps,
   );
 
@@ -147,7 +148,8 @@ export async function handleKeySignup(request, env, _url, deps = {}) {
       ok: true,
       apiKey,
       tier: 'free',
-      rateLimit: '300 requests / minute',
+      rateLimit: '300 requests / minute (200K / month)',
+      monthlyCap: 200000,
       emailed: Boolean(mailRes?.sent),
       usage: {
         header: 'X-Api-Key',

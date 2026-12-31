@@ -5,8 +5,10 @@ import { handleBatchRequest, maxBatchSizeForTier } from '../src/batch.js';
 test('maxBatchSizeForTier enforces tier caps', () => {
   assert.equal(maxBatchSizeForTier('anon'), 3);
   assert.equal(maxBatchSizeForTier('free'), 10);
+  assert.equal(maxBatchSizeForTier('starter'), 15);
   assert.equal(maxBatchSizeForTier('pro'), 25);
   assert.equal(maxBatchSizeForTier('scale'), 50);
+  assert.equal(maxBatchSizeForTier('enterprise'), 50);
 });
 
 test('POST /api/batch rejects >3 URLs for anon and processes valid batches cleanly', async () => {

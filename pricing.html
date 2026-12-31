@@ -117,88 +117,102 @@
     </div>
 
     <!-- Pricing Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
-      <!-- Anonymous -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+      <span>Just testing? Anonymous access needs no key: <strong>20 uncached req/min</strong> &amp; 3 domains/batch.</span>
+      <a href="/documentation.html" class="font-medium text-gray-900 underline hover:text-blue-600">Read Docs →</a>
+    </div>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <!-- Free Developer Key -->
       <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider" data-en="Anonymous" data-zh="匿名体验" data-ja="匿名アクセス" data-ko="비회원" data-es="Anónimo">Anonymous</h2>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Free Developer Key</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$0</span>
-            <span class="text-sm text-gray-500" data-en="/ forever" data-zh="/ 永久免费" data-ja="/ ずっと無料" data-ko="/ 영구 무료" data-es="/ para siempre">/ forever</span>
+            <span class="text-sm text-gray-500">/ month</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600" data-en="Zero signup for quick scripts, prototypes, and personal tools." data-zh="无需注册，适合快速脚本、原型和个人小工具。" data-ja="登録不要。簡単なスクリプト、プロトタイプ、個人ツール向け。" data-ko="가입 없이 빠른 스크립트, 프로토타입, 개인 도구에 적합합니다." data-es="Sin registro para scripts rápidos, prototipos y herramientas personales.">Zero signup for quick scripts, prototypes, and personal tools.</p>
+          <p class="mt-2 text-sm text-gray-600">Instant key for prototypes, MCP agents, and small apps.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>20 req / min</strong> <span data-en="uncached" data-zh="未命中缓存" data-ja="非キャッシュ" data-ko="미캐시 요청" data-es="sin caché">uncached</span></li>
-            <li>• <span data-en="Unlimited CDN cache hits" data-zh="CDN 缓存命中不限次数" data-ja="CDN キャッシュヒット無制限" data-ko="CDN 캐시 적중 무제한" data-es="Aciertos de caché CDN ilimitados">Unlimited CDN cache hits</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">/api/extract</code> &amp; <code class="text-xs bg-gray-100 px-1 rounded">/api/brand</code></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span data-en="(3 domains/call)" data-zh="（每次 3 域名）" data-ja="(1回3ドメイン)" data-ko="(호출당 3개 도메인)" data-es="(3 dominios/llamada)">(3 domains/call)</span></li>
-            <li>• <span data-en="Hosted" data-zh="托管" data-ja="ホスト型" data-ko="호스팅" data-es="Acceso">Hosted</span> <code class="text-xs bg-gray-100 px-1 rounded">/mcp</code> <span data-en="access" data-zh="接入" data-ja="接続" data-ko="연결" data-es="alojado">access</span></li>
+            <li>• <strong>300 req / min</strong> uncached</li>
+            <li>• <strong>200K</strong> Worker reqs / mo</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (10 domains/call)</li>
+            <li>• SVG + 16–512px PNG &amp; Brand Kit</li>
           </ul>
         </div>
-        <a href="/documentation.html" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors" data-en="Read API Docs" data-zh="查看 API 文档" data-ja="API ドキュメントを見る" data-ko="API 문서 보기" data-es="Leer docs de la API">Read API Docs</a>
+        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Get Instant Free Key</a>
       </div>
 
-      <!-- Free API Key -->
-      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
-        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium" data-en="Recommended" data-zh="推荐" data-ja="おすすめ" data-ko="추천" data-es="Recomendado">Recommended</span>
-        <div>
-          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider" data-en="Free Developer Key" data-zh="免费开发者 Key" data-ja="無料開発者キー" data-ko="무료 개발자 키" data-es="Clave gratuita">Free Developer Key</h2>
-          <div class="mt-3 flex items-baseline gap-1">
-            <span class="text-3xl font-bold text-gray-900">$0</span>
-            <span class="text-sm text-gray-500" data-en="/ month" data-zh="/ 月" data-ja="/ 月" data-ko="/ 월" data-es="/ mes">/ month</span>
-          </div>
-          <p class="mt-2 text-sm text-gray-600" data-en="Instant key provisioning for production apps and MCP agents." data-zh="即填即领，适合线上应用与 AI Agent 工作流。" data-ja="本番アプリや MCP エージェント向けに即時発行。" data-ko="프로덕션 앱과 MCP 에이전트를 위한 즉시 키 발급." data-es="Emisión instantánea de clave para apps en producción y agentes MCP.">Instant key provisioning for production apps and MCP agents.</p>
-          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>300 req / min</strong> <span data-en="uncached" data-zh="未命中缓存" data-ja="非キャッシュ" data-ko="미캐시 요청" data-es="sin caché">uncached</span></li>
-            <li>• <span data-en="Unlimited CDN cache hits" data-zh="CDN 缓存命中不限次数" data-ja="CDN キャッシュヒット無制限" data-ko="CDN 캐시 적중 무제한" data-es="Aciertos de caché CDN ilimitados">Unlimited CDN cache hits</span></li>
-            <li>• <span data-en="SVG + 16–512px PNG resize" data-zh="SVG 与 16–512px PNG 缩放" data-ja="SVG + 16–512px PNG リサイズ" data-ko="SVG + 16–512px PNG 리사이즈" data-es="SVG + redimensionado PNG 16–512px">SVG + 16–512px PNG resize</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span data-en="(10 domains/call)" data-zh="（每次 10 域名）" data-ja="(1回10ドメイン)" data-ko="(호출당 10개 도메인)" data-es="(10 dominios/llamada)">(10 domains/call)</span></li>
-            <li>• <span data-en="Brand kit metadata + manifest" data-zh="Brand Kit 元数据与 Manifest 解析" data-ja="ブランド情報 + manifest 取得" data-ko="브랜드 메타데이터 + manifest" data-es="Metadatos de marca + manifest">Brand kit metadata + manifest</span></li>
-          </ul>
-        </div>
-        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors" data-en="Get Instant Free Key" data-zh="立即免费领取 Key" data-ja="無料キーをすぐ取得" data-ko="무료 키 즉시 발급" data-es="Obtener clave gratis">Get Instant Free Key</a>
-      </div>
-
-      <!-- Pro API -->
+      <!-- Starter ($19/mo) -->
       <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider" data-en="Pro API" data-zh="Pro 专业版" data-ja="Pro API" data-ko="Pro API" data-es="Pro API">Pro API</h2>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Starter</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$19</span>
-            <span class="text-sm text-gray-500" data-en="/ month" data-zh="/ 月" data-ja="/ 月" data-ko="/ 월" data-es="/ mes">/ month</span>
+            <span class="text-sm text-gray-500">/ month</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600" data-en="For SaaS products, CRM enrichment, and bookmarking apps." data-zh="适合 SaaS 产品、CRM 客户资料补全与书签工具。" data-ja="SaaS、CRM エンリッチメント、ブックマークアプリ向け。" data-ko="SaaS 제품, CRM 보강 및 북마크 앱에 적합합니다." data-es="Para productos SaaS, enriquecimiento CRM y apps de marcadores.">For SaaS products, CRM enrichment, and bookmarking apps.</p>
+          <p class="mt-2 text-sm text-gray-600">For indie apps, side projects, and light production traffic.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>2,000 req / min</strong> <span data-en="priority quota" data-zh="高优配额" data-ja="優先枠" data-ko="우선 할당량" data-es="cuota prioritaria">priority quota</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span data-en="(25 domains/call)" data-zh="（每次 25 域名）" data-ja="(1回25ドメイン)" data-ko="(호출당 25개 도메인)" data-es="(25 dominios/llamada)">(25 domains/call)</span></li>
-            <li>• <span data-en="Commercial SLA &amp; multi-size PNG" data-zh="商业 SLA 与多尺寸 PNG 输出" data-ja="商用 SLA &amp; マルチサイズ PNG" data-ko="상용 SLA 및 다중 크기 PNG" data-es="SLA comercial y PNG multi-tamaño">Commercial SLA &amp; multi-size PNG</span></li>
-            <li>• <span data-en="Instant auto-issued key &amp; email support" data-zh="付款即自动下发 Key + 邮件支持" data-ja="決済後すぐ自動発行 &amp; メールサポート" data-ko="결제 즉시 자동 발급 및 이메일 지원" data-es="Clave automática al instante y soporte por email">Instant auto-issued key &amp; email support</span></li>
+            <li>• <strong>600 req / min</strong> uncached</li>
+            <li>• <strong>2M</strong> Worker reqs / mo (~1M icon loads)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (15 domains/call)</li>
+            <li>• Auto-issued key &amp; email support</li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors" data-en="Subscribe to Pro" data-zh="订阅 Pro 版" data-ja="Pro を契約する" data-ko="Pro 구독하기" data-es="Suscribirse a Pro">Subscribe to Pro</a>
+        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="starter" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">Subscribe to Starter</a>
       </div>
 
-      <!-- Scale / Dedicated -->
-      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+      <!-- Pro ($49/mo) -->
+      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
+        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium">Most Popular</span>
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider" data-en="Scale" data-zh="Scale 企业版" data-ja="Scale" data-ko="Scale" data-es="Scale">Scale</h2>
+          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Pro</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$49</span>
-            <span class="text-sm text-gray-500" data-en="/ month" data-zh="/ 月" data-ja="/ 月" data-ko="/ 월" data-es="/ mes">/ month</span>
+            <span class="text-sm text-gray-500">/ month</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600" data-en="High-concurrency crawlers, AI search engines, and directories." data-zh="面向高并发爬虫、AI 搜索引擎与大型导航目录站。" data-ja="高並列クローラー、AI 検索、大規模ディレクトリサイト向け。" data-ko="고동시성 크롤러, AI 검색 엔진 및 디렉토리 사이트용." data-es="Para rastreadores de alta concurrencia, buscadores IA y directorios.">High-concurrency crawlers, AI search engines, and directories.</p>
+          <p class="mt-2 text-sm text-gray-600">For SaaS apps, CRM enrichment, directories &amp; rewards pages.</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>10,000 req / min</strong> <span data-en="dedicated quota" data-zh="独享高频配额" data-ja="専用高レート枠" data-ko="전용 할당량" data-es="cuota dedicada">dedicated quota</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span data-en="(50 domains/call)" data-zh="（每次 50 域名）" data-ja="(1回50ドメイン)" data-ko="(호출당 50개 도메인)" data-es="(50 dominios/llamada)">(50 domains/call)</span></li>
-            <li>• <span data-en="Custom rate limits &amp; allowlists" data-zh="定制速率与白名单支持" data-ja="カスタムレート制限 &amp; 許可リスト" data-ko="맞춤 속도 제한 및 허용 목록" data-es="Límites personalizados y listas blancas">Custom rate limits &amp; allowlists</span></li>
-            <li>• <span data-en="Direct founder email support" data-zh="开发者直连邮件支持" data-ja="開発者への直接メールサポート" data-ko="창립자 직접 이메일 지원" data-es="Soporte directo por email del fundador">Direct founder email support</span></li>
+            <li>• <strong>2,000 req / min</strong> priority quota</li>
+            <li>• <strong>10M</strong> Worker reqs / mo (~5M icon loads)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (25 domains/call)</li>
+            <li>• Commercial SLA &amp; instant key delivery</li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors" data-en="Subscribe to Scale" data-zh="订阅 Scale 版" data-ja="Scale を契約する" data-ko="Scale 구독하기" data-es="Suscribirse a Scale">Subscribe to Scale</a>
+        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">Subscribe to Pro</a>
+      </div>
+
+      <!-- Scale ($99/mo) -->
+      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Scale</h2>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-bold text-gray-900">$99</span>
+            <span class="text-sm text-gray-500">/ month</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600">For high-volume apps, AI search, and global embeds.</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+            <li>• <strong>6,000 req / min</strong> dedicated quota</li>
+            <li>• <strong>30M</strong> Worker reqs / mo (~15M icon loads)</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> (50 domains/call)</li>
+            <li>• Custom allowlists &amp; direct founder support</li>
+          </ul>
+        </div>
+        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Scale%20(%2499%2Fmo)" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Request Scale Access →</a>
       </div>
     </section>
 
-    <div class="text-center -mt-10 mb-14 text-sm text-gray-500">
+    <div class="mb-14 rounded-2xl border border-gray-200 bg-gray-50/70 p-5 text-sm text-gray-700">
+      <div class="font-semibold text-gray-900 mb-1.5">Top-ups, Enterprise &amp; Metering Rules</div>
+      <p class="mb-3">Need extra bursts? Add <strong>+5M Worker reqs for $15</strong> (one-time) or contact <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Enterprise" class="underline text-gray-900">sweeyeah@gmail.com</a> for <strong>Enterprise ($199+/mo, 10,000+ req/min, domain allowlists &amp; SLA)</strong>.</p>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-gray-600">
+          <li>• 1 icon load via <code class="text-xs bg-white px-1 rounded border border-gray-200">/api/extract</code> (302) → <code class="text-xs bg-white px-1 rounded border border-gray-200">/api/proxy</code> counts as <strong>2 Worker requests</strong>.</li>
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">POST /api/batch</code> counts <strong>per domain submitted</strong>, not per HTTP call.</li>
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">GET /api/brand</code> counts as <strong>2× weight</strong> (full HTML metadata + manifest parsing).</li>
+          <li>• Overage: email alert at 80% · 48-hour grace period at 100% before soft throttling.</li>
+      </ul>
+    </div>
+
+    <div class="text-center -mt-8 mb-12 text-sm text-gray-500">
       <span data-en="Already subscribed to Pro or Scale?" data-zh="已订阅 Pro 或 Scale？" data-ja="すでに Pro / Scale をご契約中ですか？" data-ko="이미 Pro 또는 Scale을 구독 중이신가요?" data-es="¿Ya tienes suscripción Pro o Scale?">Already subscribed to Pro or Scale?</span>
       <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-portal="1" class="text-gray-900 font-medium underline hover:text-blue-600" data-en="Manage billing, cancel, or download invoices →" data-zh="管理账单、退订或下载发票 →" data-ja="請求管理・解約・領収書ダウンロード →" data-ko="결제 관리, 해지 또는 영수증 다운로드 →" data-es="Gestionar facturación, cancelar o descargar facturas →">Manage billing, cancel, or download invoices →</a>
     </div>

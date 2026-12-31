@@ -14,15 +14,18 @@ const JSON_HEADERS = {
   'cache-control': 'no-store',
 };
 
-const PRO_PAYMENT_LINK_ID = 'plink_1UjEVo4dJ86lxlLd14j0GuQo';
-const SCALE_PAYMENT_LINK_ID = 'plink_1UjEZC4dJ86lxlLdZAzXDOAs';
+const STARTER_PAYMENT_LINK_ID = 'plink_1UjEVo4dJ86lxlLd14j0GuQo'; // $19/mo -> Starter (600/min, 2M/mo)
+const PRO_PAYMENT_LINK_ID = 'plink_1UjEZC4dJ86lxlLdZAzXDOAs'; // $49/mo -> Pro (2,000/min, 10M/mo)
 const SPONSOR_PAYMENT_LINK_ID = 'plink_1UjEXN4dJ86lxlLdVAHi02DK';
 const CUSTOMER_PORTAL_URL = 'https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00';
+const TOPUP_REQUESTS_AMOUNT = 5_000_000;
 
 const TIER_RATE_LIMITS = {
-  free: { rateLimitPerMinute: 300, label: '300 requests / minute' },
-  pro: { rateLimitPerMinute: 2000, label: '2,000 requests / minute' },
-  scale: { rateLimitPerMinute: 10000, label: '10,000 requests / minute' },
+  free: { rateLimitPerMinute: 300, monthlyCap: 200_000, label: '300 requests / minute (200K / month)' },
+  starter: { rateLimitPerMinute: 600, monthlyCap: 2_000_000, label: '600 requests / minute (2M / month)' },
+  pro: { rateLimitPerMinute: 2000, monthlyCap: 10_000_000, label: '2,000 requests / minute (10M / month)' },
+  scale: { rateLimitPerMinute: 6000, monthlyCap: 30_000_000, label: '6,000 requests / minute (30M / month)' },
+  enterprise: { rateLimitPerMinute: 10000, monthlyCap: 100_000_000, label: '10,000+ requests / minute (custom)' },
 };
 
 function escapeHtml(value) {
@@ -271,21 +274,34 @@ export async function verifyStripeSignature(rawBody, sigHeader, secret, nowSec =
   return signatures.some((sig) => timingSafeEqualHex(sig, expectedHex));
 }
 
-function resolveTierFromCheckoutSession(session) {
+function resolveTierFromCheckoutSession(session, env = null) {
   const paymentLink = typeof session?.payment_link === 'string' ? session.payment_link : '';
   if (paymentLink === SPONSOR_PAYMENT_LINK_ID) return { ignored: 'sponsor' };
-  if (paymentLink === SCALE_PAYMENT_LINK_ID) return { tier: 'scale' };
+  if (env?.STRIPE_TOPUP_PAYMENT_LINK_ID && paymentLink === env.STRIPE_TOPUP_PAYMENT_LINK_ID) {
+    return { topup: TOPUP_REQUESTS_AMOUNT };
+  }
+  if (env?.STRIPE_SCALE_PAYMENT_LINK_ID && paymentLink === env.STRIPE_SCALE_PAYMENT_LINK_ID) {
+    return { tier: 'scale' };
+  }
   if (paymentLink === PRO_PAYMENT_LINK_ID) return { tier: 'pro' };
+  if (paymentLink === STARTER_PAYMENT_LINK_ID) return { tier: 'starter' };
+
+  const metaTopup = Number(session?.metadata?.topup_requests);
+  if (Number.isFinite(metaTopup) && metaTopup > 0) return { topup: Math.floor(metaTopup) };
 
   const metaTier = session?.metadata?.tier;
-  if (metaTier === 'pro' || metaTier === 'scale') return { tier: metaTier };
+  if (metaTier === 'starter' || metaTier === 'pro' || metaTier === 'scale' || metaTier === 'enterprise') {
+    return { tier: metaTier };
+  }
 
   const amount = Number(session?.amount_total);
   if (amount >= 14900) return { ignored: 'sponsor_amount' };
-  if (amount === 4900) return { tier: 'scale' };
-  if (amount === 1900) return { tier: 'pro' };
+  if (amount === 1500) return { topup: TOPUP_REQUESTS_AMOUNT };
+  if (amount === 9900) return { tier: 'scale' };
+  if (amount === 4900) return { tier: 'pro' };
+  if (amount === 1900) return { tier: 'starter' };
 
-  return { tier: 'pro' };
+  return { tier: 'starter' };
 }
 
 export async function handleStripeWebhook(request, env, deps = {}) {
@@ -335,7 +351,7 @@ export async function handleStripeWebhook(request, env, deps = {}) {
   const obj = event?.data?.object;
 
   if (eventType === 'checkout.session.completed' && obj) {
-    const resolved = resolveTierFromCheckoutSession(obj);
+    const resolved = resolveTierFromCheckoutSession(obj, env);
     if (resolved.ignored) {
       return new Response(JSON.stringify({ ok: true, ignored: resolved.ignored }), {
         status: 200,
@@ -343,8 +359,6 @@ export async function handleStripeWebhook(request, env, deps = {}) {
       });
     }
 
-    const tier = resolved.tier;
-    const limits = TIER_RATE_LIMITS[tier] || TIER_RATE_LIMITS.pro;
     const email = String(obj.customer_details?.email || obj.customer_email || '').trim().toLowerCase();
     const customerId = typeof obj.customer === 'string' ? obj.customer : '';
     const sessionId = typeof obj.id === 'string' ? obj.id : '';
@@ -365,12 +379,44 @@ export async function handleStripeWebhook(request, env, deps = {}) {
       apiKey = generateLiveApiKey();
     }
 
+    if (resolved.topup) {
+      const currentTier = existingKeyRecord?.tier || 'free';
+      const currentLimits = TIER_RATE_LIMITS[currentTier] || TIER_RATE_LIMITS.free;
+      const bonusRequests = Number(existingKeyRecord?.bonusRequests || 0) + resolved.topup;
+      const keyRecord = {
+        ...(existingKeyRecord || {}),
+        key: apiKey,
+        email: email || (existingKeyRecord && existingKeyRecord.email) || null,
+        tier: currentTier,
+        rateLimitPerMinute: existingKeyRecord?.rateLimitPerMinute || currentLimits.rateLimitPerMinute,
+        monthlyCap: existingKeyRecord?.monthlyCap || currentLimits.monthlyCap,
+        bonusRequests,
+        stripeCustomerId: customerId || (existingKeyRecord && existingKeyRecord.stripeCustomerId) || null,
+        stripeTopupSessionId: sessionId || null,
+        createdAt: (existingKeyRecord && existingKeyRecord.createdAt) || nowIso,
+        updatedAt: nowIso,
+      };
+      const writes = [env.API_KEYS.put(`key:${apiKey}`, JSON.stringify(keyRecord))];
+      if (email && !existingKeyRecord) {
+        writes.push(env.API_KEYS.put(`email:${email}`, JSON.stringify({ key: apiKey, tier: currentTier, updatedAt: nowIso })));
+      }
+      await Promise.all(writes);
+      return new Response(JSON.stringify({ ok: true, topup: true, addedRequests: resolved.topup, bonusRequests }), {
+        status: 200,
+        headers: JSON_HEADERS,
+      });
+    }
+
+    const tier = resolved.tier;
+    const limits = TIER_RATE_LIMITS[tier] || TIER_RATE_LIMITS.starter;
+
     const keyRecord = {
       ...(existingKeyRecord || {}),
       key: apiKey,
       email: email || (existingKeyRecord && existingKeyRecord.email) || null,
       tier,
       rateLimitPerMinute: limits.rateLimitPerMinute,
+      monthlyCap: limits.monthlyCap,
       stripeCustomerId: customerId || (existingKeyRecord && existingKeyRecord.stripeCustomerId) || null,
       stripeSessionId: sessionId || null,
       createdAt: (existingKeyRecord && existingKeyRecord.createdAt) || nowIso,
@@ -435,6 +481,7 @@ export async function handleStripeWebhook(request, env, deps = {}) {
         };
         keyRecord.tier = 'free';
         keyRecord.rateLimitPerMinute = freeLimit;
+        keyRecord.monthlyCap = TIER_RATE_LIMITS.free.monthlyCap;
         keyRecord.updatedAt = nowIso;
 
         const writes = [

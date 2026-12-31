@@ -37,12 +37,34 @@ test('enforceTieredRateLimit routes tiers to their dedicated limiters and return
   const env = {
     API_LIMITER: makeLimiter('free', true),
     ANON_API_LIMITER: makeLimiter('anon', false),
+    STARTER_API_LIMITER: makeLimiter('starter', true),
     PRO_API_LIMITER: makeLimiter('pro', true),
     SCALE_API_LIMITER: makeLimiter('scale', true),
+    ENTERPRISE_API_LIMITER: makeLimiter('enterprise', true),
   };
 
   const url = new URL('https://favicondl.com/api/extract?url=github.com');
   const hash = await hashKeyForRateLimit('fdl_scale_1');
+
+  const starterRes = await enforceTieredRateLimit(
+    new Request(url, { headers: { 'cf-connecting-ip': '192.0.2.5' } }),
+    env,
+    url,
+    'starter',
+    hash,
+  );
+  assert.equal(starterRes, null);
+  assert.deepEqual(recorded.at(-1), { name: 'starter', key: `starter:key:${hash}` });
+
+  const enterpriseRes = await enforceTieredRateLimit(
+    new Request(url, { headers: { 'cf-connecting-ip': '192.0.2.5' } }),
+    env,
+    url,
+    'enterprise',
+    hash,
+  );
+  assert.equal(enterpriseRes, null);
+  assert.deepEqual(recorded.at(-1), { name: 'enterprise', key: `enterprise:key:${hash}` });
 
   const scaleRes = await enforceTieredRateLimit(
     new Request(url, { headers: { 'cf-connecting-ip': '192.0.2.5' } }),

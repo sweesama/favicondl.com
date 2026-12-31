@@ -117,88 +117,102 @@
     </div>
 
     <!-- Pricing Grid -->
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
-      <!-- Anonymous -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700">
+      <span>只是临时测试？匿名访问免 Key：<strong>20 次/分钟（未缓存）</strong>，批量最多 3 个域名。</span>
+      <a href="/zh/documentation.html" class="font-medium text-gray-900 underline hover:text-blue-600">查看文档 →</a>
+    </div>
+
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <!-- Free Developer Key -->
       <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">匿名体验</h2>
-          <div class="mt-3 flex items-baseline gap-1">
-            <span class="text-3xl font-bold text-gray-900">$0</span>
-            <span class="text-sm text-gray-500">/ 永久免费</span>
-          </div>
-          <p class="mt-2 text-sm text-gray-600">无需注册，适合快速脚本、原型和个人小工具。</p>
-          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>20 req / min</strong> <span>未命中缓存</span></li>
-            <li>• <span>CDN 缓存命中不限次数</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">/api/extract</code> &amp; <code class="text-xs bg-gray-100 px-1 rounded">/api/brand</code></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>（每次 3 域名）</span></li>
-            <li>• <span>托管</span> <code class="text-xs bg-gray-100 px-1 rounded">/mcp</code> <span>接入</span></li>
-          </ul>
-        </div>
-        <a href="/zh/documentation.html" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">查看 API 文档</a>
-      </div>
-
-      <!-- Free API Key -->
-      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
-        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium">推荐</span>
-        <div>
-          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">免费开发者 Key</h2>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">免费开发者 Key</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$0</span>
             <span class="text-sm text-gray-500">/ 月</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">即填即领，适合线上应用与 AI Agent 工作流。</p>
+          <p class="mt-2 text-sm text-gray-600">即填即领，适合原型验证、MCP Agent 与小型项目。</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>300 req / min</strong> <span>未命中缓存</span></li>
-            <li>• <span>CDN 缓存命中不限次数</span></li>
-            <li>• <span>SVG 与 16–512px PNG 缩放</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>（每次 10 域名）</span></li>
-            <li>• <span>Brand Kit 元数据与 Manifest 解析</span></li>
+            <li>• <strong>300 req / min</strong> 未命中缓存</li>
+            <li>• <strong>20 万</strong> 次 Worker 请求 / 月</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code>（每次 10 域名）</li>
+            <li>• SVG + 16–512px PNG 与 Brand Kit</li>
           </ul>
         </div>
-        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">立即免费领取 Key</a>
+        <a href="#free-key-form" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">立即免费领取 Key</a>
       </div>
 
-      <!-- Pro API -->
+      <!-- Starter ($19/mo) -->
       <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Pro 专业版</h2>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Starter</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$19</span>
             <span class="text-sm text-gray-500">/ 月</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">适合 SaaS 产品、CRM 客户资料补全与书签工具。</p>
+          <p class="mt-2 text-sm text-gray-600">适合独立开发者应用、副业产品与轻量生产流量。</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>2,000 req / min</strong> <span>高优配额</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>（每次 25 域名）</span></li>
-            <li>• <span>商业 SLA 与多尺寸 PNG 输出</span></li>
-            <li>• <span>付款即自动下发 Key + 邮件支持</span></li>
+            <li>• <strong>600 req / min</strong> 未命中缓存</li>
+            <li>• <strong>200 万</strong> 次 Worker 请求 / 月（约 100 万次图标展示）</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code>（每次 15 域名）</li>
+            <li>• 付款即自动下发 Key + 邮件支持</li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">订阅 Pro 版</a>
+        <a href="https://buy.stripe.com/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-checkout="starter" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-900 text-sm font-medium text-gray-900 hover:bg-gray-900 hover:text-white transition-colors">订阅 Starter 版</a>
       </div>
 
-      <!-- Scale / Dedicated -->
-      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+      <!-- Pro ($49/mo) -->
+      <div class="border-2 border-gray-900 rounded-2xl p-6 flex flex-col justify-between bg-gray-50/50 relative">
+        <span class="absolute -top-3 left-5 px-2.5 py-0.5 rounded-full bg-gray-900 text-white text-xs font-medium">最受欢迎</span>
         <div>
-          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Scale 企业版</h2>
+          <h2 class="text-sm font-semibold text-gray-900 uppercase tracking-wider">Pro</h2>
           <div class="mt-3 flex items-baseline gap-1">
             <span class="text-3xl font-bold text-gray-900">$49</span>
             <span class="text-sm text-gray-500">/ 月</span>
           </div>
-          <p class="mt-2 text-sm text-gray-600">面向高并发爬虫、AI 搜索引擎与大型导航目录站。</p>
+          <p class="mt-2 text-sm text-gray-600">适合 SaaS、CRM 补全、导航目录与高并发返现/书签站。</p>
           <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
-            <li>• <strong>10,000 req / min</strong> <span>独享高频配额</span></li>
-            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code> <span>（每次 50 域名）</span></li>
-            <li>• <span>定制速率与白名单支持</span></li>
-            <li>• <span>开发者直连邮件支持</span></li>
+            <li>• <strong>2,000 req / min</strong> 高优配额</li>
+            <li>• <strong>1,000 万</strong> 次 Worker 请求 / 月（约 500 万次图标展示）</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code>（每次 25 域名）</li>
+            <li>• 商业 SLA 与付款即下发 Key</li>
           </ul>
         </div>
-        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">订阅 Scale 版</a>
+        <a href="https://buy.stripe.com/6oU7sEcbP4gpcyHcmVdwc02" target="_blank" rel="noopener" data-track-checkout="pro" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">订阅 Pro 版</a>
+      </div>
+
+      <!-- Scale ($99/mo) -->
+      <div class="border border-gray-200 rounded-2xl p-6 flex flex-col justify-between bg-white">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider">Scale</h2>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-3xl font-bold text-gray-900">$99</span>
+            <span class="text-sm text-gray-500">/ 月</span>
+          </div>
+          <p class="mt-2 text-sm text-gray-600">面向大规模生产嵌入、AI 搜索引擎与高频抓取应用。</p>
+          <ul class="mt-5 space-y-2.5 text-sm text-gray-700">
+            <li>• <strong>6,000 req / min</strong> 独享高频配额</li>
+            <li>• <strong>3,000 万</strong> 次 Worker 请求 / 月（约 1,500 万次图标展示）</li>
+            <li>• <code class="text-xs bg-gray-100 px-1 rounded">POST /api/batch</code>（每次 50 域名）</li>
+            <li>• 定制域名白名单与开发者直连支持</li>
+          </ul>
+        </div>
+        <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Scale%20(%2499%2Fmo)" data-track-checkout="scale" class="mt-6 block w-full text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">申请开通 Scale →</a>
       </div>
     </section>
 
-    <div class="text-center -mt-10 mb-14 text-sm text-gray-500">
+    <div class="mb-14 rounded-2xl border border-gray-200 bg-gray-50/70 p-5 text-sm text-gray-700">
+      <div class="font-semibold text-gray-900 mb-1.5">流量包、企业版与计费口径</div>
+      <p class="mb-3">当月临时超额可叠加 <strong>$15 / 500 万次请求</strong>（一次性流量包）；更大用量请联系 <a href="mailto:sweeyeah@gmail.com?subject=FaviconDL%20Enterprise" class="underline text-gray-900">sweeyeah@gmail.com</a> 了解 <strong>Enterprise（$199+/月，10,000+ req/min、域名白名单与 SLA）</strong>。</p>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs text-gray-600">
+          <li>• 通过 <code class="text-xs bg-white px-1 rounded border border-gray-200">/api/extract</code>（302）→ <code class="text-xs bg-white px-1 rounded border border-gray-200">/api/proxy</code> 展示 1 次图标计为 <strong>2 次 Worker 请求</strong>。</li>
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">POST /api/batch</code> 按<strong>提交的域名数</strong>计费，不按 HTTP 请求次数计费。</li>
+          <li>• <code class="text-xs bg-white px-1 rounded border border-gray-200">GET /api/brand</code> 按 <strong>2 倍权重</strong>计费（包含完整 HTML 元数据与 Manifest 解析）。</li>
+          <li>• 超额机制：达 80% 邮件提醒 · 达 100% 提供 48 小时宽限期，不突然打挂线上业务。</li>
+      </ul>
+    </div>
+
+    <div class="text-center -mt-8 mb-12 text-sm text-gray-500">
       <span>已订阅 Pro 或 Scale？</span>
       <a href="https://billing.stripe.com/p/login/bJe7sE5Nr9AJ6aj86Fdwc00" target="_blank" rel="noopener" data-track-portal="1" class="text-gray-900 font-medium underline hover:text-blue-600">管理账单、退订或下载发票 →</a>
     </div>

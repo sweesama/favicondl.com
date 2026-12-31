@@ -81,11 +81,12 @@ test('Stripe webhook upgrades existing free key, creates session claim, and down
   assert.equal(res1.status, 200);
   const body1 = await res1.json();
   assert.equal(body1.provisioned, true);
-  assert.equal(body1.tier, 'pro');
+  assert.equal(body1.tier, 'starter');
 
   const upgradedKey = await kv.get('key:fdl_free_existing123', 'json');
-  assert.equal(upgradedKey.tier, 'pro');
-  assert.equal(upgradedKey.rateLimitPerMinute, 2000);
+  assert.equal(upgradedKey.tier, 'starter');
+  assert.equal(upgradedKey.rateLimitPerMinute, 600);
+  assert.equal(upgradedKey.monthlyCap, 2000000);
 
   const claimRes = await handleKeyClaim(
     new Request('https://favicondl.com/api/keys/claim?session_id=cs_live_test123'),
@@ -95,7 +96,60 @@ test('Stripe webhook upgrades existing free key, creates session claim, and down
   assert.equal(claimRes.status, 200);
   const claimBody = await claimRes.json();
   assert.equal(claimBody.apiKey, 'fdl_free_existing123');
-  assert.equal(claimBody.tier, 'pro');
+  assert.equal(claimBody.tier, 'starter');
+
+  // Verify $49 link maps to pro (2,000/min, 10M/mo) and $15 topup adds +5M bonusRequests
+  const proPayload = JSON.stringify({
+    type: 'checkout.session.completed',
+    data: {
+      object: {
+        id: 'cs_live_pro49',
+        payment_link: 'plink_1UjEZC4dJ86lxlLdZAzXDOAs',
+        customer: 'cus_test999',
+        customer_details: { email: 'dev@example.com' },
+        amount_total: 4900,
+      },
+    },
+  });
+  const proRes = await handleStripeWebhook(
+    new Request('https://favicondl.com/api/stripe-webhook', {
+      method: 'POST',
+      headers: { 'stripe-signature': await signPayload(proPayload, secret, nowSec) },
+      body: proPayload,
+    }),
+    env,
+    { nowSec },
+  );
+  assert.equal(proRes.status, 200);
+  const proKey = await kv.get('key:fdl_free_existing123', 'json');
+  assert.equal(proKey.tier, 'pro');
+  assert.equal(proKey.rateLimitPerMinute, 2000);
+  assert.equal(proKey.monthlyCap, 10000000);
+
+  const topupPayload = JSON.stringify({
+    type: 'checkout.session.completed',
+    data: {
+      object: {
+        id: 'cs_live_topup15',
+        customer: 'cus_test999',
+        customer_details: { email: 'dev@example.com' },
+        amount_total: 1500,
+      },
+    },
+  });
+  const topupRes = await handleStripeWebhook(
+    new Request('https://favicondl.com/api/stripe-webhook', {
+      method: 'POST',
+      headers: { 'stripe-signature': await signPayload(topupPayload, secret, nowSec) },
+      body: topupPayload,
+    }),
+    env,
+    { nowSec },
+  );
+  assert.equal(topupRes.status, 200);
+  const topupKey = await kv.get('key:fdl_free_existing123', 'json');
+  assert.equal(topupKey.bonusRequests, 5000000);
+  assert.equal(topupKey.tier, 'pro');
 
   const cancelPayload = JSON.stringify({
     type: 'customer.subscription.deleted',
@@ -115,6 +169,7 @@ test('Stripe webhook upgrades existing free key, creates session claim, and down
   const downgradedKey = await kv.get('key:fdl_free_existing123', 'json');
   assert.equal(downgradedKey.tier, 'free');
   assert.equal(downgradedKey.rateLimitPerMinute, 300);
+  assert.equal(downgradedKey.monthlyCap, 200000);
   assert.equal(kv.options.get('session:cs_live_test123')?.expirationTtl, 604800);
   assert.equal(body1.emailed, false);
 });
