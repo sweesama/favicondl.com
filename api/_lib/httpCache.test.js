@@ -12,8 +12,8 @@ const {
 const { createHandler } = require('./handler');
 
 test('success and error cache windows stay in the ranges the CDN should store', () => {
-  assert.equal(SUCCESS_SITE_CACHE, 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800');
-  assert.equal(SUCCESS_FALLBACK_CACHE, 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400');
+  assert.equal(SUCCESS_SITE_CACHE, 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  assert.equal(SUCCESS_FALLBACK_CACHE, 'public, max-age=600, s-maxage=86400, stale-while-revalidate=604800');
   assert.equal(PROXY_SUCCESS_CACHE, 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
   assert.match(cacheControlForError(404), /s-maxage=3600/);
   assert.match(cacheControlForError(415), /s-maxage=3600/);

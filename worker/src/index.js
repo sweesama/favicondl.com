@@ -31,8 +31,9 @@ const API_ROUTES = {
 
 const SITE_HOSTS = new Set(['favicondl.com', 'www.favicondl.com']);
 
-// Statuses Vercel's CDN stored for function responses.
-const CACHEABLE_STATUS = new Set([200, 301, 302, 307, 308, 404, 410]);
+// Statuses stored in caches.default using the short/long s-maxage set by handlers.
+// 429 is intentionally excluded so rate-limit responses are never cached.
+const CACHEABLE_STATUS = new Set([200, 301, 302, 307, 308, 403, 404, 410, 415, 502, 504, 521]);
 
 /* ----------------------------------------------------------------------- */
 /* vercel.json semantics                                                    */

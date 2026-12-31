@@ -22,8 +22,8 @@
 
 const { canonicalApiPath, requestPath } = require('./canonical');
 
-const SUCCESS_SITE_CACHE = 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800';
-const SUCCESS_FALLBACK_CACHE = 'public, max-age=600, s-maxage=3600, stale-while-revalidate=86400';
+const SUCCESS_SITE_CACHE = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800';
+const SUCCESS_FALLBACK_CACHE = 'public, max-age=600, s-maxage=86400, stale-while-revalidate=604800';
 const PROXY_SUCCESS_CACHE = 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800';
 const REDIRECT_CACHE = 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800';
 
