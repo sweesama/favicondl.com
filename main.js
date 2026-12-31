@@ -357,18 +357,14 @@ class FaviconTool {
     }
 
     async writeBlobToFileHandle(handle, blob) {
+        const stream = await handle.createWritable();
         try {
-            const writable = await handle.createWritable();
-            await writable.write(await blob.arrayBuffer());
-            await writable.close();
-            return true;
-        } catch {
-            try {
-                const writable = await handle.createWritable();
-                await writable.close();
-            } catch {
-            }
-            return false;
+            await stream.write(await blob.arrayBuffer());
+            await stream.close();
+        } catch (error) {
+            // Never reopen and close an empty stream over the user's file.
+            try { await stream.abort(); } catch {}
+            throw error;
         }
     }
 
@@ -965,53 +961,53 @@ class FaviconTool {
 
         const fetchSz = Math.min(512, Math.max(64, requestedSize * 4));
 
+        const domain = this.currentDomain;
+        const selected = this.selectedIconUrl;
         this.setDownloadButtonLoading(true);
 
         try {
-            if (this.selectedIconUrl) {
-                const ok = await this.tryDownloadFromUrl(this.selectedIconUrl, filename, makeTransparent, exportSize);
-                if (ok) return;
-            }
-            const workerData = await this.fetchFaviconViaWorker(this.currentDomain, fetchSz);
-            if (workerData?.proxyUrl) {
-                const ok = await this.tryDownloadFromUrl(workerData.proxyUrl, filename, makeTransparent, exportSize);
-                if (ok) return;
-            }
-            if (workerData?.iconUrl) {
-                const ok = await this.tryDownloadFromUrl(workerData.iconUrl, filename, makeTransparent, exportSize);
-                if (ok) return;
-            }
-
-            const sourcesHi = this.getFaviconSources(this.currentDomain, this.currentSize, fetchSz);
-            const sourcesLo = this.getFaviconSources(this.currentDomain, this.currentSize, requestedSize);
-            const sources = Array.from(new Set([...sourcesHi, ...sourcesLo]));
-            const proxiedSources = sources.map(u => this.buildProxyUrl(u));
-            const allSources = [...sources, ...proxiedSources];
-
-            if (downloadMode === 'saveas' && this.supportsSaveFilePicker()) {
-                const blobPromise = this.downloadFirstAvailableBlob(allSources, makeTransparent, exportSize);
-                const handle = await this.openSaveFilePicker(filename);
-                if (!handle) return;
-
-                const finalBlob = await blobPromise;
-                if (!finalBlob) return;
-
-                const ok = await this.writeBlobToFileHandle(handle, finalBlob);
-                if (ok) {
-                    this.trackHomepageDownload(exportSize);
-                    this.showToast(
-                        this.currentLang === 'zh'
-                            ? '已保存。注意：浏览器不允许网页读取你保存到的本地路径。'
-                            : 'Saved. Note: browsers do not allow web pages to read the local save path.'
-                    );
+            // The picker must run in the original click, before any network await.
+            let handle;
+            if (downloadMode === 'saveas') {
+                try {
+                    if (!this.supportsSaveFilePicker()) throw new Error('Picker unavailable');
+                    handle = await window.showSaveFilePicker({
+                        suggestedName: filename,
+                        types: [{ description: 'PNG Image', accept: { 'image/png': ['.png'] } }]
+                    });
+                    if (!handle) return;
+                } catch (error) {
+                    if (error?.name !== 'AbortError') this.showSaveError();
                     return;
                 }
-            } else {
-                for (const url of allSources) {
-                    const ok = await this.tryDownloadFromUrl(url, filename, makeTransparent, exportSize);
-                    if (ok) return;
-                }
             }
+
+            const load = urls => this.downloadFirstAvailableBlob(urls, makeTransparent, exportSize);
+            let blob = selected ? await load([selected]) : null;
+            if (!blob) {
+                const data = await this.fetchFaviconViaWorker(domain, fetchSz);
+                blob = await load([data?.proxyUrl, data?.iconUrl].filter(Boolean));
+            }
+            if (!blob) {
+                const sources = [...new Set([
+                    ...this.getFaviconSources(domain, requestedSize, fetchSz),
+                    ...this.getFaviconSources(domain, requestedSize, requestedSize)
+                ])];
+                blob = await load([...sources, ...sources.map(url => this.buildProxyUrl(url))]);
+            }
+            if (blob && handle) {
+                try {
+                    await this.writeBlobToFileHandle(handle, blob);
+                } catch {
+                    this.showSaveError();
+                    return;
+                }
+                this.trackHomepageDownload(exportSize);
+                const saved = { en: 'Saved.', zh: '已保存。', ja: '保存しました。', ko: '저장했습니다.', es: 'Guardado.' };
+                this.showToast(saved[this.currentLang] || saved.en);
+                return;
+            }
+            if (blob && this.startBrowserDownload(blob, filename, exportSize)) return;
 
             const downloadBlockedMsgs = {
                 zh: '目标网站的防盗链/安全策略或浏览器限制阻止了自动下载。请在预览图标上右键选择“图片另存为”。',
@@ -1020,30 +1016,40 @@ class FaviconTool {
                 ko: '대상 웹사이트의 보호 정책 또는 브라우저 보안 제한으로 자동 다운로드가 차단되었습니다. 미리보기 아이콘을 마우스 오른쪽 버튼으로 클릭하고 "다른 이름으로 이미지 저장"을 선택해 주세요.',
                 es: 'La protección del sitio de destino o la seguridad del navegador impidió la descarga automática. Haz clic derecho en el icono de vista previa y elige "Guardar imagen como…".',
             };
-            this.showToast(downloadBlockedMsgs[this.currentLang] || downloadBlockedMsgs.en);
+            this.showToast(downloadBlockedMsgs[this.currentLang] || downloadBlockedMsgs.en, true);
         } finally {
             this.setDownloadButtonLoading(false);
         }
     }
 
-    async tryDownloadFromUrl(url, filename, makeTransparent, targetSize) {
+    showSaveError() {
+        const messages = {
+            en: 'Could not save the icon. Try Browser mode.',
+            zh: '无法另存图标，请试用浏览器下载。',
+            ja: '保存できませんでした。ブラウザでのダウンロードをお試しください。',
+            ko: '저장할 수 없습니다. 브라우저 다운로드를 사용해 보세요.',
+            es: 'No se pudo guardar el icono. Prueba el modo de descarga del navegador.'
+        };
+        this.showToast(messages[this.currentLang] || messages.en, true);
+    }
+
+    startBrowserDownload(blob, filename, targetSize) {
         try {
-            const response = await fetch(url, { cache: 'no-store' });
-            if (!response.ok) return false;
-
-            const blob = await response.blob();
-            const finalBlob = await this.normalizeIconBlob(blob, makeTransparent, targetSize);
-            if (!finalBlob) return false;
-
-            const blobUrl = URL.createObjectURL(finalBlob);
-            this.triggerDownload(blobUrl, filename);
-            setTimeout(() => URL.revokeObjectURL(blobUrl), 300);
+            const url = URL.createObjectURL(blob);
+            try {
+                this.triggerDownload(url, filename);
+            } finally {
+                setTimeout(() => URL.revokeObjectURL(url), 300);
+            }
             this.trackHomepageDownload(targetSize);
-            this.showToast(
-                this.currentLang === 'zh'
-                    ? '已保存。注意：浏览器不允许网页读取你保存到的本地路径。'
-                    : 'Saved. Note: browsers do not allow web pages to read the local save path.'
-            );
+            const messages = {
+                en: 'Download requested. Check your browser’s downloads.',
+                zh: '已发起下载，请查看浏览器下载列表。',
+                ja: 'ダウンロードを開始しました。ブラウザのダウンロード一覧をご確認ください。',
+                ko: '다운로드를 요청했습니다. 브라우저 다운로드 목록을 확인하세요.',
+                es: 'Descarga solicitada. Revisa las descargas del navegador.'
+            };
+            this.showToast(messages[this.currentLang] || messages.en);
             return true;
         } catch {
             return false;
@@ -1100,46 +1106,7 @@ class FaviconTool {
 
     getDownloadMode() {
         const checked = document.querySelector('input[name="download-mode"]:checked');
-        return checked?.value || 'saveas';
-    }
-
-    async openSaveFilePicker(filename) {
-        try {
-            return await window.showSaveFilePicker({
-                suggestedName: filename,
-                types: [
-                    {
-                        description: 'PNG Image',
-                        accept: { 'image/png': ['.png'] }
-                    }
-                ]
-            });
-        } catch {
-            return null;
-        }
-    }
-
-    async tryDownloadToFileHandle(url, handle, makeTransparent) {
-        try {
-            const response = await fetch(url, { cache: 'no-store' });
-            if (!response.ok) return false;
-
-            const blob = await response.blob();
-            const finalBlob = await this.normalizeIconBlob(blob, makeTransparent);
-            if (!finalBlob) return false;
-
-            const writable = await handle.createWritable();
-            await writable.write(await finalBlob.arrayBuffer());
-            await writable.close();
-            return true;
-        } catch {
-            try {
-                const writable = await handle.createWritable();
-                await writable.close();
-            } catch {
-            }
-            return false;
-        }
+        return checked?.value || 'browser';
     }
 
     isTransparentBackgroundEnabled() {
@@ -1465,19 +1432,34 @@ class FaviconTool {
         };
         try {
             await navigator.clipboard.writeText(text);
-            notify();
         } catch {
-            // 降级方案
             const textArea = document.createElement('textarea');
-            textArea.value = text;
-            textArea.style.position = 'fixed';
-            textArea.style.opacity = '0';
-            document.body.appendChild(textArea);
-            textArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textArea);
-            notify();
+            let copied = false;
+            try {
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                copied = document.execCommand('copy') === true;
+            } catch {
+                // Clipboard access and the legacy fallback can both be blocked.
+            } finally {
+                textArea.remove();
+            }
+            if (!copied) {
+                const messages = {
+                    en: 'Could not copy. Select the text and copy it manually.',
+                    zh: '复制失败，请选中文字后手动复制。',
+                    ja: 'コピーできませんでした。テキストを選択してコピーしてください。',
+                    ko: '복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.',
+                    es: 'No se pudo copiar. Selecciona el texto y cópialo manualmente.'
+                };
+                this.showToast(messages[this.currentLang] || messages.en, true);
+                return;
+            }
         }
+        notify();
     }
 
     resetForm() {
@@ -1515,14 +1497,17 @@ class FaviconTool {
         document.getElementById('error-message')?.classList.add('hidden');
     }
 
-    showToast(message) {
+    showToast(message, failed = false) {
         const toast = document.getElementById('success-toast');
         const toastMessage = document.getElementById('toast-message');
         
         if (toastMessage) toastMessage.textContent = message;
         if (toast) {
+            const check = toast.querySelector('svg');
+            if (check) check.style.display = failed ? 'none' : '';
+            clearTimeout(this.toastTimeout);
             toast.style.transform = 'translateX(0)';
-            setTimeout(() => {
+            this.toastTimeout = setTimeout(() => {
                 toast.style.transform = 'translateX(200%)';
             }, 3000);
         }

@@ -67,8 +67,10 @@ test('adds page context and sanitizes parameters', () => {
         ['/ja/tools.html', 'tools', 'ja'],
         ['/ko/bulk-favicon-downloader.html', 'bulk', 'ko'],
         ['/es/documentation.html', 'docs', 'es'],
-        ['/blog/favicon-sizes-guide.html', 'other', 'en'],
-        ['/zh/blog/favicon-sizes-guide.html', 'other', 'zh'],
+        ['/blog/favicon-sizes-guide.html', 'blog', 'en'],
+        ['/zh/blog/favicon-sizes-guide.html', 'blog', 'zh'],
+        ['/unlisted.html', 'other', 'en'],
+        ['/zh/unlisted.html', 'other', 'zh'],
     ];
 
     for (const [pathname, pageType, lang] of cases) {
