@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strapi Favicon Setup for Admin and Frontend Projects</title>
+    <meta name="description" content="Set a custom Strapi favicon without confusing the Admin panel with your public frontend. Follow practical asset, HTML, build, and verification steps.">
+    <meta name="keywords" content="strapi favicon, Strapi admin icon, headless CMS favicon, frontend favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/strapi-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/strapi-favicon.html">
+    <meta property="og:title" content="Strapi Favicon Setup for Admin and Frontend Projects">
+    <meta property="og:description" content="Set a custom Strapi favicon without confusing the Admin panel with your public frontend. Follow practical asset, HTML, build, and verification steps.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Strapi Favicon Setup for Admin and Frontend Projects">
+    <meta name="twitter:description" content="Set a custom Strapi favicon without confusing the Admin panel with your public frontend. Follow practical asset, HTML, build, and verification steps.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Strapi Favicon Setup for Admin and Frontend Projects",
+  "description": "Set a custom Strapi favicon without confusing the Admin panel with your public frontend. Follow practical asset, HTML, build, and verification steps.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/strapi-favicon.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/strapi-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Strapi Favicon Setup for Admin and Frontend Projects" data-zh="Strapi favicon 设置教程：后台与前端分开配置" data-ja="Strapi faviconの設定方法：管理画面とフロントエンド" data-ko="Strapi favicon 설정: 관리자 패널과 프론트엔드" data-es="Cómo configurar un favicon en Strapi: admin y frontend">Strapi Favicon Setup for Admin and Frontend Projects</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-31</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Strapi Favicon Setup for Admin and Frontend Projects" data-zh="Strapi favicon 设置教程：后台与前端分开配置" data-ja="Strapi faviconの設定方法：管理画面とフロントエンド" data-ko="Strapi favicon 설정: 관리자 패널과 프론트엔드" data-es="Cómo configurar un favicon en Strapi: admin y frontend">Strapi Favicon Setup for Admin and Frontend Projects</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>Your Strapi project can expose two different tab icons: one for the Admin panel and one for the public frontend. Copying a file into Strapi's <code>public/</code> folder may change one surface while the other keeps its old icon.</p>
+<p>This Strapi favicon setup separates both paths and verifies what the browser actually receives.</p>
+<h2>Prerequisites</h2>
+<p>Use a square PNG with a simple silhouette. You need source access to the Strapi project, its Admin customization entry, and the frontend that renders public pages.</p>
+<ul><li>A Strapi project with <code>src/admin/app.js</code></li><li>Strapi's <code>public/</code> directory</li><li>Your frontend's document head and static public directory</li><li>Permission to rebuild and restart the project</li></ul>
+<h2>1. Identify the icon you need to change</h2>
+<p>Open <code>/admin</code> and your public site in separate tabs. In DevTools, inspect <code>&amp;lt;head&amp;gt;</code> and search for <code>rel='icon'</code>; record each icon URL and the application that declares it.</p>
+<p>If only the Admin tab is wrong, follow the Admin steps. If customer-facing pages are wrong, skip the Admin override and configure the frontend document instead.</p>
+<h2>2. Prepare separate favicon files</h2>
+<p>Create <code>admin-favicon.png</code> for the Admin panel and <code>favicon.png</code> for the public site. If you need to convert an existing square image, use <a href="/">Mzu favicondl</a>; for a complex logo, simplify it using the <a href="/blog/make-favicon-from-logo.html">favicon-from-logo workflow</a>.</p>
+<p>Keep the filenames stable. Changing them later means updating both the asset location and the code that references it.</p>
+<h2>3. Add the Admin asset to Strapi</h2>
+<p>Copy <code>admin-favicon.png</code> into the Strapi project's <code>public/</code> directory. Strapi should expose that file at <code>/admin-favicon.png</code> on the same origin as the Admin panel.</p>
+<pre><code>curl -I http://localhost:1337/admin-favicon.png</code></pre>
+<p>Adjust the port if needed. Confirm that the request succeeds and that the response represents a PNG image rather than an HTML fallback page.</p>
+<h2>4. Add the Admin favicon link</h2>
+<p>In a project using the standard Admin customization entry, add a <code>bootstrap()</code> function to <code>src/admin/app.js</code>. If the file already exports configuration or lifecycle functions, merge this function into the existing object instead of replacing it.</p>
+<pre><code>export default {
+  bootstrap() {
+    for (const icon of document.querySelectorAll('link[rel~=icon]')) {
+      icon.remove();
+    }
+
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = '/admin-favicon.png';
+    document.head.appendChild(link);
+  },
+};</code></pre>
+<p>This removes existing icon declarations from the Admin document before adding the custom URL. It is a browser-side override, so it avoids editing generated build files but depends on the Admin entry running in the browser.</p>
+<h2>5. Rebuild and verify the Admin panel</h2>
+<p>Rebuild the Admin bundle, then restart Strapi. Standard projects commonly expose these operations through the following package scripts:</p>
+<pre><code>npm run build
+npm run start</code></pre>
+<p>Open the Admin URL again, inspect the head, and confirm that the new link points to <code>/admin-favicon.png</code>. Open that URL directly to rule out a path or deployment problem before investigating browser caching.</p>
+<h2>6. Add the favicon to the public frontend</h2>
+<p>Place <code>favicon.png</code> in the frontend's static public directory, not automatically in Strapi's <code>public/</code> folder. Add the icon link to the document head rendered by the frontend:</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;link rel='icon' type='image/png' href='/favicon.png'&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p>The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML standard</a> defines <code>rel=icon</code> for icon links. Use a root-relative path only when the frontend is deployed at the domain root; otherwise, make the path match its base URL.</p>
+<p>If the frontend and Strapi use different origins, <code>/favicon.png</code> still requests the frontend origin. Use a full URL only when you intentionally host the icon on another origin.</p>
+<h2>Common pitfalls</h2>
+<ul><li><strong>Wrong public directory:</strong> Strapi's <code>public/</code> folder serves Strapi assets, but a separately deployed frontend will not automatically copy them.</li><li><strong>Nested deployment path:</strong> A root-relative URL can escape an application mounted below the domain root. Update the href to include the deployment prefix.</li><li><strong>Duplicate icon links:</strong> More than one <code>rel='icon'</code> declaration can leave the browser choosing an older asset. Inspect the final rendered head.</li><li><strong>Stale icon cache:</strong> Browsers may retain the previous icon after the response changes. Use the <a href="/blog/favicon-cache-clear.html">favicon cache-clear workflow</a> after confirming the new URL works.</li><li><strong>Media upload without markup:</strong> Uploading an image to Strapi's Media Library does not insert a favicon link into an external frontend.</li><li><strong>Overwritten Admin entry:</strong> Replacing <code>src/admin/app.js</code> can remove existing configuration. Merge the new <code>bootstrap()</code> function carefully.</li></ul>
+<h2>Keep the two icons independent</h2>
+<p>Treat the Admin favicon and public favicon as separate deployment assets. Verify each URL directly, inspect the rendered head, and change only the surface that displays the wrong icon.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>一个 Strapi 项目可能会显示两种不同的标签页图标：一种用于 Admin 面板，另一种用于面向公众的前端。把文件复制到 Strapi 的 <code>public/</code> 目录后，可能只改变了其中一个界面，另一个仍会沿用旧图标。</p>
+<p>下面这套 Strapi favicon 配置方法会将两条路径分开处理，并确认浏览器实际拿到的内容。</p>
+<h2>前置条件</h2>
+<p>请使用轮廓简洁的方形 PNG。你需要能访问 Strapi 项目源码、Admin 自定义入口，以及负责渲染公开页面的前端项目。</p>
+<ul><li>一个包含 <code>src/admin/app.js</code> 的 Strapi 项目</li><li>Strapi 的 <code>public/</code> 目录</li><li>前端项目的 document head 和静态 public 目录</li><li>重新构建并重启项目的权限</li></ul>
+<h2>1. 确定需要修改哪个图标</h2>
+<p>分别在两个标签页中打开 <code>/admin</code> 和公开站点。在 DevTools 中检查 <code>&amp;lt;head&amp;gt;</code>，搜索 <code>rel='icon'</code>；记录每个图标的 URL，以及声明该图标的应用。</p>
+<p>如果只有 Admin 标签页的图标有误，请按 Admin 步骤操作。如果是面向客户的页面有误，则跳过 Admin 覆盖配置，改为设置前端 document。</p>
+<h2>2. 准备两份独立的 favicon 文件</h2>
+<p>为 Admin 面板创建 <code>admin-favicon.png</code>，为公开站点创建 <code>favicon.png</code>。如果需要转换现有的方形图片，可以使用 <a href="/">Mzu favicondl</a>；如果 Logo 较复杂，可以按照<a href="/blog/make-favicon-from-logo.html">从 Logo 生成 favicon 的流程</a>进行简化。</p>
+<p>文件名应保持稳定。之后若要改名，就必须同时更新资源位置和引用该资源的代码。</p>
+<h2>3. 将 Admin 资源添加到 Strapi</h2>
+<p>把 <code>admin-favicon.png</code> 复制到 Strapi 项目的 <code>public/</code> 目录。Strapi 应当会在与 Admin 面板相同的 origin 上，通过 <code>/admin-favicon.png</code> 提供该文件。</p>
+<pre><code>curl -I http://localhost:1337/admin-favicon.png</code></pre>
+<p>如有需要，请调整端口。确认请求成功，并检查响应返回的是 PNG 图片，而不是 HTML 回退页面。</p>
+<h2>4. 添加 Admin favicon 链接</h2><p>对于使用标准 Admin 自定义入口的项目，在 <code>src/admin/app.js</code> 中添加一个 <code>bootstrap()</code> 函数。如果该文件已经导出了配置或生命周期函数，应将这个函数合并到现有对象中，而不是替换整个对象。</p>
+<pre><code>export default {
+  bootstrap() {
+    for (const icon of document.querySelectorAll('link[rel~=icon]')) {
+      icon.remove();
+    }
+
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = '/admin-favicon.png';
+    document.head.appendChild(link);
+  },
+};</code></pre>
+<p>这段代码会先移除 Admin 文档中已有的图标声明，再添加自定义 URL。它是在浏览器端进行的覆盖，因此不需要修改生成的构建文件，但前提是 Admin 入口确实会在浏览器中运行。</p>
+<h2>5. 重新构建并验证 Admin 面板</h2>
+<p>重新构建 Admin bundle，然后重启 Strapi。标准项目通常会通过以下 package scripts 提供这些操作：</p>
+<pre><code>npm run build
+npm run start</code></pre>
+<p>再次打开 Admin URL，检查 <code>head</code>，确认新的链接指向 <code>/admin-favicon.png</code>。先直接打开该 URL，排除路径或部署问题，再去排查浏览器缓存。</p>
+<h2>6. 将 favicon 添加到公共前端</h2>
+<p>将 <code>favicon.png</code> 放在前端自身的静态 public 目录中，而不是想当然地放进 Strapi 的 <code>public/</code> 文件夹。然后把图标链接添加到前端渲染出的文档 <code>head</code> 中：</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;link rel='icon' type='image/png' href='/favicon.png'&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 标准</a>将 <code>rel=icon</code> 定义用于图标链接。只有当前端部署在域名根目录时，才使用根相对路径；否则，应让路径与它的 base URL 相匹配。</p>
+<p>如果前端和 Strapi 使用不同的 origin，<code>/favicon.png</code> 仍然会请求前端所在的 origin。只有在你有意将图标托管到另一个 origin 时，才使用完整 URL。</p>
+<h2>常见问题</h2><ul><li><strong>public 目录用错：</strong>Strapi 的 <code>public/</code> 文件夹用于提供 Strapi 资源，但单独部署的前端不会自动复制这些文件。</li><li><strong>部署路径带有层级：</strong>根相对 URL 可能跳过挂载在域名根目录之下的应用。更新 href，把部署路径前缀加进去。</li><li><strong>图标链接重复：</strong>多个 <code>rel='icon'</code> 声明可能让浏览器继续选用旧资源。检查最终渲染出的 head。</li><li><strong>图标缓存未更新：</strong>响应内容已经变化，浏览器仍可能保留之前的图标。确认新 URL 可用后，再按照 <a href="/blog/favicon-cache-clear.html">favicon 缓存清理流程</a>处理。</li><li><strong>只上传媒体，没有添加标记：</strong>把图片上传到 Strapi 的 Media Library，并不会自动给外部前端插入 favicon 链接。</li><li><strong>覆盖 Admin 入口文件：</strong>替换 <code>src/admin/app.js</code> 可能删掉现有配置。合并新的 <code>bootstrap()</code> 函数时务必谨慎。</li></ul>
+<h2>让两个图标保持独立</h2>
+<p>应把 Admin favicon 和公开站点的 favicon 视为两套独立的部署资源。分别直接验证每个 URL，检查渲染后的 head，并且只修改显示错误图标的那一侧。</p></template>
+        <template data-article-lang="ja"><p>Strapiプロジェクトでは、Admin panelと公開用frontendに、それぞれ異なるタブアイコンを設定できます。Strapiの<code>public/</code>フォルダーにファイルをコピーしても、一方の画面だけアイコンが変わり、もう一方は古いアイコンのままになることがあります。</p>
+<p>ここでは、StrapiのAdmin panelとfrontendの設定経路を分けて整理し、ブラウザが実際に受け取るアイコンを確認します。</p>
+<h2>前提条件</h2>
+<p>単純なシルエットの正方形PNGを使用してください。Strapiプロジェクトのソースコード、Adminカスタマイズのエントリーポイント、公開ページを描画するfrontendにアクセスできる必要があります。</p>
+<ul><li><code>src/admin/app.js</code>を備えたStrapiプロジェクト</li><li>Strapiの<code>public/</code>ディレクトリ</li><li>frontendのdocument headと静的なpublicディレクトリ</li><li>プロジェクトを再ビルドして再起動する権限</li></ul>
+<h2>1. 変更が必要なアイコンを特定する</h2>
+<p><code>/admin</code>と公開サイトを別々のタブで開きます。DevToolsで<code>&amp;lt;head&amp;gt;</code>を調べ、<code>rel='icon'</code>を検索して、各アイコンのURLと、そのアイコンを宣言しているアプリケーションを記録してください。</p>
+<p>Adminタブのアイコンだけが正しくない場合は、Admin側の手順に従ってください。顧客向けページのアイコンが正しくない場合は、Adminのオーバーライドを飛ばし、代わりにfrontendのdocumentを設定します。</p>
+<h2>2. faviconファイルを別々に用意する</h2>
+<p>Admin panel用に<code>admin-favicon.png</code>、公開サイト用に<code>favicon.png</code>を作成します。既存の正方形画像を変換する必要がある場合は、<a href="/">Mzu favicondl</a>を使用してください。複雑なロゴは、<a href="/blog/make-favicon-from-logo.html">favicon-from-logo workflow</a>を使って簡略化します。</p>
+<p>ファイル名は変更しないのが無難です。後から変更すると、アセットの配置場所と、それを参照するコードの両方を更新する必要があります。</p>
+<h2>3. Admin用アセットをStrapiに追加する</h2>
+<p><code>admin-favicon.png</code>をStrapiプロジェクトの<code>public/</code>ディレクトリにコピーします。Strapiは、Admin panelと同じoriginの<code>/admin-favicon.png</code>で、このファイルを公開するはずです。</p>
+<pre><code>curl -I http://localhost:1337/admin-favicon.png</code></pre>
+<p>必要に応じてポート番号を調整してください。リクエストが成功し、レスポンスがHTMLのフォールバックページではなくPNG画像であることを確認します。</p>
+<h2>4. Adminのfaviconリンクを追加する</h2><p>標準の Admin カスタマイズ用エントリポイントを使用するプロジェクトでは、<code>src/admin/app.js</code> に <code>bootstrap()</code> 関数を追加します。ファイルがすでに設定やライフサイクル関数を export している場合は、既存のオブジェクトを置き換えず、そこにこの関数を統合してください。</p>
+<pre><code>export default {
+  bootstrap() {
+    for (const icon of document.querySelectorAll('link[rel~=icon]')) {
+      icon.remove();
+    }
+
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = '/admin-favicon.png';
+    document.head.appendChild(link);
+  },
+};</code></pre>
+<p>この処理では、カスタム URL を追加する前に、Admin の document から既存の icon 宣言を削除します。ブラウザ側での上書きになるため、生成済みの build ファイルを編集する必要はありますが、Admin のエントリポイントがブラウザで実行されることを前提とします。</p>
+<h2>5. Admin panel を再ビルドして確認する</h2>
+<p>Admin bundle を再ビルドしてから、Strapi を再起動します。標準的なプロジェクトでは、通常、次の package scripts でこれらの操作を実行できます。</p>
+<pre><code>npm run build
+npm run start</code></pre>
+<p>Admin URL をもう一度開き、head 要素を確認して、新しい link の指定先が <code>/admin-favicon.png</code> になっていることを確かめます。ブラウザのキャッシュを調べる前に、その URL を直接開き、パスやデプロイに問題がないか確認してください。</p>
+<h2>6. 公開用 frontend に favicon を追加する</h2>
+<p><code>favicon.png</code> は、Strapi の <code>public/</code> フォルダーに自動的に置かれるのではなく、frontend の静的な public ディレクトリに配置します。frontend が描画する document の head に、icon の link を追加します。</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;link rel='icon' type='image/png' href='/favicon.png'&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 標準</a>では、icon link に <code>rel=icon</code> を使用すると定義されています。ルート相対パスは、frontend がドメインのルートにデプロイされている場合にのみ使用し、それ以外では base URL に合うパスを指定してください。</p>
+<p>frontend と Strapi の origin が異なる場合も、<code>/favicon.png</code> は frontend の origin に対してリクエストされます。完全な URL は、意図して別の origin で icon をホストする場合にのみ使用してください。</p>
+<h2>よくある落とし穴</h2><ul><li><strong>public ディレクトリの誤り:</strong> Strapi の <code>public/</code> フォルダーは Strapi のアセットを配信しますが、別途デプロイした frontend へ自動的にコピーされるわけではありません。</li><li><strong>ネストされたデプロイパス:</strong> ルート相対 URL を使用すると、ドメイン直下以外のパスに配置されたアプリケーションからデプロイ先プレフィックスが抜けてしまうことがあります。href を更新して、デプロイ先プレフィックスを含めてください。</li><li><strong>重複したアイコンリンク:</strong> <code>rel='icon'</code> が複数宣言されていると、ブラウザーが古いアセットを選択することがあります。最終的に描画された head を確認してください。</li><li><strong>古いアイコンのキャッシュ:</strong> レスポンスが変更されても、ブラウザーが以前のアイコンを保持していることがあります。新しい URL が機能することを確認してから、<a href="/blog/favicon-cache-clear.html">favicon キャッシュクリアの手順</a>を実行してください。</li><li><strong>マークアップなしのメディアアップロード:</strong> Strapi の Media Library に画像をアップロードしても、外部 frontend に favicon リンクは挿入されません。</li><li><strong>Admin エントリの上書き:</strong> <code>src/admin/app.js</code> を置き換えると、既存の設定が失われることがあります。新しい <code>bootstrap()</code> 関数は慎重にマージしてください。</li></ul>
+<h2>2つのアイコンは別々に管理する</h2>
+<p>Admin の favicon と public 側の favicon は、それぞれ独立したデプロイアセットとして扱ってください。各 URL を直接検証し、描画された head を確認したうえで、誤ったアイコンが表示されている側だけを変更します。</p></template>
+        <template data-article-lang="ko"><p>Strapi 프로젝트에서는 Admin 패널과 공개 frontend용으로 서로 다른 탭 아이콘을 노출할 수 있습니다. Strapi의 <code>public/</code> 폴더에 파일을 복사하면 한쪽 화면의 아이콘만 바뀌고 다른 쪽에는 기존 아이콘이 그대로 남을 수 있습니다.</p>
+<p>이 가이드에서는 Strapi favicon 설정 경로를 Admin과 frontend로 분리하고, 브라우저가 실제로 받는 파일까지 확인합니다.</p>
+<h2>사전 준비</h2>
+<p>단순한 실루엣의 정사각형 PNG를 사용하세요. Strapi 프로젝트의 소스와 Admin 커스터마이징 진입점, 공개 페이지를 렌더링하는 frontend에 접근할 수 있어야 합니다.</p>
+<ul><li><code>src/admin/app.js</code>가 있는 Strapi 프로젝트</li><li>Strapi의 <code>public/</code> 디렉터리</li><li>frontend의 document head와 정적 public 디렉터리</li><li>프로젝트를 rebuild하고 restart할 수 있는 권한</li></ul>
+<h2>1. 변경해야 할 아이콘 확인</h2>
+<p><code>/admin</code>과 공개 사이트를 각각 다른 탭에서 엽니다. DevTools에서 <code>&amp;lt;head&amp;gt;</code>를 검사하고 <code>rel='icon'</code>을 검색한 뒤, 각 아이콘의 URL과 이를 선언한 애플리케이션을 기록해 두세요.</p>
+<p>Admin 탭만 잘못 표시된다면 Admin 설정 단계를 따르세요. 고객에게 공개되는 페이지가 잘못 표시된다면 Admin override는 건너뛰고 frontend document를 설정합니다.</p>
+<h2>2. favicon 파일을 별도로 준비</h2>
+<p>Admin 패널용 <code>admin-favicon.png</code>와 공개 사이트용 <code>favicon.png</code>를 만드세요. 기존 정사각형 이미지를 변환해야 한다면 <a href="/">Mzu favicondl</a>을 사용하고, 복잡한 로고라면 <a href="/blog/make-favicon-from-logo.html">로고에서 favicon을 만드는 워크플로</a>를 따라 단순화하세요.</p>
+<p>파일명은 변경하지 않고 유지하세요. 나중에 파일명을 바꾸면 asset 위치와 이를 참조하는 코드를 모두 수정해야 합니다.</p>
+<h2>3. Strapi에 Admin asset 추가</h2>
+<p><code>admin-favicon.png</code>를 Strapi 프로젝트의 <code>public/</code> 디렉터리에 복사합니다. 그러면 Strapi가 Admin 패널과 같은 origin의 <code>/admin-favicon.png</code> 경로에서 해당 파일을 제공해야 합니다.</p>
+<pre><code>curl -I http://localhost:1337/admin-favicon.png</code></pre>
+<p>필요하다면 port를 조정하세요. 요청이 성공하는지 확인하고, 응답이 HTML fallback 페이지가 아니라 PNG 이미지인지 확인합니다.</p>
+<h2>4. Admin favicon link 추가</h2><p>표준 Admin customization 진입점을 사용하는 프로젝트에서는 <code>src/admin/app.js</code>에 <code>bootstrap()</code> 함수를 추가합니다. 파일이 이미 configuration 또는 lifecycle 함수를 export하고 있다면 기존 객체를 교체하지 말고 해당 객체에 이 함수를 병합합니다.</p>
+<pre><code>export default {
+  bootstrap() {
+    for (const icon of document.querySelectorAll('link[rel~=icon]')) {
+      icon.remove();
+    }
+
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = '/admin-favicon.png';
+    document.head.appendChild(link);
+  },
+};</code></pre>
+<p>이 방식은 사용자 지정 URL을 추가하기 전에 Admin document의 기존 icon declarations를 제거합니다. browser-side override이므로 generated build files를 수정할 필요가 없지만, Admin entry가 browser에서 실행되어야 한다는 점에 의존합니다.</p>
+<h2>5. Admin 패널 다시 빌드하고 확인하기</h2>
+<p>Admin bundle을 다시 빌드한 다음 Strapi를 재시작합니다. 표준 프로젝트에서는 일반적으로 다음 package scripts를 통해 이러한 작업을 실행합니다.</p>
+<pre><code>npm run build
+npm run start</code></pre>
+<p>Admin URL을 다시 열고 head를 검사하여 새 link가 <code>/admin-favicon.png</code>을 가리키는지 확인합니다. browser caching을 살펴보기 전에 해당 URL을 직접 열어 path 또는 deployment 문제를 배제합니다.</p>
+<h2>6. public frontend에 favicon 추가하기</h2>
+<p><code>favicon.png</code>을 frontend의 정적 public directory에 배치합니다. Strapi의 <code>public/</code> folder에 자동으로 배치되는 것은 아닙니다. frontend가 렌더링하는 document head에 icon link를 추가합니다.</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;link rel='icon' type='image/png' href='/favicon.png'&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 표준</a>은 icon link에 <code>rel=icon</code>을 정의합니다. frontend가 domain root에 배포되는 경우에만 root-relative path를 사용하고, 그렇지 않으면 path가 frontend의 base URL과 일치하도록 합니다.</p>
+<p>frontend와 Strapi가 서로 다른 origin을 사용하더라도 <code>/favicon.png</code>는 여전히 frontend origin으로 요청됩니다. icon을 의도적으로 다른 origin에 hosting하는 경우에만 full URL을 사용합니다.</p>
+<h2>자주 발생하는 문제</h2><ul><li><strong>잘못된 public 디렉터리:</strong> Strapi의 <code>public/</code> 폴더는 Strapi asset을 제공하지만, 별도로 배포된 frontend가 해당 파일을 자동으로 복사하지는 않습니다.</li><li><strong>중첩된 배포 경로:</strong> 루트 기준 URL을 사용하면 도메인 루트 아래의 하위 경로에 배포된 애플리케이션에서 벗어날 수 있습니다. 배포 prefix를 포함하도록 href를 수정합니다.</li><li><strong>중복된 icon 링크:</strong> <code>rel='icon'</code> 선언이 여러 개 있으면 browser가 이전 asset을 선택할 수 있습니다. 최종적으로 렌더링된 head를 확인합니다.</li><li><strong>오래된 icon cache:</strong> response가 변경된 후에도 browser가 이전 icon을 유지할 수 있습니다. 새 URL이 정상적으로 동작하는지 확인한 다음 <a href="/blog/favicon-cache-clear.html">favicon cache-clear workflow</a>를 사용합니다.</li><li><strong>markup 없이 Media Library에 업로드:</strong> Strapi Media Library에 이미지를 업로드해도 external frontend에 favicon 링크가 자동으로 삽입되지는 않습니다.</li><li><strong>덮어써진 Admin entry:</strong> <code>src/admin/app.js</code>를 교체하면 기존 configuration이 제거될 수 있습니다. 새 <code>bootstrap()</code> 함수를 병합할 때 주의합니다.</li></ul>
+<h2>두 icon을 독립적으로 관리합니다</h2>
+<p>Admin favicon과 public favicon을 서로 다른 deployment asset으로 취급합니다. 각 URL을 직접 확인하고, 렌더링된 head를 검사한 뒤, 잘못된 icon이 표시되는 영역만 변경합니다.</p></template>
+        <template data-article-lang="es"><p>Tu proyecto de Strapi puede exponer dos iconos de pestaña distintos: uno para el panel Admin y otro para el frontend público. Copiar un archivo en la carpeta <code>public/</code> de Strapi puede cambiar una de las dos interfaces mientras la otra conserva su icono anterior.</p>
+<p>Esta configuración de favicon en Strapi separa ambas rutas y comprueba qué recibe realmente el navegador.</p>
+<h2>Requisitos previos</h2>
+<p>Usa un PNG cuadrado con una silueta sencilla. Necesitas acceso al código fuente del proyecto Strapi, a su punto de entrada de personalización del Admin y al frontend que renderiza las páginas públicas.</p>
+<ul><li>Un proyecto de Strapi con <code>src/admin/app.js</code></li><li>El directorio <code>public/</code> de Strapi</li><li>El head del documento y el directorio público estático de tu frontend</li><li>Permisos para recompilar y reiniciar el proyecto</li></ul>
+<h2>1. Identifica el icono que necesitas cambiar</h2>
+<p>Abre <code>/admin</code> y tu sitio público en pestañas separadas. En DevTools, inspecciona <code>&amp;lt;head&amp;gt;</code> y busca <code>rel='icon'</code>; anota la URL de cada icono y la aplicación que lo declara.</p>
+<p>Si solo el icono de la pestaña del Admin es incorrecto, sigue los pasos del Admin. Si el problema está en las páginas orientadas a los clientes, omite la sobrescritura del Admin y configura en su lugar el documento del frontend.</p>
+<h2>2. Prepara archivos favicon separados</h2>
+<p>Crea <code>admin-favicon.png</code> para el panel Admin y <code>favicon.png</code> para el sitio público. Si necesitas convertir una imagen cuadrada que ya tienes, utiliza <a href="/">Mzu favicondl</a>; para un logo complejo, simplifícalo mediante el <a href="/blog/make-favicon-from-logo.html">flujo de trabajo favicon-from-logo</a>.</p>
+<p>Mantén estables los nombres de archivo. Si los cambias más adelante, tendrás que actualizar tanto la ubicación del recurso como el código que lo referencia.</p>
+<h2>3. Añade el recurso del Admin a Strapi</h2>
+<p>Copia <code>admin-favicon.png</code> en el directorio <code>public/</code> del proyecto de Strapi. Strapi debería exponer ese archivo en <code>/admin-favicon.png</code>, en el mismo origen que el panel Admin.</p>
+<pre><code>curl -I http://localhost:1337/admin-favicon.png</code></pre>
+<p>Ajusta el puerto si hace falta. Confirma que la solicitud se completa correctamente y que la respuesta corresponde a una imagen PNG, no a una página HTML de fallback.</p>
+<h2>4. Añade el enlace al favicon del Admin</h2><p>En un proyecto que use el punto de entrada estándar de personalización del Admin, añade una función <code>bootstrap()</code> a <code>src/admin/app.js</code>. Si el archivo ya exporta funciones de configuración o de ciclo de vida, incorpora esta función al objeto existente en lugar de sustituirlo.</p>
+<pre><code>export default {
+  bootstrap() {
+    for (const icon of document.querySelectorAll('link[rel~=icon]')) {
+      icon.remove();
+    }
+
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = '/admin-favicon.png';
+    document.head.appendChild(link);
+  },
+};</code></pre>
+<p>Este código elimina las declaraciones de iconos existentes del documento del Admin antes de añadir la URL personalizada. Se trata de una sobrescritura del lado del navegador, por lo que evita editar los archivos generados durante la compilación, pero depende de que el punto de entrada del Admin se ejecute en el navegador.</p>
+<h2>5. Recompila y verifica el panel de Admin</h2>
+<p>Recompila el bundle del Admin y después reinicia Strapi. Los proyectos estándar suelen ofrecer estas operaciones mediante los siguientes scripts del paquete:</p>
+<pre><code>npm run build
+npm run start</code></pre>
+<p>Vuelve a abrir la URL del Admin, inspecciona el head y confirma que el nuevo enlace apunte a <code>/admin-favicon.png</code>. Abre esa URL directamente para descartar un problema de ruta o de despliegue antes de investigar la caché del navegador.</p>
+<h2>6. Añade el favicon al frontend público</h2>
+<p>Coloca <code>favicon.png</code> en el directorio público estático del frontend, no por defecto en la carpeta <code>public/</code> de Strapi. Añade el enlace del icono al head del documento que renderiza el frontend:</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;link rel='icon' type='image/png' href='/favicon.png'&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p>El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">estándar HTML</a> define <code>rel=icon</code> para los enlaces a iconos. Usa una ruta relativa a la raíz solo cuando el frontend se despliegue en la raíz del dominio; de lo contrario, haz que la ruta coincida con su URL base.</p>
+<p>Si el frontend y Strapi usan orígenes diferentes, <code>/favicon.png</code> sigue solicitándose al origen del frontend. Usa una URL completa solo cuando quieras alojar deliberadamente el icono en otro origen.</p>
+<h2>Problemas habituales</h2><ul><li><strong>Directorio público incorrecto:</strong> La carpeta <code>public/</code> de Strapi sirve los recursos de Strapi, pero un frontend desplegado por separado no los copiará automáticamente.</li><li><strong>Ruta de despliegue anidada:</strong> Una URL relativa a la raíz puede salirse de una aplicación montada por debajo de la raíz del dominio. Actualiza el href para incluir el prefijo de despliegue.</li><li><strong>Enlaces de icono duplicados:</strong> Más de una declaración <code>rel='icon'</code> puede hacer que el navegador siga eligiendo un recurso anterior. Inspecciona el head final renderizado.</li><li><strong>Caché de iconos obsoleta:</strong> Los navegadores pueden conservar el icono anterior después de que cambie la respuesta. Usa el <a href="/blog/favicon-cache-clear.html">flujo para borrar la caché del favicon</a> después de confirmar que la nueva URL funciona.</li><li><strong>Archivo subido sin marcado:</strong> Subir una imagen a la Media Library de Strapi no inserta un enlace al favicon en un frontend externo.</li><li><strong>Entrada del Admin sobrescrita:</strong> Reemplazar <code>src/admin/app.js</code> puede eliminar la configuración existente. Combina con cuidado la nueva función <code>bootstrap()</code>.</li></ul>
+<h2>Mantén los dos iconos independientes</h2>
+<p>Trata el favicon del Admin y el favicon público como recursos de despliegue separados. Verifica cada URL directamente, inspecciona el head renderizado y cambia únicamente la superficie que muestra el icono incorrecto.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Prepare your favicon files" data-zh="准备 favicon 文件" data-ja="faviconファイルを準備" data-ko="favicon 파일 준비" data-es="Prepara tus archivos favicon">Prepare your favicon files</h3>
+            <p data-en="Convert an existing image into favicon-ready files, then add them to Strapi or your frontend using the paths above." data-zh="把现有图片转换成可用的 favicon 文件，再按上面的路径添加到 Strapi 或前端。" data-ja="既存の画像をfavicon用ファイルに変換し、上記のパスでStrapiまたはフロントエンドに追加しましょう。" data-ko="기존 이미지를 favicon 파일로 변환한 뒤 위 경로에 따라 Strapi 또는 프론트엔드에 추가하세요." data-es="Convierte una imagen existente en archivos para favicon y añádelos a Strapi o a tu frontend usando las rutas anteriores.">Convert an existing image into favicon-ready files, then add them to Strapi or your frontend using the paths above.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

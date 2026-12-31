@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strapi favicon 设置教程：后台与前端分开配置</title>
+    <meta name="description" content="分别设置 Strapi 管理后台和公开前端的 favicon。准备 PNG、添加图标链接、重新构建并检查实际响应，避免路径和缓存问题。">
+    <meta name="keywords" content="strapi favicon, Strapi admin icon, headless CMS favicon, frontend favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/strapi-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/strapi-favicon.html">
+    <meta property="og:title" content="Strapi favicon 设置教程：后台与前端分开配置">
+    <meta property="og:description" content="分别设置 Strapi 管理后台和公开前端的 favicon。准备 PNG、添加图标链接、重新构建并检查实际响应，避免路径和缓存问题。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Strapi favicon 设置教程：后台与前端分开配置">
+    <meta name="twitter:description" content="分别设置 Strapi 管理后台和公开前端的 favicon。准备 PNG、添加图标链接、重新构建并检查实际响应，避免路径和缓存问题。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Strapi favicon 设置教程：后台与前端分开配置",
+  "description": "分别设置 Strapi 管理后台和公开前端的 favicon。准备 PNG、添加图标链接、重新构建并检查实际响应，避免路径和缓存问题。",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/strapi-favicon.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/strapi-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Strapi favicon 设置教程：后台与前端分开配置</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-31</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Strapi favicon 设置教程：后台与前端分开配置</h1>
+        </header>
+
+        <div class="article-body"><p>一个 Strapi 项目可能会显示两种不同的标签页图标：一种用于 Admin 面板，另一种用于面向公众的前端。把文件复制到 Strapi 的 <code>public/</code> 目录后，可能只改变了其中一个界面，另一个仍会沿用旧图标。</p>
+<p>下面这套 Strapi favicon 配置方法会将两条路径分开处理，并确认浏览器实际拿到的内容。</p>
+<h2>前置条件</h2>
+<p>请使用轮廓简洁的方形 PNG。你需要能访问 Strapi 项目源码、Admin 自定义入口，以及负责渲染公开页面的前端项目。</p>
+<ul><li>一个包含 <code>src/admin/app.js</code> 的 Strapi 项目</li><li>Strapi 的 <code>public/</code> 目录</li><li>前端项目的 document head 和静态 public 目录</li><li>重新构建并重启项目的权限</li></ul>
+<h2>1. 确定需要修改哪个图标</h2>
+<p>分别在两个标签页中打开 <code>/admin</code> 和公开站点。在 DevTools 中检查 <code>&amp;lt;head&amp;gt;</code>，搜索 <code>rel='icon'</code>；记录每个图标的 URL，以及声明该图标的应用。</p>
+<p>如果只有 Admin 标签页的图标有误，请按 Admin 步骤操作。如果是面向客户的页面有误，则跳过 Admin 覆盖配置，改为设置前端 document。</p>
+<h2>2. 准备两份独立的 favicon 文件</h2>
+<p>为 Admin 面板创建 <code>admin-favicon.png</code>，为公开站点创建 <code>favicon.png</code>。如果需要转换现有的方形图片，可以使用 <a href="/zh/">Mzu favicondl</a>；如果 Logo 较复杂，可以按照<a href="/zh/blog/make-favicon-from-logo.html">从 Logo 生成 favicon 的流程</a>进行简化。</p>
+<p>文件名应保持稳定。之后若要改名，就必须同时更新资源位置和引用该资源的代码。</p>
+<h2>3. 将 Admin 资源添加到 Strapi</h2>
+<p>把 <code>admin-favicon.png</code> 复制到 Strapi 项目的 <code>public/</code> 目录。Strapi 应当会在与 Admin 面板相同的 origin 上，通过 <code>/admin-favicon.png</code> 提供该文件。</p>
+<pre><code>curl -I http://localhost:1337/admin-favicon.png</code></pre>
+<p>如有需要，请调整端口。确认请求成功，并检查响应返回的是 PNG 图片，而不是 HTML 回退页面。</p>
+<h2>4. 添加 Admin favicon 链接</h2><p>对于使用标准 Admin 自定义入口的项目，在 <code>src/admin/app.js</code> 中添加一个 <code>bootstrap()</code> 函数。如果该文件已经导出了配置或生命周期函数，应将这个函数合并到现有对象中，而不是替换整个对象。</p>
+<pre><code>export default {
+  bootstrap() {
+    for (const icon of document.querySelectorAll('link[rel~=icon]')) {
+      icon.remove();
+    }
+
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = '/admin-favicon.png';
+    document.head.appendChild(link);
+  },
+};</code></pre>
+<p>这段代码会先移除 Admin 文档中已有的图标声明，再添加自定义 URL。它是在浏览器端进行的覆盖，因此不需要修改生成的构建文件，但前提是 Admin 入口确实会在浏览器中运行。</p>
+<h2>5. 重新构建并验证 Admin 面板</h2>
+<p>重新构建 Admin bundle，然后重启 Strapi。标准项目通常会通过以下 package scripts 提供这些操作：</p>
+<pre><code>npm run build
+npm run start</code></pre>
+<p>再次打开 Admin URL，检查 <code>head</code>，确认新的链接指向 <code>/admin-favicon.png</code>。先直接打开该 URL，排除路径或部署问题，再去排查浏览器缓存。</p>
+<h2>6. 将 favicon 添加到公共前端</h2>
+<p>将 <code>favicon.png</code> 放在前端自身的静态 public 目录中，而不是想当然地放进 Strapi 的 <code>public/</code> 文件夹。然后把图标链接添加到前端渲染出的文档 <code>head</code> 中：</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;link rel='icon' type='image/png' href='/favicon.png'&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML 标准</a>将 <code>rel=icon</code> 定义用于图标链接。只有当前端部署在域名根目录时，才使用根相对路径；否则，应让路径与它的 base URL 相匹配。</p>
+<p>如果前端和 Strapi 使用不同的 origin，<code>/favicon.png</code> 仍然会请求前端所在的 origin。只有在你有意将图标托管到另一个 origin 时，才使用完整 URL。</p>
+<h2>常见问题</h2><ul><li><strong>public 目录用错：</strong>Strapi 的 <code>public/</code> 文件夹用于提供 Strapi 资源，但单独部署的前端不会自动复制这些文件。</li><li><strong>部署路径带有层级：</strong>根相对 URL 可能跳过挂载在域名根目录之下的应用。更新 href，把部署路径前缀加进去。</li><li><strong>图标链接重复：</strong>多个 <code>rel='icon'</code> 声明可能让浏览器继续选用旧资源。检查最终渲染出的 head。</li><li><strong>图标缓存未更新：</strong>响应内容已经变化，浏览器仍可能保留之前的图标。确认新 URL 可用后，再按照 <a href="/zh/blog/favicon-cache-clear.html">favicon 缓存清理流程</a>处理。</li><li><strong>只上传媒体，没有添加标记：</strong>把图片上传到 Strapi 的 Media Library，并不会自动给外部前端插入 favicon 链接。</li><li><strong>覆盖 Admin 入口文件：</strong>替换 <code>src/admin/app.js</code> 可能删掉现有配置。合并新的 <code>bootstrap()</code> 函数时务必谨慎。</li></ul>
+<h2>让两个图标保持独立</h2>
+<p>应把 Admin favicon 和公开站点的 favicon 视为两套独立的部署资源。分别直接验证每个 URL，检查渲染后的 head，并且只修改显示错误图标的那一侧。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>准备 favicon 文件</h3>
+            <p>把现有图片转换成可用的 favicon 文件，再按上面的路径添加到 Strapi 或前端。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

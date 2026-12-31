@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo configurar un favicon en Strapi: admin y frontend</title>
+    <meta name="description" content="Configura por separado el favicon del panel de administración de Strapi y el de tu frontend. Incluye rutas, HTML, compilación y verificación.">
+    <meta name="keywords" content="strapi favicon, Strapi admin icon, headless CMS favicon, frontend favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/strapi-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/strapi-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/strapi-favicon.html">
+    <meta property="og:title" content="Cómo configurar un favicon en Strapi: admin y frontend">
+    <meta property="og:description" content="Configura por separado el favicon del panel de administración de Strapi y el de tu frontend. Incluye rutas, HTML, compilación y verificación.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Cómo configurar un favicon en Strapi: admin y frontend">
+    <meta name="twitter:description" content="Configura por separado el favicon del panel de administración de Strapi y el de tu frontend. Incluye rutas, HTML, compilación y verificación.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cómo configurar un favicon en Strapi: admin y frontend",
+  "description": "Configura por separado el favicon del panel de administración de Strapi y el de tu frontend. Incluye rutas, HTML, compilación y verificación.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/strapi-favicon.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/strapi-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/strapi-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Cómo configurar un favicon en Strapi: admin y frontend</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">how-to</span><time class="text-sm text-gray-400">2026-12-31</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Cómo configurar un favicon en Strapi: admin y frontend</h1>
+        </header>
+
+        <div class="article-body"><p>Tu proyecto de Strapi puede exponer dos iconos de pestaña distintos: uno para el panel Admin y otro para el frontend público. Copiar un archivo en la carpeta <code>public/</code> de Strapi puede cambiar una de las dos interfaces mientras la otra conserva su icono anterior.</p>
+<p>Esta configuración de favicon en Strapi separa ambas rutas y comprueba qué recibe realmente el navegador.</p>
+<h2>Requisitos previos</h2>
+<p>Usa un PNG cuadrado con una silueta sencilla. Necesitas acceso al código fuente del proyecto Strapi, a su punto de entrada de personalización del Admin y al frontend que renderiza las páginas públicas.</p>
+<ul><li>Un proyecto de Strapi con <code>src/admin/app.js</code></li><li>El directorio <code>public/</code> de Strapi</li><li>El head del documento y el directorio público estático de tu frontend</li><li>Permisos para recompilar y reiniciar el proyecto</li></ul>
+<h2>1. Identifica el icono que necesitas cambiar</h2>
+<p>Abre <code>/admin</code> y tu sitio público en pestañas separadas. En DevTools, inspecciona <code>&amp;lt;head&amp;gt;</code> y busca <code>rel='icon'</code>; anota la URL de cada icono y la aplicación que lo declara.</p>
+<p>Si solo el icono de la pestaña del Admin es incorrecto, sigue los pasos del Admin. Si el problema está en las páginas orientadas a los clientes, omite la sobrescritura del Admin y configura en su lugar el documento del frontend.</p>
+<h2>2. Prepara archivos favicon separados</h2>
+<p>Crea <code>admin-favicon.png</code> para el panel Admin y <code>favicon.png</code> para el sitio público. Si necesitas convertir una imagen cuadrada que ya tienes, utiliza <a href="/es/">Mzu favicondl</a>; para un logo complejo, simplifícalo mediante el <a href="/es/blog/make-favicon-from-logo.html">flujo de trabajo favicon-from-logo</a>.</p>
+<p>Mantén estables los nombres de archivo. Si los cambias más adelante, tendrás que actualizar tanto la ubicación del recurso como el código que lo referencia.</p>
+<h2>3. Añade el recurso del Admin a Strapi</h2>
+<p>Copia <code>admin-favicon.png</code> en el directorio <code>public/</code> del proyecto de Strapi. Strapi debería exponer ese archivo en <code>/admin-favicon.png</code>, en el mismo origen que el panel Admin.</p>
+<pre><code>curl -I http://localhost:1337/admin-favicon.png</code></pre>
+<p>Ajusta el puerto si hace falta. Confirma que la solicitud se completa correctamente y que la respuesta corresponde a una imagen PNG, no a una página HTML de fallback.</p>
+<h2>4. Añade el enlace al favicon del Admin</h2><p>En un proyecto que use el punto de entrada estándar de personalización del Admin, añade una función <code>bootstrap()</code> a <code>src/admin/app.js</code>. Si el archivo ya exporta funciones de configuración o de ciclo de vida, incorpora esta función al objeto existente en lugar de sustituirlo.</p>
+<pre><code>export default {
+  bootstrap() {
+    for (const icon of document.querySelectorAll('link[rel~=icon]')) {
+      icon.remove();
+    }
+
+    const link = document.createElement('link');
+    link.rel = 'icon';
+    link.type = 'image/png';
+    link.href = '/admin-favicon.png';
+    document.head.appendChild(link);
+  },
+};</code></pre>
+<p>Este código elimina las declaraciones de iconos existentes del documento del Admin antes de añadir la URL personalizada. Se trata de una sobrescritura del lado del navegador, por lo que evita editar los archivos generados durante la compilación, pero depende de que el punto de entrada del Admin se ejecute en el navegador.</p>
+<h2>5. Recompila y verifica el panel de Admin</h2>
+<p>Recompila el bundle del Admin y después reinicia Strapi. Los proyectos estándar suelen ofrecer estas operaciones mediante los siguientes scripts del paquete:</p>
+<pre><code>npm run build
+npm run start</code></pre>
+<p>Vuelve a abrir la URL del Admin, inspecciona el head y confirma que el nuevo enlace apunte a <code>/admin-favicon.png</code>. Abre esa URL directamente para descartar un problema de ruta o de despliegue antes de investigar la caché del navegador.</p>
+<h2>6. Añade el favicon al frontend público</h2>
+<p>Coloca <code>favicon.png</code> en el directorio público estático del frontend, no por defecto en la carpeta <code>public/</code> de Strapi. Añade el enlace del icono al head del documento que renderiza el frontend:</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;link rel='icon' type='image/png' href='/favicon.png'&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p>El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">estándar HTML</a> define <code>rel=icon</code> para los enlaces a iconos. Usa una ruta relativa a la raíz solo cuando el frontend se despliegue en la raíz del dominio; de lo contrario, haz que la ruta coincida con su URL base.</p>
+<p>Si el frontend y Strapi usan orígenes diferentes, <code>/favicon.png</code> sigue solicitándose al origen del frontend. Usa una URL completa solo cuando quieras alojar deliberadamente el icono en otro origen.</p>
+<h2>Problemas habituales</h2><ul><li><strong>Directorio público incorrecto:</strong> La carpeta <code>public/</code> de Strapi sirve los recursos de Strapi, pero un frontend desplegado por separado no los copiará automáticamente.</li><li><strong>Ruta de despliegue anidada:</strong> Una URL relativa a la raíz puede salirse de una aplicación montada por debajo de la raíz del dominio. Actualiza el href para incluir el prefijo de despliegue.</li><li><strong>Enlaces de icono duplicados:</strong> Más de una declaración <code>rel='icon'</code> puede hacer que el navegador siga eligiendo un recurso anterior. Inspecciona el head final renderizado.</li><li><strong>Caché de iconos obsoleta:</strong> Los navegadores pueden conservar el icono anterior después de que cambie la respuesta. Usa el <a href="/es/blog/favicon-cache-clear.html">flujo para borrar la caché del favicon</a> después de confirmar que la nueva URL funciona.</li><li><strong>Archivo subido sin marcado:</strong> Subir una imagen a la Media Library de Strapi no inserta un enlace al favicon en un frontend externo.</li><li><strong>Entrada del Admin sobrescrita:</strong> Reemplazar <code>src/admin/app.js</code> puede eliminar la configuración existente. Combina con cuidado la nueva función <code>bootstrap()</code>.</li></ul>
+<h2>Mantén los dos iconos independientes</h2>
+<p>Trata el favicon del Admin y el favicon público como recursos de despliegue separados. Verifica cada URL directamente, inspecciona el head renderizado y cambia únicamente la superficie que muestra el icono incorrecto.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>Prepara tus archivos favicon</h3>
+            <p>Convierte una imagen existente en archivos para favicon y añádelos a Strapi o a tu frontend usando las rutas anteriores.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2026 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
