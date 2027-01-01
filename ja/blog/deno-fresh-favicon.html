@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="ja"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deno Freshのfavicon設定：静的ファイルとheadタグ</title>
+    <meta name="description" content="Deno Freshでfaviconを静的ファイルとして配置し、SVG・PNG・ICOのリンクを設定します。ローカルと本番環境の応答も確認できます。">
+    <meta name="keywords" content="deno fresh favicon, Fresh static files, favicon setup, SVG favicon, PNG favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ja/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/deno-fresh-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ja/blog/deno-fresh-favicon.html">
+    <meta property="og:title" content="Deno Freshのfavicon設定：静的ファイルとheadタグ">
+    <meta property="og:description" content="Deno Freshでfaviconを静的ファイルとして配置し、SVG・PNG・ICOのリンクを設定します。ローカルと本番環境の応答も確認できます。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Deno Freshのfavicon設定：静的ファイルとheadタグ">
+    <meta name="twitter:description" content="Deno Freshでfaviconを静的ファイルとして配置し、SVG・PNG・ICOのリンクを設定します。ローカルと本番環境の応答も確認できます。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Deno Freshのfavicon設定：静的ファイルとheadタグ",
+  "description": "Deno Freshでfaviconを静的ファイルとして配置し、SVG・PNG・ICOのリンクを設定します。ローカルと本番環境の応答も確認できます。",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ja/blog/deno-fresh-favicon.html",
+  "inLanguage": "ja"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ja/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ja/documentation.html" class="nav-link">ドキュメント</a>
+                <a href="/ja/tools.html" class="nav-link">ツール</a>
+                <a href="/ja/blog/" class="nav-link">ブログ</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/deno-fresh-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ja/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ja/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Deno Freshのfavicon設定：静的ファイルとheadタグ</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">framework</span><time class="text-sm text-gray-400">2027-01-01</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Deno Freshのfavicon設定：静的ファイルとheadタグ</h1>
+        </header>
+
+        <div class="article-body"><p>Deno Freshプロジェクトにfaviconを用意しても、ブラウザタブが空白のままになることがあります。よくある原因は、画像の配置場所と、共通ドキュメントのheadで宣言している内容が食い違っていることです。</p>
+<p>この手順では一般的なFreshの構成を想定します。<code>routes/_app.tsx</code>がドキュメントのshellを担当し、<code>static/</code>内のファイルは<code>/</code>を起点とする公開URLで配信される構成です。独自のapp shellを使っている場合は、同じ変更をそちらに加えてください。</p>
+<h2>前提条件</h2>
+<p>ドキュメントのheadを変更する前に、次のものを用意してください。</p>
+<ul>
+<li>共通の<code>&amp;lt;head&amp;gt;</code>要素を持つ既存のDeno Freshプロジェクト。</li>
+<li>小さいサイズでも判別できる、単純なシルエットの正方形SVGまたはPNGアイコン。</li>
+<li>terminal、browser、および変換元の画像。</li>
+</ul>
+<h2>Deno Freshにfaviconを追加する方法</h2>
+<h3>1. アイコンファイルを準備する</h3>
+<p><a href="/ja/">Mzu favicondl</a>を開き、converterに正方形の変換元画像を読み込んで、32×32のPNGと複数サイズを含むICOを書き出してください。すでに整ったベクターアートワークがある場合は、SVG版をスケーラブルなメインアイコンとして残します。</p>
+<p>ファイル名は、予測しやすい小文字の名前を使ってください。<code>favicon.svg</code>、<code>favicon-32.png</code>、<code>favicon.ico</code>です。<a href="/ja/blog/favicon-sizes-guide.html">faviconサイズガイド</a>では、raster画像の寸法が、より広いアイコンセットの中でどのように位置づけられるかを説明しています。</p>
+<h3>2. Freshのstaticディレクトリにファイルを追加する</h3>
+<p>3つのファイルはすべて<code>static/</code>の直下に配置します。ここで想定している構成では、<code>static/favicon.svg</code>は<code>/favicon.svg</code>で利用できるため、公開URLに<code>static</code>を含めないでください。</p>
+<pre><code>static/
+├── favicon.svg
+├── favicon-32.png
+└── favicon.ico</code></pre>
+<p>最小限のSVGでは、固定された<code>viewBox</code>を持ち、外部assetを使用しない自己完結型のファイルにします。</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827' /&amp;gt;
+  &amp;lt;path d='M9 9h14v14H9z' fill='#ffffff' /&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<h3>3. app shellで各アイコンを宣言する</h3>
+<p><code>routes/_app.tsx</code>を開き、既存の<code>&amp;lt;head&amp;gt;</code>要素を探します。プロジェクト現在のimportとcomponent構造はそのまま維持し、既存のmetadata Alongside icon linkを追加してください。</p><pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;meta charset='utf-8' /&amp;gt;
+  &amp;lt;meta name='viewport' content='width=device-width, initial-scale=1' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon-32.png' type='image/png' sizes='32x32' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48' /&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a>では、<code>rel='icon'</code>をページを表すアイコンへのリンクとして定義しています。ただし、すべてのブラウザが同じ候補を選択するとは保証されていないため、SVGだけを完全なフォールバック戦略として扱うのではなく、宣言したすべてのファイルが有効な状態を保ってください。</p>
+<h3>4. Freshを起動してレスポンスを確認</h3>
+<p>プロジェクトですでに定義されている起動用タスクを実行します。タスク名が<code>start</code>の場合は、次のコマンドを使用します。</p>
+<pre><code>deno task start</code></pre>
+<p>サーバーが別のポートを使用している場合は、以下のポート番号を置き換えてください。ブラウザタブの表示だけで設定を判断せず、各アセットを直接リクエストします。</p>
+<pre><code>curl -sS -D - -o /dev/null http://localhost:8000/favicon.svg
+curl -sS -D - -o /dev/null http://localhost:8000/favicon-32.png
+curl -sS -D - -o /dev/null http://localhost:8000/favicon.ico</code></pre>
+<p>各レスポンスが成功し、画像のcontent typeが返されることを確認してください。ICOの正確なMIME名はサーバーによって異なる場合があります。URLがHTMLページを返す場合、そのリクエストは静的ファイルではなく、アプリケーションのフォールバックに到達しています。</p>
+<h3>5. デプロイ先のURLを確認</h3>
+<p>プロジェクト通常のコマンドでデプロイしたら、本番ページを開き、ブラウザの開発者ツールでレンダリングされた<code>&amp;lt;head&amp;gt;</code>を確認します。リンクのURLがデプロイ先のパスと一致していることを確認し、本番ドメインに対しても直接リクエストしてレスポンスのチェックを繰り返してください。</p>
+<p>各アイコンのURLも新しいタブで開いて確認します。これにより、ブラウザキャッシュの調査を始める前に、ファイルの欠落、プロキシによる書き換え、不正なcontent typeを検出できます。</p>
+<h2>よくある落とし穴</h2><ul>
+<li><strong>保存ディレクトリを含めてしまう：</strong><code>/static/favicon.svg</code>のようなリンクは、想定されている公開パスへのマッピングと一致しません。<code>/favicon.svg</code>を使用し、ファイルが<code>static/</code>の中にあることを確認してください。</li>
+<li><strong>サブパス配下にデプロイする：</strong>ルート相対リンクはドメインのルートを指します。アプリを<code>/docs</code>に配置する場合は、<code>/docs/favicon.svg</code>のようにデプロイ先のプレフィックスを含め、そのパスでサーバーがアセットを配信していることを確認してください。</li>
+<li><strong>アイコンを二重に宣言している：</strong>レイアウトやページコンポーネントが別のアイコンリンクを追加している場合があります。<code>grep -R -E 'rel=.icon.|apple-touch-icon' routes components</code>でプロジェクト内を検索し、意図した1セットだけを残してください。</li>
+<li><strong>以前のアイコンが表示される：</strong>ファイルを変更しても、ブラウザーが以前のfaviconを保持していることがあります。公開URLとdocument headが正しいことを確認したうえで、<a href="/ja/blog/favicon-not-showing.html">faviconのトラブルシューティングチェックリスト</a>に従ってください。</li>
+</ul>
+<h2>設定を確認しやすい状態に保つ</h2>
+<p>信頼性の高いFreshのfavicon設定には、確認できる要素が3つあります。staticアセットディレクトリ内のファイル、共有head内の明示的なリンク、そして画像を返す直接URLです。これらを個別に確認すれば、パス、デプロイ、キャッシュの問題を区別しやすくなります。</p>
+<p>SVGの図案はシンプルにし、PNGとICOのフォールバックも残してください。また、パスを変更するたびに本番環境のURLをテストします。これにより、暗黙的なルートファイルへのリクエストに頼らない、明確なDeno Freshのfaviconワークフローを構築できます。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">コードで Brand Kit API・Clearbit 代替・埋め込みを使う</h3>
+            <p style="color: #334155;">匿名リクエスト（20回/分・バッチ3件）から無料キー（300回/分・10件）へ即アップグレード。ロゴ、テーマカラー、マニフェストを1リクエストで取得できます。</p>
+            <a href="/ja/pricing#free-key-form" class="cta-btn">無料 API キーを取得 (300回/分) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ja/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ja/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 代替 →</a>
+                <a href="/ja/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">埋め込みウィジェット →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>faviconファイルを準備する</h3>
+            <p>Mzu favicondlで元画像をFreshプロジェクト用のfaviconファイルに変換できます。</p>
+            <a href="/ja/" class="cta-btn">無料で試す →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2027 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ja/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ホーム</a>
+                <a href="/ja/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">ブログ</a>
+                <a href="/ja/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">プライバシー</a>
+
+                <a href="/ja/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ja/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 代替</a>
+                <a href="/ja/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">埋め込みウィジェット</a>
+                <a href="/ja/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">料金とキー</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

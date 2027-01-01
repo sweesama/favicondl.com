@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="ko"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deno Fresh 파비콘 설정: 정적 파일과 head 태그</title>
+    <meta name="description" content="Deno Fresh 프로젝트에 favicon을 정적 파일로 배치하고 SVG, PNG, ICO 링크를 설정합니다. 로컬과 배포 환경의 응답도 확인합니다.">
+    <meta name="keywords" content="deno fresh favicon, Fresh static files, favicon setup, SVG favicon, PNG favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/ko/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/deno-fresh-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/ko/blog/deno-fresh-favicon.html">
+    <meta property="og:title" content="Deno Fresh 파비콘 설정: 정적 파일과 head 태그">
+    <meta property="og:description" content="Deno Fresh 프로젝트에 favicon을 정적 파일로 배치하고 SVG, PNG, ICO 링크를 설정합니다. 로컬과 배포 환경의 응답도 확인합니다.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Deno Fresh 파비콘 설정: 정적 파일과 head 태그">
+    <meta name="twitter:description" content="Deno Fresh 프로젝트에 favicon을 정적 파일로 배치하고 SVG, PNG, ICO 링크를 설정합니다. 로컬과 배포 환경의 응답도 확인합니다.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Deno Fresh 파비콘 설정: 정적 파일과 head 태그",
+  "description": "Deno Fresh 프로젝트에 favicon을 정적 파일로 배치하고 SVG, PNG, ICO 링크를 설정합니다. 로컬과 배포 환경의 응답도 확인합니다.",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/ko/blog/deno-fresh-favicon.html",
+  "inLanguage": "ko"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/ko/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/ko/documentation.html" class="nav-link">문서</a>
+                <a href="/ko/tools.html" class="nav-link">도구</a>
+                <a href="/ko/blog/" class="nav-link">블로그</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/deno-fresh-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/ko/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/ko/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">Deno Fresh 파비콘 설정: 정적 파일과 head 태그</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">framework</span><time class="text-sm text-gray-400">2027-01-01</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">Deno Fresh 파비콘 설정: 정적 파일과 head 태그</h1>
+        </header>
+
+        <div class="article-body"><p>Deno Fresh 프로젝트에 favicon이 있어도 브라우저 탭이 계속 비어 있을 수 있습니다. 일반적으로 이미지가 저장된 위치와 공통 문서 head에 선언된 내용이 서로 맞지 않을 때 이런 문제가 발생합니다.</p>
+<p>이 가이드에서는 일반적인 Fresh 구조를 기준으로 설명합니다. <code>routes/_app.tsx</code>가 문서 shell을 담당하고, <code>static/</code>의 파일은 <code>/</code>를 기준점으로 하는 public URL로 제공되는 구조입니다. scaffold에서 custom app shell을 사용한다면 해당 파일에서 동일한 변경을 적용하면 됩니다.</p>
+<h2>사전 준비</h2>
+<p>문서 head를 변경하기 전에 다음 항목을 준비합니다.</p>
+<ul>
+<li>공통 <code>&amp;lt;head&amp;gt;</code> element가 있는 기존 Deno Fresh 프로젝트</li>
+<li>작은 크기에서도 형태를 알아볼 수 있는 단순한 실루엣의 정사각형 SVG 또는 PNG 아이콘</li>
+<li>터미널, 브라우저, 변환에 사용할 원본 이미지</li>
+</ul>
+<h2>Deno Fresh에 favicon 추가하기</h2>
+<h3>1. 아이콘 파일 준비</h3>
+<p><a href="/ko/">Mzu favicondl</a>을 열고 변환기에 정사각형 원본 이미지를 불러온 뒤, 32×32 PNG와 여러 크기를 포함한 ICO를 내보냅니다. 이미 깔끔한 vector artwork가 있다면 SVG 버전을 기본 scalable icon으로 유지합니다.</p>
+<p>예측하기 쉬운 소문자 파일명을 사용합니다: <code>favicon.svg</code>, <code>favicon-32.png</code>, <code>favicon.ico</code>입니다. <a href="/ko/blog/favicon-sizes-guide.html">favicon size guide</a>에서는 raster 아이콘의 크기가 더广泛的 아이콘 세트에서 어떻게 활용되는지 설명합니다.</p>
+<h3>2. Fresh의 static directory에 파일 추가</h3>
+<p>세 파일을 모두 <code>static/</code> 바로 안에 넣습니다. 여기서 가정한 구조에서는 <code>static/favicon.svg</code>를 <code>/favicon.svg</code>에서 사용할 수 있으며, public URL에는 <code>static</code>을 포함하지 않습니다.</p>
+<pre><code>static/
+├── favicon.svg
+├── favicon-32.png
+└── favicon.ico</code></pre>
+<p>최소한의 SVG라면 고정된 <code>viewBox</code>를 지정하고 외부 asset을 사용하지 않는 self-contained 파일로 만듭니다.</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827' /&amp;gt;
+  &amp;lt;path d='M9 9h14v14H9z' fill='#ffffff' /&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<h3>3. app shell에 각 아이콘 선언</h3>
+<p><code>routes/_app.tsx</code>를 열고 기존 <code>&amp;lt;head&amp;gt;</code> element를 찾습니다. 프로젝트의 현재 import와 component 구조는 그대로 유지하고, 기존 metadata 옆에 아이콘 link를 추가합니다.</p><pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;meta charset='utf-8' /&amp;gt;
+  &amp;lt;meta name='viewport' content='width=device-width, initial-scale=1' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon-32.png' type='image/png' sizes='32x32' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48' /&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a>은 <code>rel='icon'</code>을 페이지를 나타내는 icon으로 연결되는 link로 정의합니다. 모든 browser가 동일한 후보 파일을 선택한다고 보장하지 않으므로, SVG만으로 완전한 fallback 전략을 구성했다고 가정하지 말고 선언된 모든 파일이 유효하도록 유지해야 합니다.</p>
+<h3>4. Fresh를 시작하고 응답 확인하기</h3>
+<p>프로젝트에 이미 정의된 start task를 실행합니다. 해당 task의 이름이 <code>start</code>라면 다음 명령을 사용합니다.</p>
+<pre><code>deno task start</code></pre>
+<p>서버가 다른 port를 사용한다면 아래 port를 변경합니다. browser tab의 모습만으로 설정을 판단하지 말고 각 asset을 직접 요청합니다.</p>
+<pre><code>curl -sS -D - -o /dev/null http://localhost:8000/favicon.svg
+curl -sS -D - -o /dev/null http://localhost:8000/favicon-32.png
+curl -sS -D - -o /dev/null http://localhost:8000/favicon.ico</code></pre>
+<p>각 응답은 성공적으로 반환되어야 하며 image content type을 포함해야 합니다. 정확한 ICO MIME 이름은 서버에 따라 달라질 수 있습니다. URL이 HTML page를 반환한다면 해당 요청이 static file이 아니라 application fallback에 도달한 것입니다.</p>
+<h3>5. 배포된 URL 확인하기</h3>
+<p>프로젝트의 일반적인 명령으로 배포한 뒤 production page를 열고 browser developer tools에서 렌더링된 <code>&amp;lt;head&amp;gt;</code>를 확인합니다. link URL이 배포된 경로와 일치하는지 확인하고, production domain에 대해서도 직접 응답 검사를 반복합니다.</p>
+<p>또한 각 icon URL을 새 tab에서 열어 봅니다. 이렇게 하면 browser caching을 troubleshooting하기 전에 누락된 파일, proxy rewrite, 잘못된 content type을 발견할 수 있습니다.</p>
+<h2>자주 발생하는 문제</h2><ul>
+<li><strong>저장 디렉터리 경로 포함:</strong> <code>/static/favicon.svg</code> 같은 링크는 일반적으로 가정되는 public mapping과 일치하지 않습니다. <code>/favicon.svg</code>를 사용하고, 파일이 <code>static/</code> 안에 있는지 확인합니다.</li>
+<li><strong>하위 경로에 배포:</strong> 루트 상대 링크는 도메인 루트를 가리킵니다. 앱을 <code>/docs</code>에 마운트했다면 <code>/docs/favicon.svg</code>처럼 배포된 prefix를 사용하고, 서버가 해당 경로에서 asset을 제공하는지 확인합니다.</li>
+<li><strong>아이콘 중복 선언:</strong> layout이나 page component가 아이콘 링크를 하나 더 추가했을 수 있습니다. 프로젝트에서 <code>grep -R -E 'rel=.icon.|apple-touch-icon' routes components</code> 명령으로 검색한 뒤, 의도한 아이콘 세트 하나만 남깁니다.</li>
+<li><strong>이전 아이콘이 계속 표시됨:</strong> 파일을 변경한 뒤에도 브라우저가 이전 favicon을 유지할 수 있습니다. 실제 URL과 document head가 올바른지 확인한 다음 <a href="/ko/blog/favicon-not-showing.html">favicon 문제 해결 체크리스트</a>를 따릅니다.</li>
+</ul>
+<h2>설정을 쉽게 검증할 수 있게 유지하기</h2>
+<p>신뢰할 수 있는 Fresh favicon 설정에는 확인 가능한 세 가지 요소가 있습니다. static asset 디렉터리의 파일, shared head의 명시적인 링크, 그리고 이미지를 반환하는 직접 URL입니다. 이 세 가지를 각각 확인하면 경로, 배포, 캐싱 문제를 훨씬 쉽게 구분할 수 있습니다.</p>
+<p>SVG artwork는 단순하게 유지하고, PNG와 ICO fallback도 함께 보관합니다. 경로를 변경할 때마다 production URL을 테스트합니다. 이렇게 하면 암묵적인 루트 파일 요청에 의존하지 않고도 명확한 Deno Fresh favicon workflow를 유지할 수 있습니다.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">코드에서 Brand Kit API · Clearbit 대안 · 임베드 사용하기</h3>
+            <p style="color: #334155;">익명 호출(분당 20회, 배치 3개) 대신 무료 개발자 키(분당 300회, 배치 10개)를 발급받아 로고·브랜드 색상·매니페스트를 한 번에 조회하세요.</p>
+            <a href="/ko/pricing#free-key-form" class="cta-btn">무료 API 키 받기 (300회/분) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/ko/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/ko/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 대안 →</a>
+                <a href="/ko/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">임베드 위젯 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>파비콘 파일 준비하기</h3>
+            <p>Mzu favicondl로 원본 이미지를 Fresh 프로젝트용 파비콘 파일로 변환하세요.</p>
+            <a href="/ko/" class="cta-btn">무료로 사용해보기 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2027 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/ko/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">홈</a>
+                <a href="/ko/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">블로그</a>
+                <a href="/ko/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">개인정보</a>
+
+                <a href="/ko/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/ko/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 대안</a>
+                <a href="/ko/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">임베드 위젯</a>
+                <a href="/ko/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">요금제 및 키</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deno Fresh Favicon Setup: Static Files and Head Tags</title>
+    <meta name="description" content="Add a favicon to a Deno Fresh app with static files, explicit icon links, PNG and ICO fallbacks, local response checks, and deployment verification.">
+    <meta name="keywords" content="deno fresh favicon, Fresh static files, favicon setup, SVG favicon, PNG favicon">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/deno-fresh-favicon.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/deno-fresh-favicon.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/deno-fresh-favicon.html">
+    <meta property="og:title" content="Deno Fresh Favicon Setup: Static Files and Head Tags">
+    <meta property="og:description" content="Add a favicon to a Deno Fresh app with static files, explicit icon links, PNG and ICO fallbacks, local response checks, and deployment verification.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Deno Fresh Favicon Setup: Static Files and Head Tags">
+    <meta name="twitter:description" content="Add a favicon to a Deno Fresh app with static files, explicit icon links, PNG and ICO fallbacks, local response checks, and deployment verification.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Deno Fresh Favicon Setup: Static Files and Head Tags",
+  "description": "Add a favicon to a Deno Fresh app with static files, explicit icon links, PNG and ICO fallbacks, local response checks, and deployment verification.",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/deno-fresh-favicon.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/deno-fresh-favicon.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/deno-fresh-favicon.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Deno Fresh Favicon Setup: Static Files and Head Tags" data-zh="Deno Fresh favicon 设置：静态文件与 Head 标签" data-ja="Deno Freshのfavicon設定：静的ファイルとheadタグ" data-ko="Deno Fresh 파비콘 설정: 정적 파일과 head 태그" data-es="Favicon en Deno Fresh: archivos estáticos y head">Deno Fresh Favicon Setup: Static Files and Head Tags</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">framework</span><time class="text-sm text-gray-400">2027-01-01</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Deno Fresh Favicon Setup: Static Files and Head Tags" data-zh="Deno Fresh favicon 设置：静态文件与 Head 标签" data-ja="Deno Freshのfavicon設定：静的ファイルとheadタグ" data-ko="Deno Fresh 파비콘 설정: 정적 파일과 head 태그" data-es="Favicon en Deno Fresh: archivos estáticos y head">Deno Fresh Favicon Setup: Static Files and Head Tags</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>A Deno Fresh favicon can exist in your project while the browser tab still stays blank. The usual gap is between where the image is stored and what the shared document head declares.</p>
+<p>This walkthrough assumes the common Fresh layout: <code>routes/_app.tsx</code> contains the document shell, while files in <code>static/</code> use public URLs rooted at <code>/</code>. If your scaffold has a custom app shell, make the same edit there.</p>
+<h2>Prerequisites</h2>
+<p>Start with these pieces before changing the document head:</p>
+<ul>
+<li>An existing Deno Fresh project with a shared <code>&amp;lt;head&amp;gt;</code> element.</li>
+<li>A square SVG or PNG icon with a simple silhouette that remains readable at small sizes.</li>
+<li>A terminal, a browser, and the source image for conversion.</li>
+</ul>
+<h2>How to Add a Deno Fresh Favicon</h2>
+<h3>1. Prepare the icon files</h3>
+<p>Open <a href="/">Mzu favicondl</a>, load your square source image in the converter, and export a 32×32 PNG plus a multi-size ICO. If you already have clean vector artwork, keep an SVG version as the primary scalable icon.</p>
+<p>Use predictable, lowercase names: <code>favicon.svg</code>, <code>favicon-32.png</code>, and <code>favicon.ico</code>. The <a href="/blog/favicon-sizes-guide.html">favicon size guide</a> explains how the raster dimensions fit into a wider icon set.</p>
+<h3>2. Add the files to Fresh's static directory</h3>
+<p>Place all three files directly inside <code>static/</code>. In the layout assumed here, <code>static/favicon.svg</code> becomes available at <code>/favicon.svg</code>; do not include <code>static</code> in its public URL.</p>
+<pre><code>static/
+├── favicon.svg
+├── favicon-32.png
+└── favicon.ico</code></pre>
+<p>For a minimal SVG, use a self-contained file with a fixed <code>viewBox</code> and no external assets:</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827' /&amp;gt;
+  &amp;lt;path d='M9 9h14v14H9z' fill='#ffffff' /&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<h3>3. Declare each icon in the app shell</h3>
+<p>Open <code>routes/_app.tsx</code> and locate its existing <code>&amp;lt;head&amp;gt;</code> element. Keep the project's current imports and component structure; add the icon links alongside the existing metadata.</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;meta charset='utf-8' /&amp;gt;
+  &amp;lt;meta name='viewport' content='width=device-width, initial-scale=1' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon-32.png' type='image/png' sizes='32x32' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48' /&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p>The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> defines <code>rel='icon'</code> as a link to an icon representing the page. The standard does not promise that every browser will select the same candidate, so keep every declared file valid rather than treating the SVG as a complete fallback strategy.</p>
+<h3>4. Start Fresh and inspect the responses</h3>
+<p>Run the start task already defined by your project. If that task is named <code>start</code>, use:</p>
+<pre><code>deno task start</code></pre>
+<p>Replace the port below if your server uses a different one. Request each asset directly rather than judging the setup from the browser tab alone:</p>
+<pre><code>curl -sS -D - -o /dev/null http://localhost:8000/favicon.svg
+curl -sS -D - -o /dev/null http://localhost:8000/favicon-32.png
+curl -sS -D - -o /dev/null http://localhost:8000/favicon.ico</code></pre>
+<p>Each response should return successfully with an image content type. The exact ICO MIME name can vary by server. If a URL returns an HTML page, the request is reaching an application fallback instead of the static file.</p>
+<h3>5. Verify the deployed URLs</h3>
+<p>Deploy with your project's normal command, then open the production page and inspect its rendered <code>&amp;lt;head&amp;gt;</code> in browser developer tools. Confirm that the link URLs match the deployed paths and repeat the direct response checks against the production domain.</p>
+<p>Also open each icon URL in a new tab. This catches missing files, proxy rewrites, and incorrect content types before you troubleshoot browser caching.</p>
+<h2>Common Pitfalls</h2>
+<ul>
+<li><strong>Including the storage directory:</strong> A link such as <code>/static/favicon.svg</code> does not match the assumed public mapping. Use <code>/favicon.svg</code>, then confirm the file is inside <code>static/</code>.</li>
+<li><strong>Deploying under a subpath:</strong> Root-relative links point to the domain root. If the app is mounted at <code>/docs</code>, use the deployed prefix, such as <code>/docs/favicon.svg</code>, and verify that the server serves the asset there.</li>
+<li><strong>Declaring icons twice:</strong> A layout or page component may add another icon link. Search the project with <code>grep -R -E 'rel=.icon.|apple-touch-icon' routes components</code>, then keep one intentional set.</li>
+<li><strong>Seeing the previous icon:</strong> Browsers can retain favicons after the files change. Follow the <a href="/blog/favicon-not-showing.html">favicon troubleshooting checklist</a> after confirming that the live URLs and document head are correct.</li>
+</ul>
+<h2>Keep the Setup Easy to Verify</h2>
+<p>A dependable Fresh favicon setup has three visible parts: files in the static asset directory, explicit links in the shared head, and direct URLs that return images. Checking those parts separately makes path, deployment, and caching problems much easier to distinguish.</p>
+<p>Keep the SVG artwork simple, retain the PNG and ICO fallbacks, and test the production URLs after every path change. That gives you a clear Deno Fresh favicon workflow without relying on an implicit root-file request.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>Deno Fresh 项目里可能已经有 favicon，但浏览器标签页仍然一片空白。问题通常出在两个地方：图片存放的位置，以及共享文档 head 中声明的图标地址。</p>
+<p>本教程假设项目采用常见的 Fresh 结构：<code>routes/_app.tsx</code> 负责文档外壳，而 <code>static/</code> 中的文件会以 <code>/</code> 为根路径提供公开访问。如果你的脚手架使用了自定义 app shell，就在对应的文件中进行同样的修改。</p>
+<h2>前置条件</h2>
+<p>修改文档 head 之前，先准备好以下内容：</p>
+<ul>
+<li>一个已有的 Deno Fresh 项目，并且其中有一个共享的 <code>&amp;lt;head&amp;gt;</code> 元素。</li>
+<li>一个正方形的 SVG 或 PNG 图标，轮廓要简单，缩小后仍然清晰可辨。</li>
+<li>终端、浏览器，以及用于转换的源图片。</li>
+</ul>
+<h2>如何添加 Deno Fresh Favicon</h2>
+<h3>1. 准备图标文件</h3>
+<p>打开 <a href="/">Mzu favicondl</a>，在转换器中加载正方形源图片，然后导出一个 32×32 的 PNG 和一个包含多种尺寸的 ICO。如果你已经有干净的矢量图，可以保留 SVG 版本，将它作为主要的可缩放图标。</p>
+<p>使用容易预测的小写文件名：<code>favicon.svg</code>、<code>favicon-32.png</code> 和 <code>favicon.ico</code>。<a href="/blog/favicon-sizes-guide.html">favicon 尺寸指南</a>说明了这些位图尺寸如何融入更完整的图标集合。</p>
+<h3>2. 将文件放入 Fresh 的 static 目录</h3>
+<p>把这三个文件直接放在 <code>static/</code> 目录下。在本文假设的结构中，<code>static/favicon.svg</code> 会通过 <code>/favicon.svg</code> 提供访问；公开 URL 中不要包含 <code>static</code>。</p>
+<pre><code>static/
+├── favicon.svg
+├── favicon-32.png
+└── favicon.ico</code></pre>
+<p>如果只需要一个最小化的 SVG，可以使用自包含文件，指定固定的 <code>viewBox</code>，并且不引用外部资源：</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827' /&amp;gt;
+  &amp;lt;path d='M9 9h14v14H9z' fill='#ffffff' /&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<h3>3. 在 app shell 中声明每个图标</h3>
+<p>打开 <code>routes/_app.tsx</code>，找到其中已有的 <code>&amp;lt;head&amp;gt;</code> 元素。保留项目当前的 import 和组件结构，把图标链接添加到现有 metadata 旁边。</p>
+<pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;meta charset='utf-8' /&amp;gt;
+  &amp;lt;meta name='viewport' content='width=device-width, initial-scale=1' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon-32.png' type='image/png' sizes='32x32' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48' /&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> 将 <code>rel='icon'</code> 定义为指向页面图标的链接。该标准并未保证所有浏览器都会选择同一个候选图标，因此应确保声明的每个文件都有效，而不能把 SVG 当成一套完整的 fallback 方案。</p>
+<h3>4. 启动 Fresh 并检查响应</h3>
+<p>运行项目已经定义好的启动任务。如果该任务名为 <code>start</code>，可以使用：</p>
+<pre><code>deno task start</code></pre>
+<p>如果服务器使用其他端口，请替换下面的端口号。不要只看浏览器标签页来判断配置是否正确，应直接请求每个资源：</p>
+<pre><code>curl -sS -D - -o /dev/null http://localhost:8000/favicon.svg
+curl -sS -D - -o /dev/null http://localhost:8000/favicon-32.png
+curl -sS -D - -o /dev/null http://localhost:8000/favicon.ico</code></pre>
+<p>每个请求都应成功返回，并且响应的 content type 应为图片类型。ICO 的确切 MIME 名称可能因服务器而异。如果某个 URL 返回的是 HTML 页面，说明请求命中了应用的 fallback，而不是静态文件。</p>
+<h3>5. 验证部署后的 URL</h3>
+<p>使用项目通常采用的命令完成部署，然后打开生产环境页面，在浏览器开发者工具中检查渲染后的 <code>&amp;lt;head&amp;gt;</code>。确认各个链接 URL 与部署路径一致，并针对生产域名再次执行直接请求检查。</p>
+<p>另外，在新标签页中逐一打开图标 URL。这样可以在排查浏览器缓存问题之前，先发现文件缺失、代理重写以及 content type 不正确等情况。</p>
+<h2>常见问题</h2><ul>
+<li><strong>路径中包含存储目录：</strong>像 <code>/static/favicon.svg</code> 这样的链接，不符合默认的公共路径映射。应使用 <code>/favicon.svg</code>，并确认文件确实位于 <code>static/</code> 目录中。</li>
+<li><strong>部署在子路径下：</strong>根路径相对链接指向域名根目录。如果应用挂载在 <code>/docs</code> 下，应带上部署前缀，例如 <code>/docs/favicon.svg</code>，并确认服务器能在该路径提供这个资源。</li>
+<li><strong>重复声明图标：</strong>布局或页面组件可能又添加了一条图标链接。可在项目中搜索 <code>grep -R -E 'rel=.icon.|apple-touch-icon' routes components</code>，然后只保留一组有意设置的图标声明。</li>
+<li><strong>仍显示旧图标：</strong>文件更新后，浏览器仍可能保留之前缓存的 favicon。确认线上 URL 和 document head 均正确后，再按照 <a href="/blog/favicon-not-showing.html">favicon 故障排查清单</a> 检查。</li>
+</ul>
+<h2>让配置易于验证</h2>
+<p>一套可靠的 Fresh favicon 配置包含三个可直接检查的部分：位于静态资源目录中的文件、共享 head 中显式声明的链接，以及能够返回图片的直接 URL。分别检查这三部分，会更容易区分路径、部署和缓存问题。</p>
+<p>保持 SVG 图形简单，保留 PNG 和 ICO 作为后备方案，并在每次修改路径后测试生产环境 URL。这样就能形成清晰的 Deno Fresh favicon 配置流程，而不必依赖对根目录文件的隐式请求。</p></template>
+        <template data-article-lang="ja"><p>Deno Freshプロジェクトにfaviconを用意しても、ブラウザタブが空白のままになることがあります。よくある原因は、画像の配置場所と、共通ドキュメントのheadで宣言している内容が食い違っていることです。</p>
+<p>この手順では一般的なFreshの構成を想定します。<code>routes/_app.tsx</code>がドキュメントのshellを担当し、<code>static/</code>内のファイルは<code>/</code>を起点とする公開URLで配信される構成です。独自のapp shellを使っている場合は、同じ変更をそちらに加えてください。</p>
+<h2>前提条件</h2>
+<p>ドキュメントのheadを変更する前に、次のものを用意してください。</p>
+<ul>
+<li>共通の<code>&amp;lt;head&amp;gt;</code>要素を持つ既存のDeno Freshプロジェクト。</li>
+<li>小さいサイズでも判別できる、単純なシルエットの正方形SVGまたはPNGアイコン。</li>
+<li>terminal、browser、および変換元の画像。</li>
+</ul>
+<h2>Deno Freshにfaviconを追加する方法</h2>
+<h3>1. アイコンファイルを準備する</h3>
+<p><a href="/">Mzu favicondl</a>を開き、converterに正方形の変換元画像を読み込んで、32×32のPNGと複数サイズを含むICOを書き出してください。すでに整ったベクターアートワークがある場合は、SVG版をスケーラブルなメインアイコンとして残します。</p>
+<p>ファイル名は、予測しやすい小文字の名前を使ってください。<code>favicon.svg</code>、<code>favicon-32.png</code>、<code>favicon.ico</code>です。<a href="/blog/favicon-sizes-guide.html">faviconサイズガイド</a>では、raster画像の寸法が、より広いアイコンセットの中でどのように位置づけられるかを説明しています。</p>
+<h3>2. Freshのstaticディレクトリにファイルを追加する</h3>
+<p>3つのファイルはすべて<code>static/</code>の直下に配置します。ここで想定している構成では、<code>static/favicon.svg</code>は<code>/favicon.svg</code>で利用できるため、公開URLに<code>static</code>を含めないでください。</p>
+<pre><code>static/
+├── favicon.svg
+├── favicon-32.png
+└── favicon.ico</code></pre>
+<p>最小限のSVGでは、固定された<code>viewBox</code>を持ち、外部assetを使用しない自己完結型のファイルにします。</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827' /&amp;gt;
+  &amp;lt;path d='M9 9h14v14H9z' fill='#ffffff' /&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<h3>3. app shellで各アイコンを宣言する</h3>
+<p><code>routes/_app.tsx</code>を開き、既存の<code>&amp;lt;head&amp;gt;</code>要素を探します。プロジェクト現在のimportとcomponent構造はそのまま維持し、既存のmetadata Alongside icon linkを追加してください。</p><pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;meta charset='utf-8' /&amp;gt;
+  &amp;lt;meta name='viewport' content='width=device-width, initial-scale=1' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon-32.png' type='image/png' sizes='32x32' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48' /&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a>では、<code>rel='icon'</code>をページを表すアイコンへのリンクとして定義しています。ただし、すべてのブラウザが同じ候補を選択するとは保証されていないため、SVGだけを完全なフォールバック戦略として扱うのではなく、宣言したすべてのファイルが有効な状態を保ってください。</p>
+<h3>4. Freshを起動してレスポンスを確認</h3>
+<p>プロジェクトですでに定義されている起動用タスクを実行します。タスク名が<code>start</code>の場合は、次のコマンドを使用します。</p>
+<pre><code>deno task start</code></pre>
+<p>サーバーが別のポートを使用している場合は、以下のポート番号を置き換えてください。ブラウザタブの表示だけで設定を判断せず、各アセットを直接リクエストします。</p>
+<pre><code>curl -sS -D - -o /dev/null http://localhost:8000/favicon.svg
+curl -sS -D - -o /dev/null http://localhost:8000/favicon-32.png
+curl -sS -D - -o /dev/null http://localhost:8000/favicon.ico</code></pre>
+<p>各レスポンスが成功し、画像のcontent typeが返されることを確認してください。ICOの正確なMIME名はサーバーによって異なる場合があります。URLがHTMLページを返す場合、そのリクエストは静的ファイルではなく、アプリケーションのフォールバックに到達しています。</p>
+<h3>5. デプロイ先のURLを確認</h3>
+<p>プロジェクト通常のコマンドでデプロイしたら、本番ページを開き、ブラウザの開発者ツールでレンダリングされた<code>&amp;lt;head&amp;gt;</code>を確認します。リンクのURLがデプロイ先のパスと一致していることを確認し、本番ドメインに対しても直接リクエストしてレスポンスのチェックを繰り返してください。</p>
+<p>各アイコンのURLも新しいタブで開いて確認します。これにより、ブラウザキャッシュの調査を始める前に、ファイルの欠落、プロキシによる書き換え、不正なcontent typeを検出できます。</p>
+<h2>よくある落とし穴</h2><ul>
+<li><strong>保存ディレクトリを含めてしまう：</strong><code>/static/favicon.svg</code>のようなリンクは、想定されている公開パスへのマッピングと一致しません。<code>/favicon.svg</code>を使用し、ファイルが<code>static/</code>の中にあることを確認してください。</li>
+<li><strong>サブパス配下にデプロイする：</strong>ルート相対リンクはドメインのルートを指します。アプリを<code>/docs</code>に配置する場合は、<code>/docs/favicon.svg</code>のようにデプロイ先のプレフィックスを含め、そのパスでサーバーがアセットを配信していることを確認してください。</li>
+<li><strong>アイコンを二重に宣言している：</strong>レイアウトやページコンポーネントが別のアイコンリンクを追加している場合があります。<code>grep -R -E 'rel=.icon.|apple-touch-icon' routes components</code>でプロジェクト内を検索し、意図した1セットだけを残してください。</li>
+<li><strong>以前のアイコンが表示される：</strong>ファイルを変更しても、ブラウザーが以前のfaviconを保持していることがあります。公開URLとdocument headが正しいことを確認したうえで、<a href="/blog/favicon-not-showing.html">faviconのトラブルシューティングチェックリスト</a>に従ってください。</li>
+</ul>
+<h2>設定を確認しやすい状態に保つ</h2>
+<p>信頼性の高いFreshのfavicon設定には、確認できる要素が3つあります。staticアセットディレクトリ内のファイル、共有head内の明示的なリンク、そして画像を返す直接URLです。これらを個別に確認すれば、パス、デプロイ、キャッシュの問題を区別しやすくなります。</p>
+<p>SVGの図案はシンプルにし、PNGとICOのフォールバックも残してください。また、パスを変更するたびに本番環境のURLをテストします。これにより、暗黙的なルートファイルへのリクエストに頼らない、明確なDeno Freshのfaviconワークフローを構築できます。</p></template>
+        <template data-article-lang="ko"><p>Deno Fresh 프로젝트에 favicon이 있어도 브라우저 탭이 계속 비어 있을 수 있습니다. 일반적으로 이미지가 저장된 위치와 공통 문서 head에 선언된 내용이 서로 맞지 않을 때 이런 문제가 발생합니다.</p>
+<p>이 가이드에서는 일반적인 Fresh 구조를 기준으로 설명합니다. <code>routes/_app.tsx</code>가 문서 shell을 담당하고, <code>static/</code>의 파일은 <code>/</code>를 기준점으로 하는 public URL로 제공되는 구조입니다. scaffold에서 custom app shell을 사용한다면 해당 파일에서 동일한 변경을 적용하면 됩니다.</p>
+<h2>사전 준비</h2>
+<p>문서 head를 변경하기 전에 다음 항목을 준비합니다.</p>
+<ul>
+<li>공통 <code>&amp;lt;head&amp;gt;</code> element가 있는 기존 Deno Fresh 프로젝트</li>
+<li>작은 크기에서도 형태를 알아볼 수 있는 단순한 실루엣의 정사각형 SVG 또는 PNG 아이콘</li>
+<li>터미널, 브라우저, 변환에 사용할 원본 이미지</li>
+</ul>
+<h2>Deno Fresh에 favicon 추가하기</h2>
+<h3>1. 아이콘 파일 준비</h3>
+<p><a href="/">Mzu favicondl</a>을 열고 변환기에 정사각형 원본 이미지를 불러온 뒤, 32×32 PNG와 여러 크기를 포함한 ICO를 내보냅니다. 이미 깔끔한 vector artwork가 있다면 SVG 버전을 기본 scalable icon으로 유지합니다.</p>
+<p>예측하기 쉬운 소문자 파일명을 사용합니다: <code>favicon.svg</code>, <code>favicon-32.png</code>, <code>favicon.ico</code>입니다. <a href="/blog/favicon-sizes-guide.html">favicon size guide</a>에서는 raster 아이콘의 크기가 더广泛的 아이콘 세트에서 어떻게 활용되는지 설명합니다.</p>
+<h3>2. Fresh의 static directory에 파일 추가</h3>
+<p>세 파일을 모두 <code>static/</code> 바로 안에 넣습니다. 여기서 가정한 구조에서는 <code>static/favicon.svg</code>를 <code>/favicon.svg</code>에서 사용할 수 있으며, public URL에는 <code>static</code>을 포함하지 않습니다.</p>
+<pre><code>static/
+├── favicon.svg
+├── favicon-32.png
+└── favicon.ico</code></pre>
+<p>최소한의 SVG라면 고정된 <code>viewBox</code>를 지정하고 외부 asset을 사용하지 않는 self-contained 파일로 만듭니다.</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827' /&amp;gt;
+  &amp;lt;path d='M9 9h14v14H9z' fill='#ffffff' /&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<h3>3. app shell에 각 아이콘 선언</h3>
+<p><code>routes/_app.tsx</code>를 열고 기존 <code>&amp;lt;head&amp;gt;</code> element를 찾습니다. 프로젝트의 현재 import와 component 구조는 그대로 유지하고, 기존 metadata 옆에 아이콘 link를 추가합니다.</p><pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;meta charset='utf-8' /&amp;gt;
+  &amp;lt;meta name='viewport' content='width=device-width, initial-scale=1' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon-32.png' type='image/png' sizes='32x32' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48' /&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a>은 <code>rel='icon'</code>을 페이지를 나타내는 icon으로 연결되는 link로 정의합니다. 모든 browser가 동일한 후보 파일을 선택한다고 보장하지 않으므로, SVG만으로 완전한 fallback 전략을 구성했다고 가정하지 말고 선언된 모든 파일이 유효하도록 유지해야 합니다.</p>
+<h3>4. Fresh를 시작하고 응답 확인하기</h3>
+<p>프로젝트에 이미 정의된 start task를 실행합니다. 해당 task의 이름이 <code>start</code>라면 다음 명령을 사용합니다.</p>
+<pre><code>deno task start</code></pre>
+<p>서버가 다른 port를 사용한다면 아래 port를 변경합니다. browser tab의 모습만으로 설정을 판단하지 말고 각 asset을 직접 요청합니다.</p>
+<pre><code>curl -sS -D - -o /dev/null http://localhost:8000/favicon.svg
+curl -sS -D - -o /dev/null http://localhost:8000/favicon-32.png
+curl -sS -D - -o /dev/null http://localhost:8000/favicon.ico</code></pre>
+<p>각 응답은 성공적으로 반환되어야 하며 image content type을 포함해야 합니다. 정확한 ICO MIME 이름은 서버에 따라 달라질 수 있습니다. URL이 HTML page를 반환한다면 해당 요청이 static file이 아니라 application fallback에 도달한 것입니다.</p>
+<h3>5. 배포된 URL 확인하기</h3>
+<p>프로젝트의 일반적인 명령으로 배포한 뒤 production page를 열고 browser developer tools에서 렌더링된 <code>&amp;lt;head&amp;gt;</code>를 확인합니다. link URL이 배포된 경로와 일치하는지 확인하고, production domain에 대해서도 직접 응답 검사를 반복합니다.</p>
+<p>또한 각 icon URL을 새 tab에서 열어 봅니다. 이렇게 하면 browser caching을 troubleshooting하기 전에 누락된 파일, proxy rewrite, 잘못된 content type을 발견할 수 있습니다.</p>
+<h2>자주 발생하는 문제</h2><ul>
+<li><strong>저장 디렉터리 경로 포함:</strong> <code>/static/favicon.svg</code> 같은 링크는 일반적으로 가정되는 public mapping과 일치하지 않습니다. <code>/favicon.svg</code>를 사용하고, 파일이 <code>static/</code> 안에 있는지 확인합니다.</li>
+<li><strong>하위 경로에 배포:</strong> 루트 상대 링크는 도메인 루트를 가리킵니다. 앱을 <code>/docs</code>에 마운트했다면 <code>/docs/favicon.svg</code>처럼 배포된 prefix를 사용하고, 서버가 해당 경로에서 asset을 제공하는지 확인합니다.</li>
+<li><strong>아이콘 중복 선언:</strong> layout이나 page component가 아이콘 링크를 하나 더 추가했을 수 있습니다. 프로젝트에서 <code>grep -R -E 'rel=.icon.|apple-touch-icon' routes components</code> 명령으로 검색한 뒤, 의도한 아이콘 세트 하나만 남깁니다.</li>
+<li><strong>이전 아이콘이 계속 표시됨:</strong> 파일을 변경한 뒤에도 브라우저가 이전 favicon을 유지할 수 있습니다. 실제 URL과 document head가 올바른지 확인한 다음 <a href="/blog/favicon-not-showing.html">favicon 문제 해결 체크리스트</a>를 따릅니다.</li>
+</ul>
+<h2>설정을 쉽게 검증할 수 있게 유지하기</h2>
+<p>신뢰할 수 있는 Fresh favicon 설정에는 확인 가능한 세 가지 요소가 있습니다. static asset 디렉터리의 파일, shared head의 명시적인 링크, 그리고 이미지를 반환하는 직접 URL입니다. 이 세 가지를 각각 확인하면 경로, 배포, 캐싱 문제를 훨씬 쉽게 구분할 수 있습니다.</p>
+<p>SVG artwork는 단순하게 유지하고, PNG와 ICO fallback도 함께 보관합니다. 경로를 변경할 때마다 production URL을 테스트합니다. 이렇게 하면 암묵적인 루트 파일 요청에 의존하지 않고도 명확한 Deno Fresh favicon workflow를 유지할 수 있습니다.</p></template>
+        <template data-article-lang="es"><p>Un favicon de Deno Fresh puede estar en tu proyecto y, aun así, la pestaña del navegador seguir vacía. La causa habitual es una discrepancia entre la ubicación de la imagen y lo que declara el head compartido del documento.</p>
+<p>Esta guía parte de la estructura habitual de Fresh: <code>routes/_app.tsx</code> contiene el shell del documento, mientras que los archivos de <code>static/</code> se sirven mediante URL públicas que parten de <code>/</code>. Si tu proyecto usa un shell de aplicación personalizado, aplica allí el mismo cambio.</p>
+<h2>Requisitos previos</h2>
+<p>Antes de modificar el head del documento, asegúrate de tener lo siguiente:</p>
+<ul>
+<li>Un proyecto de Deno Fresh existente con un elemento <code>&amp;lt;head&amp;gt;</code> compartido.</li>
+<li>Un icono SVG o PNG cuadrado con una silueta sencilla que siga distinguiéndose en tamaños pequeños.</li>
+<li>Una terminal, un navegador y la imagen de origen para la conversión.</li>
+</ul>
+<h2>Cómo añadir un favicon en Deno Fresh</h2>
+<h3>1. Prepara los archivos del icono</h3>
+<p>Abre <a href="/">Mzu favicondl</a>, carga la imagen de origen cuadrada en el conversor y exporta un PNG de 32×32 y un ICO multiescala. Si ya tienes un diseño vectorial limpio, conserva una versión SVG como icono escalable principal.</p>
+<p>Usa nombres predecibles y en minúsculas: <code>favicon.svg</code>, <code>favicon-32.png</code> y <code>favicon.ico</code>. La <a href="/blog/favicon-sizes-guide.html">guía de tamaños de favicon</a> explica cómo encajan las dimensiones de los archivos raster en un conjunto de iconos más amplio.</p>
+<h3>2. Añade los archivos al directorio static de Fresh</h3>
+<p>Coloca los tres archivos directamente dentro de <code>static/</code>. En la estructura que se asume aquí, <code>static/favicon.svg</code> queda disponible en <code>/favicon.svg</code>; no incluyas <code>static</code> en su URL pública.</p>
+<pre><code>static/
+├── favicon.svg
+├── favicon-32.png
+└── favicon.ico</code></pre>
+<p>Para un SVG mínimo, usa un archivo autocontenido con un <code>viewBox</code> fijo y sin recursos externos:</p>
+<pre><code>&amp;lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&amp;gt;
+  &amp;lt;rect width='32' height='32' rx='6' fill='#111827' /&amp;gt;
+  &amp;lt;path d='M9 9h14v14H9z' fill='#ffffff' /&amp;gt;
+&amp;lt;/svg&amp;gt;</code></pre>
+<h3>3. Declara cada icono en el shell de la aplicación</h3>
+<p>Abre <code>routes/_app.tsx</code> y localiza el elemento <code>&amp;lt;head&amp;gt;</code> existente. Conserva las importaciones y la estructura de componentes actuales del proyecto; añade los enlaces a los iconos junto a los metadatos ya presentes.</p><pre><code>&amp;lt;head&amp;gt;
+  &amp;lt;meta charset='utf-8' /&amp;gt;
+  &amp;lt;meta name='viewport' content='width=device-width, initial-scale=1' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.svg' type='image/svg+xml' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon-32.png' type='image/png' sizes='32x32' /&amp;gt;
+  &amp;lt;link rel='icon' href='/favicon.ico' sizes='16x16 32x32 48x48' /&amp;gt;
+&amp;lt;/head&amp;gt;</code></pre>
+<p>El <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">HTML Standard</a> define <code>rel='icon'</code> como un enlace a un icono que representa la página. El estándar no garantiza que todos los navegadores elijan el mismo candidato, así que asegúrate de que todos los archivos declarados sean válidos en lugar de considerar el SVG una estrategia de fallback completa.</p>
+<h3>4. Inicia Fresh y revisa las respuestas</h3>
+<p>Ejecuta la tarea de inicio que ya está definida en tu proyecto. Si esa tarea se llama <code>start</code>, usa:</p>
+<pre><code>deno task start</code></pre>
+<p>Sustituye el puerto del ejemplo si tu servidor usa uno diferente. Solicita cada recurso directamente en lugar de evaluar la configuración solo a partir de la pestaña del navegador:</p>
+<pre><code>curl -sS -D - -o /dev/null http://localhost:8000/favicon.svg
+curl -sS -D - -o /dev/null http://localhost:8000/favicon-32.png
+curl -sS -D - -o /dev/null http://localhost:8000/favicon.ico</code></pre>
+<p>Cada respuesta debería completarse correctamente y devolver un content type de imagen. El nombre MIME exacto para ICO puede variar según el servidor. Si una URL devuelve una página HTML, la solicitud está llegando a un fallback de la aplicación en lugar de al archivo estático.</p>
+<h3>5. Verifica las URL desplegadas</h3>
+<p>Despliega el proyecto con su comando habitual, abre la página de producción e inspecciona el <code>&amp;lt;head&amp;gt;</code> renderizado en las herramientas para desarrolladores del navegador. Confirma que las URL de los enlaces coincidan con las rutas desplegadas y repite las comprobaciones directas de las respuestas en el dominio de producción.</p>
+<p>Abre también la URL de cada icono en una pestaña nueva. Así podrás detectar archivos ausentes, reescrituras del proxy y content types incorrectos antes de empezar a investigar problemas de caché del navegador.</p>
+<h2>Errores habituales</h2><ul>
+<li><strong>Incluir el directorio de almacenamiento:</strong> un enlace como <code>/static/favicon.svg</code> no coincide con la asignación pública prevista. Usa <code>/favicon.svg</code> y confirma después que el archivo está dentro de <code>static/</code>.</li>
+<li><strong>Desplegar en una subruta:</strong> los enlaces relativos a la raíz apuntan al dominio raíz. Si la aplicación está montada en <code>/docs</code>, usa el prefijo del despliegue, como <code>/docs/favicon.svg</code>, y verifica que el servidor sirva el recurso desde esa ruta.</li>
+<li><strong>Declarar los iconos dos veces:</strong> un layout o un componente de página puede añadir otro enlace a un icono. Busca en el proyecto con <code>grep -R -E 'rel=.icon.|apple-touch-icon' routes components</code> y conserva después un único conjunto definido de forma intencionada.</li>
+<li><strong>Ver el icono anterior:</strong> los navegadores pueden conservar los favicons después de que cambien los archivos. Sigue la <a href="/blog/favicon-not-showing.html">lista de comprobación para solucionar problemas con el favicon</a> después de confirmar que las URLs publicadas y el head del documento son correctos.</li>
+</ul>
+<h2>Mantén una configuración fácil de verificar</h2>
+<p>Una configuración fiable del favicon en Fresh tiene tres partes visibles: archivos en el directorio de recursos estáticos, enlaces explícitos en el head compartido y URLs directas que devuelven imágenes. Comprobar cada parte por separado facilita mucho distinguir entre problemas de rutas, despliegue y caché.</p>
+<p>Mantén sencillo el diseño SVG, conserva los archivos PNG e ICO como alternativas y prueba las URLs de producción después de cada cambio de ruta. Así tendrás un flujo de trabajo claro para el favicon de Deno Fresh sin depender de una solicitud implícita de un archivo en la raíz.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Prepare Your Favicon Files" data-zh="准备你的 favicon 文件" data-ja="faviconファイルを準備する" data-ko="파비콘 파일 준비하기" data-es="Prepara tus archivos favicon">Prepare Your Favicon Files</h3>
+            <p data-en="Use Mzu favicondl to convert source artwork into favicon files for your Fresh project." data-zh="使用 Mzu favicondl 将源图像转换为 Fresh 项目需要的 favicon 文件。" data-ja="Mzu favicondlで元画像をFreshプロジェクト用のfaviconファイルに変換できます。" data-ko="Mzu favicondl로 원본 이미지를 Fresh 프로젝트용 파비콘 파일로 변환하세요." data-es="Usa Mzu favicondl para convertir tu imagen en archivos favicon para tu proyecto Fresh.">Use Mzu favicondl to convert source artwork into favicon files for your Fresh project.</p>
+            <a href="/" class="cta-btn" data-en="Try It Free →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Try It Free →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2027 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
