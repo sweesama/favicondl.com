@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="zh"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSP 拦截 favicon？快速修复内容安全策略</title>
+    <meta name="description" content="favicon 被 CSP 拦截？定位生效的 img-src 规则，只放行所需来源，并检查最终页面与图标响应。">
+    <meta name="keywords" content="CSP favicon, img-src favicon, blocked favicon, favicon security policy">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/zh/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/csp-favicon-blocked.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/zh/blog/csp-favicon-blocked.html">
+    <meta property="og:title" content="CSP 拦截 favicon？快速修复内容安全策略">
+    <meta property="og:description" content="favicon 被 CSP 拦截？定位生效的 img-src 规则，只放行所需来源，并检查最终页面与图标响应。">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="CSP 拦截 favicon？快速修复内容安全策略">
+    <meta name="twitter:description" content="favicon 被 CSP 拦截？定位生效的 img-src 规则，只放行所需来源，并检查最终页面与图标响应。">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "CSP 拦截 favicon？快速修复内容安全策略",
+  "description": "favicon 被 CSP 拦截？定位生效的 img-src 规则，只放行所需来源，并检查最终页面与图标响应。",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/zh/blog/csp-favicon-blocked.html",
+  "inLanguage": "zh-CN"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/zh/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/zh/documentation.html" class="nav-link">文档</a>
+                <a href="/zh/tools.html" class="nav-link">工具</a>
+                <a href="/zh/blog/" class="nav-link">博客</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/csp-favicon-blocked.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/zh/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/zh/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">CSP 拦截 favicon？快速修复内容安全策略</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">security</span><time class="text-sm text-gray-400">2027-01-02</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">CSP 拦截 favicon？快速修复内容安全策略</h1>
+        </header>
+
+        <div class="article-body"><p>遇到 Content Security Policy 拦截 favicon 的报错，通常说明图标 URL 本身可用，但文档的 CSP 策略不允许加载它。多数情况下，只需在 <code>img-src</code> 中补上缺失的来源，不必为此放宽整个策略。</p>
+<h2>快速修复：在 img-src 中放行图标</h2>
+<p>打开 DevTools，禁用缓存后重新加载页面，查看 CSP 违规信息。其中会标明被拦截的 URI 和相关 directive。如果 directive 是 <code>img-src</code>，请修改最终 HTML 响应返回的策略。</p>
+<ol>
+<li>检查实际返回的响应，包括由应用、反向代理或 CDN 添加的响应头。本地配置文件未必反映浏览器实际收到的内容。</li>
+<li>让来源与图标 URL 匹配：同源文件使用 <code>'self'</code>，CDN 使用精确的 origin，data URI 使用 <code>data:</code>，blob URL 使用 <code>blob:</code>。</li>
+<li>部署新策略，直接请求图标 URL，然后强制刷新页面。确认控制台不再报告同一个被拦截的 URI。</li>
+<li>如果仍然没有变化，检查是否还有另一份 CSP 通过单独的响应头或文档 head 下发。每一条实际执行的策略都必须允许该请求。</li>
+</ol>
+<p>对于托管在 <code>https://cdn.example.com/favicon.ico</code> 的图标，策略中相关的部分可以写成这样：</p>
+<pre><code>Content-Security-Policy: default-src 'self'; img-src 'self' https://cdn.example.com; object-src 'none'</code></pre>
+<p>应在可行范围内尽量收窄来源。只有 favicon 确实使用 data URI 时才添加 <code>data:</code>，不要为了让某一个请求通过就加入宽泛的通配符。</p>
+<h2>Content Security Policy 拦截 favicon：原因是什么</h2>
+<p>排查 CSP 问题时，应把 favicon 视为图片请求。优先检查 <code>img-src</code>；修改 <code>script-src</code>、<code>font-src</code> 或 <code>style-src</code> 并不能解决 <code>img-src</code> 违规。应以控制台消息中指出的 directive 为主要依据。</p>
+<h3>策略回退到 default-src</h3>
+<p>没有声明 <code>img-src</code> 时，规则由 <code>default-src</code> 兜底。因此，<code>default-src 'none'</code> 这样的策略连同源 favicon 也可能拦截。图片最好使用显式的 <code>img-src</code>，而不是把兜底规则放宽到所有资源类型。</p><h3>source 与最终 URL 不一致</h3>
+<p>CSP 的 source 匹配会检查 scheme、host 和 port。在只允许 HTTPS 的 source 下，HTTPS 页面不能从 HTTP origin 加载图标；路径限定规则也可能覆盖不到重定向后的地址。应放行图标最终所在的 origin，而不只是源标记中出现的 origin。</p>
+<p>通配符也有局限。例如，<code>img-src *</code> 并不会自动允许 <code>data:</code> 或 <code>blob:</code> URL。如果实现中用到了这些 scheme，就需要为它们分别配置 source。</p>
+<h3>同时生效的 CSP 不止一个</h3>
+<p>多条 CSP 会以更严格的方式共同生效：每一条 policy 都必须允许该请求。添加第二个宽松的 header 并不会覆盖更严格的那一条。删除意外重复的 policy，或更新适用于该页面的每一条强制执行 policy。</p>
+<h3>把 report-only policy 误当成了强制执行</h3>
+<p>report-only policy 可能在控制台或报告中制造噪声，但它不会阻止请求。如果 favicon 确实被拦截，说明还有一条强制执行的 policy 正在生效。检查所有 response headers，不要看到第一个像 CSP 的值就停下。</p>
+<h2>验证线上页面和图标响应</h2>
+<p>修改 policy 后，检查重定向后的最终 HTML URL。然后从控制台测试被拦截的那个确切 URI。即使 policy 修改成功，如果图标 URL 返回登录页、SPA fallback 或文件不存在的响应，问题仍然无法解决。</p>
+<ul>
+<li>确认最终 HTML 响应包含预期的 <code>Content-Security-Policy</code> header。</li>
+<li>确认每一条生效的 policy 都通过 <code>img-src</code> 或其 <code>default-src</code> fallback 允许该图标 URL。</li>
+<li>直接请求图标，确认响应是预期的图像而不是 HTML。</li>
+<li>强制重新加载页面，检查是否出现涉及不同 URL 或 directive 的新 CSP violation。</li>
+</ul>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG 对 <code>rel='icon'</code> 的定义</a>说明了图标链接关系。像 <code>&lt;link rel='icon' href='/favicon.ico'&gt;</code> 这样的有效声明会告诉浏览器应考虑哪个资源，但并不代表授予浏览器获取该资源的权限。</p><p>如果策略已经允许该 URL，但直接请求返回的内容不对，请继续查看<a href="/zh/blog/favicon-wrong-file-path.html">favicon 文件路径错误排查指南</a>。如果控制台显示请求是被 CORS policy 而非 CSP 拦截，请参考<a href="/zh/blog/favicon-cors.html">favicon CORS 故障排查指南</a>；对于独立的 CORS 故障，添加 <code>img-src</code> 来源并不能解决问题。</p>
+<h2>避免 CSP 故障再次发生</h2>
+<ul>
+<li>为每个有意使用的图片主机保留明确的 <code>img-src</code>，并准确列出其 origin。</li>
+<li>避免使用范围过宽的通配符，也不要授予不必要的 <code>data:</code> 或 <code>blob:</code> 权限。</li>
+<li>迁移静态资源托管位置时，应在同一次部署中同步更新 favicon 的 origin 和 CSP allowlist。</li>
+<li>调整 proxy、CDN 或 security headers 后，检查最终的 HTML 响应头以及直接请求图标时得到的响应。</li>
+</ul>
+<p>大多数 favicon CSP 故障都源于某一处来源不匹配。先查看被拦截的 URI，更新所有实际生效的 <code>img-src</code> 策略，再同时验证最终页面和图标响应。这样既能修复请求，又不会削弱其他位置的脚本或文档保护。</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">需要在代码里批量提取图标、品牌配色与 Logo？</h3>
+            <p style="color: #334155;">匿名调用限 20 次/分且单批最多 3 个域名。免费领取 Developer Key 即可解锁 300 次/分、单批 10 域名，并一键获取 Brand Kit 元数据与 Embed 图标墙。</p>
+            <a href="/zh/pricing#free-key-form" class="cta-btn">免费领取 API Key（300 次/分）→</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/zh/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/zh/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit 替代 →</a>
+                <a href="/zh/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">图标墙组件 →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>需要干净的 favicon 文件？</h3>
+            <p>用 Mzu favicondl 下载或转换图标，再把它部署到 CSP 允许的来源。</p>
+            <a href="/zh/" class="cta-btn">免费试用 →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2027 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/zh/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">首页</a>
+                <a href="/zh/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">博客</a>
+                <a href="/zh/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">隐私政策</a>
+
+                <a href="/zh/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/zh/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit 替代</a>
+                <a href="/zh/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">图标墙组件</a>
+                <a href="/zh/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">定价与 Key</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

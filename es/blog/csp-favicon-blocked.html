@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿La CSP bloquea tu favicon? Solución rápida</title>
+    <meta name="description" content="Descubre por qué la CSP bloquea tu favicon, qué fuente añadir a img-src y cómo comprobar la respuesta real antes de publicar.">
+    <meta name="keywords" content="CSP favicon, img-src favicon, blocked favicon, favicon security policy">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/es/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/csp-favicon-blocked.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/es/blog/csp-favicon-blocked.html">
+    <meta property="og:title" content="¿La CSP bloquea tu favicon? Solución rápida">
+    <meta property="og:description" content="Descubre por qué la CSP bloquea tu favicon, qué fuente añadir a img-src y cómo comprobar la respuesta real antes de publicar.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="¿La CSP bloquea tu favicon? Solución rápida">
+    <meta name="twitter:description" content="Descubre por qué la CSP bloquea tu favicon, qué fuente añadir a img-src y cómo comprobar la respuesta real antes de publicar.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "¿La CSP bloquea tu favicon? Solución rápida",
+  "description": "Descubre por qué la CSP bloquea tu favicon, qué fuente añadir a img-src y cómo comprobar la respuesta real antes de publicar.",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/es/blog/csp-favicon-blocked.html",
+  "inLanguage": "es"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/es/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/es/documentation.html" class="nav-link">Documentación</a>
+                <a href="/es/tools.html" class="nav-link">Herramientas</a>
+                <a href="/es/blog/" class="nav-link">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/csp-favicon-blocked.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/es/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/es/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600">¿La CSP bloquea tu favicon? Solución rápida</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">security</span><time class="text-sm text-gray-400">2027-01-02</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">¿La CSP bloquea tu favicon? Solución rápida</h1>
+        </header>
+
+        <div class="article-body"><p>Un error de favicon bloqueado por Content Security Policy suele indicar que la URL del icono funciona, pero la política del documento se niega a cargarlo. La solución normalmente consiste en añadir una fuente que falta en <code>img-src</code>, no en flexibilizar toda la política.</p>
+<h2>Solución rápida: permite el icono en img-src</h2>
+<p>Abre DevTools, recarga la página con la caché desactivada y lee la infracción de CSP. El mensaje indica la URI bloqueada y la directiva implicada. Si la directiva es <code>img-src</code>, actualiza la política que devuelve la respuesta HTML final.</p>
+<ol>
+<li>Inspecciona la respuesta real, incluidos los headers que añadan tu aplicación, el reverse proxy o el CDN. Un archivo de configuración local puede no reflejar lo que reciben los navegadores.</li>
+<li>Elige la fuente que corresponda a la URL del icono: usa <code>'self'</code> para un archivo del mismo origen, un origen exacto para un CDN, <code>data:</code> para una data URI o <code>blob:</code> para una blob URL.</li>
+<li>Despliega la política, solicita directamente la URL del icono y después haz una recarga forzada de la página. Confirma que la consola ya no informa de la misma URI bloqueada.</li>
+<li>Si no cambia nada, comprueba si hay otra CSP enviada en un header independiente o en el head del documento. Todas las políticas que se estén aplicando deben permitir la solicitud.</li>
+</ol>
+<p>Para un icono alojado en <code>https://cdn.example.com/favicon.ico</code>, la parte pertinente de una política podría ser esta:</p>
+<pre><code>Content-Security-Policy: default-src 'self'; img-src 'self' https://cdn.example.com; object-src 'none'</code></pre>
+<p>Mantén la fuente lo más restringida posible en la práctica. Añade <code>data:</code> solo cuando el favicon use realmente una data URI y evita añadir un wildcard amplio solo para permitir una solicitud.</p>
+<h2>Favicon bloqueado por Content Security Policy: por qué ocurre</h2>
+<p>Al diagnosticar problemas de CSP, trata el favicon como una solicitud de imagen. <code>img-src</code> es la primera directiva que debes inspeccionar; cambiar <code>script-src</code>, <code>font-src</code> o <code>style-src</code> no resolverá una infracción de <code>img-src</code>. La directiva indicada en el mensaje de la consola es tu mejor guía.</p>
+<h3>La política recurre a default-src</h3>
+<p>Cuando no existe <code>img-src</code>, <code>default-src</code> proporciona la regla aplicable. Por tanto, una política como <code>default-src 'none'</code> puede bloquear incluso un favicon del mismo origen. Es preferible usar una <code>img-src</code> explícita para las imágenes en lugar de hacer que el fallback sea permisivo para todos los tipos de recursos.</p><h3>El origen no coincide con la URL final</h3>
+<p>La coincidencia de orígenes de CSP incluye el esquema, el host y el puerto. Una página HTTPS no puede cargar un icono desde un origen HTTP si la fuente solo permite HTTPS, y una regla específica de una ruta puede no cubrir una redirección. Permite el origen final del icono, no solo el que aparece en el marcado de origen.</p>
+<p>Un wildcard también tiene límites. Por ejemplo, <code>img-src *</code> no permite automáticamente las URL <code>data:</code> o <code>blob:</code>. Esos esquemas necesitan sus propias fuentes cuando tu implementación los utiliza.</p>
+<h3>Hay más de una política activa</h3>
+<p>Varias políticas CSP se combinan de forma restrictiva: cada una debe permitir la solicitud. Añadir una segunda cabecera más permisiva no anula otra más estricta. Elimina los duplicados accidentales o actualiza todas las políticas obligatorias que se apliquen a la página.</p>
+<h3>Se confunde una política report-only con una política obligatoria</h3>
+<p>Una política report-only puede generar ruido en la consola o en los informes, pero no bloquea la solicitud. Si el favicon está realmente bloqueado, también hay una política obligatoria activa. Revisa todas las cabeceras de respuesta en lugar de detenerte en el primer valor que parezca una CSP.</p>
+<h2>Verifica la página activa y la respuesta del icono</h2>
+<p>Después de cambiar la política, inspecciona la URL del HTML final tras las redirecciones. Luego prueba desde la consola la URI exacta que aparece bloqueada. Un cambio de política correcto seguirá sin servir de nada si la URL del icono devuelve una página de inicio de sesión, un fallback de SPA o una respuesta de archivo no encontrado.</p>
+<ul>
+<li>Confirma que la respuesta HTML final contiene la cabecera <code>Content-Security-Policy</code> esperada.</li>
+<li>Confirma que cada política activa permite la URL del icono en <code>img-src</code> o en su fallback de <code>default-src</code>.</li>
+<li>Solicita el icono directamente y verifica que la respuesta sea la imagen prevista y no HTML.</li>
+<li>Haz una recarga forzada de la página y comprueba si aparece una nueva infracción de CSP relacionada con otra URL o directiva.</li>
+</ul>
+<p>La <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">definición de <code>rel='icon'</code> de WHATWG</a> cubre la relación de enlace con el icono. Una declaración válida como <code>&lt;link rel='icon' href='/favicon.ico'&gt;</code> indica al navegador qué recurso debe considerar, pero no le concede permiso para obtenerlo.</p><p>Si la política permite la URL, pero la solicitud directa devuelve un contenido incorrecto, continúa con la <a href="/es/blog/favicon-wrong-file-path.html">guía sobre rutas de archivo incorrectas para favicons</a>. Si la consola indica que la solicitud fue bloqueada por una política CORS y no por CSP, usa la <a href="/es/blog/favicon-cors.html">guía de resolución de problemas de CORS para favicons</a>; añadir una fuente <code>img-src</code> no corregirá un fallo de CORS independiente.</p>
+<h2>Evita que los fallos de CSP se repitan</h2>
+<ul>
+<li>Mantén un <code>img-src</code> explícito con los orígenes exactos de cada host de imágenes que utilices intencionadamente.</li>
+<li>Evita los comodines amplios y los permisos <code>data:</code> o <code>blob:</code> innecesarios.</li>
+<li>Actualiza el origen del favicon y la lista de permitidos de CSP en el mismo despliegue cada vez que cambie el alojamiento de recursos.</li>
+<li>Comprueba los encabezados HTML finales y la respuesta directa del icono después de modificar el proxy, el CDN o los encabezados de seguridad.</li>
+</ul>
+<p>La mayoría de los fallos de CSP relacionados con favicons se reducen a una discrepancia de origen. Lee la URI bloqueada, actualiza todas las políticas <code>img-src</code> que se estén aplicando y verifica tanto la página final como la respuesta del icono. Así corregirás la solicitud sin debilitar las protecciones de scripts o documentos en otras partes.</p></div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">¿Necesitas Brand Kit API, alternativa a Clearbit o embeds?</h3>
+            <p style="color: #334155;">Pasa del límite anónimo (20 req/min, 3 por lote) a una clave gratuita de desarrollador (300 req/min, 10 dominios/lote) para obtener logos, colores y manifiestos.</p>
+            <a href="/es/pricing#free-key-form" class="cta-btn">Obtener clave API gratis (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/es/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/es/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Alternativa a Clearbit →</a>
+                <a href="/es/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Muro Embed →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3>¿Necesitas un archivo favicon limpio?</h3>
+            <p>Usa Mzu favicondl para descargar o convertir un icono y sírvelo desde un origen permitido por tu CSP.</p>
+            <a href="/es/" class="cta-btn">Pruébalo gratis →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2027 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/es/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Inicio</a>
+                <a href="/es/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Blog</a>
+                <a href="/es/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors">Privacidad</a>
+
+                <a href="/es/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/es/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Alternativa a Clearbit</a>
+                <a href="/es/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Muro Embed</a>
+                <a href="/es/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Precios y Clave</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>

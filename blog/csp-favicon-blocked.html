@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Security Policy Favicon Blocked? Fix It Fast</title>
+    <meta name="description" content="Fix a favicon blocked by Content Security Policy. Find the effective img-src rule, allow the right origin or data URI, and verify the live response without.">
+    <meta name="keywords" content="CSP favicon, img-src favicon, blocked favicon, favicon security policy">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://favicondl.com/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="en" href="https://favicondl.com/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="x-default" href="https://favicondl.com/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="zh" href="https://favicondl.com/zh/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="ja" href="https://favicondl.com/ja/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="ko" href="https://favicondl.com/ko/blog/csp-favicon-blocked.html">
+    <link rel="alternate" hreflang="es" href="https://favicondl.com/es/blog/csp-favicon-blocked.html">
+
+    <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://favicondl.com/blog/csp-favicon-blocked.html">
+    <meta property="og:title" content="Content Security Policy Favicon Blocked? Fix It Fast">
+    <meta property="og:description" content="Fix a favicon blocked by Content Security Policy. Find the effective img-src rule, allow the right origin or data URI, and verify the live response without.">
+    <meta property="og:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Content Security Policy Favicon Blocked? Fix It Fast">
+    <meta name="twitter:description" content="Fix a favicon blocked by Content Security Policy. Find the effective img-src rule, allow the right origin or data URI, and verify the live response without.">
+    <meta name="twitter:image" content="https://favicondl.com/favicons/android-chrome-512x512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/blog/blog.css?v=20260211">
+
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-7QLC8QV609"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7QLC8QV609');
+    </script>
+
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Content Security Policy Favicon Blocked? Fix It Fast",
+  "description": "Fix a favicon blocked by Content Security Policy. Find the effective img-src rule, allow the right origin or data URI, and verify the live response without.",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mzu favicondl",
+    "url": "https://favicondl.com"
+  },
+  "mainEntityOfPage": "https://favicondl.com/blog/csp-favicon-blocked.html",
+  "inLanguage": "en"
+}</script>
+</head>
+<body>
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/50">
+        <div class="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2 font-semibold text-lg text-gray-900"><img src="/favicons/favicon-32x32.png" alt="Mzu favicondl logo" class="w-6 h-6">Mzu favicondl</a>
+            <div class="flex items-center gap-8">
+                <a href="/documentation.html" class="nav-link" data-en="Docs" data-zh="文档">Docs</a>
+                <a href="/tools.html" class="nav-link" data-en="Tools" data-zh="工具">Tools</a>
+                <a href="/blog/" class="nav-link" data-en="Blog" data-zh="博客">Blog</a>
+                <div class="lang-dropdown">
+                    <button id="lang-toggle" class="lang-btn">
+                        <img class="lang-flag" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:20px;height:20px;">
+                        <svg class="w-3 h-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-menu" class="lang-menu">
+                        <a href="/blog/csp-favicon-blocked.html" class="lang-option active" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1fa-1f1f8.svg" alt="English" decoding="async" style="width:18px;height:18px;"><span>English</span></a>
+                        <a href="/zh/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1e8-1f1f3.svg" alt="中文" decoding="async" style="width:18px;height:18px;"><span>中文</span></a>
+                        <a href="/ja/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ef-1f1f5.svg" alt="日本語" decoding="async" style="width:18px;height:18px;"><span>日本語</span></a>
+                        <a href="/ko/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1f0-1f1f7.svg" alt="한국어" decoding="async" style="width:18px;height:18px;"><span>한국어</span></a>
+                        <a href="/es/blog/csp-favicon-blocked.html" class="lang-option" style="text-decoration:none;"><img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f1ea-1f1f8.svg" alt="Español" decoding="async" style="width:18px;height:18px;"><span>Español</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <article class="max-w-3xl mx-auto px-6 pt-12 pb-20">
+        <nav class="text-sm text-gray-400 mb-8">
+            <a href="/" class="hover:text-gray-600">Home</a><span class="mx-2">/</span>
+            <a href="/blog/" class="hover:text-gray-600">Blog</a><span class="mx-2">/</span>
+            <span class="text-gray-600" data-en="Content Security Policy Favicon Blocked? Fix It Fast" data-zh="CSP 拦截 favicon？快速修复内容安全策略" data-ja="CSPでfaviconがブロックされた？原因と解決策" data-ko="CSP로 favicon이 차단될 때: 원인과 해결법" data-es="¿La CSP bloquea tu favicon? Solución rápida">Content Security Policy Favicon Blocked? Fix It Fast</span>
+        </nav>
+
+        <header class="mb-10">
+            <div class="flex items-center gap-3 mb-4"><span class="tag">security</span><time class="text-sm text-gray-400">2027-01-02</time></div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 leading-tight" data-en="Content Security Policy Favicon Blocked? Fix It Fast" data-zh="CSP 拦截 favicon？快速修复内容安全策略" data-ja="CSPでfaviconがブロックされた？原因と解決策" data-ko="CSP로 favicon이 차단될 때: 원인과 해결법" data-es="¿La CSP bloquea tu favicon? Solución rápida">Content Security Policy Favicon Blocked? Fix It Fast</h1>
+        </header>
+
+        <div class="article-body" data-lang="en">
+            <p>A content security policy favicon blocked error usually means the icon URL works, but the document's policy refuses to load it. The fix is normally one missing source in <code>img-src</code>, not a reason to loosen the entire policy.</p>
+<h2>Quick fix: allow the icon in img-src</h2>
+<p>Open DevTools, reload with the cache disabled, and read the CSP violation. It identifies the blocked URI and directive. If the directive is <code>img-src</code>, update the policy returned by the final HTML response.</p>
+<ol>
+<li>Inspect the live response, including headers added by your application, reverse proxy, or CDN. A local configuration file may not represent what browsers receive.</li>
+<li>Match the source to the icon URL: use <code>'self'</code> for a same-origin file, an exact origin for a CDN, <code>data:</code> for a data URI, or <code>blob:</code> for a blob URL.</li>
+<li>Deploy the policy, request the icon URL directly, then hard-reload the page. Confirm that the console no longer reports the same blocked URI.</li>
+<li>If nothing changes, check for another CSP delivered in a separate header or in the document head. Every enforcing policy must permit the request.</li>
+</ol>
+<p>For an icon hosted at <code>https://cdn.example.com/favicon.ico</code>, the relevant part of a policy could look like this:</p>
+<pre><code>Content-Security-Policy: default-src 'self'; img-src 'self' https://cdn.example.com; object-src 'none'</code></pre>
+<p>Keep the source as narrow as practical. Add <code>data:</code> only when the favicon really uses a data URI, and avoid adding a broad wildcard just to make one request pass.</p>
+<h2>Content Security Policy Favicon Blocked: Why It Happens</h2>
+<p>For CSP troubleshooting, treat the favicon as an image request. <code>img-src</code> is the directive to inspect first; changing <code>script-src</code>, <code>font-src</code>, or <code>style-src</code> will not solve an <code>img-src</code> violation. The directive named in the console message is your best guide.</p>
+<h3>The policy falls back to default-src</h3>
+<p>When <code>img-src</code> is absent, <code>default-src</code> supplies the rule. A policy such as <code>default-src 'none'</code> can therefore block even a same-origin favicon. Prefer an explicit <code>img-src</code> for images instead of making the fallback permissive for every resource type.</p>
+<h3>The source does not match the final URL</h3>
+<p>CSP source matching includes the scheme, host, and port. An HTTPS page cannot load an icon from an HTTP origin under an HTTPS-only source, and a path-specific rule may not cover a redirect. Allow the final icon origin, not merely the origin that appears in your source markup.</p>
+<p>A wildcard also has limits. For example, <code>img-src *</code> does not automatically permit <code>data:</code> or <code>blob:</code> URLs. Those schemes need their own sources when your implementation uses them.</p>
+<h3>More than one policy is active</h3>
+<p>Multiple CSPs combine restrictively: each policy must allow the request. Adding a second, permissive header does not override a stricter one. Remove accidental duplicates or update every enforcing policy that applies to the page.</p>
+<h3>A report-only policy is being mistaken for enforcement</h3>
+<p>A report-only policy can create console or reporting noise, but it does not block the request. If the favicon is actually blocked, an enforcing policy is also active. Check all response headers rather than stopping at the first CSP-looking value.</p>
+<h2>Verify the live page and icon response</h2>
+<p>After changing the policy, inspect the final HTML URL after redirects. Then test the exact blocked URI from the console. A successful policy change still will not help if the icon URL returns a login page, an SPA fallback, or a missing-file response.</p>
+<ul>
+<li>Confirm that the final HTML response contains the expected <code>Content-Security-Policy</code> header.</li>
+<li>Confirm that every active policy permits the icon URL in <code>img-src</code> or its <code>default-src</code> fallback.</li>
+<li>Request the icon directly and verify that the response is the intended image rather than HTML.</li>
+<li>Hard-reload the page and check for a new CSP violation involving a different URL or directive.</li>
+</ul>
+<p>The <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG definition of <code>rel='icon'</code></a> covers the icon link relation. A valid declaration such as <code>&lt;link rel='icon' href='/favicon.ico'&gt;</code> tells the browser which resource to consider, but it does not grant permission to fetch that resource.</p>
+<p>If the policy allows the URL but the direct request returns the wrong content, continue with the <a href="/blog/favicon-wrong-file-path.html">favicon wrong file path guide</a>. If the console says the request was blocked by a CORS policy rather than CSP, use the <a href="/blog/favicon-cors.html">favicon CORS troubleshooting guide</a>; adding an <code>img-src</code> source will not fix a separate CORS failure.</p>
+<h2>Prevent repeat CSP failures</h2>
+<ul>
+<li>Keep an explicit <code>img-src</code> with exact origins for every image host you intentionally use.</li>
+<li>Avoid broad wildcards and unnecessary <code>data:</code> or <code>blob:</code> permissions.</li>
+<li>Change the favicon origin and CSP allowlist in the same deployment whenever asset hosting moves.</li>
+<li>Check the final HTML headers and direct icon response after proxy, CDN, or security-header changes.</li>
+</ul>
+<p>Most CSP favicon failures come down to one source mismatch. Read the blocked URI, update every enforcing <code>img-src</code> policy, and verify both the final page and the icon response. That fixes the request without weakening script or document protections elsewhere.</p>
+        </div>
+
+        <!-- 译文作为构建源保存在 template 中，不在英文页面渲染或参与可见正文。 -->
+        <template data-article-lang="zh"><p>遇到 Content Security Policy 拦截 favicon 的报错，通常说明图标 URL 本身可用，但文档的 CSP 策略不允许加载它。多数情况下，只需在 <code>img-src</code> 中补上缺失的来源，不必为此放宽整个策略。</p>
+<h2>快速修复：在 img-src 中放行图标</h2>
+<p>打开 DevTools，禁用缓存后重新加载页面，查看 CSP 违规信息。其中会标明被拦截的 URI 和相关 directive。如果 directive 是 <code>img-src</code>，请修改最终 HTML 响应返回的策略。</p>
+<ol>
+<li>检查实际返回的响应，包括由应用、反向代理或 CDN 添加的响应头。本地配置文件未必反映浏览器实际收到的内容。</li>
+<li>让来源与图标 URL 匹配：同源文件使用 <code>'self'</code>，CDN 使用精确的 origin，data URI 使用 <code>data:</code>，blob URL 使用 <code>blob:</code>。</li>
+<li>部署新策略，直接请求图标 URL，然后强制刷新页面。确认控制台不再报告同一个被拦截的 URI。</li>
+<li>如果仍然没有变化，检查是否还有另一份 CSP 通过单独的响应头或文档 head 下发。每一条实际执行的策略都必须允许该请求。</li>
+</ol>
+<p>对于托管在 <code>https://cdn.example.com/favicon.ico</code> 的图标，策略中相关的部分可以写成这样：</p>
+<pre><code>Content-Security-Policy: default-src 'self'; img-src 'self' https://cdn.example.com; object-src 'none'</code></pre>
+<p>应在可行范围内尽量收窄来源。只有 favicon 确实使用 data URI 时才添加 <code>data:</code>，不要为了让某一个请求通过就加入宽泛的通配符。</p>
+<h2>Content Security Policy 拦截 favicon：原因是什么</h2>
+<p>排查 CSP 问题时，应把 favicon 视为图片请求。优先检查 <code>img-src</code>；修改 <code>script-src</code>、<code>font-src</code> 或 <code>style-src</code> 并不能解决 <code>img-src</code> 违规。应以控制台消息中指出的 directive 为主要依据。</p>
+<h3>策略回退到 default-src</h3>
+<p>没有声明 <code>img-src</code> 时，规则由 <code>default-src</code> 兜底。因此，<code>default-src 'none'</code> 这样的策略连同源 favicon 也可能拦截。图片最好使用显式的 <code>img-src</code>，而不是把兜底规则放宽到所有资源类型。</p><h3>source 与最终 URL 不一致</h3>
+<p>CSP 的 source 匹配会检查 scheme、host 和 port。在只允许 HTTPS 的 source 下，HTTPS 页面不能从 HTTP origin 加载图标；路径限定规则也可能覆盖不到重定向后的地址。应放行图标最终所在的 origin，而不只是源标记中出现的 origin。</p>
+<p>通配符也有局限。例如，<code>img-src *</code> 并不会自动允许 <code>data:</code> 或 <code>blob:</code> URL。如果实现中用到了这些 scheme，就需要为它们分别配置 source。</p>
+<h3>同时生效的 CSP 不止一个</h3>
+<p>多条 CSP 会以更严格的方式共同生效：每一条 policy 都必须允许该请求。添加第二个宽松的 header 并不会覆盖更严格的那一条。删除意外重复的 policy，或更新适用于该页面的每一条强制执行 policy。</p>
+<h3>把 report-only policy 误当成了强制执行</h3>
+<p>report-only policy 可能在控制台或报告中制造噪声，但它不会阻止请求。如果 favicon 确实被拦截，说明还有一条强制执行的 policy 正在生效。检查所有 response headers，不要看到第一个像 CSP 的值就停下。</p>
+<h2>验证线上页面和图标响应</h2>
+<p>修改 policy 后，检查重定向后的最终 HTML URL。然后从控制台测试被拦截的那个确切 URI。即使 policy 修改成功，如果图标 URL 返回登录页、SPA fallback 或文件不存在的响应，问题仍然无法解决。</p>
+<ul>
+<li>确认最终 HTML 响应包含预期的 <code>Content-Security-Policy</code> header。</li>
+<li>确认每一条生效的 policy 都通过 <code>img-src</code> 或其 <code>default-src</code> fallback 允许该图标 URL。</li>
+<li>直接请求图标，确认响应是预期的图像而不是 HTML。</li>
+<li>强制重新加载页面，检查是否出现涉及不同 URL 或 directive 的新 CSP violation。</li>
+</ul>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG 对 <code>rel='icon'</code> 的定义</a>说明了图标链接关系。像 <code>&lt;link rel='icon' href='/favicon.ico'&gt;</code> 这样的有效声明会告诉浏览器应考虑哪个资源，但并不代表授予浏览器获取该资源的权限。</p><p>如果策略已经允许该 URL，但直接请求返回的内容不对，请继续查看<a href="/blog/favicon-wrong-file-path.html">favicon 文件路径错误排查指南</a>。如果控制台显示请求是被 CORS policy 而非 CSP 拦截，请参考<a href="/blog/favicon-cors.html">favicon CORS 故障排查指南</a>；对于独立的 CORS 故障，添加 <code>img-src</code> 来源并不能解决问题。</p>
+<h2>避免 CSP 故障再次发生</h2>
+<ul>
+<li>为每个有意使用的图片主机保留明确的 <code>img-src</code>，并准确列出其 origin。</li>
+<li>避免使用范围过宽的通配符，也不要授予不必要的 <code>data:</code> 或 <code>blob:</code> 权限。</li>
+<li>迁移静态资源托管位置时，应在同一次部署中同步更新 favicon 的 origin 和 CSP allowlist。</li>
+<li>调整 proxy、CDN 或 security headers 后，检查最终的 HTML 响应头以及直接请求图标时得到的响应。</li>
+</ul>
+<p>大多数 favicon CSP 故障都源于某一处来源不匹配。先查看被拦截的 URI，更新所有实际生效的 <code>img-src</code> 策略，再同时验证最终页面和图标响应。这样既能修复请求，又不会削弱其他位置的脚本或文档保护。</p></template>
+        <template data-article-lang="ja"><p>CSPによってfaviconがブロックされるエラーは、通常、アイコンのURL自体は有効でも、文書のCSPが、その読み込みを拒否していることを意味します。修正に必要なのは<code>img-src</code>に不足しているソースを追加することであり、ポリシー全体を緩める理由にはなりません。</p>
+<h2>すぐに直す方法：img-srcでアイコンを許可する</h2>
+<p>DevToolsを開き、キャッシュを無効にして再読み込みし、CSP違反のメッセージを確認します。メッセージには、ブロックされたURIとディレクティブが表示されます。該当するディレクティブが<code>img-src</code>である場合は、最終的なHTMLレスポンスで返されるポリシーを更新してください。</p>
+<ol>
+<li>アプリケーション、リバースプロキシ、CDNが追加したヘッダーも含めて、実際のレスポンスを確認します。ローカルの設定ファイルは、ブラウザーが受け取る内容を反映していない場合があります。</li>
+<li>アイコンのURLに対応するソースを指定します。same-originのファイルには<code>'self'</code>、CDNには正確なorigin、data URIには<code>data:</code>、blob URLには<code>blob:</code>を使用します。</li>
+<li>ポリシーをデプロイし、アイコンのURLを直接リクエストしてから、ページをハードリロードします。コンソールに同じURIのブロックが再び表示されないことを確認してください。</li>
+<li>何も変わらない場合は、別のヘッダーまたは文書のheadで配信されている別のCSPがないか確認します。適用されるすべてのCSPで、そのリクエストを許可する必要があります。</li>
+</ol>
+<p>アイコンが<code>https://cdn.example.com/favicon.ico</code>でホストされている場合、ポリシーの関連部分は次のようになります。</p>
+<pre><code>Content-Security-Policy: default-src 'self'; img-src 'self' https://cdn.example.com; object-src 'none'</code></pre>
+<p>ソースは、実用的な範囲でできるだけ限定してください。<code>data:</code>は、faviconが実際にdata URIを使用している場合のみ追加します。1件のリクエストを通すためだけに、広範なワイルドカードを追加することは避けてください。</p>
+<h2>Content Security Policyでfaviconがブロックされる理由</h2>
+<p>CSPのトラブルシューティングでは、faviconを画像リクエストとして扱います。まず確認すべきディレクティブは<code>img-src</code>です。<code>script-src</code>、<code>font-src</code>、<code>style-src</code>を変更しても、<code>img-src</code>の違反は解消しません。コンソールメッセージに表示されるディレクティブが、最も確実な手がかりになります。</p>
+<h3>ポリシーがdefault-srcにフォールバックする</h3>
+<p><code>img-src</code>が設定されていない場合、<code>default-src</code>のルールが適用されます。そのため、<code>default-src 'none'</code>のようなポリシーでは、same-originのfaviconさえブロックされる可能性があります。すべてのリソースタイプに対してフォールバックを緩めるのではなく、画像には明示的な<code>img-src</code>を設定することを推奨します。</p><h3>sourceが最終URLと一致していない</h3>
+<p>CSPのsource照合には、scheme、host、portが含まれます。HTTPSのみを許可するsourceを指定している場合、HTTPSページはHTTP originからアイコンを読み込めません。また、パスを限定したruleは、リダイレクト先までカバーしないことがあります。source markupに記載されたoriginだけでなく、リダイレクト後のアイコンのoriginを許可してください。</p>
+<p>wildcardにも制限があります。たとえば、<code>img-src *</code>は<code>data:</code>や<code>blob:</code>のURLを自動的に許可しません。実装でこれらのschemeを使用する場合は、それぞれに対応するsourceが必要です。</p>
+<h3>複数のpolicyが同時に有効になっている</h3>
+<p>複数のCSPは、より厳しい形で組み合わされます。requestを許可するには、すべてのpolicyがそれを許可しなければなりません。緩い2つ目のheaderを追加しても、厳しいpolicyは上書きされません。意図せず重複したpolicyを削除するか、ページに適用されるすべてのenforcing policyを更新してください。</p>
+<h3>report-only policyをenforcementと誤解している</h3>
+<p>report-only policyは、コンソール表示やレポートのノイズの原因になることはありますが、requestをblockすることはありません。faviconが実際にblockされている場合は、enforcing policyも有効になっています。最初にCSPらしき値を見つけた時点で止めず、すべてのresponse headerを確認してください。</p>
+<h2>公開中のページとアイコンのresponseを確認する</h2>
+<p>policyを変更したら、リダイレクト後の最終的なHTML URLを確認してください。次に、コンソールでblockされたと報告されたURIそのものをテストします。policyの変更が成功していても、アイコンのURLがlogin page、SPAのfallback、ファイルが見つからないresponseを返すようでは問題は解決しません。</p>
+<ul>
+<li>最終的なHTML responseに、想定どおりの<code>Content-Security-Policy</code> headerが含まれていることを確認します。</li>
+<li>有効なすべてのpolicyが、<code>img-src</code>またはそのfallbackである<code>default-src</code>でアイコンのURLを許可していることを確認します。</li>
+<li>アイコンを直接requestし、responseがHTMLではなく意図した画像であることを確認します。</li>
+<li>ページをhard reloadし、別のURLまたはdirectiveに関する新しいCSP violationがないか確認します。</li>
+</ul>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWGによる<code>rel='icon'</code>の定義</a>では、icon link relationが規定されています。<code>&lt;link rel='icon' href='/favicon.ico'&gt;</code>のような有効な宣言は、browserが検討するresourceを指定しますが、そのresourceをfetchする権限を与えるものではありません。</p><p>ポリシーでURLが許可されているのに、直接リクエストすると意図しない内容が返される場合は、<a href="/blog/favicon-wrong-file-path.html">faviconのファイルパスが間違っている場合のガイド</a>を参照してください。コンソールにCSPではなくCORSポリシーによってリクエストがブロックされたと表示されている場合は、<a href="/blog/favicon-cors.html">faviconのCORSトラブルシューティングガイド</a>を参照してください。別途発生したCORSエラーは、<code>img-src</code>にsourceを追加しても解決できません。</p>
+<h2>CSPエラーの再発を防ぐ</h2>
+<ul>
+<li>意図して使用するすべての画像ホストについて、正確なoriginを指定した明示的な<code>img-src</code>を設定してください。</li>
+<li>広範なワイルドカードや、不要な<code>data:</code>、<code>blob:</code>の許可は避けてください。</li>
+<li>アセットのホスティング先を変更する場合は、faviconのoriginとCSPのallowlistを同じデプロイで更新してください。</li>
+<li>proxy、CDN、security headerを変更した後は、最終的に配信されるHTMLのヘッダーと、アイコンへの直接リクエストのレスポンスを確認してください。</li>
+</ul>
+<p>faviconに関するCSPエラーの多くは、sourceの不一致が原因です。ブロックされたURIを確認し、適用されているすべての<code>img-src</code>ポリシーを更新して、最終的なページとアイコンのレスポンスの両方を検証してください。これにより、scriptやdocumentに対する保護を弱めることなく、リクエストの問題を解決できます。</p></template>
+        <template data-article-lang="ko"><p>Content Security Policy에서 favicon이 차단되는 오류는 대개 아이콘 URL 자체는 정상인데, 문서의 정책이 해당 리소스 로드를 허용하지 않는다는 뜻입니다. 보통은 <code>img-src</code>에 필요한 source 하나가 빠져 있는 문제이므로, 정책 전체를 느슨하게 만들 필요는 없습니다.</p>
+<h2>빠른 해결책: img-src에서 아이콘 허용하기</h2>
+<p>DevTools를 열고 캐시를 비활성화한 상태에서 페이지를 다시 로드한 뒤 CSP 위반 메시지를 확인합니다. 이 메시지에는 차단된 URI와 관련 directive가 표시됩니다. directive가 <code>img-src</code>라면 최종 HTML 응답으로 반환되는 정책을 수정합니다.</p>
+<ol>
+<li>애플리케이션, reverse proxy 또는 CDN이 추가한 header를 포함해 실제 응답을 확인합니다. 로컬 설정 파일이 브라우저가 받는 정책과 다를 수 있습니다.</li>
+<li>아이콘 URL에 맞는 source를 지정합니다. same-origin 파일에는 <code>'self'</code>, CDN에는 정확한 origin, data URI에는 <code>data:</code>, blob URL에는 <code>blob:</code>을 사용합니다.</li>
+<li>수정한 정책을 배포한 뒤 아이콘 URL을 직접 요청하고, 페이지를 hard reload합니다. 콘솔에 동일한 URI가 더 이상 차단된 것으로 표시되지 않는지 확인합니다.</li>
+<li>변화가 없다면 별도의 header나 문서의 head를 통해 전달되는 다른 CSP가 있는지 확인합니다. 적용 중인 모든 정책이 해당 요청을 허용해야 합니다.</li>
+</ol>
+<p>아이콘이 <code>https://cdn.example.com/favicon.ico</code>에 호스팅되어 있다면 정책의 관련 부분은 다음과 같이 구성할 수 있습니다.</p>
+<pre><code>Content-Security-Policy: default-src 'self'; img-src 'self' https://cdn.example.com; object-src 'none'</code></pre>
+<p>source는 가능한 한 좁게 유지합니다. favicon이 실제로 data URI를 사용할 때만 <code>data:</code>를 추가하고, 요청 하나를 통과시키기 위해 넓은 범위의 wildcard를 추가하지 않는 것이 좋습니다.</p>
+<h2>Content Security Policy에서 favicon이 차단되는 이유</h2>
+<p>CSP 문제를 진단할 때는 favicon을 이미지 요청으로 취급합니다. 먼저 확인해야 할 directive는 <code>img-src</code>이며, <code>script-src</code>, <code>font-src</code> 또는 <code>style-src</code>를 변경해도 <code>img-src</code> 위반은 해결되지 않습니다. 콘솔 메시지에 표시되는 directive가 가장 확실한 단서입니다.</p>
+<h3>정책이 default-src로 대체되는 경우</h3>
+<p><code>img-src</code>가 없으면 <code>default-src</code>의 규칙이 적용됩니다. 따라서 <code>default-src 'none'</code> 같은 정책은 same-origin favicon까지 차단할 수 있습니다. 모든 리소스 유형에 대해 fallback을 허용하기보다, 이미지에는 명시적인 <code>img-src</code>를 지정하는 것이 바람직합니다.</p><h3>source가 최종 URL과 일치하지 않는 경우</h3>
+<p>CSP의 source matching에는 scheme, host, port가 포함됩니다. HTTPS 전용 source가 적용된 HTTPS 페이지는 HTTP origin의 icon을 불러올 수 없으며, path를 지정한 rule은 redirect를 포함하지 않을 수 있습니다. source markup에 표시된 origin만이 아니라 최종 icon origin을 허용해야 합니다.</p>
+<p>wildcard에도 한계가 있습니다. 예를 들어 <code>img-src *</code>는 <code>data:</code> 또는 <code>blob:</code> URL을 자동으로 허용하지 않습니다. 구현에서 이러한 scheme을 사용한다면 각각에 대한 source를 별도로 지정해야 합니다.</p>
+<h3>둘 이상의 policy가 적용되는 경우</h3>
+<p>여러 CSP가 함께 적용되면 제한적인 방식으로 결합됩니다. 즉, 각 policy가 모두 해당 request를 허용해야 합니다. 두 번째로宽松한 header를 추가해도 더 엄격한 policy를 대체할 수는 없습니다. 실수로 중복된 policy를 제거하거나, 페이지에 적용되는 모든 enforcing policy를 업데이트해야 합니다.</p>
+<h3>report-only policy를 enforcing policy로 오인한 경우</h3>
+<p>report-only policy는 console 또는 reporting 메시지를 발생시킬 수 있지만 request를 차단하지는 않습니다. favicon이 실제로 차단되고 있다면 enforcing policy도 함께 적용되고 있는 것입니다. CSP처럼 보이는 첫 번째 값에서 멈추지 말고 모든 response header를 확인해야 합니다.</p>
+<h2>실제 페이지와 icon response 확인하기</h2>
+<p>policy를 변경한 후에는 redirect가 끝난 최종 HTML URL을 확인합니다. 그런 다음 console에 표시된 차단된 URI를 그대로 테스트합니다. policy 변경이 성공했더라도 icon URL이 login 페이지, SPA fallback 또는 missing-file response를 반환한다면 문제를 해결할 수 없습니다.</p>
+<ul>
+<li>최종 HTML response에 예상한 <code>Content-Security-Policy</code> header가 포함되어 있는지 확인합니다.</li>
+<li>적용 중인 모든 policy가 <code>img-src</code> 또는 해당 <code>default-src</code> fallback에서 icon URL을 허용하는지 확인합니다.</li>
+<li>icon을 직접 요청해 response가 HTML이 아니라 의도한 image인지 확인합니다.</li>
+<li>페이지를 hard-reload한 후 다른 URL 또는 directive와 관련된 새로운 CSP violation이 있는지 확인합니다.</li>
+</ul>
+<p><a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">WHATWG의 <code>rel='icon'</code> 정의</a>는 icon link relation을 설명합니다. <code>&lt;link rel='icon' href='/favicon.ico'&gt;</code>와 같은 유효한 선언은 browser가 고려할 resource를 지정하지만, 해당 resource를 fetch할 권한까지 부여하지는 않습니다.</p><p>정책에서 URL을 허용하는데도 직접 요청했을 때 잘못된 콘텐츠가 반환된다면 <a href="/blog/favicon-wrong-file-path.html">favicon 파일 경로 오류 가이드</a>를 이어서 확인하세요. 콘솔에 CSP가 아니라 CORS 정책 때문에 요청이 차단되었다고 표시된다면 <a href="/blog/favicon-cors.html">favicon CORS 문제 해결 가이드</a>를 참고해야 합니다. 이 경우 <code>img-src</code> source를 추가해도 별도의 CORS 오류는 해결되지 않습니다.</p>
+<h2>CSP 오류가 반복되지 않도록 방지하기</h2>
+<ul>
+<li>의도적으로 사용하는 모든 이미지 호스트의 정확한 origin을 <code>img-src</code>에 명시적으로 지정하세요.</li>
+<li>범위가 넓은 wildcard와 불필요한 <code>data:</code> 또는 <code>blob:</code> 권한은 피하세요.</li>
+<li>asset 호스팅 위치가 변경될 때는 favicon origin과 CSP allowlist를 같은 deployment에서 함께 수정하세요.</li>
+<li>proxy, CDN 또는 security header를 변경한 후에는 최종 HTML header와 icon에 대한 직접 응답을 모두 확인하세요.</li>
+</ul>
+<p>대부분의 CSP favicon 오류는 하나의 source 불일치에서 발생합니다. 차단된 URI를 확인하고, 적용 중인 모든 <code>img-src</code> policy를 업데이트한 다음, 최종 페이지와 icon 응답을 모두 검증하세요. 이렇게 하면 다른 영역의 script 또는 document 보호를 약화시키지 않고 요청 문제를 해결할 수 있습니다.</p></template>
+        <template data-article-lang="es"><p>Un error de favicon bloqueado por Content Security Policy suele indicar que la URL del icono funciona, pero la política del documento se niega a cargarlo. La solución normalmente consiste en añadir una fuente que falta en <code>img-src</code>, no en flexibilizar toda la política.</p>
+<h2>Solución rápida: permite el icono en img-src</h2>
+<p>Abre DevTools, recarga la página con la caché desactivada y lee la infracción de CSP. El mensaje indica la URI bloqueada y la directiva implicada. Si la directiva es <code>img-src</code>, actualiza la política que devuelve la respuesta HTML final.</p>
+<ol>
+<li>Inspecciona la respuesta real, incluidos los headers que añadan tu aplicación, el reverse proxy o el CDN. Un archivo de configuración local puede no reflejar lo que reciben los navegadores.</li>
+<li>Elige la fuente que corresponda a la URL del icono: usa <code>'self'</code> para un archivo del mismo origen, un origen exacto para un CDN, <code>data:</code> para una data URI o <code>blob:</code> para una blob URL.</li>
+<li>Despliega la política, solicita directamente la URL del icono y después haz una recarga forzada de la página. Confirma que la consola ya no informa de la misma URI bloqueada.</li>
+<li>Si no cambia nada, comprueba si hay otra CSP enviada en un header independiente o en el head del documento. Todas las políticas que se estén aplicando deben permitir la solicitud.</li>
+</ol>
+<p>Para un icono alojado en <code>https://cdn.example.com/favicon.ico</code>, la parte pertinente de una política podría ser esta:</p>
+<pre><code>Content-Security-Policy: default-src 'self'; img-src 'self' https://cdn.example.com; object-src 'none'</code></pre>
+<p>Mantén la fuente lo más restringida posible en la práctica. Añade <code>data:</code> solo cuando el favicon use realmente una data URI y evita añadir un wildcard amplio solo para permitir una solicitud.</p>
+<h2>Favicon bloqueado por Content Security Policy: por qué ocurre</h2>
+<p>Al diagnosticar problemas de CSP, trata el favicon como una solicitud de imagen. <code>img-src</code> es la primera directiva que debes inspeccionar; cambiar <code>script-src</code>, <code>font-src</code> o <code>style-src</code> no resolverá una infracción de <code>img-src</code>. La directiva indicada en el mensaje de la consola es tu mejor guía.</p>
+<h3>La política recurre a default-src</h3>
+<p>Cuando no existe <code>img-src</code>, <code>default-src</code> proporciona la regla aplicable. Por tanto, una política como <code>default-src 'none'</code> puede bloquear incluso un favicon del mismo origen. Es preferible usar una <code>img-src</code> explícita para las imágenes en lugar de hacer que el fallback sea permisivo para todos los tipos de recursos.</p><h3>El origen no coincide con la URL final</h3>
+<p>La coincidencia de orígenes de CSP incluye el esquema, el host y el puerto. Una página HTTPS no puede cargar un icono desde un origen HTTP si la fuente solo permite HTTPS, y una regla específica de una ruta puede no cubrir una redirección. Permite el origen final del icono, no solo el que aparece en el marcado de origen.</p>
+<p>Un wildcard también tiene límites. Por ejemplo, <code>img-src *</code> no permite automáticamente las URL <code>data:</code> o <code>blob:</code>. Esos esquemas necesitan sus propias fuentes cuando tu implementación los utiliza.</p>
+<h3>Hay más de una política activa</h3>
+<p>Varias políticas CSP se combinan de forma restrictiva: cada una debe permitir la solicitud. Añadir una segunda cabecera más permisiva no anula otra más estricta. Elimina los duplicados accidentales o actualiza todas las políticas obligatorias que se apliquen a la página.</p>
+<h3>Se confunde una política report-only con una política obligatoria</h3>
+<p>Una política report-only puede generar ruido en la consola o en los informes, pero no bloquea la solicitud. Si el favicon está realmente bloqueado, también hay una política obligatoria activa. Revisa todas las cabeceras de respuesta en lugar de detenerte en el primer valor que parezca una CSP.</p>
+<h2>Verifica la página activa y la respuesta del icono</h2>
+<p>Después de cambiar la política, inspecciona la URL del HTML final tras las redirecciones. Luego prueba desde la consola la URI exacta que aparece bloqueada. Un cambio de política correcto seguirá sin servir de nada si la URL del icono devuelve una página de inicio de sesión, un fallback de SPA o una respuesta de archivo no encontrado.</p>
+<ul>
+<li>Confirma que la respuesta HTML final contiene la cabecera <code>Content-Security-Policy</code> esperada.</li>
+<li>Confirma que cada política activa permite la URL del icono en <code>img-src</code> o en su fallback de <code>default-src</code>.</li>
+<li>Solicita el icono directamente y verifica que la respuesta sea la imagen prevista y no HTML.</li>
+<li>Haz una recarga forzada de la página y comprueba si aparece una nueva infracción de CSP relacionada con otra URL o directiva.</li>
+</ul>
+<p>La <a href="https://html.spec.whatwg.org/multipage/links.html#rel-icon">definición de <code>rel='icon'</code> de WHATWG</a> cubre la relación de enlace con el icono. Una declaración válida como <code>&lt;link rel='icon' href='/favicon.ico'&gt;</code> indica al navegador qué recurso debe considerar, pero no le concede permiso para obtenerlo.</p><p>Si la política permite la URL, pero la solicitud directa devuelve un contenido incorrecto, continúa con la <a href="/blog/favicon-wrong-file-path.html">guía sobre rutas de archivo incorrectas para favicons</a>. Si la consola indica que la solicitud fue bloqueada por una política CORS y no por CSP, usa la <a href="/blog/favicon-cors.html">guía de resolución de problemas de CORS para favicons</a>; añadir una fuente <code>img-src</code> no corregirá un fallo de CORS independiente.</p>
+<h2>Evita que los fallos de CSP se repitan</h2>
+<ul>
+<li>Mantén un <code>img-src</code> explícito con los orígenes exactos de cada host de imágenes que utilices intencionadamente.</li>
+<li>Evita los comodines amplios y los permisos <code>data:</code> o <code>blob:</code> innecesarios.</li>
+<li>Actualiza el origen del favicon y la lista de permitidos de CSP en el mismo despliegue cada vez que cambie el alojamiento de recursos.</li>
+<li>Comprueba los encabezados HTML finales y la respuesta directa del icono después de modificar el proxy, el CDN o los encabezados de seguridad.</li>
+</ul>
+<p>La mayoría de los fallos de CSP relacionados con favicons se reducen a una discrepancia de origen. Lee la URI bloqueada, actualiza todas las políticas <code>img-src</code> que se estén aplicando y verifica tanto la página final como la respuesta del icono. Así corregirás la solicitud sin debilitar las protecciones de scripts o documentos en otras partes.</p></template>
+
+        <div class="cta-box" data-blog-commercial-cta="1" style="background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%); border: 1px solid #bfdbfe; color: #0f172a; margin-bottom: 1.5rem;">
+            <h3 style="color: #0f172a;">Need Brand Kit API, Clearbit Replacement, or Embeds?</h3>
+            <p style="color: #334155;">Switch from anonymous limits (20 req/min, 3/batch) to a Free Developer Key (300 req/min, 10 domains/batch), or inspect logos, theme colors, and manifests via one edge call.</p>
+            <a href="/pricing#free-key-form" class="cta-btn">Get Free API Key (300 req/min) →</a>
+            <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem; font-size: 0.875rem;">
+                <a href="/brand-kit-api" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Brand Kit API →</a>
+                <a href="/clearbit-logo-alternative" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Clearbit Alternative →</a>
+                <a href="/embed" style="color: #1d4ed8; font-weight: 600; text-decoration: none;">Embed Wall →</a>
+            </div>
+        </div><div class="cta-box">
+            <h3 data-en="Need a clean favicon file?" data-zh="需要干净的 favicon 文件？" data-ja="きれいなfaviconファイルが必要ですか？" data-ko="깨끗한 favicon 파일이 필요하신가요?" data-es="¿Necesitas un archivo favicon limpio?">Need a clean favicon file?</h3>
+            <p data-en="Use Mzu favicondl to download or convert an icon, then serve it from an origin your CSP allows." data-zh="用 Mzu favicondl 下载或转换图标，再把它部署到 CSP 允许的来源。" data-ja="Mzu favicondl でアイコンをダウンロードまたは変換し、CSP で許可されたオリジンから配信しましょう。" data-ko="Mzu favicondl로 아이콘을 다운로드하거나 변환한 뒤 CSP가 허용하는 출처에서 제공하세요." data-es="Usa Mzu favicondl para descargar o convertir un icono y sírvelo desde un origen permitido por tu CSP.">Use Mzu favicondl to download or convert an icon, then serve it from an origin your CSP allows.</p>
+            <a href="/" class="cta-btn" data-en="Open Mzu favicondl →" data-zh="免费试用 →" data-ja="無料で試す →" data-ko="무료로 사용해보기 →" data-es="Pruébalo gratis →">Open Mzu favicondl →</a>
+        </div>
+    </article>
+
+    <footer class="py-8 px-6 border-t border-gray-100">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-gray-400 text-sm">© 2027 Mzu favicondl</p>
+            <div class="flex gap-6 flex-wrap justify-center">
+                <a href="/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Home" data-zh="首页">Home</a>
+                <a href="/blog/" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Blog" data-zh="博客">Blog</a>
+                <a href="/privacy.html" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+
+                <a href="/brand-kit-api" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Brand Kit API</a>
+                <a href="/clearbit-logo-alternative" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Clearbit Alternative</a>
+                <a href="/embed" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Embed Wall</a>
+                <a href="/pricing#free-key-form" class="text-gray-500 hover:text-gray-900 text-sm transition-colors" data-blog-commercial-footer="1">Pricing</a></div>
+        </div>
+    </footer>
+    <script src="/blog/blog.js?v=20260211"></script>
+
+</body></html>
